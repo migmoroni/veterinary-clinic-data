@@ -13,8 +13,9 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 
 ## Comece Aqui
 
-**Próxima fase: [01 — Contrato comum e validação](01-common-contract.md).**
-Todas as fases de execução estão pendentes. Este plano não executa a reforma.
+**Próxima fase: [02 — Vocabulários e localidades](02-vocabularies-and-places.md).**
+A fase 01 está concluída: [contrato comum](../../common-contract.md) e
+[resultados de validação](validation-01.md). As fases 02–10 estão pendentes.
 
 Leia este índice, os contratos, o [state](state.md) e somente a fase em execução.
 O [Meta-Harness](../../meta-harness-simple.md) é uma cópia integral do protocolo

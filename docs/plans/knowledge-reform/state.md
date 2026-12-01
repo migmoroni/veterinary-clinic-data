@@ -2,30 +2,30 @@
 
 ## Situação
 
-Planejamento criado em 2026-12-01. **Execução não iniciada.** Nenhum schema,
-validador ou comando de gate deste plano está implementado por esta entrega.
-O acervo ativo não foi alterado para criar estes documentos.
+**Fase 01 concluída em 2026-12-01.** Schemas comuns, registro de perfis,
+validador local, modos authoring/publication, diagnósticos, modelo do editor e
+ambiente mise implementados. As fases 02–10 estão pendentes.
 
-Verificações do planejamento: links locais resolvidos, dez fases com o ciclo
-completo e comandos de gate, e cópia do Meta-Harness idêntica ao original.
-Essas verificações documentais não são os gates de implementação das fases.
-
-Fonte do trabalho: `veterinary-clinic-data/knowledge/`. O plano e os documentos
-vivem no workspace de dados. Os planos `knowledge-server` do repositório do
-aplicativo ficam para a tarefa posterior à conclusão desta reforma.
+A fonte é `veterinary-clinic-data/knowledge/`. Seus 720 arquivos permanecem
+idênticos ao inventário inicial SHA-256. Os exemplos de contrato são sintéticos,
+fora da fonte ativa e do registro de produção; este recebe perfis nas fases
+seguintes. A reforma do acervo acontece na fase 09.
 
 ## Próxima Ação
 
-Executar [01 — Contrato comum e validação](01-common-contract.md), começando por
-especificação, inventário de requisitos e schemas, antes da lógica de validação.
-Consultar [contracts.md](contracts.md) e
+Executar [02 — Vocabulários e localidades](02-vocabularies-and-places.md).
+Consultar [contracts.md](contracts.md),
+[common-contract.md](../../common-contract.md) e
 [knowledge-standards.md](../../knowledge-standards.md).
+
+Os planos knowledge-server do aplicativo são revisados somente após concluir
+esta reforma. Rails e app permanecem fora do escopo de implementação atual.
 
 ## Fases
 
 | Fase | Estado | Evidência |
 | --- | --- | --- |
-| 01 — Contrato comum | Pendente | — |
+| 01 — Contrato comum | Concluída | [Validação](validation-01.md): gates e skill PASS |
 | 02 — Vocabulários/localidades | Pendente | — |
 | 03 — Life | Pendente | — |
 | 04 — Substâncias | Pendente | — |
@@ -36,34 +36,34 @@ Consultar [contracts.md](contracts.md) e
 | 09 — Reforma do acervo | Pendente | — |
 | 10 — Escala/entrega | Pendente | — |
 
-## Decisões Registradas
+## Decisões
 
 - [ADR 001](adr/001-domain-profiles.md): envelope pequeno e perfis de domínio.
 - [ADR 002](adr/002-life-hierarchy.md): hierarquia física e relações taxonômicas.
 - [ADR 003](adr/003-source-and-consumers.md): fonte direta e fronteira com servidor.
+- [ADR 004](adr/004-common-contract.md): identidade global e contratos locais.
 
-## Pontos A Fechar Na Fase Correspondente
+Na fase 01 foram fechados sintaxe, escopos de identidade e modos de validação.
+As demais decisões pendentes são resolvidas na fase correspondente: eixos e
+origem variável (02); táxon/raça/grupo (03); substâncias (04); relações clínicas
+(05); identidade comercial/composição (06); editorial/mídia (07); significado
+temporal dos protocolos (08); preservação/prontidão (09); orçamentos de escala
+antes dos ensaios (10). Não inferir semântica clínica para aprovar um schema.
 
-| Fase | Decisão que precisa de evidência antes da implementação |
-| --- | --- |
-| 01 | Sintaxe completa, escopos de ID, dependências fixadas e modos de validação |
-| 02 | Eixos selecionáveis, agrupadores e representação de origem variável |
-| 03 | Perfis de táxon/raça/grupo e regras físicas para cada vínculo |
-| 04 | Tipos de substância e nomenclaturas, sem inferir equivalência |
-| 05 | Escopo das relações clínicas e eventual uso real de codificação externa |
-| 06 | Unidade de identidade de produto, composição e apresentação |
-| 07 | Sintaxe de seções, requisitos de publicação e propriedade de mídia |
-| 08 | Significado dos parâmetros temporais presentes nos protocolos |
-| 09 | Preservação semântica, prontidão por idioma e lacunas editoriais |
-| 10 | Limites de tempo/espaço por máquina antes dos ensaios e evidência de escala |
+## Evidência Da Fase 01
 
-Decisões já estabelecidas nos contratos não precisam de nova aprovação por
-rotina. Ambiguidades estruturais, clínicas ou dependências fora do escopo seguem
-o Stop & Ask do protocolo, com pergunta específica e evidência do conflito.
+- `mise run schemas:check`: PASS, exit 0, 17 schemas e registros locais.
+- `mise run check:common`: PASS, exit 0, 52 testes.
+- `mise run check`: PASS, exit 0, lint, formato, tipos estritos, 58 testes e diff.
+- Skill `validate-workspace`: PASS em todos os comandos Node, Rust e Rails.
+- Dependências autorizadas após revisão de procedência, licenças, hashes e
+  alertas PyPI/OSV. Versões exatas: Python 3.14.10, jsonschema 4.26.0,
+  markdown-it-py 4.3.0, Ruff 0.17.6 e mypy 2.4.1; transitivas em requisitos fixados.
+- [Relatório por comando](validation-01.md) e
+  [revisão das dependências](../../dependency-review.md).
+- Evidências descartáveis em `.work/evidence/phase01/`. Nenhum arquivo do app
+  foi alterado pelas verificações; banco Rails e estado temporários removidos.
 
-## Registro De Execução
-
-Ao aprovar uma fase, registrar aqui data, comandos, códigos de saída, caminho
-das evidências e próxima ação. Falhas ou decisões pendentes permanecem explícitas.
-Manter este arquivo compacto; detalhes de decisão ficam em ADRs e medições em
-relatórios. Não marcar gate aprovado por existir um arquivo ou exemplo.
+Manter o estado compacto ao concluir cada fase. Registrar decisões novas em ADR,
+sem guardar instruções obsoletas. Bibliotecas fora da base declarada, conflitos
+ou ambiguidades estruturais/clínicas acionam o Stop & Ask do protocolo.

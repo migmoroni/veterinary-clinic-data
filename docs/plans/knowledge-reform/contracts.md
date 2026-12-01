@@ -156,8 +156,8 @@ direito de redistribuição só porque um código pode ser consultado na interne
 
 ## Ferramentas E Gates Comuns
 
-**Os comandos abaixo são interfaces planejadas. Ainda não existem neste
-workspace; a fase 01 cria a base e cada fase registra seu gate específico.**
+**Os comandos abaixo estão implementados pela fase 01. Cada fase seguinte
+acrescenta seu gate específico, sem habilitar contratos ainda não implementados.**
 
 ```bash
 mise run check
@@ -172,7 +172,7 @@ uma fronteira de execução declarada, não uma flag para alternar contratos.
 Todos os gates retornam 0 apenas quando todas as suas verificações passam;
 um comando ausente, dependência ausente ou suíte vazia é falha, não aprovação.
 
-Base proposta para as ferramentas: Python via mise, biblioteca
+Base adotada para as ferramentas: Python via mise, biblioteca
 [`jsonschema`](https://python-jsonschema.readthedocs.io/en/stable/)
 para Draft 2020-12,
 [`markdown-it-py`](https://markdown-it-py.readthedocs.io/en/latest/)
@@ -181,7 +181,8 @@ DuckDB participa somente da prova de leitura na fase 10. Reutilizar como ponto
 de partida as versões já escolhidas no workspace do servidor — Python 3.14.10 e
 DuckDB 2.0.1 — sem importar código dele. Na fase 01, verificar disponibilidade,
 compatibilidade e licenças e fixar versões/hashes das dependências em arquivo
-local. Esta lista declara as bibliotecas propostas; não instala nada neste turno.
+local. Dependências fixadas e revisadas estão em `requirements*.txt` e
+[dependency-review.md](../../dependency-review.md). Os gates não instalam pacotes.
 
 O validador deve operar offline após o preparo do ambiente, com resolução local
 de schemas. Não reimplementar JSON Schema, parser Markdown ou parser JSON.

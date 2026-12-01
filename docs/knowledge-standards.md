@@ -3,8 +3,8 @@
 ## Estado E Objetivo
 
 Este documento registra as escolhas adotadas pelo
-[plano de reforma](plans/knowledge-reform/README.md). Os schemas e a reforma do
-acervo ainda serão executados. A versão de referência deste documento é de
+[plano de reforma](plans/knowledge-reform/README.md). O contrato comum está implementado; os perfis de domínio e a reforma do
+acervo seguem as fases restantes. A versão de referência deste documento é de
 2026-12-01; versões externas não se atualizam automaticamente.
 
 O objetivo é tornar simples criar e manter conhecimento bem relacionado,

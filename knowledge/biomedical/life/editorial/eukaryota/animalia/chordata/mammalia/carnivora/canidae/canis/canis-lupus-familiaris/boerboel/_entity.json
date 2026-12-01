@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "entityType": "life",
+  "id": "4ece8356-73e3-4f43-a6f8-74dfc1bceacd",
+  "classifications": {
+    "originPlaceIds": [
+      "za"
+    ],
+    "bodyMetrics": {
+      "size": "giant"
+    }
+  },
+  "localizedContent": {
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.boerboel"
+}

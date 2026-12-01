@@ -1,0 +1,45 @@
+{
+	"schemaVersion": 2,
+	"status": "PASS",
+	"entityCount": 609,
+	"entitiesByType": {
+		"active_ingredient": 17,
+		"condition": 1,
+		"geo_place": 84,
+		"life": 419,
+		"manufacturer": 12,
+		"product": 62,
+		"taxonomy": 11,
+		"treatment_protocol": 3
+	},
+	"productAttributes": {
+		"productsWithLifeStages": 1,
+		"lifeStageValues": {
+			"newborn": 0,
+			"young": 1,
+			"adult": 0
+		},
+		"productsWithTherapeuticSpectrum": 9,
+		"therapeuticSpectrumValues": {
+			"broad": 9,
+			"narrow": 0
+		}
+	},
+	"taxonomy": {
+		"registryEntries": 11,
+		"terms": 994,
+		"hierarchyRelations": 890,
+		"productTargetReferences": 132,
+		"genericSearchTerms": 0
+	},
+	"editorial": {
+		"sectionStandards": 5,
+		"standardReferences": 17,
+		"entities": 17,
+		"documents": 102,
+		"documentsPerLocale": 17,
+		"sections": 77
+	},
+	"mediaFiles": 0,
+	"failures": []
+}

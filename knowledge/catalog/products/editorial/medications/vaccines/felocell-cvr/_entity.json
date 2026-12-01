@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "entityType": "product",
+  "id": "795f67d0-d4e5-4bcb-af25-2b28742ae99c",
+  "typeTermKey": "medication.biologicalAndImmunological.vaccine",
+  "classificationTermKeys": [
+    "origin.biological",
+    "therapeuticAction.prophylactic"
+  ],
+  "regions": [
+    "BRA"
+  ],
+  "manufacturerId": "93249ad0-f3b1-4d3b-b482-8bff9a419603",
+  "activeIngredientIds": [],
+  "regulatoryIdentifiers": {
+    "brazilMapa": null,
+    "unitedStatesNada": null,
+    "unitedStatesAnada": null,
+    "gtinEan": null
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Felocell CVR",
+      "pt-PT": "Felocell CVR",
+      "gn-PY": "Felocell CVR",
+      "en-US": "Felocell CVR",
+      "es-ES": "Felocell CVR",
+      "fr-FR": "Felocell CVR"
+    },
+    "aliases": {
+      "pt-BR": [
+        "tríplice felina",
+        "FVRCP",
+        "V3",
+        "V 3"
+      ],
+      "pt-PT": [
+        "tríplice felina",
+        "FVRCP",
+        "V3",
+        "V 3"
+      ],
+      "gn-PY": [
+        "triple felina",
+        "FVRCP",
+        "V3",
+        "V 3"
+      ],
+      "en-US": [
+        "feline three-way vaccine",
+        "FVRCP",
+        "V3",
+        "V 3"
+      ],
+      "es-ES": [
+        "triple felina",
+        "FVRCP",
+        "V3",
+        "V 3"
+      ],
+      "fr-FR": [
+        "vaccin trivalent félin",
+        "FVRCP",
+        "V3",
+        "V 3"
+      ]
+    }
+  },
+  "targetTermKeys": [
+    "disease.felineRhinotracheitis",
+    "disease.felineCalicivirosis",
+    "disease.felinePanleukopenia"
+  ],
+  "applicableTaxonTermKeys": [
+    "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "entityType": "life",
+  "id": "97234742-ff36-4a78-90d5-90a776782ccf",
+  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis",
+  "localizedContent": {
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  }
+}

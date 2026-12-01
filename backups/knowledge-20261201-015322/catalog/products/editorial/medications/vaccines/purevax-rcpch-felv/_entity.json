@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "entityType": "product",
+  "id": "9bdc1261-89fe-4549-87ea-f5d9a8c24cb9",
+  "typeTermKey": "medication.biologicalAndImmunological.vaccine",
+  "classificationTermKeys": [
+    "origin.biological",
+    "therapeuticAction.prophylactic"
+  ],
+  "regions": [
+    "BRA"
+  ],
+  "manufacturerId": "38b9d4e5-8f21-419d-aeb9-78eaead75e58",
+  "activeIngredientIds": [],
+  "regulatoryIdentifiers": {
+    "brazilMapa": null,
+    "unitedStatesNada": null,
+    "unitedStatesAnada": null,
+    "gtinEan": null
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Purevax RCPCh FeLV",
+      "pt-PT": "Purevax RCPCh FeLV",
+      "gn-PY": "Purevax RCPCh FeLV",
+      "en-US": "Purevax RCPCh FeLV",
+      "es-ES": "Purevax RCPCh FeLV",
+      "fr-FR": "Purevax RCPCh FeLV"
+    },
+    "aliases": {
+      "pt-BR": [
+        "RCPCh FeLV",
+        "quíntupla felina",
+        "FVRCP+Ch+FeLV",
+        "V5",
+        "V 5"
+      ],
+      "pt-PT": [
+        "RCPCh FeLV",
+        "quíntupla felina",
+        "FVRCP+Ch+FeLV",
+        "V5",
+        "V 5"
+      ],
+      "gn-PY": [
+        "RCPCh FeLV",
+        "quíntuple felina",
+        "FVRCP+Ch+FeLV",
+        "V5",
+        "V 5"
+      ],
+      "en-US": [
+        "RCPCh FeLV",
+        "feline five-way vaccine",
+        "FVRCP+Ch+FeLV",
+        "V5",
+        "V 5"
+      ],
+      "es-ES": [
+        "RCPCh FeLV",
+        "quíntuple felina",
+        "FVRCP+Ch+FeLV",
+        "V5",
+        "V 5"
+      ],
+      "fr-FR": [
+        "RCPCh FeLV",
+        "vaccin pentavalent félin",
+        "FVRCP+Ch+FeLV",
+        "V5",
+        "V 5"
+      ]
+    }
+  },
+  "targetTermKeys": [
+    "disease.felineLeukemia",
+    "pathogen.felineLeukemiaVirus",
+    "disease.felineRhinotracheitis",
+    "disease.felineCalicivirosis",
+    "disease.felinePanleukopenia",
+    "disease.felineChlamydiosis"
+  ],
+  "applicableTaxonTermKeys": [
+    "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus"
+  ]
+}

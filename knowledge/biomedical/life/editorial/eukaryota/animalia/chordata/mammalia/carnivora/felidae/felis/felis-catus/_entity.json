@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "entityType": "life",
+  "id": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus",
+  "localizedContent": {
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  }
+}

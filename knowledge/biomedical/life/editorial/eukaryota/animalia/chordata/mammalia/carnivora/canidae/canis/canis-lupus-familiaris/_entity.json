@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "entityType": "life",
+  "id": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris",
+  "localizedContent": {
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  }
+}

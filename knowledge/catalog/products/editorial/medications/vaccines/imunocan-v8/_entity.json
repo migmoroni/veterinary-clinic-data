@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "entityType": "product",
+  "id": "38402bf9-fd60-438e-a726-b49375e5abbf",
+  "typeTermKey": "medication.biologicalAndImmunological.vaccine",
+  "classificationTermKeys": [
+    "origin.biological",
+    "therapeuticAction.prophylactic"
+  ],
+  "regions": [
+    "BRA"
+  ],
+  "manufacturerId": "3e8a6566-b26d-4d9c-9700-9e86e1f671bf",
+  "activeIngredientIds": [],
+  "regulatoryIdentifiers": {
+    "brazilMapa": null,
+    "unitedStatesNada": null,
+    "unitedStatesAnada": null,
+    "gtinEan": null
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Imunocan V8",
+      "pt-PT": "Imunocan V8",
+      "gn-PY": "Imunocan V8",
+      "en-US": "Imunocan V8",
+      "es-ES": "Imunocan V8",
+      "fr-FR": "Imunocan V8"
+    },
+    "aliases": {
+      "pt-BR": [
+        "V8",
+        "V 8",
+        "polivalente",
+        "múltipla canina"
+      ],
+      "pt-PT": [
+        "V8",
+        "V 8",
+        "polivalente",
+        "múltipla canina"
+      ],
+      "gn-PY": [
+        "V8",
+        "V 8",
+        "polivalente",
+        "vacuna múltiple canina"
+      ],
+      "en-US": [
+        "V8",
+        "V 8",
+        "polyvalent",
+        "canine combination vaccine"
+      ],
+      "es-ES": [
+        "V8",
+        "V 8",
+        "polivalente",
+        "vacuna múltiple canina"
+      ],
+      "fr-FR": [
+        "V8",
+        "V 8",
+        "polyvalent",
+        "vaccin combiné canin"
+      ]
+    }
+  },
+  "targetTermKeys": [
+    "disease.canineDistemper",
+    "disease.infectiousCanineHepatitis",
+    "disease.canineParainfluenza",
+    "disease.canineParvovirosis",
+    "pathogen.canineParvovirus",
+    "pathogen.canineAdenovirusType2",
+    "disease.canineCoronavirusInfection",
+    "pathogen.canineCoronavirus",
+    "disease.canineLeptospirosis"
+  ],
+  "applicableTaxonTermKeys": [
+    "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris"
+  ]
+}

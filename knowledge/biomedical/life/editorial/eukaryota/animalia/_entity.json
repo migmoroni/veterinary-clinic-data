@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "entityType": "life",
+  "id": "b4f19af0-1cb9-4c11-b9d8-f09de5024fa0",
+  "typeTermKey": "eukaryota.animalia",
+  "localizedContent": {
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "entityType": "product",
+  "id": "7e01becd-732d-43b2-bf2d-e3334fb252da",
+  "typeTermKey": "medication.biologicalAndImmunological.vaccine",
+  "classificationTermKeys": [
+    "origin.biological",
+    "therapeuticAction.prophylactic"
+  ],
+  "regions": [
+    "BRA"
+  ],
+  "manufacturerId": "453bf23c-08cf-4b91-a370-483b1ef6646d",
+  "activeIngredientIds": [],
+  "regulatoryIdentifiers": {
+    "brazilMapa": null,
+    "unitedStatesNada": null,
+    "unitedStatesAnada": null,
+    "gtinEan": null
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Nobivac DHPPI+L",
+      "pt-PT": "Nobivac DHPPI+L",
+      "gn-PY": "Nobivac DHPPI+L",
+      "en-US": "Nobivac DHPPI+L",
+      "es-ES": "Nobivac DHPPI+L",
+      "fr-FR": "Nobivac DHPPI+L"
+    },
+    "aliases": {
+      "pt-BR": [
+        "DHPPI+L",
+        "V8",
+        "V 8",
+        "polivalente",
+        "múltipla canina"
+      ],
+      "pt-PT": [
+        "DHPPI+L",
+        "V8",
+        "V 8",
+        "polivalente",
+        "múltipla canina"
+      ],
+      "gn-PY": [
+        "DHPPI+L",
+        "V8",
+        "V 8",
+        "polivalente",
+        "vacuna múltiple canina"
+      ],
+      "en-US": [
+        "DHPPI+L",
+        "V8",
+        "V 8",
+        "polyvalent",
+        "canine combination vaccine"
+      ],
+      "es-ES": [
+        "DHPPI+L",
+        "V8",
+        "V 8",
+        "polivalente",
+        "vacuna múltiple canina"
+      ],
+      "fr-FR": [
+        "DHPPI+L",
+        "V8",
+        "V 8",
+        "polyvalent",
+        "vaccin combiné canin"
+      ]
+    }
+  },
+  "targetTermKeys": [
+    "disease.canineDistemper",
+    "disease.infectiousCanineHepatitis",
+    "disease.canineParainfluenza",
+    "disease.canineParvovirosis",
+    "pathogen.canineParvovirus",
+    "disease.canineLeptospirosis"
+  ],
+  "applicableTaxonTermKeys": [
+    "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris"
+  ]
+}

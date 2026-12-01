@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "entityType": "product",
+  "id": "06acc655-a202-48fc-b153-ebec8833ab4c",
+  "typeTermKey": "medication.biologicalAndImmunological.vaccine",
+  "classificationTermKeys": [
+    "origin.biological",
+    "therapeuticAction.prophylactic"
+  ],
+  "regions": [
+    "BRA"
+  ],
+  "manufacturerId": "38b9d4e5-8f21-419d-aeb9-78eaead75e58",
+  "activeIngredientIds": [],
+  "regulatoryIdentifiers": {
+    "brazilMapa": null,
+    "unitedStatesNada": null,
+    "unitedStatesAnada": null,
+    "gtinEan": null
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Purevax RCPCh",
+      "pt-PT": "Purevax RCPCh",
+      "gn-PY": "Purevax RCPCh",
+      "en-US": "Purevax RCPCh",
+      "es-ES": "Purevax RCPCh",
+      "fr-FR": "Purevax RCPCh"
+    },
+    "aliases": {
+      "pt-BR": [
+        "RCPCh",
+        "quádrupla felina",
+        "FVRCP+Ch",
+        "V4",
+        "V 4"
+      ],
+      "pt-PT": [
+        "RCPCh",
+        "quádrupla felina",
+        "FVRCP+Ch",
+        "V4",
+        "V 4"
+      ],
+      "gn-PY": [
+        "RCPCh",
+        "cuádruple felina",
+        "FVRCP+Ch",
+        "V4",
+        "V 4"
+      ],
+      "en-US": [
+        "RCPCh",
+        "feline four-way vaccine",
+        "FVRCP+Ch",
+        "V4",
+        "V 4"
+      ],
+      "es-ES": [
+        "RCPCh",
+        "cuádruple felina",
+        "FVRCP+Ch",
+        "V4",
+        "V 4"
+      ],
+      "fr-FR": [
+        "RCPCh",
+        "vaccin tétravalent félin",
+        "FVRCP+Ch",
+        "V4",
+        "V 4"
+      ]
+    }
+  },
+  "targetTermKeys": [
+    "disease.felineRhinotracheitis",
+    "disease.felineCalicivirosis",
+    "disease.felinePanleukopenia",
+    "disease.felineChlamydiosis"
+  ],
+  "applicableTaxonTermKeys": [
+    "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus"
+  ]
+}

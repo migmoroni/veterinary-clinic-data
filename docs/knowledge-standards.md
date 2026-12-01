@@ -1,0 +1,325 @@
+# Padrões E Escolhas Para Os Dados De Knowledge
+
+## Estado E Objetivo
+
+Este documento registra as escolhas adotadas pelo
+[plano de reforma](plans/knowledge-reform/README.md). Os schemas e a reforma do
+acervo ainda serão executados. A versão de referência deste documento é de
+2026-12-01; versões externas não se atualizam automaticamente.
+
+O objetivo é tornar simples criar e manter conhecimento bem relacionado,
+incluindo taxonomia, produtos, monografias, traduções e mídia. O contrato deve
+servir a um acervo de centenas de megabytes de dados e mídias maiores, sem exigir
+que o autor trabalhe no formato das tabelas de consumo.
+
+## Como Combinamos Os Padrões
+
+Adotamos **perfis de aplicação próprios**, com campos escolhidos de referências
+adequadas a cada domínio. Um perfil diz o que uma entidade representa, quais
+campos possui, quais são obrigatórios e como se relaciona com outras entidades.
+É a abordagem de combinar termos e restrições para uma aplicação, descrita nas
+[diretrizes de perfis do Dublin Core](https://www.dublincore.org/specifications/dublin-core/profile-guidelines/).
+Não implica adotar todo o modelo Dublin Core ou RDF.
+
+Há três responsabilidades distintas:
+
+| Responsabilidade | Escolha |
+| --- | --- |
+| Significado dos campos | Padrões de domínio e extensões veterinárias documentadas |
+| Forma dos arquivos | JSON previsível, JSON Schema, Markdown e arquivos de mídia |
+| Integridade do conjunto | Verificações de IDs, relações, hierarquia, idioma e caminhos |
+
+Um padrão rico orienta o enriquecimento, mas não torna todos os seus campos
+obrigatórios. Cada perfil distingue mínimo de autoria, requisitos para publicação
+e informação opcional. Não haverá um campo livre `attributes` para contornar
+schemas, nem obrigação de preencher informação que não se conhece.
+
+## Mapa Das Escolhas
+
+| Parte | Referência adotada | Grau de adoção |
+| --- | --- | --- |
+| Envelope e estrutura | JSON Schema Draft 2020-12 | Contratos locais completos e verificáveis |
+| `life` | Darwin Core, classe Taxon | Termos taxonômicos e relações; extensões próprias para raças e conhecimento veterinário |
+| Vocabulários | SKOS | Conceitos, rótulos, hierarquia e correspondências; serialização JSON própria |
+| `active-ingredients` | FHIR R5 SubstanceDefinition; ChEBI quando aplicável | Semântica selecionada e identificação externa opcional |
+| `conditions` | Monografia própria; VetSCT/SNOMED CT quando aplicável | Estrutura editorial própria e codificação externa opcional |
+| Fabricantes | Schema.org Organization | Organização identificável e seus papéis |
+| Produtos em geral | Schema.org Product e GS1 Web Vocabulary | Identidade comercial, fabricante, apresentações e identificadores |
+| Medicamentos | FHIR R5 Medication Definition; conceitos IDMP | Composição, forma, apresentação e autorização; sem implementar todo o modelo regulatório |
+| Protocolos clínicos | Perfil próprio | Sequência, população aplicável, relações e evidência |
+| Localidades | Perfil próprio, ISO 3166 | Geografia identificável e códigos de países/subdivisões |
+| Medidas | UCUM | Subconjunto explícito de códigos de unidades |
+| Idiomas e textos | BCP 47 e CommonMark | Locales identificáveis e Markdown com seções estáveis |
+| Mídia e proveniência | Perfil editorial próprio | Arquivo, identidade, autoria, licença e contexto de uso |
+
+## Envelope Comum: Identificar Sem Achatar O Domínio
+
+O cabeçalho contém `id`, `profile` e `schemaVersion`; identificadores externos e
+fontes entram quando aplicáveis. O corpo `data` carrega os campos do domínio.
+Textos localizados e referências editoriais têm blocos próprios. O detalhamento
+está nos [contratos do plano](plans/knowledge-reform/contracts.md).
+
+O ID interno permanece estável ao mover a pasta, traduzir um nome ou corrigir
+uma classificação. Um código ChEBI, GTIN ou registro regulatório não substitui
+esse ID. Identificadores externos levam sistema e valor; classificações e
+correspondências aproximadas não são declaradas como identidade equivalente.
+
+As relações ficam onde têm significado: pai no táxon, organização no produto,
+substância no componente do medicamento. Não repetimos essas relações em um
+`relations` genérico no cabeçalho. O schema declara o campo e o validador verifica
+se o destino existe e pertence ao perfil permitido.
+
+[JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12) é o contrato
+estrutural, com schemas locais, campos desconhecidos rejeitados e validação de
+formatos explicitamente habilitada. Ele não resolve sozinho referências entre
+arquivos, ciclos ou coerência entre uma pasta e seu pai taxonômico.
+
+## Life: Darwin Core E Hierarquia Taxonômica
+
+Usamos a classe Taxon do [Darwin Core](https://dwc.tdwg.org/list/), com atenção a
+`scientificName`, `taxonRank`, `parentNameUsageID`, `acceptedNameUsageID` e à fonte
+da interpretação taxonômica. A referência fixada é a lista de 2026-10-13.
+O ID interno representa a identidade do registro; seu mapeamento para `taxonID`
+é documentado, sem pedir ao autor que escreva a mesma identidade duas vezes.
+
+Um nó taxonômico ocupa sua própria pasta e manifesto. Nome científico, rank e
+referência ao pai são explícitos. Conhecimento editorial do nó, quando houver,
+fica junto dele. A pasta acompanha a classificação, mas não cria o rank.
+As [recomendações de checklists do GBIF](https://www.gbif.org/pt/data-quality-requirements-checklists)
+também destacam identidade estável e relações entre registros taxonômicos.
+
+Raça, variedade de raça e agrupamentos como “sem raça definida” recebem perfis
+ou discriminadores veterinários explícitos. Não se declara um grupo editorial
+como espécie científica, nem se inventa nome latino para preencher um campo.
+O vínculo com a espécie/táxon usa ID; a relação de subgrupo tem sua própria
+semântica. Isso permite manter a navegação hierárquica útil sem falsificar ranks.
+
+Sinônimo científico, nome popular traduzido e mudança de classificação são
+conceitos distintos. Nome popular e aliases ficam por locale; identidade e
+relações taxonômicas não mudam com a tradução. Referências externas informam
+também a interpretação taxonômica quando isso é necessário para evitar falsa
+equivalência entre registros de fontes diferentes.
+
+Origem, porte, medidas por estágio de vida e características veterinárias são
+extensões próprias. Cada medida informa unidade e contexto; idade, sexo e
+estágio podem ser parciais quando a evidência disponível é parcial. Não inferimos
+medidas para ancestrais ou descendentes. Uma origem variável é uma condição da
+informação de origem, não uma localidade fictícia.
+
+**Efeito na autoria:** encontrar o animal continua sendo navegar pela hierarquia.
+Editar pai/rank passa a ter validação explícita. Não há uma árvore central
+adicional para reproduzir os mesmos nós e nomes.
+
+## Vocabulários: SKOS Como Referência Semântica
+
+Tipos, classificações, vias de administração e portes são vocabulários
+controlados. Usamos os conceitos de esquema, conceito, rótulo preferencial,
+aliases e relações hierárquicas de
+[SKOS, recomendação de 2009-08-18](https://www.w3.org/TR/2009/REC-skos-reference-20090818/).
+A representação autoral continua sendo JSON; não exige RDF ou um triplestore.
+
+Cada vocabulário tem identidade, finalidade e escopo. Rótulos podem mudar sem
+mudar a identidade do conceito. Os rótulos preferenciais são únicos por idioma
+dentro do conceito. O contrato local determina se há árvore, lista ou hierarquia
+com múltiplos pais e rejeita ciclos onde proibidos; SKOS por si só não impõe
+nosso modelo de árvore.
+
+Vocabulários pequenos e coesos podem permanecer em um arquivo. A relação
+hierárquica é escrita uma única vez. Agrupadores visuais e rótulos de campos não
+são conceitos selecionáveis. Cada eixo declara quais entidades podem usá-lo e
+com que cardinalidade. Chaves legíveis são opacas: seus pontos não criam pais.
+
+**Efeito na autoria:** opções relacionadas ficam juntas, enquanto entidades com
+identidade, textos e mídia próprios mantêm pastas próprias.
+
+## Active Ingredients: Substância Separada De Seu Uso No Produto
+
+A base semântica é
+[FHIR R5 SubstanceDefinition](https://hl7.org/fhir/R5/substancedefinition.html):
+descrição de substância, nomes, identificadores e caracterização. O recurso é
+Trial Use, com maturidade 1; por isso adotamos um subconjunto explícito em um
+contrato próprio, sem depender da evolução automática do recurso FHIR.
+
+Papel e concentração pertencem ao componente do produto. A substância não
+recebe uma dose universal ou concentração fixa. Sal, forma hidratada, mistura,
+substância biológica e fração ativa não são unidos por similaridade de nome.
+Relações químicas só entram quando identificadas e sustentadas por fonte.
+
+[ChEBI](https://www.ebi.ac.uk/chebi/about/) oferece identificadores e classificação
+química úteis, sobretudo para pequenas moléculas. Não cobre automaticamente
+toda substância biológica. Um identificador ChEBI é opcional e verificado; não
+exige importar a ontologia inteira ou excluir substâncias sem correspondência.
+
+CAS, INN/DCI, DCB e classificações como ATCvet precisam de papéis próprios:
+identificador, denominação ou classificação, com sistema, escopo e fonte. Não
+tratamos uma denominação regulatória como mera tradução livre do nome químico.
+
+**Efeito na autoria:** um arquivo por substância, reutilizado por vários produtos,
+com nomenclatura organizada e informações opcionais conforme sua natureza.
+
+## Conditions: Monografia Veterinária, Com Codificação Opcional
+
+Uma entidade descreve uma condição como conhecimento reutilizável: nomes,
+espécies relevantes, etiologia quando conhecida, sinais, diagnóstico, manejo,
+prevenção e fontes. A estrutura é própria, com separação entre fatos estruturados
+e texto editorial. Não representa o diagnóstico de um paciente.
+
+[FHIR Condition](https://hl7.org/fhir/R5/condition.html) representa problemas e
+diagnósticos em contexto clínico individual; não é nosso schema de monografia.
+[VetSCT](https://vtsl.vetmed.vt.edu/extension/) acrescenta conteúdo veterinário
+alinhado ao SNOMED CT e é uma referência apropriada para codificação externa.
+A própria distribuição informa requisitos de licença; qualquer incorporação
+de termos precisa registrar edição, licença e condições de uso aplicáveis.
+
+A monografia funciona sem um código externo. Um código, quando utilizado,
+não substitui conteúdo, evidência ou revisão. Correspondências amplas e exatas
+são diferentes. Doença, agente etiológico e grupo de alvos não são unidos só
+porque seus nomes aparecem juntos em um produto.
+
+**Efeito na autoria:** condições ganham identidade reutilizável por produtos e
+protocolos, sem copiar seus textos ou adotar um formato de prontuário.
+
+## Fabricantes E Produtos: Comercial E Farmacológico Com Limites Claros
+
+[Schema.org Organization](https://schema.org/Organization) é a referência para
+organizações: identidade, nome, localização, contatos e identificadores.
+Fabricante é um papel que a organização exerce. Titular da marca, distribuidor
+e titular de registro podem ser organizações diferentes; seus vínculos são
+declarados no produto quando necessários. Não se mantém uma lista inversa
+manual de todos os produtos dentro do fabricante.
+
+[Schema.org Product](https://schema.org/Product) fornece a base comercial;
+[GS1 Web Vocabulary](https://ref.gs1.org/voc/Product) orienta identificadores,
+marca e apresentação de itens comercializáveis. Adotamos o subconjunto útil,
+sem impor GLN ou GTIN a toda entidade e sem implementar logística, estoque,
+lotes ou um sistema de preços. A referência Schema.org é a
+[release 30.1](https://schema.org/docs/releases.html).
+
+O perfil medicinal acrescenta conceitos do
+[FHIR R5 Medication Definition](https://hl7.org/fhir/R5/medication-definition-module.html):
+produto, componente/substância, forma, apresentação e autorização. O módulo
+permite selecionar os recursos necessários; nosso contrato também separa
+esses conceitos sem reproduzir todo o conjunto de recursos regulatórios.
+As [descrições públicas de IDMP pela EMA](https://www.ema.europa.eu/en/human-regulatory-overview/research-development/data-medicines-iso-idmp-standards-overview)
+orientam a distinção de conceitos; não equivalem a implementar ou certificar
+conformidade com as normas ISO completas.
+
+Um produto possui identidade comercial e farmacológica definida. Embalagens
+ou apresentações diferentes têm identidade própria dentro do escopo declarado,
+sem transformar cada volume em uma cópia integral da monografia. Composição
+diferente não é escondida como simples texto de apresentação. O contrato fecha
+essas regras com exemplos de produto comum, medicamento combinado e múltiplas
+apresentações antes de tocar o acervo.
+
+Componentes referenciam substâncias e podem informar papel e concentração.
+Concentração, quantidade por embalagem e dose administrada são conceitos
+separados. Registros regulatórios são listas contextualizadas por autoridade e
+jurisdição, em vez de um campo novo no schema a cada país. GTIN é texto para
+preservar zeros; sua validação e a unidade comercial identificada são explícitas.
+
+**Efeito na autoria:** a pasta do produto reúne sua descrição, apresentações e
+mídias. Fabricantes e substâncias continuam reutilizáveis por ID, sem duplicação.
+
+## Protocolos Clínicos: Perfil Próprio E Semântica Confirmada
+
+Um protocolo descreve uma orientação reutilizável, com população aplicável,
+produtos/substâncias ou condições relacionados, passos ordenados, parâmetros
+temporais e fontes. Não representa administração realizada em um animal e
+não executa automaticamente uma prescrição.
+
+Adotamos um perfil próprio, sem impor um motor de regras ou recursos FHIR
+completos. Passos possuem identidade estável no protocolo e ordem explícita;
+reordenar não troca sua identidade. Idade mínima, intervalo entre passos,
+validade e necessidade de reforço são campos de significado diferente.
+
+O significado dos campos temporais precisa ser confirmado na fase de contrato
+antes da reforma dos valores. Não deduzimos que “21 dias” significa intervalo
+ou duração de proteção sem evidência. Pastas podem ter nomes legíveis, mantendo
+o ID no manifesto.
+
+## Localidades, Unidades E Idiomas
+
+Localidades têm perfil próprio: identidade, tipo, pai geográfico quando aplicável,
+nomes e coordenadas opcionais. Códigos de países usam
+[ISO 3166-1 alpha-2](https://www.iso.org/iso-3166-country-codes.html), em maiúsculas;
+códigos de subdivisão declaram ISO 3166-2. São identificadores externos, não
+uma exigência de substituir IDs internos existentes. Região comercial, origem,
+jurisdição regulatória e idioma não são intercambiáveis.
+
+Quantidades usam um subconjunto declarado de
+[UCUM 2.2](https://ucum.org/ucum): valor ou intervalo, unidade e contexto. Não
+implementamos um parser geral de conversões físicas. Unidades de calendário
+como mês e ano exigem semântica de calendário quando usadas em agendamentos;
+não são convertidas silenciosamente em um número fixo de dias.
+
+Locales seguem [BCP 47](https://www.rfc-editor.org/rfc/rfc5646). A lista inicial
+preserva os seis idiomas já oferecidos; a ordem de chaves em objetos JSON não
+define validade. Autoria pode estar incompleta, mas a publicação por idioma
+precisa provar completude da seleção e de suas dependências, sem fallback
+oculto. Nomes científicos, códigos e fatos independentes de idioma não são
+repetidos seis vezes como se fossem traduções.
+
+## Markdown, Mídia E Fontes
+
+Textos longos usam [CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/), com
+um documento por locale junto à entidade. Seções possuem chaves estáveis como
+`characteristics`, com títulos localizados no registro de seções. A chave
+permanece ao reordenar ou traduzir; a fase 07 fixa e testa a sintaxe Markdown
+exata. Número de seção ou posição no arquivo não identifica o assunto.
+
+JSON descreve relações e metadados; Markdown apresenta a monografia. Mídias
+são arquivos locais referenciados, com identidade editorial, tipo, legenda,
+texto alternativo quando aplicável, autoria e direitos de uso. Imagens, áudio,
+vídeos e documentos precisam de casos de teste, mesmo que o acervo de teste
+ainda não contenha esses formatos.
+
+Metadados de proveniência acompanham a entidade ou o fato que sustentam.
+Fonte geral da monografia não equivale automaticamente à evidência de cada
+dose ou alegação clínica. Hashes, tamanho e inventários são calculados pelas
+ferramentas; o autor mantém caminhos legíveis e informação editorial. O build
+não busca a versão mais recente de uma URL nem depende de mídia remota mutável.
+
+## Relação Com DuckDB, SQLite E Atualizações
+
+O JSON de autoria é lido diretamente pelo DuckDB. O pipeline futuro seleciona
+campos por perfil, resolve relações e projeta tabelas tipadas no SQLite. Perfis
+e schemas deixam a entrada previsível, mas não geram sozinhos todas as tabelas,
+índices, traduções, restrições e consultas do banco de consumo.
+
+Essa projeção pertence ao `knowledge-server`. Markdown e mídia continuam
+precisando de processamento editorial e empacotamento controlados pelo Rails;
+não se espera que DuckDB interprete semanticamente uma imagem ou monografia.
+Não há preparação de um segundo acervo para alimentar o DuckDB.
+
+IDs estáveis e separação entre entidade, documento, locale e mídia permitem
+identificar alterações sem tratar todo o acervo como uma unidade. O formato
+de delta e sua aplicação permanecem responsabilidades do servidor e do app.
+Referências do banco privado do cliente usam identidades públicas estáveis;
+a integridade entre bancos distintos exige regras no consumidor, não apenas
+uma foreign key dentro do SQLite de conhecimento.
+
+## Fixação E Evolução
+
+| Referência | Base escolhida | Como controlar |
+| --- | --- | --- |
+| JSON Schema | Draft 2020-12 | Metaschema e resolução local |
+| Darwin Core | Lista de termos 2026-10-13 | URIs dos termos selecionados e versão |
+| Schema.org | 30.1 | Subconjunto e release |
+| FHIR | R5, 5.0.0 | URLs permanentes dos recursos e mapeamento local |
+| SKOS | Recomendação 2009-08-18 | Termos selecionados |
+| CommonMark | 0.31.2 | Parser configurado e casos de sintaxe |
+| UCUM | 2.2 | Lista de unidades efetivamente permitidas |
+| BCP 47 | RFC 5646 | Locales permitidos e validação |
+| GS1 e ISO 3166 | Subconjuntos selecionados | URI, data de consulta, termos/códigos e evidência da revisão |
+| ChEBI e VetSCT/SNOMED CT | Referências opcionais | Identificador, edição/fonte quando aplicável e direitos necessários |
+
+A fase 01 cria `contracts/knowledge/standards.lock.json` com esse registro;
+cada fase completa apenas os termos que realmente usa. Esse arquivo registra
+decisões, não dispara downloads. Quando uma fonte não oferece versão estável
+na página consultada, registrar a evidência e a data sem inventar uma release.
+
+Uma mudança externa não modifica o acervo por conta própria. Evoluir o perfil
+exige necessidade concreta, contrato, exemplos e testes. A primeira entrega
+mantém um único formato autoral; não cria infraestrutura de compatibilidade com
+versões substituídas. Exportação FHIR, RDF/JSON-LD ou Darwin Core Archive só
+entra em escopo quando houver um consumidor que a exija.

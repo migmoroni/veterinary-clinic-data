@@ -1,0 +1,51 @@
+# Reforma Da Fonte De Conhecimento
+
+## Invariantes E Fronteiras
+
+A autoria permanece em `knowledge/`, organizada por entidades e seus contextos.
+`life` preserva a hierarquia taxonômica de pastas. IDs estáveis, relações
+explícitas, padrões adequados a cada domínio e leitura direta pelo DuckDB
+orientam o contrato. Não há acervo intermediário, suporte paralelo a formatos
+substituídos nem dependência do aplicativo para editar os dados.
+
+As fronteiras, a topologia e as restrições estão em [contracts.md](contracts.md).
+As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-standards.md).
+
+## Comece Aqui
+
+**Próxima fase: [01 — Contrato comum e validação](01-common-contract.md).**
+Todas as fases de execução estão pendentes. Este plano não executa a reforma.
+
+Leia este índice, os contratos, o [state](state.md) e somente a fase em execução.
+O [Meta-Harness](../../meta-harness-simple.md) é uma cópia integral do protocolo
+indicado pelo usuário, mantida aqui para que o plano seja autocontido.
+
+## Sequência
+
+| Fase | Entrega verificável | Depende de |
+| --- | --- | --- |
+| [01](01-common-contract.md) | Envelope, schemas comuns e validação local | — |
+| [02](02-vocabularies-and-places.md) | Vocabulários e localidades referenciáveis | 01 |
+| [03](03-life.md) | Perfis de vida, Darwin Core e hierarquia de pastas | 02 |
+| [04](04-substances.md) | Princípios ativos e identidade de substâncias | 02 |
+| [05](05-conditions.md) | Monografias de condições veterinárias | 03, 04 |
+| [06](06-catalog.md) | Fabricantes, produtos, composição e apresentações | 03, 04, 05 |
+| [07](07-editorial-and-media.md) | Markdown, idiomas, referências e mídias | 01–06 |
+| [08](08-treatment-protocols.md) | Protocolos clínicos reutilizáveis | 03–07 |
+| [09](09-corpus-reform.md) | Acervo ativo reformado, revisado e validado | 01–08 |
+| [10](10-scale-and-handoff.md) | Prova de leitura direta, escala e entrega ao servidor | 09 |
+
+Nas fases 01–08, schemas e exemplos sintéticos estabelecem o contrato; o acervo
+ativo é reformado na fase 09. Essa ordem evita alterar centenas de registros
+antes de comprovar como suas relações serão representadas. Cada fase contém
+seu próprio ciclo de especificação, contrato, teste, implementação e gate.
+
+## Encerramento
+
+O plano termina quando o acervo segue um único contrato, preserva suas
+identidades e informações, tem autoria documentada e passa pelos gates de
+integridade, idiomas, mídia, leitura direta e escala. A evidência e as limitações
+editoriais ficam registradas em [state.md](state.md).
+
+Só então começa outra tarefa: revisar os planos de `knowledge-server`. Este
+plano não modifica Rails, SQLite de produção, app, CI, implantação ou distribuição.

@@ -1,0 +1,37 @@
+{
+  "id": "example-entity",
+  "profile": "test.record",
+  "schemaVersion": 1,
+  "identifiers": [
+    {
+      "system": "https://example.org/catalog",
+      "value": "001",
+      "sourceId": "reference-a"
+    }
+  ],
+  "sources": [
+    {
+      "id": "reference-a",
+      "title": "Fonte sintética de teste",
+      "url": "https://example.org/reference",
+      "published": "2026-01-01"
+    }
+  ],
+  "data": {
+    "measurement": {
+      "value": 4.5,
+      "unit": "kg"
+    },
+    "range": {
+      "min": 2,
+      "max": 5,
+      "unit": "kg"
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Exemplo sintético",
+      "en-US": "Synthetic example"
+    }
+  }
+}

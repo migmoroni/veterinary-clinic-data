@@ -1,0 +1,49 @@
+# Ferramentas Da Fonte De Conhecimento
+
+O runtime é **CPython 3.14.10**, selecionado em `mise.toml`. As dependências
+foram revisadas e instaladas no ambiente virtual local, com versões exatas e
+hashes em `requirements.txt` e `requirements-dev.txt`, para Linux x86_64.
+A [revisão de segurança e licenças](dependency-review.md) registra os 14 pacotes.
+
+O preparo inicial é uma ação explícita do operador:
+
+```bash
+mise trust
+mise run setup
+```
+
+`setup` cria `.venv/` e instala somente wheels fixados pelo lock de requisitos,
+usando o PyPI oficial. O Python precisa estar previamente disponível pelo mise;
+instalações automáticas de ferramentas estão desabilitadas neste projeto.
+O preparo não modifica o Python global.
+
+Após o preparo, os gates funcionam offline e não instalam dependências:
+
+```bash
+mise run schemas:check
+mise run check:common
+mise run check
+```
+
+`check` exige dependências coerentes, schemas válidos, Ruff sem supressões,
+formatação, mypy estrito, testes sem casos ignorados e diff íntegro. Os testes
+usam unittest; suíte vazia é falha. O parser CommonMark também verifica os links
+dos documentos e o modelo de autoria.
+
+O registro de produção ainda não contém perfis: eles são definidos nas fases
+seguintes. `knowledge:check` fornece a interface do contrato atual; o acervo ativo
+só é reformado e passa a entrar no gate na fase 09. Não usar o perfil sintético
+de testes para cadastrar entidades de produção.
+
+```bash
+mise run knowledge:check -- --root knowledge --mode authoring
+mise run knowledge:check -- --root knowledge --mode publication --id UUID --locale pt-BR
+```
+
+JSON Schema e a resolução de schemas são locais. A configuração de editor
+em `.vscode/settings.json` aponta para o envelope comum; o snippet
+`.vscode/knowledge.code-snippets` gera um UUID novo, exige escolher um perfil
+e preencher seu corpo.
+
+DuckDB participa da prova na fase 10. Este ambiente não importa o pipeline,
+o código ou as dependências do servidor Rails.

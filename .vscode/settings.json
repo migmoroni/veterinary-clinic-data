@@ -1,0 +1,11 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "/knowledge/**/_entity.json"
+      ],
+      "url": "./contracts/knowledge/common/envelope.schema.json"
+    }
+  ],
+  "json.schemaDownload.enable": false
+}

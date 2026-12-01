@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "profiles": [
+    {
+      "profile": "test.record",
+      "schemaVersion": 1,
+      "schema": "tests/contracts/record.schema.json"
+    }
+  ]
+}

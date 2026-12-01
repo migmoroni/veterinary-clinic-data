@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "pt-BR": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "maxItems": 100
+    },
+    "pt-PT": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "maxItems": 100
+    },
+    "gn-PY": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "maxItems": 100
+    },
+    "en-US": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "maxItems": 100
+    },
+    "es-ES": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "maxItems": 100
+    },
+    "fr-FR": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "maxItems": 100
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

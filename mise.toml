@@ -1,0 +1,28 @@
+[tools]
+python = "3.14.10"
+
+[settings]
+auto_install = false
+exec_auto_install = false
+
+[settings.task]
+run_auto_install = false
+
+[tasks.setup]
+description = "Preparar explicitamente o ambiente virtual com dependências fixadas"
+run = [
+  "python -m venv .venv",
+  ".venv/bin/python -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps -r requirements-dev.txt",
+]
+
+[tasks."schemas:check"]
+run = ".venv/bin/python -m tools.schemas"
+
+[tasks."check:common"]
+run = ".venv/bin/python -m tools.testing --pattern test_common.py"
+
+[tasks.check]
+run = ".venv/bin/python -m tools.gates"
+
+[tasks."knowledge:check"]
+run = ".venv/bin/python -m tools.cli"

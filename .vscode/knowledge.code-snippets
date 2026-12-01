@@ -1,0 +1,18 @@
+{
+  "Knowledge entity": {
+    "prefix": "knowledge-entity",
+    "description": "Envelope comum; escolha um perfil registrado e preencha data conforme seu schema.",
+    "body": [
+      "{",
+      "  \"id\": \"$UUID\",",
+      "  \"profile\": \"${1:choose-profile}\",",
+      "  \"schemaVersion\": 1,",
+      "  \"data\": {},",
+      "  \"localizedContent\": {",
+      "    \"name\": { \"${2:pt-BR}\": \"${3:Nome}\" }",
+      "  }",
+      "}"
+    ],
+    "scope": "json"
+  }
+}

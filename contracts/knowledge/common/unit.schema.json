@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "string",
+  "enum": [
+    "1",
+    "%",
+    "kg",
+    "g",
+    "mg",
+    "ug",
+    "m",
+    "cm",
+    "mm",
+    "L",
+    "mL",
+    "d",
+    "h",
+    "min",
+    "s"
+  ]
+}

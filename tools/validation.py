@@ -1,0 +1,409 @@
+from __future__ import annotations
+
+import os
+import stat
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from pathlib import Path
+
+from tools.io import Diagnostic, InputError, JSONValue, read_json
+from tools.schemas import LOCALES, Catalog
+
+MAX_ENTRIES = 500_000
+MAX_ENTITIES = 100_000
+MAX_DIAGNOSTICS = 1000
+
+
+@dataclass(frozen=True)
+class Reference:
+    pointer: str
+    target_id: str
+    profile: str
+
+
+@dataclass(frozen=True)
+class Facts:
+    references: tuple[Reference, ...] = ()
+    errors: tuple[tuple[str, str, str], ...] = ()
+
+
+type Inspector = Callable[[dict[str, JSONValue]], Facts]
+
+
+@dataclass(frozen=True)
+class Entity:
+    id: str
+    profile: str
+    file: str
+    locales: frozenset[str]
+    references: tuple[Reference, ...]
+
+
+@dataclass(frozen=True)
+class Report:
+    mode: str
+    entities: int
+    selected: int
+    diagnostics: tuple[Diagnostic, ...]
+
+    @property
+    def valid(self) -> bool:
+        return not self.diagnostics
+
+    def to_dict(self) -> dict[str, JSONValue]:
+        return {
+            "schemaVersion": 1,
+            "mode": self.mode,
+            "valid": self.valid,
+            "entities": self.entities,
+            "selected": self.selected,
+            "diagnostics": [item.to_dict() for item in self.diagnostics],
+        }
+
+
+def _discover(root: Path, errors: list[Diagnostic]) -> list[str]:
+    found: list[str] = []
+    if root.name != "knowledge" or not root.is_dir():
+        errors.append(Diagnostic("path.root", ".", "", "Esperada pasta real chamada knowledge"))
+        return found
+    if root.absolute() != root.resolve():
+        errors.append(Diagnostic("path.symlink", ".", "", "A raiz não pode atravessar symlinks"))
+        return found
+    entries = 0
+
+    def onerror(error: OSError) -> None:
+        errors.append(
+            Diagnostic(
+                "io.walk", ".", "", "Não foi possível enumerar a fonte: " + str(error.strerror)
+            )
+        )
+
+    for folder, directories, files in os.walk(
+        root, topdown=True, followlinks=False, onerror=onerror
+    ):
+        parent = Path(folder)
+        for name in sorted(directories + files):
+            entries += 1
+            if entries > MAX_ENTRIES:
+                errors.append(Diagnostic("limit.entries", ".", "", "Limite de entradas excedido"))
+                return found
+            path = parent / name
+            relative = path.relative_to(root).as_posix()
+            try:
+                mode = path.lstat().st_mode
+            except OSError:
+                errors.append(Diagnostic("io.walk", relative, "", "Entrada indisponível"))
+                if name in directories:
+                    directories.remove(name)
+                continue
+            if stat.S_ISLNK(mode):
+                errors.append(Diagnostic("path.symlink", relative, "", "Symlink não permitido"))
+                if name in directories:
+                    directories.remove(name)
+            elif stat.S_ISDIR(mode):
+                if name in (".git", ".work"):
+                    directories.remove(name)
+                elif name in ("_content", "_media", "_standards"):
+                    directories.remove(name)
+                    owner = parent / "_entity.json"
+                    code = (
+                        "path.editorial_pending"
+                        if name == "_standards" or owner.is_file()
+                        else "path.owner"
+                    )
+                    errors.append(
+                        Diagnostic(
+                            code,
+                            relative,
+                            "",
+                            "Contrato editorial pendente da fase 07"
+                            if code.endswith("pending")
+                            else "Diretório editorial sem proprietário imediato",
+                        )
+                    )
+                elif name.startswith(("_", ".")):
+                    directories.remove(name)
+                    errors.append(
+                        Diagnostic("path.reserved", relative, "", "Nome de diretório reservado")
+                    )
+            elif not stat.S_ISREG(mode):
+                errors.append(Diagnostic("path.file", relative, "", "Esperado arquivo regular"))
+            elif name == "_entity.json":
+                if len(found) >= MAX_ENTITIES:
+                    errors.append(
+                        Diagnostic("limit.entities", relative, "", "Limite de entidades excedido")
+                    )
+                    return found
+                found.append(relative)
+            elif name != "README.md":
+                errors.append(
+                    Diagnostic("path.file", relative, "", "Arquivo não reconhecido na fonte")
+                )
+            if len(errors) >= MAX_DIAGNOSTICS:
+                errors.append(
+                    Diagnostic("limit.diagnostics", ".", "", "Limite de diagnósticos excedido")
+                )
+                return found
+        directories.sort()
+    return found
+
+
+def interval_errors(
+    value: Mapping[str, JSONValue], pointer: str
+) -> tuple[tuple[str, str, str], ...]:
+    lower, upper = value.get("min"), value.get("max")
+    if isinstance(lower, (int, float)) and isinstance(upper, (int, float)) and lower > upper:
+        return (("value.interval", pointer, "min deve ser menor ou igual a max"),)
+    return ()
+
+
+def _common_errors(value: dict[str, JSONValue], filename: str) -> list[Diagnostic]:
+    errors: list[Diagnostic] = []
+    sources = value.get("sources", [])
+    identifiers = value.get("identifiers", [])
+    assert isinstance(sources, list) and isinstance(identifiers, list)
+    source_ids: set[str] = set()
+    for index, source in enumerate(sources):
+        assert isinstance(source, dict) and isinstance(source["id"], str)
+        source_id = source["id"]
+        if source_id in source_ids:
+            errors.append(
+                Diagnostic(
+                    "source.duplicate",
+                    filename,
+                    f"/sources/{index}/id",
+                    "ID de fonte repetido",
+                    related_id=source_id,
+                )
+            )
+        source_ids.add(source_id)
+    external: set[tuple[str, str, str | None]] = set()
+    for index, identifier in enumerate(identifiers):
+        assert isinstance(identifier, dict)
+        system, code, version = identifier["system"], identifier["value"], identifier.get("version")
+        assert isinstance(system, str) and isinstance(code, str)
+        assert version is None or isinstance(version, str)
+        key = (system, code, version)
+        if key in external:
+            errors.append(
+                Diagnostic(
+                    "identifier.duplicate",
+                    filename,
+                    f"/identifiers/{index}",
+                    "Identificador externo repetido",
+                )
+            )
+        external.add(key)
+        identifier_source = identifier.get("sourceId")
+        if isinstance(identifier_source, str) and identifier_source not in source_ids:
+            errors.append(
+                Diagnostic(
+                    "reference.source",
+                    filename,
+                    f"/identifiers/{index}/sourceId",
+                    "Fonte local não encontrada",
+                    related_id=identifier_source,
+                )
+            )
+    return errors
+
+
+def validate(
+    root: Path,
+    catalog: Catalog,
+    *,
+    mode: str = "authoring",
+    ids: tuple[str, ...] = (),
+    locale: str | None = None,
+    inspectors: Mapping[str, Inspector] | None = None,
+) -> Report:
+    errors: list[Diagnostic] = []
+    rules = inspectors or {}
+    entities: dict[str, Entity] = {}
+    if mode not in ("authoring", "publication"):
+        raise ValueError("Modo de validação desconhecido")
+    if mode == "authoring" and (ids or locale is not None):
+        errors.append(
+            Diagnostic(
+                "publication.options", ".", "", "Seleção e locale pertencem ao modo publication"
+            )
+        )
+    if mode == "publication":
+        if not ids or len(set(ids)) != len(ids) or any(not value for value in ids):
+            errors.append(
+                Diagnostic(
+                    "publication.selection",
+                    ".",
+                    "",
+                    "Seleção explícita não vazia e sem repetições é obrigatória",
+                )
+            )
+        if locale not in LOCALES:
+            errors.append(
+                Diagnostic("publication.locale", ".", "", "Locale suportado é obrigatório")
+            )
+    paths = _discover(root, errors)
+    if not paths and not errors:
+        errors.append(Diagnostic("source.empty", ".", "", "Nenhuma entidade encontrada"))
+    for filename in paths:
+        if len(errors) >= MAX_DIAGNOSTICS:
+            errors.append(
+                Diagnostic("limit.diagnostics", ".", "", "Limite de diagnósticos excedido")
+            )
+            break
+        try:
+            value = read_json(root, filename)
+        except InputError as error:
+            errors.append(error.diagnostic)
+            continue
+        local_errors = catalog.store.errors(
+            "contracts/knowledge/common/envelope.schema.json", value, filename
+        )
+        if local_errors:
+            errors.extend(local_errors)
+            continue
+        assert isinstance(value, dict)
+        identifier, profile, version = value["id"], value["profile"], value["schemaVersion"]
+        assert (
+            isinstance(identifier, str)
+            and isinstance(profile, str)
+            and isinstance(version, (int, float))
+        )
+        binding = catalog.bindings.get(profile)
+        if binding is None:
+            errors.append(
+                Diagnostic(
+                    "profile.unknown",
+                    filename,
+                    "/profile",
+                    "Perfil não registrado",
+                    related_id=identifier,
+                )
+            )
+            continue
+        if version != binding.version:
+            errors.append(
+                Diagnostic(
+                    "profile.version",
+                    filename,
+                    "/schemaVersion",
+                    "Versão do perfil não registrada",
+                    related_id=identifier,
+                )
+            )
+            continue
+        local_errors = catalog.store.errors(binding.schema, value, filename)
+        if local_errors:
+            errors.extend(local_errors)
+            continue
+        if identifier in entities:
+            errors.append(
+                Diagnostic(
+                    "id.duplicate",
+                    filename,
+                    "/id",
+                    "ID também usado em " + entities[identifier].file,
+                    related_id=identifier,
+                )
+            )
+            continue
+        inspector = rules.get(profile)
+        if inspector is None:
+            errors.append(
+                Diagnostic(
+                    "profile.rules",
+                    filename,
+                    "/profile",
+                    "Verificações do perfil não implementadas",
+                    related_id=identifier,
+                )
+            )
+            continue
+        errors.extend(_common_errors(value, filename))
+        facts = inspector(value)
+        errors.extend(
+            Diagnostic(code, filename, pointer, message, related_id=identifier)
+            for code, pointer, message in facts.errors
+        )
+        localized = value["localizedContent"]
+        assert isinstance(localized, dict) and isinstance(localized["name"], dict)
+        entities[identifier] = Entity(
+            identifier, profile, filename, frozenset(localized["name"]), facts.references
+        )
+    selected: set[str] = set()
+    for requested_id in ids:
+        if catalog.store.errors("contracts/knowledge/common/id.schema.json", requested_id, "."):
+            errors.append(
+                Diagnostic("publication.selection", ".", "", "ID solicitado tem formato inválido")
+            )
+        else:
+            selected.add(requested_id)
+    for entity in entities.values():
+        for reference in entity.references:
+            target = entities.get(reference.target_id)
+            if target is None:
+                errors.append(
+                    Diagnostic(
+                        "reference.missing",
+                        entity.file,
+                        reference.pointer,
+                        "Entidade de destino não encontrada",
+                        related_id=reference.target_id,
+                    )
+                )
+            elif target.profile != reference.profile:
+                errors.append(
+                    Diagnostic(
+                        "reference.profile",
+                        entity.file,
+                        reference.pointer,
+                        "Perfil do destino incompatível",
+                        related_id=reference.target_id,
+                    )
+                )
+            if (
+                mode == "publication"
+                and entity.id in selected
+                and reference.target_id not in selected
+            ):
+                errors.append(
+                    Diagnostic(
+                        "publication.dependency",
+                        entity.file,
+                        reference.pointer,
+                        "Dependência precisa pertencer à seleção",
+                        related_id=reference.target_id,
+                    )
+                )
+        if (
+            mode == "publication"
+            and entity.id in selected
+            and locale in LOCALES
+            and locale not in entity.locales
+        ):
+            errors.append(
+                Diagnostic(
+                    "publication.translation",
+                    entity.file,
+                    "/localizedContent/name/" + str(locale),
+                    "Nome ausente no locale solicitado",
+                    related_id=entity.id,
+                )
+            )
+    if mode == "publication":
+        for identifier in sorted(selected - entities.keys()):
+            errors.append(
+                Diagnostic(
+                    "publication.missing",
+                    ".",
+                    "",
+                    "ID solicitado não está disponível",
+                    related_id=identifier,
+                )
+            )
+    if len(errors) > MAX_DIAGNOSTICS:
+        errors = errors[:MAX_DIAGNOSTICS] + [
+            Diagnostic("limit.diagnostics", ".", "", "Limite de diagnósticos excedido")
+        ]
+    errors.sort(key=lambda e: (e.file, e.pointer, e.code, e.related_id or ""))
+    return Report(mode, len(entities), len(selected) if mode == "publication" else 0, tuple(errors))

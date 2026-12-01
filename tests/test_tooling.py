@@ -1,0 +1,113 @@
+from __future__ import annotations
+
+import contextlib
+import importlib.metadata
+import io
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from markdown_it import MarkdownIt
+
+from tools.io import read_json
+from tools.schemas import SchemaStore
+from tools.testing import run
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+class ToolingTests(unittest.TestCase):
+    def test_runner_rejects_empty_suite(self) -> None:
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(run(folder, "test_missing.py"), 1)
+
+    def test_runner_rejects_skipped_case(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "test_skipped_contract.py"
+            path.write_text(
+                "import unittest\nclass Case(unittest.TestCase):\n"
+                ' @unittest.skip("skip")\n def test_required(self): pass\n'
+            )
+            result = subprocess.run(
+                [sys.executable, "-m", "tools.testing", "--directory", folder],
+                cwd=REPO,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("ignorados", result.stdout)
+
+    def test_locked_environment_matches_reviewed_versions(self) -> None:
+        pins: dict[str, str] = {}
+        for name in ("requirements.txt", "requirements-dev.txt"):
+            for line in (REPO / name).read_text().splitlines():
+                if not line or line.startswith(("#", "-r ")):
+                    continue
+                match = re.fullmatch(
+                    r"([A-Za-z0-9_-]+)==([0-9.]+) --hash=sha256:([a-f0-9]{64})", line
+                )
+                self.assertIsNotNone(match, line)
+                assert match is not None
+                package, version = match[1], match[2]
+                self.assertNotIn(package, pins)
+                pins[package] = version
+                self.assertEqual(importlib.metadata.version(package), version)
+        self.assertTrue({"jsonschema", "markdown-it-py", "ruff", "mypy"} <= pins.keys())
+        installed = {
+            d.metadata["Name"].replace("_", "-").lower() for d in importlib.metadata.distributions()
+        }
+        self.assertEqual(installed - {"pip"}, pins.keys())
+
+    def test_authoring_snippet_matches_common_and_fixture_schema(self) -> None:
+        raw = read_json(REPO, ".vscode/knowledge.code-snippets")
+        assert isinstance(raw, dict)
+        entry = raw["Knowledge entity"]
+        assert isinstance(entry, dict) and isinstance(entry["body"], list)
+        lines = entry["body"]
+        assert all(isinstance(line, str) for line in lines)
+        body = "\n".join(str(line) for line in lines)
+        expanded = re.sub(r"\$\{[0-9]+:([^}]+)\}", lambda match: match[1], body)
+        expanded = expanded.replace("choose-profile", "test.record").replace(
+            "$UUID", "429b2032-878c-4698-a50b-d436506bed4d"
+        )
+        store = SchemaStore(REPO, include_tests=True)
+        store.validator("tests/contracts/record.schema.json").validate(json.loads(expanded))
+        settings = read_json(REPO, ".vscode/settings.json")
+        assert isinstance(settings, dict)
+        self.assertIs(settings["json.schemaDownload.enable"], False)
+
+    def test_document_links_resolve_using_commonmark(self) -> None:
+        parser = MarkdownIt("commonmark", {"html": False})
+        documents = [
+            REPO / "README.md",
+            REPO / "docs/common-contract.md",
+            REPO / "docs/toolchain.md",
+            REPO / "docs/dependency-review.md",
+            REPO / "docs/knowledge-standards.md",
+            *sorted((REPO / "docs/plans/knowledge-reform").rglob("*.md")),
+        ]
+        checked = 0
+        for document in documents:
+            for token in parser.parse(document.read_text()):
+                for child in token.children or []:
+                    if child.type != "link_open":
+                        continue
+                    href = child.attrGet("href")
+                    assert isinstance(href, str)
+                    if ":" in href or href.startswith("#"):
+                        continue
+                    target = document.parent / href.split("#", 1)[0]
+                    self.assertTrue(target.exists(), (document, href))
+                    checked += 1
+        self.assertGreater(checked, 20)
+
+    def test_markdown_configuration_treats_html_as_text(self) -> None:
+        parser = MarkdownIt("commonmark", {"html": False})
+        rendered = parser.render("<script>alert(1)</script>")
+        self.assertNotIn("<script>", rendered)
+        self.assertIn("&lt;script&gt;", rendered)

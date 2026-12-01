@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "system": {
+      "$ref": "uri.schema.json"
+    },
+    "value": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000,
+      "pattern": "\\S"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000,
+      "pattern": "\\S"
+    },
+    "sourceId": {
+      "$ref": "id.schema.json"
+    }
+  },
+  "required": [
+    "system",
+    "value"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,26 @@
+{
+  "id": "condition-uncoded",
+  "profile": "condition.monograph",
+  "schemaVersion": 1,
+  "data": {
+    "definitionSourceId": "evidence"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Monografia fictícia sem código",
+      "en-US": "Monografia fictícia sem código"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte sintética; não é informação clínica",
+      "url": "https://example.org/evidence"
+    },
+    {
+      "id": "coding",
+      "title": "Terminologia fictícia; sem atribuição clínica",
+      "url": "https://example.org/codes"
+    }
+  ]
+}

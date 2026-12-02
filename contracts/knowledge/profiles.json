@@ -30,6 +30,11 @@
       "profile": "substance.definition",
       "schemaVersion": 1,
       "schema": "contracts/knowledge/profiles/substance.schema.json"
+    },
+    {
+      "profile": "condition.monograph",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/condition.schema.json"
     }
   ]
 }

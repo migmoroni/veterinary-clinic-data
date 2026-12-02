@@ -1,0 +1,83 @@
+{
+  "id": "condition-coded",
+  "profile": "condition.monograph",
+  "schemaVersion": 1,
+  "data": {
+    "definitionSourceId": "evidence",
+    "categories": {
+      "vocabularyId": "condition-types",
+      "conceptIds": [
+        "example-type"
+      ]
+    },
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "condition-classifications",
+          "conceptIds": [
+            "example-assessment"
+          ]
+        },
+        "sourceId": "evidence",
+        "context": {
+          "scope": "jurisdiction",
+          "placeIds": [
+            "place-br"
+          ],
+          "asOf": "2026-12-01"
+        }
+      }
+    ],
+    "relevantTaxa": [
+      {
+        "taxonId": "host-one",
+        "sourceId": "evidence"
+      },
+      {
+        "taxonId": "host-two",
+        "sourceId": "evidence"
+      }
+    ],
+    "etiologicAgents": [
+      {
+        "taxonId": "agent",
+        "sourceId": "evidence"
+      }
+    ],
+    "causativeSubstances": [
+      {
+        "substanceId": "substance-example",
+        "sourceId": "evidence"
+      }
+    ],
+    "externalMatches": [
+      {
+        "relation": "exact",
+        "identifier": {
+          "system": "urn:example:condition-codes",
+          "value": "0007",
+          "version": "example-2026",
+          "sourceId": "coding"
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Monografia fictícia codificada",
+      "en-US": "Monografia fictícia codificada"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte sintética; não é informação clínica",
+      "url": "https://example.org/evidence"
+    },
+    {
+      "id": "coding",
+      "title": "Terminologia fictícia; sem atribuição clínica",
+      "url": "https://example.org/codes"
+    }
+  ]
+}

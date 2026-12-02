@@ -4,7 +4,8 @@ Contrato comum validado pelo metaschema Draft 2020-12. Os perfis dos domínios
 são definidos nas fases seguintes. Os perfis compartilhados vigentes estão em
 [shared-contract.md](shared-contract.md), e os perfis life em
 [life-contract.md](life-contract.md). Substâncias seguem
-[substances-contract.md](substances-contract.md). O acervo ativo só é reformado
+[substances-contract.md](substances-contract.md), e condições
+[conditions-contract.md](conditions-contract.md). O acervo ativo só é reformado
 na fase 09.
 Os exemplos de teste não são fonte de produção.
 

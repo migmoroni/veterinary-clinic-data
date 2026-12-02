@@ -35,3 +35,6 @@ run = ".venv/bin/python -m tools.testing --pattern test_life.py"
 
 [tasks."check:substances"]
 run = ".venv/bin/python -m tools.testing --pattern test_substances.py"
+
+[tasks."check:conditions"]
+run = ".venv/bin/python -m tools.testing --pattern test_conditions.py"

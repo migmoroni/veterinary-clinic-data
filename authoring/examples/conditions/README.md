@@ -1,0 +1,13 @@
+# Exemplos De Autoria De Condições
+
+`minimal/knowledge` é uma identidade em elaboração, sem código, classificação
+ou tradução inventada. `enriched/knowledge` demonstra referências tipadas para
+táxons, agente biológico, substância e classificação com jurisdição. Os dados
+são sintéticos, sem orientação clínica. Os números e códigos não representam
+uma terminologia médica real.
+
+Validar com `mise run knowledge:check -- --root authoring/examples/conditions/enriched/knowledge --mode authoring`.
+Publicação exige também o contrato editorial da fase 07; estes exemplos não
+afirmam que uma monografia esteja clinicamente revisada ou publicável.
+Consulte [o contrato](../../../docs/conditions-contract.md) e o
+[roteiro de redação](../../models/condition-monograph.md).

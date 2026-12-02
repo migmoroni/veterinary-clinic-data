@@ -1,0 +1,29 @@
+{
+  "id": "genus",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "scientificName": "Exemplus",
+    "taxonRank": "genus",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "evidence"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Exemplus",
+      "en-US": "Exemplus"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte sintética; não é informação clínica",
+      "url": "https://example.org/evidence"
+    },
+    {
+      "id": "coding",
+      "title": "Terminologia fictícia; sem atribuição clínica",
+      "url": "https://example.org/codes"
+    }
+  ]
+}

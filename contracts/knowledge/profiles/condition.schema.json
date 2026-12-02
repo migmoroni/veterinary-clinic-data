@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "condition.monograph"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "definitionSourceId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "categories": {
+              "allOf": [
+                {
+                  "$ref": "../common/concept-selection.schema.json"
+                },
+                {
+                  "properties": {
+                    "vocabularyId": {
+                      "const": "condition-types"
+                    },
+                    "conceptIds": {
+                      "minItems": 1,
+                      "maxItems": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "classifications": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "selection": {
+                    "allOf": [
+                      {
+                        "$ref": "../common/concept-selection.schema.json"
+                      },
+                      {
+                        "properties": {
+                          "vocabularyId": {
+                            "const": "condition-classifications"
+                          },
+                          "conceptIds": {
+                            "minItems": 1
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "sourceId": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "context": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "scope": {
+                            "const": "general"
+                          }
+                        },
+                        "required": [
+                          "scope"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "scope": {
+                            "const": "jurisdiction"
+                          },
+                          "placeIds": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "../common/id.schema.json"
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                          },
+                          "asOf": {
+                            "type": "string",
+                            "format": "date"
+                          }
+                        },
+                        "required": [
+                          "scope",
+                          "placeIds",
+                          "asOf"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "selection",
+                  "sourceId",
+                  "context"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "relevantTaxa": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "taxonId": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "sourceId": {
+                    "$ref": "../common/id.schema.json"
+                  }
+                },
+                "required": [
+                  "taxonId",
+                  "sourceId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "etiologicAgents": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "taxonId": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "sourceId": {
+                    "$ref": "../common/id.schema.json"
+                  }
+                },
+                "required": [
+                  "taxonId",
+                  "sourceId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "causativeSubstances": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "substanceId": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "sourceId": {
+                    "$ref": "../common/id.schema.json"
+                  }
+                },
+                "required": [
+                  "substanceId",
+                  "sourceId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "externalMatches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "relation": {
+                    "enum": [
+                      "exact",
+                      "close",
+                      "broader",
+                      "narrower",
+                      "related"
+                    ]
+                  },
+                  "identifier": {
+                    "$ref": "../common/condition-coding.schema.json"
+                  }
+                },
+                "required": [
+                  "relation",
+                  "identifier"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "identifiers": {
+          "items": {
+            "allOf": [
+              {
+                "$ref": "../common/identifier.schema.json"
+              },
+              {
+                "required": [
+                  "sourceId"
+                ]
+              },
+              {
+                "not": {
+                  "properties": {
+                    "system": {
+                      "const": "http://snomed.info/sct"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

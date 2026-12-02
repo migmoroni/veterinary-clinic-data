@@ -69,7 +69,9 @@
         "http://www.w3.org/2004/02/skos/core#member",
         "http://www.w3.org/2004/02/skos/core#exactMatch",
         "http://www.w3.org/2004/02/skos/core#closeMatch",
-        "http://www.w3.org/2004/02/skos/core#relatedMatch"
+        "http://www.w3.org/2004/02/skos/core#relatedMatch",
+        "http://www.w3.org/2004/02/skos/core#broadMatch",
+        "http://www.w3.org/2004/02/skos/core#narrowMatch"
       ]
     },
     {
@@ -138,7 +140,10 @@
     {
       "id": "vetsct",
       "source": "https://vtsl.vetmed.vt.edu/extension/",
-      "terms": []
+      "terms": [
+        "optional veterinary coding",
+        "edition and licensing context"
+      ]
     },
     {
       "id": "wgs84",
@@ -183,6 +188,14 @@
         "five classification levels",
         "Q prefix",
         "edition context"
+      ]
+    },
+    {
+      "id": "snomed-uri",
+      "source": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-uri-standard/3-snomed-ct-uris-in-use",
+      "terms": [
+        "http://snomed.info/sct",
+        "edition version URI"
       ]
     }
   ]

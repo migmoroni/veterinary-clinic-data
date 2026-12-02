@@ -169,25 +169,35 @@ com nomenclatura organizada e informações opcionais conforme sua natureza.
 
 ## Conditions: Monografia Veterinária, Com Codificação Opcional
 
-Uma entidade descreve uma condição como conhecimento reutilizável: nomes,
-espécies relevantes, etiologia quando conhecida, sinais, diagnóstico, manejo,
-prevenção e fontes. A estrutura é própria, com separação entre fatos estruturados
-e texto editorial. Não representa o diagnóstico de um paciente.
+O perfil `condition.monograph` versão 1 é uma monografia própria reutilizável.
+Identidade, nomes/aliases, natureza editorial, classificações contextualizadas,
+táxons relevantes e relações causais têm campos definidos. Cada relação clínica
+tem fonte e destino tipado. Agente biológico é `life.taxon` aceito; substância
+causal é `substance.definition`. Um grupo de alvos de produto não é agente ou
+doença, e uso terapêutico não é inferido de relação causal.
 
-[FHIR Condition](https://hl7.org/fhir/R5/condition.html) representa problemas e
-diagnósticos em contexto clínico individual; não é nosso schema de monografia.
-[VetSCT](https://vtsl.vetmed.vt.edu/extension/) acrescenta conteúdo veterinário
-alinhado ao SNOMED CT e é uma referência apropriada para codificação externa.
-A própria distribuição informa requisitos de licença; qualquer incorporação
-de termos precisa registrar edição, licença e condições de uso aplicáveis.
+[FHIR R5 Condition](https://hl7.org/fhir/R5/condition.html) registra uma condição
+no contexto de paciente; não é o schema da monografia. Descrição, sinais,
+diagnóstico, manejo, prevenção e referências compõem o roteiro editorial.
+Descrição e referências serão verificadas por locale no contrato documental
+da fase 07. Até essa verificação existir, metadados válidos não aprovam publicação.
+Não duplicamos o índice de seções dentro de `data`.
 
-A monografia funciona sem um código externo. Um código, quando utilizado,
-não substitui conteúdo, evidência ou revisão. Correspondências amplas e exatas
-são diferentes. Doença, agente etiológico e grupo de alvos não são unidos só
-porque seus nomes aparecem juntos em um produto.
+[VetSCT](https://vtsl.vetmed.vt.edu/extension/) complementa SNOMED CT com termos
+veterinários e permanece opcional. A correspondência externa exige relação
+explícita, sistema, código, edição e fonte. Alvo equivalente, próximo, mais amplo,
+mais específico ou associado não representa a mesma afirmação. SNOMED usa sistema
+e URI de edição conforme seu [padrão URI](https://docs.snomed.org/snomed-ct-specifications/snomed-ct-uri-standard/3-snomed-ct-uris-in-use).
+Fontes dessas correspondências informam origem e condições de uso. Não há
+consulta ou download de terminologias durante a validação; a existência do
+conceito, a equivalência científica e os direitos de distribuição exigem revisão.
 
-**Efeito na autoria:** condições ganham identidade reutilizável por produtos e
-protocolos, sem copiar seus textos ou adotar um formato de prontuário.
+Classificações gerais têm escopo explícito; classificações por jurisdição incluem
+lugares e data de referência, sem país derivado do locale. A validação estrutural
+não decide se uma classificação legal está correta ou vigente.
+Contrato, matriz de referências e limites: [conditions-contract.md](conditions-contract.md).
+Modelos sintéticos ficam em `authoring/examples/conditions/` e o roteiro em
+`authoring/models/condition-monograph.md`. O acervo ativo é reformado na fase 09.
 
 ## Fabricantes E Produtos: Comercial E Farmacológico Com Limites Claros
 

@@ -25,6 +25,7 @@ mise run check:common
 mise run check:shared
 mise run check:life
 mise run check:substances
+mise run check:conditions
 mise run check
 ```
 

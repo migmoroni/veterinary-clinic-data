@@ -1,0 +1,46 @@
+{
+  "id": "condition-types",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "condition.monograph"
+    ],
+    "purpose": "Classificação editorial sintética",
+    "structure": "list",
+    "selection": {
+      "min": 1,
+      "max": 1
+    },
+    "concepts": [
+      {
+        "id": "example-type",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Conceito fictício",
+            "en-US": "Example concept"
+          }
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Vocabulário fictício",
+      "en-US": "Vocabulário fictício"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte sintética; não é informação clínica",
+      "url": "https://example.org/evidence"
+    },
+    {
+      "id": "coding",
+      "title": "Terminologia fictícia; sem atribuição clínica",
+      "url": "https://example.org/codes"
+    }
+  ]
+}

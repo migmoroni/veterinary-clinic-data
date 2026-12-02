@@ -11,9 +11,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools.io import JSONValue, read_json
-from tools.model import Facts, Report
+from tools.model import Report
 from tools.schemas import LOCALES, Catalog, SchemaStore
-from tools.validation import INSPECTORS, validate
+from tools.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 BASE = "clinical/treatment-protocols/"
@@ -29,22 +29,13 @@ def items(value: JSONValue) -> list[JSONValue]:
     return value
 
 
-def inspect_use(value: dict[str, JSONValue]) -> Facts:
-    from tools.protocols import protocol_step_facts
-
-    return protocol_step_facts(obj(value["data"])["step"], "/data/step")
-
-
 class ProtocolTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / "knowledge"
         shutil.copytree(REPO / "tests/fixtures/protocols/knowledge", self.root)
-        self.catalog = Catalog(
-            SchemaStore(REPO, include_tests=True), REPO / "tests/contracts/profiles.json"
-        )
-        self.rules = {**INSPECTORS, "test.protocol-use": inspect_use}
+        self.catalog = Catalog(SchemaStore(REPO))
 
     def value(self, name: str = "sequence") -> dict[str, JSONValue]:
         return obj(read_json(self.root, BASE + name + "/_entity.json"))
@@ -66,7 +57,7 @@ class ProtocolTests(unittest.TestCase):
         self.write(entity)
 
     def report(self) -> Report:
-        return validate(self.root, self.catalog, inspectors=self.rules)
+        return validate(self.root, self.catalog)
 
     def ids(self) -> tuple[str, ...]:
         return tuple(
@@ -79,7 +70,6 @@ class ProtocolTests(unittest.TestCase):
         return validate(
             self.root,
             self.catalog,
-            inspectors=self.rules,
             mode="publication",
             ids=self.ids() if ids is None else ids,
             locale=locale,
@@ -154,57 +144,42 @@ class ProtocolTests(unittest.TestCase):
         self.step_change("id", "start", index=1)
         self.error("protocol.step_duplicate")
 
-    def test_reordering_preserves_step_reference_identity(self) -> None:
-        self.consumer("protocol-repeat", "booster")
+    def test_reordering_preserves_authoring_ids_and_return_target(self) -> None:
         value = self.value("repeat")
-        steps = items(obj(value["data"])["steps"])
+        data = obj(value["data"])
+        steps = items(data["steps"])
+        previous_ids = [obj(step)["id"] for step in steps]
+        previous_ending = copy.deepcopy(data["ending"])
         steps.reverse()
         obj(steps[0])["intervalToNext"] = {"basis": "calendar", "value": 5, "unit": "day"}
         self.write(value, "repeat")
         self.assertTrue(self.publish().valid, self.publish().to_dict())
+        result = self.data("repeat")
+        self.assertEqual([obj(step)["id"] for step in items(result["steps"])], previous_ids[::-1])
+        self.assertEqual(result["ending"], previous_ending)
 
     def test_renaming_labels_and_folder_preserves_ids(self) -> None:
-        self.consumer("protocol-sequence", "start")
         entity = self.value()
+        template_id = entity["id"]
+        step_ids = [obj(step)["id"] for step in items(obj(entity["data"])["steps"])]
         obj(items(obj(entity["data"])["steps"])[0])["localizedContent"] = {
             "name": {language: "New synthetic label" for language in LOCALES}
         }
         self.write(entity)
         (self.root / BASE / "sequence").rename(self.root / BASE / "readable-name")
         self.assertTrue(self.publish().valid, self.publish().to_dict())
+        result = self.value("readable-name")
+        self.assertEqual(result["id"], template_id)
+        self.assertEqual(
+            [obj(step)["id"] for step in items(obj(result["data"])["steps"])], step_ids
+        )
 
-    def consumer(self, protocol_id: str, step_id: str) -> None:
-        entity: dict[str, JSONValue] = {
-            "id": "consumer",
-            "profile": "test.protocol-use",
-            "schemaVersion": 1,
-            "data": {"step": {"protocolId": protocol_id, "stepId": step_id}},
-            "localizedContent": {"name": {language: "Synthetic consumer" for language in LOCALES}},
-        }
-        target = self.root / "consumer"
-        target.mkdir(exist_ok=True)
-        (target / "_entity.json").write_text(json.dumps(entity))
-
-    def test_qualified_step_reference(self) -> None:
-        self.consumer("protocol-sequence", "start")
-        self.assertTrue(self.publish().valid, self.publish().to_dict())
-
-    def test_missing_protocol_owner(self) -> None:
-        self.consumer("missing", "start")
-        self.error("reference.missing")
-
-    def test_wrong_profile_owner(self) -> None:
-        self.consumer("product-combo", "start")
-        self.error("reference.profile")
-
-    def test_step_reference_does_not_search_other_protocols(self) -> None:
+    def test_return_does_not_resolve_step_from_another_template(self) -> None:
         self.step_change("id", "only-in-repeat", index=0, name="repeat")
-        self.consumer("protocol-sequence", "only-in-repeat")
+        self.change(
+            "ending", {"kind": "repeat", "fromStepId": "only-in-repeat", "mode": "continuous"}
+        )
         self.error("protocol.step_missing")
-
-    def test_step_owner_must_be_selected(self) -> None:
-        self.consumer("protocol-sequence", "start")
-        self.error("publication.dependency", self.publish(ids=("consumer",)))
 
     def test_step_translation_required_no_fallback(self) -> None:
         self.step_change("localizedContent", {"name": {"pt-BR": "Step"}})
@@ -537,7 +512,10 @@ class ProtocolTests(unittest.TestCase):
         self.assertFalse(self.report().valid)
 
     def test_same_step_ids_are_local_to_distinct_protocols(self) -> None:
-        self.consumer("protocol-repeat", "start")
+        self.assertNotEqual(self.value()["id"], self.value("repeat")["id"])
+        ids = {obj(step)["id"] for step in items(self.data()["steps"])}
+        other_ids = {obj(step)["id"] for step in items(self.data("repeat")["steps"])}
+        self.assertTrue(ids & other_ids)
         self.assertTrue(self.publish().valid, self.publish().to_dict())
 
     def test_life_age_uses_the_same_canonical_temporal_range(self) -> None:

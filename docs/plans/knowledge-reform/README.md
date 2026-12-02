@@ -17,6 +17,9 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 As fases 01–08 estão concluídas, com gates dos dados e do app aprovados na
 [validação 08](validation-08.md). As fases 09–10 estão pendentes.
 A [revisão temporal](protocol-time-review.md) registra a semântica confirmada.
+A [ADR 012](adr/012-clinical-templates.md) define `clinical` como moldes que o app
+materializa com estrutura própria; a fase 09 adota `clinical/protocol/`.
+Os [gates do ajuste de clinical](validation-clinical-templates.md) estão aprovados.
 
 Contratos: [comum](../../common-contract.md), [compartilhados](../../shared-contract.md),
 [life](../../life-contract.md), [substâncias](../../substances-contract.md) e

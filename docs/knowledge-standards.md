@@ -242,6 +242,21 @@ IDs de subitens são qualificados pelo produto e sobrevivem a reordenação/trad
 Contrato, exemplos e matriz: [catalog-contract.md](catalog-contract.md).
 Modelos sintéticos: `authoring/examples/catalog/`. O acervo é reformado na fase 09.
 
+## Clinical: Moldes E Instâncias Locais
+
+`clinical` contém templates que oferecem uma organização padronizada ao fluxo
+consumidor. Ao aplicar um molde, o app materializa a estrutura e seus parâmetros
+no banco privado, com identidade própria. A instância pode ser alterada pelo
+usuário conforme as regras do fluxo. Seus registros locais determinam a organização;
+consultar o template por ID não é necessário para reconstruí-la. Atualizações ou
+retirada do molde no catálogo não alteram instâncias existentes.
+
+O protocolo é o primeiro perfil dessa dinâmica. O nome de diretório adotado é
+`clinical/protocol/`, aplicado na reforma física da fase 09. IDs do molde e das
+etapas identificam o conteúdo autoral e suas relações internas. Produtos,
+substâncias e condições conservam suas referências de catálogo.
+Decisão: [ADR 012](plans/knowledge-reform/adr/012-clinical-templates.md).
+
 ## Protocolos Clínicos: Perfil Próprio E Semântica Confirmada
 
 Um protocolo descreve uma orientação reutilizável, com população aplicável,
@@ -260,9 +275,9 @@ próximo item. Parada ou retorno e repetição são declarados, sem inferência 
 último período. Papéis clínicos das etapas são opcionais e não vêm do ordinal.
 
 O [contrato de protocolos](protocols-contract.md) define fontes, revisão,
-condição de início, calendário, tempo decorrido, duração, quantidades e referências
-qualificadas. Pastas têm nomes legíveis com ID no manifesto. Não há engine de
-agendamento ou adaptação do app nesta reforma.
+condição de início, calendário, tempo decorrido, duração, quantidades e relações
+internas do molde e com o catálogo. Pastas têm nomes legíveis com ID no manifesto.
+Não há engine de agendamento ou adaptação do app nesta reforma.
 
 ## Localidades, Unidades E Idiomas
 
@@ -322,9 +337,12 @@ Não há preparação de um segundo acervo para alimentar o DuckDB.
 IDs estáveis e separação entre entidade, documento, locale e mídia permitem
 identificar alterações sem tratar todo o acervo como uma unidade. O formato
 de delta e sua aplicação permanecem responsabilidades do servidor e do app.
-Referências do banco privado do cliente usam identidades públicas estáveis;
-a integridade entre bancos distintos exige regras no consumidor, não apenas
-uma foreign key dentro do SQLite de conhecimento.
+Relações do banco privado com entidades de catálogo, como produtos e substâncias,
+usam identidades públicas estáveis; a integridade entre bancos distintos exige
+regras no consumidor, não apenas uma foreign key dentro do SQLite de conhecimento.
+Ao aplicar um template de `clinical`, o app cria uma instância com estrutura local
+própria. Atualizações do pacote alteram os moldes disponíveis, sem reescrever essa
+instância ou exigir seus IDs autorais para organizar os registros locais.
 
 ## Fixação E Evolução
 

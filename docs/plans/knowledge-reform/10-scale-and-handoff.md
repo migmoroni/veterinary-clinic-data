@@ -73,9 +73,17 @@ o contrato de entrada e a lista de responsabilidades a revisar no servidor;
 não redesenha seu plano dentro do workspace de dados.
 
 Incluir nessa lista a política de referências do banco privado do cliente quando
-uma entidade deixa de ser oferecida em um pacote. Estabilidade de ID não resolve
-sozinha exclusão ou indisponibilidade; a decisão de consumo pertence ao plano
-do servidor/app, sem criar compatibilidade de formato nesta reforma.
+uma entidade de catálogo deixa de ser oferecida em um pacote. Estabilidade de ID
+não resolve sozinha exclusão ou indisponibilidade; a decisão de consumo pertence
+ao plano do servidor/app, sem criar compatibilidade de formato nesta reforma.
+
+Separar essa política da instanciação de templates de `clinical`: o app materializa
+a estrutura e os parâmetros no banco privado, com IDs próprios e edição conforme
+o fluxo. O handoff exige testes no consumidor em que uma instância mantenha sua
+organização após editar, atualizar ou retirar o molde do catálogo, além de permitir
+alterações locais quando o fluxo as oferece. IDs autorais organizam o template;
+a instância usa suas próprias relações. Esta fase especifica a fronteira, sem
+implementar cópia, remapeamento de IDs ou persistência do app neste repositório.
 
 ## Quality Gate — Árbitro Cego
 

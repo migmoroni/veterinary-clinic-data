@@ -1,5 +1,9 @@
 # Roteiro De Autoria De Um Protocolo
 
+O protocolo é um template de `clinical`. O app materializa seu conteúdo no banco
+privado, com identidade e estrutura próprias. A edição da instância depende do
+fluxo do app; mudanças no molde não alteram os registros já criados.
+
 1. Criar identidade própria, nome localizado e tipo no manifesto da pasta.
 2. Informar a população e opções por referências tipadas, cada qual com sua fonte.
 3. Escrever `steps` na ordem pretendida, com IDs estáveis e nomes por idioma.

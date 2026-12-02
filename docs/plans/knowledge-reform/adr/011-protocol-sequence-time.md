@@ -14,7 +14,9 @@ publicação, preservando o período para revisão do acervo na fase 09.
 
 Calendário civil e tempo decorrido têm tipos discriminados. Idade, intervalo e
 duração ocupam campos próprios; não há conversão automática ou engine de datas.
-As referências de etapas são qualificadas pelo protocolo. Fontes e revisão são
-exigidas para publicação estrutural, que não certifica adequação clínica.
+O retorno resolve uma etapa dentro do próprio molde. A instância no banco do app
+segue a [ADR 012](012-clinical-templates.md), com identidade e estrutura próprias.
+Fontes e revisão são exigidas para publicação estrutural, que não certifica
+adequação clínica.
 
 Contrato: [protocols-contract.md](../../../protocols-contract.md).

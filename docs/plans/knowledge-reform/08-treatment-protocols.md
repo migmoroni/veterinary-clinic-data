@@ -10,16 +10,21 @@ um paciente e execução automática de conduta não pertencem a esta fonte.
 
 A [semântica confirmada pelo autor](protocol-time-review.md) define períodos como
 a espera do item de origem até o próximo item da sequência informada. O protocolo
-é um molde usado na confirmação pelo app. Não atribuir duração de proteção ou
-repetição contínua a esses valores. Encerramento/retorno é explícito; lacunas
-permanecem em autoria e são revistas na fase 09 antes da publicação.
+é um molde materializado na confirmação pelo app, com identidade e estrutura
+próprias no banco privado. O fluxo decide quais alterações o usuário pode fazer;
+a instância independe de consultas ao molde e de suas atualizações. A regra vale
+para todo `clinical`, conforme a [ADR 012](adr/012-clinical-templates.md).
+Não atribuir duração de proteção ou repetição contínua a esses valores.
+Encerramento/retorno é explícito; lacunas permanecem em autoria e são revistas
+na fase 09 antes da publicação.
 
 ## Contrato/Schema
 
 - Identidade e nome do protocolo, tipo, população aplicável, referências tipadas
   para produtos, substâncias ou condições conforme seu papel.
-- Passos com identidade estável no protocolo e ordem; referências a passos
-  usam o escopo declarado. Mudar posição não troca identidade.
+- Passos com identidade estável no protocolo e ordem; `ending.fromStepId`
+  resolve dentro do mesmo molde. Mudar posição não troca identidade autoral.
+  IDs locais da instância pertencem ao app.
 - Campos distintos para idade, intervalo, duração e repetição quando aplicáveis;
   calendário não se confunde com unidade física de tempo. Quantidades clínicas
   precisam de contexto e unidade, sem fórmulas livres executáveis.

@@ -5,6 +5,11 @@ intervalos, encerramento, população, quantidades e revisão. Os exemplos são
 sintéticos e não indicam uma conduta clínica. A revisão declarada na fixture
 não corresponde a uma revisão científica real.
 
+Todo `clinical` fornece moldes. Ao aplicar um protocolo, o app materializa a
+estrutura e os períodos no banco privado, com IDs próprios. A instância pode ser
+editada conforme o fluxo e mantém sua organização independentemente de mudanças
+ou retirada do molde. IDs de etapas servem às relações internas da autoria.
+
 `minimal/knowledge` demonstra identidade em rascunho, sem inventar sequência,
 produtos, tradução ou períodos. Para criar uma entidade real, usar ID novo.
 

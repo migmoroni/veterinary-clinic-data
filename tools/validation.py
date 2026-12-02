@@ -316,7 +316,6 @@ def validate(
             facts.references,
             facts.selections,
             facts.product_items,
-            facts.protocol_steps,
         )
         shared.collect(value, filename)
         life.collect(value, filename)
@@ -408,9 +407,7 @@ def validate(
         products.errors(entities, life.nodes, mode=mode, selected=selected, locale=locale)
     )
     errors.extend(
-        protocols.errors(
-            entities, life.nodes, products.nodes, mode=mode, selected=selected, locale=locale
-        )
+        protocols.errors(life.nodes, products.nodes, mode=mode, selected=selected, locale=locale)
     )
     errors.extend(editorial.resolve(entities))
     for filename in editorial_files:

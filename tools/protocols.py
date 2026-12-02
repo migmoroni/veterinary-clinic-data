@@ -8,11 +8,9 @@ from tools.catalog import CatalogNode
 from tools.io import Diagnostic, JSONValue
 from tools.life import LifeNode
 from tools.model import (
-    Entity,
     Facts,
     Inspector,
     ProductItemReference,
-    ProtocolStepReference,
     Reference,
     Selection,
 )
@@ -35,17 +33,6 @@ def items(value: JSONValue) -> list[dict[str, JSONValue]]:
 def text(value: JSONValue) -> str:
     assert isinstance(value, str)
     return value
-
-
-def protocol_step_facts(value: JSONValue, pointer: str) -> Facts:
-    reference = obj(value)
-    owner = text(reference["protocolId"])
-    return Facts(
-        references=(Reference(pointer + "/protocolId", owner, PROFILE),),
-        protocol_steps=(
-            ProtocolStepReference(pointer + "/stepId", owner, text(reference["stepId"])),
-        ),
-    )
 
 
 def inspect_protocol(value: dict[str, JSONValue]) -> Facts:
@@ -207,7 +194,6 @@ INSPECTORS: Mapping[str, Inspector] = {PROFILE: inspect_protocol}
 
 @dataclass(frozen=True)
 class Step:
-    id: str
     pointer: str
     locales: frozenset[str]
     has_interval: bool
@@ -244,7 +230,6 @@ class ProtocolIndex:
             )
             steps.append(
                 Step(
-                    text(step["id"]),
                     pointer,
                     frozenset(obj(obj(step["localizedContent"])["name"])),
                     "intervalToNext" in step,
@@ -273,7 +258,6 @@ class ProtocolIndex:
 
     def errors(
         self,
-        entities: Mapping[str, Entity],
         taxa: Mapping[str, LifeNode],
         products: Mapping[str, CatalogNode],
         *,
@@ -373,23 +357,4 @@ class ProtocolIndex:
                             pointer,
                             "Quantidade administrada publicada exige via explícita",
                         )
-        step_ids = {
-            identifier: frozenset(step.id for step in node.steps)
-            for identifier, node in self.nodes.items()
-        }
-        for entity in entities.values():
-            for reference in entity.protocol_steps:
-                if (
-                    reference.protocol_id in step_ids
-                    and reference.step_id not in step_ids[reference.protocol_id]
-                ):
-                    errors.append(
-                        Diagnostic(
-                            "protocol.step_missing",
-                            entity.file,
-                            reference.pointer,
-                            "Etapa não existe no protocolo indicado",
-                            related_id=reference.protocol_id,
-                        )
-                    )
         return errors

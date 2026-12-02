@@ -13,8 +13,11 @@ casos de encerramento, fontes, quantidades e referências.
 O autor confirma que o protocolo é um molde para organizar a sequência no app.
 Cada período é a espera até o próximo item informado. `steps` é a única ordem
 autoral, com IDs locais estáveis. `intervalToNext` pertence à origem; uma
-referência `(protocolId, stepId)` resolve no proprietário correto. Reordenar ou
-traduzir altera apresentação/sequência, preservando as identidades.
+referência de retorno `ending.fromStepId` resolve no próprio molde. Reordenar ou
+traduzir altera apresentação/sequência, preservando as identidades autorais.
+A [ADR 012](adr/012-clinical-templates.md) define a materialização no banco privado
+com estrutura própria; a [validação do ajuste](validation-clinical-templates.md)
+registra os gates do contrato atual.
 
 `ending` declara parada ou retorno explícito, com repetição finita ou contínua.
 Não há repetição inferida pelo último prazo. Um período final sem sucessor definido

@@ -30,11 +30,6 @@
       "profile": "test.catalog-use",
       "schemaVersion": 1,
       "schema": "tests/contracts/catalog-use.schema.json"
-    },
-    {
-      "profile": "test.protocol-use",
-      "schemaVersion": 1,
-      "schema": "tests/contracts/protocol-use.schema.json"
     }
   ]
 }

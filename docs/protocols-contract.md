@@ -1,9 +1,31 @@
 # Contrato De Protocolos Reutilizáveis
 
-`clinical.protocol` versão 1 ocupa pasta própria sob
-`clinical/treatment-protocols/<nome-legível>/`. O protocolo é um molde: ao confirmar
-seu uso, o app organiza a sequência usando seus períodos. Aplicações realizadas,
-agendamento e prescrição não são executados pelo validador de autoria.
+`clinical.protocol` versão 1 é o primeiro perfil de molde em `clinical`.
+A fase 09 estabelece a pasta `clinical/protocol/<nome-legível>/`, com identidade
+no manifesto. Aplicações realizadas, agendamento e prescrição não são executados
+pelo validador de autoria.
+
+## Clinical E Instanciação No App
+
+Todo conteúdo de `clinical` é um template: fornece uma organização padronizada
+para o fluxo que o consome. Ao confirmar seu uso, o app materializa a estrutura
+e os parâmetros necessários no banco privado, com identidade própria. No protocolo,
+isso inclui a sequência, os períodos e as relações internas do molde aplicado.
+
+A instância passa a pertencer ao app. O fluxo pode permitir que o usuário altere
+sua organização e seus valores. A leitura e a edição dessa instância usam os
+registros locais; os IDs do template e de suas etapas não governam sua estrutura.
+Atualizar ou retirar o template do catálogo não reescreve a instância criada.
+
+O ID do template identifica o conteúdo de conhecimento para seleção e distribuição.
+Os IDs de etapas resolvem relações dentro do próprio molde, como `ending.fromStepId`.
+Na instanciação, essas relações são materializadas na estrutura local. Referências
+a produtos, substâncias e condições continuam relações de catálogo com seus
+próprios contratos; não transformam a instância em um vínculo vivo com o molde.
+
+A [ADR 012](plans/knowledge-reform/adr/012-clinical-templates.md) fixa essa fronteira.
+A integração e os testes de independência da instância pertencem à futura
+adaptação do servidor/app, após concluir esta reforma.
 
 ## Sequência E Identidade
 
@@ -12,9 +34,10 @@ agendamento e prescrição não são executados pelo validador de autoria.
 estável e `localizedContent.name`. O papel `kind` (`initial`, `continuation`,
 `booster`) é opcional e só é informado quando a fonte o afirma; a posição não
 fornece uma classificação clínica.
-A chave qualificada de etapa é `(protocolId, stepId)`. Reordenar muda a sequência,
-mas não altera a identidade das etapas. Não usar posição, rótulo ordinal ou hash
-para identificar uma etapa. Rótulos traduzidos não são quantidades administradas.
+O ID da etapa é local ao molde. Reordenar muda a sequência, mas preserva a
+identidade autoral e o destino de `ending.fromStepId`. Não usar posição, rótulo
+ordinal ou hash para identificar uma etapa. Rótulos traduzidos não são quantidades
+administradas. Esses IDs não identificam os registros da instância no app.
 
 `intervalToNext` pertence à etapa de origem e informa a espera até o próximo
 item. Esse significado é confirmado pelo autor. Não representa duração de
@@ -113,7 +136,6 @@ sintéticos e não são orientações de vacinação ou prescrição.
 | `substanceOptions[*].substanceId` | `substance.definition` global | Seleção fechada |
 | `indications[*].conditionId`, início por condição | `condition.monograph` global | Seleção e editorial da condição |
 | `ending.fromStepId` | `steps[*].id` do mesmo protocolo | Existe; não depende da posição |
-| `protocolId`, `stepId` em consumidor | Protocolo global e etapa local | Resolve proprietário/perfil/etapa; seleção do proprietário |
 | `dosages[*].target` | Opção tipada do molde | Não aceitar outro alvo só por existir no acervo |
 | `dosages[*].route` | Conceito de `administration-routes` | Eixo permite o perfil e opção existe |
 

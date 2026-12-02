@@ -22,6 +22,12 @@ incluindo `editorial/` e `taxonomies/`. O perfil das entidades é
 `substance.definition`; princípio ativo e excipiente são papéis na composição
 do produto.
 
+Em `clinical`, renomear `knowledge/clinical/treatment-protocols/` para
+`knowledge/clinical/protocol/`, no singular, preservando IDs, sequência, períodos,
+textos e mídias. O perfil permanece `clinical.protocol`. Todo `clinical` fornece
+moldes; a estrutura aplicada passa a pertencer ao banco privado do app, conforme
+a [ADR 012](adr/012-clinical-templates.md).
+
 ## Contrato/Schema
 
 Congelar o conjunto de perfis aprovados, seus schemas e matriz de referências.
@@ -45,7 +51,10 @@ Além de executar os testes dos perfis, validar a fonte inteira. Comparar:
 - composição, unidades, jurisdição e campos clínicos com decisão documentada;
 - táxons, raças e grupos, com parentesco e organização física coerentes;
 - domínio `substance` como único caminho de autoria, com IDs preservados e
-  referências locais válidas para textos, mídias e vocabulários.
+  referências locais válidas para textos, mídias e vocabulários;
+- protocolos sob `clinical/protocol/`, com IDs autorais, sequência, intervalos e
+  retorno interno preservados; referências do molde não definem a identidade
+  nem a organização da instância privada do app.
 
 Asserções de preservação usam o relatório de revisão. Não escrever um conversor
 ou um leitor de formato substituído para testar compatibilidade. Contagem igual
@@ -56,10 +65,11 @@ e JSON válido sozinhos não provam preservação de significado.
 Editar a fonte por domínio, seguindo as dependências: referências compartilhadas,
 life, substâncias, condições, organizações/produtos, documentos/mídia e protocolos.
 Atualizar todos os consumidores de cada referência dentro do acervo. Na
-renomeação para `substance`, ajustar caminhos em documentos, configurações,
-modelos e testes deste repositório, preservando a identidade das entidades e
-dos conceitos. Não manter alias ou diretório paralelo de autoria. Não ativar
-leitura pelo servidor durante uma edição parcial.
+renomeação para `substance` e `clinical/protocol/`, ajustar caminhos nos validadores,
+documentos, configurações, modelos e testes deste repositório, preservando a
+identidade das entidades, dos conceitos e das etapas autorais. Não manter alias
+ou diretório paralelo de autoria. Não ativar leitura pelo servidor durante uma
+edição parcial.
 
 Remover da fonte ativa estruturas autorais substituídas, incluindo a árvore de
 life redundante, e tirar inventários/relatórios derivados de dentro de `knowledge/`.

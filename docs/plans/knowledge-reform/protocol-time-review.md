@@ -4,7 +4,11 @@
 
 O autor confirma que protocolos são moldes: informam uma sequência e seus períodos
 são o tempo até o próximo item da sequência informada. No app, a confirmação do
-uso do protocolo molda a organização dessa sequência, provendo os períodos.
+uso do protocolo materializa essa sequência e seus períodos no banco privado.
+A instância tem identidade e estrutura próprias e pode ser editada conforme o
+fluxo do app. O molde não precisa ser consultado por ID para organizá-la; atualizar
+ou retirar o template não reescreve a instância. A regra vale para todo `clinical`,
+conforme a [ADR 012](adr/012-clinical-templates.md).
 
 A representação usa `steps` ordenado e `intervalToNext` na origem. Não se atribui
 duração de proteção aos prazos e não se presume repetição contínua. Encerramento

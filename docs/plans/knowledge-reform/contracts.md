@@ -48,6 +48,10 @@ publicação, geração de pacotes ou um segundo pipeline operacional.
 11. **Escala demonstrada.** Validar metadados e mídias separadamente, incluindo
     muitas entidades e arquivos. A ausência atual de mídia ou o tamanho de teste
     do acervo não são critérios para simplificar suas responsabilidades.
+12. **Clinical fornece moldes.** O app materializa a estrutura consumida no banco
+    privado, com identidade própria e alterações permitidas pelo seu fluxo. IDs
+    do template e de suas etapas organizam a autoria; a instância opera com sua
+    estrutura local. Atualizações do catálogo não reescrevem instâncias existentes.
 
 ## Topologia Alvo
 
@@ -66,7 +70,7 @@ veterinary-clinic-data/
 │   ├── catalog/
 │   │   ├── manufacturers/editorial/<organização>/
 │   │   └── products/editorial/<grupo>/<produto>/
-│   ├── clinical/treatment-protocols/<nome-legível>/
+│   ├── clinical/protocol/<nome-legível>/
 │   └── geo/places/<localidade>/
 ├── contracts/knowledge/
 │   ├── common/                        # envelope e tipos reutilizáveis

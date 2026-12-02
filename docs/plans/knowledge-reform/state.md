@@ -3,11 +3,15 @@
 ## Situação
 
 **Fases 01–08 concluídas. Próxima: fase 09 — reforma do acervo.**
-Protocolos: 49 schemas, 61 testes específicos e 392 testes totais aprovados.
-Skill do app: 14 PASS; Rails com 112 testes e 5303 asserções, sem falhas/erros/skips.
+Contrato atual: 47 schemas, 57 testes de protocolos e 388 testes totais aprovados.
+Skill do app: 14 PASS; Rails com 112 testes e 5038 asserções, sem falhas/erros/skips.
+O [ajuste de clinical](validation-clinical-templates.md) registra os gates atuais.
 O autor confirma o molde de sequência e a espera até o próximo item. Ordem e
 IDs locais são distintos; encerramento/retorno é explícito. Tempo, fontes,
 quantidades, revisão e referências são verificados sem engine de execução.
+Todo `clinical` fornece moldes; o app materializa cada uso com identidade,
+estrutura e relações locais próprias, editáveis conforme seu fluxo. Alterar ou
+retirar o template não reorganiza a instância já criada.
 
 O acervo ativo `knowledge/` preserva os SHA-256 dos seus 720 arquivos. A reforma
 acontece na fase 09. Não há conversor, migration ou adaptação do servidor aos
@@ -18,7 +22,9 @@ Os planos knowledge-server são ajustados somente após concluir a reforma.
 
 Começar [09 — Reforma do acervo](09-corpus-reform.md), com inventário e revisão
 semântica por domínio. Preservar os IDs, relações, textos, mídias e valores. Aplicar
-o caminho `substance` e os contratos aprovados; não criar conversor ou legado.
+os caminhos `substance` e `clinical/protocol/` e os contratos aprovados; não criar
+conversor ou legado. Todo `clinical` fornece moldes materializados no banco do app
+com identidade e estrutura próprias, conforme a [ADR 012](adr/012-clinical-templates.md).
 O período final dos protocolos exige encerramento/sucessor documentado para
 publicação; a confirmação não autoriza inferir repetição anual nem apagar o prazo.
 A [validação 08](validation-08.md) registra os gates e os limites da entrega.
@@ -60,6 +66,7 @@ mídias. Os contratos estão aprovados para a reforma física da fase 09.
 - [ADR 009](adr/009-catalog-identity.md): produto, preparação e unidade comercial.
 - [ADR 010](adr/010-editorial-identity.md): documentos, seções, variantes e publicação.
 - [ADR 011](adr/011-protocol-sequence-time.md): molde, sequência e período para o próximo item.
+- [ADR 012](adr/012-clinical-templates.md): templates de clinical, instâncias locais e caminho `protocol`.
 
 Produto medicinal tem formulação única; composição/forma/concentração diferente
 exige outro produto. Embalagens compartilham a preparação e têm IDs locais;

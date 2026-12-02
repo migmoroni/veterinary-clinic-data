@@ -2,11 +2,12 @@
 
 ## Situação
 
-**Fases 01–07 concluídas. Próxima: fase 08.**
-Editorial/mídia: 44 schemas, 68 testes específicos e 331 testes totais aprovados.
-Skill do app: 14 PASS; Rails com 112 testes e 5324 asserções, sem falhas/erros/skips.
-Contratos e modelos cobrem seis locales, CommonMark, proveniência, recursos locais,
-variantes e inventário técnico em fluxo. Publicação exige completude e revisão.
+**Fases 01–08 concluídas. Próxima: fase 09 — reforma do acervo.**
+Protocolos: 49 schemas, 61 testes específicos e 392 testes totais aprovados.
+Skill do app: 14 PASS; Rails com 112 testes e 5303 asserções, sem falhas/erros/skips.
+O autor confirma o molde de sequência e a espera até o próximo item. Ordem e
+IDs locais são distintos; encerramento/retorno é explícito. Tempo, fontes,
+quantidades, revisão e referências são verificados sem engine de execução.
 
 O acervo ativo `knowledge/` preserva os SHA-256 dos seus 720 arquivos. A reforma
 acontece na fase 09. Não há conversor, migration ou adaptação do servidor aos
@@ -15,9 +16,12 @@ Os planos knowledge-server são ajustados somente após concluir a reforma.
 
 ## Próxima Ação
 
-Começar [08 — Protocolos](08-treatment-protocols.md), seguindo especificação →
-contrato/schema → teste → implementação mínima → quality gate.
-A [validação 07](validation-07.md) registra as provas e limites editoriais.
+Começar [09 — Reforma do acervo](09-corpus-reform.md), com inventário e revisão
+semântica por domínio. Preservar os IDs, relações, textos, mídias e valores. Aplicar
+o caminho `substance` e os contratos aprovados; não criar conversor ou legado.
+O período final dos protocolos exige encerramento/sucessor documentado para
+publicação; a confirmação não autoriza inferir repetição anual nem apagar o prazo.
+A [validação 08](validation-08.md) registra os gates e os limites da entrega.
 
 O usuário autoriza corrigir normalmente falhas fora do escopo durante este
 plano. Não pedir novamente autorização para essas correções. Dependências novas,
@@ -34,7 +38,7 @@ conflitos e ambiguidades estruturais/clínicas continuam sujeitos a Stop & Ask.
 | 05 — Condições | Concluída | [Validação 05](validation-05.md) |
 | 06 — Fabricantes/produtos | Concluída | [Validação 06](validation-06.md) |
 | 07 — Editorial/mídia | Concluída | [Validação 07](validation-07.md) |
-| 08 — Protocolos | Pendente | — |
+| 08 — Protocolos | Concluída | [Validação 08](validation-08.md) |
 | 09 — Reforma do acervo | Pendente | — |
 | 10 — Escala/entrega | Pendente | — |
 
@@ -43,7 +47,7 @@ conflitos e ambiguidades estruturais/clínicas continuam sujeitos a Stop & Ask.
 O domínio e diretório adotam `substance`, no singular, com perfil
 `substance.definition`. A fase 09 aplica a renomeação de `active-ingredients`
 para `knowledge/biomedical/substance/`, preservando IDs, relações, textos e
-mídias. A fase 08 antecede essa alteração física do acervo.
+mídias. Os contratos estão aprovados para a reforma física da fase 09.
 
 - [ADR 001](adr/001-domain-profiles.md): envelope e perfis de domínio.
 - [ADR 002](adr/002-life-hierarchy.md): hierarquia física e taxonômica.
@@ -55,6 +59,7 @@ mídias. A fase 08 antecede essa alteração física do acervo.
 - [ADR 008](adr/008-condition-monographs.md): monografias, causalidade e contexto.
 - [ADR 009](adr/009-catalog-identity.md): produto, preparação e unidade comercial.
 - [ADR 010](adr/010-editorial-identity.md): documentos, seções, variantes e publicação.
+- [ADR 011](adr/011-protocol-sequence-time.md): molde, sequência e período para o próximo item.
 
 Produto medicinal tem formulação única; composição/forma/concentração diferente
 exige outro produto. Embalagens compartilham a preparação e têm IDs locais;
@@ -63,8 +68,7 @@ subitem, sem posição ou concatenação. GTIN pertence à apresentação e GLN 
 é opcional da organização. Fontes, papéis e jurisdição são explícitos.
 Contrato e matriz: [catalog-contract.md](../../catalog-contract.md).
 
-Pontos a fechar: semântica temporal (08); prontidão e
-preservação (09); orçamentos/leitura direta/escala (10). Ampliar ISO além de
+Pontos a fechar: prontidão e preservação (09); orçamentos/leitura direta/escala (10). Ampliar ISO além de
 BR/US/BR-SP com revisão da fonte quando necessário. Unidades além do subconjunto
 UCUM também exigem revisão; não inferir potência, preparo ou unidades clínicas.
 

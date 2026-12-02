@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "protocolId": {
+      "$ref": "id.schema.json"
+    },
+    "stepId": {
+      "$ref": "id.schema.json"
+    }
+  },
+  "required": [
+    "protocolId",
+    "stepId"
+  ],
+  "additionalProperties": false
+}

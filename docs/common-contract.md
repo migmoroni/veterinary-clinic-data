@@ -6,7 +6,8 @@ são definidos nas fases seguintes. Os perfis compartilhados vigentes estão em
 [life-contract.md](life-contract.md). Substâncias seguem
 [substances-contract.md](substances-contract.md), e condições
 [conditions-contract.md](conditions-contract.md). Organizações e produtos seguem
-[catalog-contract.md](catalog-contract.md). O acervo ativo só é reformado
+[catalog-contract.md](catalog-contract.md), e protocolos
+[protocols-contract.md](protocols-contract.md). O acervo ativo só é reformado
 na fase 09.
 Os exemplos de teste não são fonte de produção.
 
@@ -59,8 +60,9 @@ convertido em data inventada. URLs são identificadores, nunca downloads.
 Quantidades têm `value` numérico finito e `unit` UCUM. Intervalos têm `unit` e
 ao menos um de `min`/`max`; quando ambos existem, `min <= max`. A lista inicial
 de unidades está em `common/unit.schema.json`. O perfil define contexto e limites
-clínicos. `mo` e `a` de calendário ficam para o contrato temporal; esta base não
-os converte em dias nem implementa conversões de unidade.
+clínicos. Períodos/faixas de tempo usam tipos discriminados de calendário e
+tempo decorrido; meses/anos civis usam nomes próprios no contrato temporal,
+sem inserir `mo`/`a` no conjunto de unidades físicas ou convertê-los em dias.
 
 ## Referências E Modos
 
@@ -126,7 +128,7 @@ Python 3.14.10 é executado pelo mise. Dependências e hashes ficam em
 As tarefas não instalam dependências automaticamente. O comando
 `mise run setup` prepara o ambiente somente por ação explícita do operador.
 
-Os módulos seguem `io/model/values → schemas/shared/life/substances/conditions/catalog/media/editorial → validation → cli`;
+Os módulos seguem `io/model/values → schemas/shared/life/substances/conditions/catalog/media/editorial/protocols → validation → cli`;
 testes usam essas
 interfaces. Schemas não importam código e o validador não importa Rails nem
 DuckDB. Os perfis de testes ficam em `tests/contracts/`, fora do registro

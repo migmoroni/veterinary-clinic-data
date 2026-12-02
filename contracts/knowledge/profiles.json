@@ -45,6 +45,11 @@
       "profile": "catalog.product",
       "schemaVersion": 1,
       "schema": "contracts/knowledge/profiles/product.schema.json"
+    },
+    {
+      "profile": "clinical.protocol",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/protocol.schema.json"
     }
   ]
 }

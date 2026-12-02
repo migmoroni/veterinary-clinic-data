@@ -28,6 +28,7 @@ mise run check:substances
 mise run check:conditions
 mise run check:catalog
 mise run check:editorial
+mise run check:protocols
 mise run check
 ```
 
@@ -37,7 +38,7 @@ usam unittest; suíte vazia é falha. O parser CommonMark também verifica os li
 dos documentos e o modelo de autoria.
 
 O registro contém vocabulário, localidade, táxon, raça, grupo, substância, condição,
-organização e produto. Documentos e mídias seguem o [contrato editorial](editorial-contract.md). `knowledge:check` fornece a interface do
+organização, produto e protocolo clínico. Documentos e mídias seguem o [contrato editorial](editorial-contract.md). `knowledge:check` fornece a interface do
 contrato atual; o acervo ativo só é reformado e passa a entrar no gate na fase 09. Não usar o perfil sintético
 de testes para cadastrar entidades de produção.
 

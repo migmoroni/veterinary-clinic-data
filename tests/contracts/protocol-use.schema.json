@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../../contracts/knowledge/common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "test.protocol-use"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "step": {
+              "$ref": "../../contracts/knowledge/common/protocol-step-reference.schema.json"
+            }
+          },
+          "required": [
+            "step"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

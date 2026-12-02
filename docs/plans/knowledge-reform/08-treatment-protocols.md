@@ -8,11 +8,11 @@ Definir protocolo como conhecimento reutilizável com passos ordenados,
 aplicabilidade, parâmetros temporais e fontes. Dados de aplicação realizada em
 um paciente e execução automática de conduta não pertencem a esta fonte.
 
-Confirmar o significado dos campos temporais presentes nos registros antes de
-definir sua representação. Em particular, valor/unidade associados a uma dose
-não autorizam inferir intervalo, duração de proteção, validade ou reforço. Se a
-evidência do acervo não resolve a semântica, registrar a pergunta e aplicar o
-Stop & Ask; não completar por interpretação clínica própria.
+A [semântica confirmada pelo autor](protocol-time-review.md) define períodos como
+a espera do item de origem até o próximo item da sequência informada. O protocolo
+é um molde usado na confirmação pelo app. Não atribuir duração de proteção ou
+repetição contínua a esses valores. Encerramento/retorno é explícito; lacunas
+permanecem em autoria e são revistas na fase 09 antes da publicação.
 
 ## Contrato/Schema
 

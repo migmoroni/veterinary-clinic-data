@@ -254,10 +254,15 @@ completos. Passos possuem identidade estável no protocolo e ordem explícita;
 reordenar não troca sua identidade. Idade mínima, intervalo entre passos,
 validade e necessidade de reforço são campos de significado diferente.
 
-O significado dos campos temporais precisa ser confirmado na fase de contrato
-antes da reforma dos valores. Não deduzimos que “21 dias” significa intervalo
-ou duração de proteção sem evidência. Pastas podem ter nomes legíveis, mantendo
-o ID no manifesto.
+O autor confirma que o protocolo é um molde cuja sequência e períodos organizam
+as aplicações no app. O array ordena as etapas; `intervalToNext` é a espera até o
+próximo item. Parada ou retorno e repetição são declarados, sem inferência pelo
+último período. Papéis clínicos das etapas são opcionais e não vêm do ordinal.
+
+O [contrato de protocolos](protocols-contract.md) define fontes, revisão,
+condição de início, calendário, tempo decorrido, duração, quantidades e referências
+qualificadas. Pastas têm nomes legíveis com ID no manifesto. Não há engine de
+agendamento ou adaptação do app nesta reforma.
 
 ## Localidades, Unidades E Idiomas
 

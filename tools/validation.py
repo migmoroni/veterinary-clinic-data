@@ -14,6 +14,8 @@ from tools.io import Diagnostic, InputError, JSONValue, read_json
 from tools.life import INSPECTORS as LIFE_INSPECTORS
 from tools.life import LifeIndex
 from tools.model import Entity, Inspector, Report
+from tools.protocols import INSPECTORS as PROTOCOL_INSPECTORS
+from tools.protocols import ProtocolIndex
 from tools.schemas import LOCALES, Catalog
 from tools.shared import INSPECTORS as SHARED_INSPECTORS
 from tools.shared import SharedIndex
@@ -26,6 +28,7 @@ INSPECTORS: Mapping[str, Inspector] = {
     **SUBSTANCE_INSPECTORS,
     **CONDITION_INSPECTORS,
     **CATALOG_INSPECTORS,
+    **PROTOCOL_INSPECTORS,
 }
 
 MAX_ENTRIES = 500_000
@@ -192,6 +195,7 @@ def validate(
     substances = SubstanceIndex()
     conditions = ConditionIndex()
     products = CatalogIndex()
+    protocols = ProtocolIndex()
     entities: dict[str, Entity] = {}
     if mode not in ("authoring", "publication"):
         raise ValueError("Modo de validação desconhecido")
@@ -312,12 +316,14 @@ def validate(
             facts.references,
             facts.selections,
             facts.product_items,
+            facts.protocol_steps,
         )
         shared.collect(value, filename)
         life.collect(value, filename)
         substances.collect(value, filename)
         conditions.collect(value, filename)
         products.collect(value, filename)
+        protocols.collect(value, filename)
         editorial.collect(value, filename)
     selected: set[str] = set()
     for requested_id in ids:
@@ -400,6 +406,11 @@ def validate(
     errors.extend(conditions.errors(life.nodes, mode=mode, selected=selected))
     errors.extend(
         products.errors(entities, life.nodes, mode=mode, selected=selected, locale=locale)
+    )
+    errors.extend(
+        protocols.errors(
+            entities, life.nodes, products.nodes, mode=mode, selected=selected, locale=locale
+        )
     )
     errors.extend(editorial.resolve(entities))
     for filename in editorial_files:

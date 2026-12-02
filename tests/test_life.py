@@ -271,7 +271,7 @@ class LifeTests(unittest.TestCase):
                     {
                         "kind": "bodyLength",
                         "range": {"max": 50, "unit": "cm"},
-                        "context": {"age": {"min": 10, "max": 1, "unit": "d"}},
+                        "context": {"age": {"basis": "elapsed", "min": 10, "max": 1, "unit": "d"}},
                         "sourceId": "missing",
                     }
                 ]
@@ -413,7 +413,10 @@ class LifeTests(unittest.TestCase):
                     {
                         "kind": "heightAtWithers",
                         "range": {"max": 20, "unit": "cm"},
-                        "context": {"sex": "female", "age": {"min": 0, "unit": "d"}},
+                        "context": {
+                            "sex": "female",
+                            "age": {"basis": "elapsed", "min": 0, "unit": "d"},
+                        },
                         "sourceId": "measurements",
                     },
                     {

@@ -1,0 +1,233 @@
+{
+  "id": "product-combo",
+  "profile": "catalog.product",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "medicinal",
+    "definitionSourceId": "evidence",
+    "contentUnit": "mL",
+    "categories": {
+      "vocabularyId": "product-types",
+      "conceptIds": [
+        "medicinal-example"
+      ]
+    },
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "product-classifications",
+          "conceptIds": [
+            "product-class"
+          ]
+        },
+        "sourceId": "evidence",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "organizations": [
+      {
+        "organizationId": "org-alpha",
+        "role": "manufacturer",
+        "sourceId": "evidence"
+      },
+      {
+        "organizationId": "org-alpha",
+        "role": "distributor",
+        "sourceId": "evidence"
+      },
+      {
+        "organizationId": "org-beta",
+        "role": "brandOwner",
+        "sourceId": "evidence"
+      }
+    ],
+    "applicableTaxa": [
+      {
+        "taxonId": "taxon-species",
+        "sourceId": "evidence"
+      }
+    ],
+    "targets": [
+      {
+        "target": {
+          "profile": "condition.monograph",
+          "id": "condition-example"
+        },
+        "purpose": "controls",
+        "sourceId": "evidence"
+      },
+      {
+        "target": {
+          "profile": "life.taxon",
+          "id": "taxon-species"
+        },
+        "purpose": "controls",
+        "sourceId": "evidence"
+      },
+      {
+        "target": {
+          "vocabularyId": "product-targets",
+          "conceptIds": [
+            "target-example"
+          ]
+        },
+        "purpose": "prevents",
+        "sourceId": "evidence"
+      }
+    ],
+    "formulation": {
+      "form": {
+        "vocabularyId": "pharmaceutical-forms",
+        "conceptIds": [
+          "solution-example"
+        ]
+      },
+      "routes": {
+        "vocabularyId": "administration-routes",
+        "conceptIds": [
+          "route-example"
+        ]
+      },
+      "components": [
+        {
+          "id": "component-a",
+          "substanceId": "substance-a",
+          "role": "active",
+          "sourceId": "evidence",
+          "strength": {
+            "numerator": {
+              "value": 10,
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": 1,
+              "unit": "mL"
+            }
+          }
+        },
+        {
+          "id": "component-b",
+          "substanceId": "substance-b",
+          "role": "active",
+          "sourceId": "evidence",
+          "strength": {
+            "numerator": {
+              "value": 5,
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": 1,
+              "unit": "mL"
+            }
+          }
+        }
+      ]
+    },
+    "presentations": [
+      {
+        "id": "bottle-20",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Synthetic pt-BR",
+            "pt-PT": "Synthetic pt-PT",
+            "gn-PY": "Synthetic gn-PY",
+            "en-US": "Synthetic en-US",
+            "es-ES": "Synthetic es-ES",
+            "fr-FR": "Synthetic fr-FR"
+          }
+        },
+        "packageCount": 1,
+        "content": {
+          "value": 20,
+          "unit": "mL"
+        },
+        "sourceId": "evidence",
+        "gtin": "012345000058",
+        "availability": [
+          {
+            "placeId": "br",
+            "status": "marketed",
+            "asOf": "2026-12-02",
+            "sourceId": "evidence"
+          },
+          {
+            "placeId": "us",
+            "status": "unavailable",
+            "asOf": "2026-12-02",
+            "sourceId": "evidence"
+          }
+        ]
+      },
+      {
+        "id": "bottle-50",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Synthetic pt-BR",
+            "pt-PT": "Synthetic pt-PT",
+            "gn-PY": "Synthetic gn-PY",
+            "en-US": "Synthetic en-US",
+            "es-ES": "Synthetic es-ES",
+            "fr-FR": "Synthetic fr-FR"
+          }
+        },
+        "packageCount": 1,
+        "content": {
+          "value": 50,
+          "unit": "mL"
+        },
+        "sourceId": "evidence",
+        "gtin": "9521101530001"
+      }
+    ],
+    "authorizations": [
+      {
+        "identifier": {
+          "system": "urn:example:authorization-br",
+          "value": "00017"
+        },
+        "authorityId": "org-authority-br",
+        "holderId": "org-beta",
+        "jurisdictionId": "br",
+        "presentationIds": [
+          "bottle-20",
+          "bottle-50"
+        ],
+        "sourceId": "evidence"
+      },
+      {
+        "identifier": {
+          "system": "urn:example:authorization-us",
+          "value": "00017",
+          "version": "example-2026"
+        },
+        "authorityId": "org-authority-us",
+        "holderId": "org-beta",
+        "jurisdictionId": "us",
+        "sourceId": "evidence"
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Synthetic pt-BR",
+      "pt-PT": "Synthetic pt-PT",
+      "gn-PY": "Synthetic gn-PY",
+      "en-US": "Synthetic en-US",
+      "es-ES": "Synthetic es-ES",
+      "fr-FR": "Synthetic fr-FR"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte fictícia; sem alegação clínica/regulatória",
+      "url": "https://example.org/catalog"
+    },
+    {
+      "id": "other",
+      "title": "Outra fonte sintética"
+    }
+  ]
+}

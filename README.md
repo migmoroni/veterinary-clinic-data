@@ -5,7 +5,7 @@ sincronizados com a nuvem. Seus arquivos permanecem fora do Git do aplicativo.
 
 A validação local cobre contratos comuns, vocabulários, localidades, life,
 substâncias, condições, organizações, produtos e o componente editorial de
-Markdown, idiomas e mídias. Os demais contratos e a reforma
+Markdown, idiomas, mídias e protocolos clínicos reutilizáveis. A reforma
 do acervo seguem as próximas fases:
 
 - [Comece pelo plano de reforma](docs/plans/knowledge-reform/README.md).
@@ -26,4 +26,5 @@ Resultados: [fase 01](docs/plans/knowledge-reform/validation-01.md) e
 [fase 04](docs/plans/knowledge-reform/validation-04.md) e
 [fase 05](docs/plans/knowledge-reform/validation-05.md) e
 [fase 06](docs/plans/knowledge-reform/validation-06.md) e
-[fase 07](docs/plans/knowledge-reform/validation-07.md).
+[fase 07](docs/plans/knowledge-reform/validation-07.md) e
+[fase 08](docs/plans/knowledge-reform/validation-08.md).

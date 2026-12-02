@@ -105,13 +105,15 @@ max, limites positivos e min <= max. Valores parciais são válidos: um limite
 omitido não equivale a zero, ilimitado ou desconhecimento universal.
 
 `context`, quando informado, tem campos tipados `sex` (male/female/all),
-`lifeStage` (neonate/juvenile/adult/senior) e `age` (faixa não negativa em
-d/h/min/s). Pode informar apenas o que a fonte sustenta. `all` é informação
+`lifeStage` (neonate/juvenile/adult/senior) e `age` (faixa temporal não negativa
+com `basis` e unidade explícitos). Pode informar apenas o que a fonte sustenta. `all` é informação
 afirmada pela fonte, nunca preenchimento automático. Não há conversão automática
 de unidade, limiar etário universal nem herança de características entre nós.
 Sem contexto declarado, o consumidor não pode apresentar a faixa como específica
-de sexo, idade ou estágio. Expectativa de vida e unidades de calendário dependem
-do contrato temporal da fase 08.
+de sexo, idade ou estágio. A idade usa o tipo temporal canônico descrito em
+[protocols-contract.md](protocols-contract.md): calendário e tempo decorrido
+são distintos, sem conversão automática. Não se deriva expectativa de vida
+de uma faixa etária contextual.
 
 Textos longos e mídias seguem o [contrato editorial](editorial-contract.md). Nomes,
 aliases e resumo do nó já usam o envelope, inclusive nos ancestrais. Não é

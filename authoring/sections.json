@@ -241,6 +241,19 @@
       "requiredSections": [
         "description"
       ]
+    },
+    {
+      "profile": "clinical.protocol",
+      "allowedSections": [
+        "description",
+        "administration",
+        "safety",
+        "references"
+      ],
+      "requiredSections": [
+        "description",
+        "references"
+      ]
     }
   ]
 }

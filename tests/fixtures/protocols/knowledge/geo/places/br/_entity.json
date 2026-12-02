@@ -1,0 +1,24 @@
+{
+  "id": "br",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Synthetic pt-BR",
+      "pt-PT": "Synthetic pt-PT",
+      "gn-PY": "Synthetic gn-PY",
+      "en-US": "Synthetic en-US",
+      "es-ES": "Synthetic es-ES",
+      "fr-FR": "Synthetic fr-FR"
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "BR"
+    }
+  ]
+}

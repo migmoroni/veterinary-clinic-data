@@ -80,29 +80,7 @@
               ]
             },
             "age": {
-              "allOf": [
-                {
-                  "$ref": "../common/interval.schema.json"
-                },
-                {
-                  "properties": {
-                    "unit": {
-                      "enum": [
-                        "d",
-                        "h",
-                        "min",
-                        "s"
-                      ]
-                    },
-                    "min": {
-                      "minimum": 0
-                    },
-                    "max": {
-                      "minimum": 0
-                    }
-                  }
-                }
-              ]
+              "$ref": "temporal-range.schema.json"
             }
           },
           "required": [],

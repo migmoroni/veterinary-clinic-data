@@ -30,11 +30,19 @@ class ProductItemReference:
 
 
 @dataclass(frozen=True)
+class ProtocolStepReference:
+    pointer: str
+    protocol_id: str
+    step_id: str
+
+
+@dataclass(frozen=True)
 class Facts:
     references: tuple[Reference, ...] = ()
     errors: tuple[tuple[str, str, str], ...] = ()
     selections: tuple[Selection, ...] = ()
     product_items: tuple[ProductItemReference, ...] = ()
+    protocol_steps: tuple[ProtocolStepReference, ...] = ()
 
 
 type Inspector = Callable[[dict[str, JSONValue]], Facts]
@@ -49,6 +57,7 @@ class Entity:
     references: tuple[Reference, ...]
     selections: tuple[Selection, ...] = ()
     product_items: tuple[ProductItemReference, ...] = ()
+    protocol_steps: tuple[ProtocolStepReference, ...] = ()
 
 
 @dataclass(frozen=True)

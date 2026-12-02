@@ -1,0 +1,103 @@
+{
+  "id": "protocol-sequence",
+  "profile": "clinical.protocol",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "vaccine",
+    "definitionSourceId": "evidence",
+    "applicability": [
+      {
+        "subject": {
+          "profile": "life.taxon",
+          "id": "taxon-species"
+        },
+        "sourceId": "evidence"
+      }
+    ],
+    "productOptions": [
+      {
+        "productId": "product-combo",
+        "presentationId": "bottle-20",
+        "sourceId": "evidence"
+      }
+    ],
+    "substanceOptions": [
+      {
+        "substanceId": "substance-a",
+        "sourceId": "evidence"
+      }
+    ],
+    "indications": [
+      {
+        "conditionId": "condition-example",
+        "sourceId": "evidence"
+      }
+    ],
+    "start": {
+      "kind": "onUse"
+    },
+    "steps": [
+      {
+        "id": "start",
+        "kind": "initial",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Synthetic step pt-BR",
+            "pt-PT": "Synthetic step pt-PT",
+            "gn-PY": "Synthetic step gn-PY",
+            "en-US": "Synthetic step en-US",
+            "es-ES": "Synthetic step es-ES",
+            "fr-FR": "Synthetic step fr-FR"
+          }
+        },
+        "sourceId": "evidence",
+        "intervalToNext": {
+          "basis": "calendar",
+          "value": 3,
+          "unit": "day"
+        }
+      },
+      {
+        "id": "booster",
+        "kind": "booster",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Synthetic step pt-BR",
+            "pt-PT": "Synthetic step pt-PT",
+            "gn-PY": "Synthetic step gn-PY",
+            "en-US": "Synthetic step en-US",
+            "es-ES": "Synthetic step es-ES",
+            "fr-FR": "Synthetic step fr-FR"
+          }
+        },
+        "sourceId": "evidence"
+      }
+    ],
+    "ending": {
+      "kind": "stop"
+    },
+    "review": {
+      "reviewer": "Synthetic reviewer, not clinical approval",
+      "reviewedOn": "2026-12-02",
+      "sourceIds": [
+        "evidence"
+      ]
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Synthetic sequence pt-BR",
+      "pt-PT": "Synthetic sequence pt-PT",
+      "gn-PY": "Synthetic sequence gn-PY",
+      "en-US": "Synthetic sequence en-US",
+      "es-ES": "Synthetic sequence es-ES",
+      "fr-FR": "Synthetic sequence fr-FR"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Synthetic data; no clinical recommendation"
+    }
+  ]
+}

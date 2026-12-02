@@ -1,0 +1,443 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "clinical.protocol"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "vaccine",
+                "antiparasitic"
+              ]
+            },
+            "definitionSourceId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "applicability": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "allOf": [
+                      {
+                        "$ref": "../common/reference.schema.json"
+                      },
+                      {
+                        "properties": {
+                          "profile": {
+                            "enum": [
+                              "life.taxon",
+                              "life.breed",
+                              "life.group"
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "sourceId": {
+                    "$ref": "../common/id.schema.json"
+                  }
+                },
+                "required": [
+                  "subject",
+                  "sourceId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            },
+            "productOptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "productId": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "presentationId": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "sourceId": {
+                    "$ref": "../common/id.schema.json"
+                  }
+                },
+                "required": [
+                  "productId",
+                  "sourceId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            },
+            "substanceOptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "substanceId": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "sourceId": {
+                    "$ref": "../common/id.schema.json"
+                  }
+                },
+                "required": [
+                  "substanceId",
+                  "sourceId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            },
+            "indications": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "conditionId": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "sourceId": {
+                    "$ref": "../common/id.schema.json"
+                  }
+                },
+                "required": [
+                  "conditionId",
+                  "sourceId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            },
+            "start": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "onUse"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "age"
+                    },
+                    "age": {
+                      "$ref": "../common/temporal-range.schema.json"
+                    },
+                    "sourceId": {
+                      "$ref": "../common/id.schema.json"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "age",
+                    "sourceId"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "condition"
+                    },
+                    "conditionId": {
+                      "$ref": "../common/id.schema.json"
+                    },
+                    "sourceId": {
+                      "$ref": "../common/id.schema.json"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "conditionId",
+                    "sourceId"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "kind": {
+                    "enum": [
+                      "initial",
+                      "continuation",
+                      "booster"
+                    ]
+                  },
+                  "localizedContent": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "$ref": "../common/localized-text.schema.json"
+                      },
+                      "summary": {
+                        "$ref": "../common/localized-text.schema.json"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "sourceId": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "intervalToNext": {
+                    "$ref": "../common/temporal-period.schema.json"
+                  },
+                  "dosages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "target": {
+                          "allOf": [
+                            {
+                              "$ref": "../common/reference.schema.json"
+                            },
+                            {
+                              "properties": {
+                                "profile": {
+                                  "enum": [
+                                    "catalog.product",
+                                    "substance.definition"
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "amount": {
+                          "allOf": [
+                            {
+                              "$ref": "../common/quantity.schema.json"
+                            },
+                            {
+                              "properties": {
+                                "value": {
+                                  "exclusiveMinimum": 0
+                                },
+                                "unit": {
+                                  "enum": [
+                                    "kg",
+                                    "g",
+                                    "mg",
+                                    "ug",
+                                    "L",
+                                    "mL",
+                                    "1"
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "perBodyMass": {
+                          "allOf": [
+                            {
+                              "$ref": "../common/quantity.schema.json"
+                            },
+                            {
+                              "properties": {
+                                "value": {
+                                  "exclusiveMinimum": 0
+                                },
+                                "unit": {
+                                  "enum": [
+                                    "kg",
+                                    "g"
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "route": {
+                          "allOf": [
+                            {
+                              "$ref": "../common/concept-reference.schema.json"
+                            },
+                            {
+                              "properties": {
+                                "vocabularyId": {
+                                  "const": "administration-routes"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "sourceId": {
+                          "$ref": "../common/id.schema.json"
+                        }
+                      },
+                      "required": [
+                        "target",
+                        "amount",
+                        "sourceId"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 1000,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "localizedContent"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            },
+            "ending": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "stop"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "repeat"
+                    },
+                    "fromStepId": {
+                      "$ref": "../common/id.schema.json"
+                    },
+                    "mode": {
+                      "const": "continuous"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "fromStepId",
+                    "mode"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "repeat"
+                    },
+                    "fromStepId": {
+                      "$ref": "../common/id.schema.json"
+                    },
+                    "mode": {
+                      "const": "finite"
+                    },
+                    "additionalCycles": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "fromStepId",
+                    "mode",
+                    "additionalCycles"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "courseDuration": {
+              "type": "object",
+              "properties": {
+                "period": {
+                  "$ref": "../common/temporal-period.schema.json"
+                },
+                "sourceId": {
+                  "$ref": "../common/id.schema.json"
+                }
+              },
+              "required": [
+                "period",
+                "sourceId"
+              ],
+              "additionalProperties": false
+            },
+            "review": {
+              "type": "object",
+              "properties": {
+                "reviewer": {
+                  "$ref": "../common/text.schema.json"
+                },
+                "reviewedOn": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "sourceIds": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "minItems": 1,
+                  "maxItems": 1000,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "reviewer",
+                "reviewedOn",
+                "sourceIds"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

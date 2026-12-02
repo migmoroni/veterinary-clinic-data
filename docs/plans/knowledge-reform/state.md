@@ -2,28 +2,26 @@
 
 ## Situação
 
-**Fases 01–05 concluídas. Fase 06 implementada, com gate geral pendente.**
-Os contratos de organizações/produtos e seus 63 testes específicos passam.
-A validação completa dos dados passa com 41 schemas e 263 testes. A skill do
-app terminou com 13 PASS e 1 FAIL na suíte Rails; não considerar a fase concluída.
+**Fases 01–06 concluídas. Próxima: fase 07.**
+Organizações/produtos: 63 testes específicos. Gate dos dados: 41 schemas e
+263 testes. Skill do app: 14 PASS; Rails com 112 testes, sem falhas/erros/skips.
+O pipeline publica o SQLite somente depois de concluído no scratch, com
+regressões de journal, monitor e preservação de catálogo existente.
 
 O acervo ativo `knowledge/` preserva os SHA-256 dos seus 720 arquivos. A reforma
-acontece na fase 09. Não há conversor, migration ou adaptação do servidor nesta fase.
+acontece na fase 09. Não há conversor, migration ou adaptação do servidor aos
+novos contratos nesta fase.
 Os planos knowledge-server são ajustados somente após concluir a reforma.
 
 ## Próxima Ação
 
-Coletar orientação do usuário para a falha do app e a correção proposta no
-[relatório 06](validation-06.md). Ela ocorreu no build editorial Rails e não foi
-reproduzida pelo arquivo de integração isolado. Um ensaio real confirmou que
-remoção normal do journal SQLite entre glob/lstat é rejeitada fora de .spill.
-A relação causal com a falha original ainda precisa de confirmação.
+Começar [07 — Editorial, idiomas e mídia](07-editorial-and-media.md), seguindo
+especificação → contrato/schema → teste → implementação mínima → quality gate.
+A [validação 06](validation-06.md) registra os gates e a correção do app.
 
-A proposta é gerar o SQLite em .spill e só publicar o banco concluído, com
-regressão e nova skill completa, preservando a rejeição de artefatos desaparecidos.
-A skill exige autorização para corrigir falhas preexistentes/fora do escopo.
-Nenhuma alteração foi feita no código do app. Depois do gate aprovado, fechar
-06 e começar [07 — Editorial, idiomas e mídia](07-editorial-and-media.md).
+O usuário autoriza corrigir normalmente falhas fora do escopo durante este
+plano. Não pedir novamente autorização para essas correções. Dependências novas,
+conflitos e ambiguidades estruturais/clínicas continuam sujeitos a Stop & Ask.
 
 ## Fases
 
@@ -34,7 +32,7 @@ Nenhuma alteração foi feita no código do app. Depois do gate aprovado, fechar
 | 03 — Life | Concluída | [Validação 03](validation-03.md) |
 | 04 — Substâncias | Concluída | [Validação 04](validation-04.md) |
 | 05 — Condições | Concluída | [Validação 05](validation-05.md) |
-| 06 — Fabricantes/produtos | Dados PASS; skill FAIL | [Validação 06](validation-06.md) |
+| 06 — Fabricantes/produtos | Concluída | [Validação 06](validation-06.md) |
 | 07 — Editorial/mídia | Pendente | — |
 | 08 — Protocolos | Pendente | — |
 | 09 — Reforma do acervo | Pendente | — |

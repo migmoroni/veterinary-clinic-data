@@ -13,9 +13,9 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 
 ## Comece Aqui
 
-**Fase atual: [06 — Fabricantes e produtos](06-catalog.md).**
-Dados e contratos aprovados; o gate geral aguarda a falha Rails registrada na
-[validação 06](validation-06.md). As fases 01–05 estão concluídas; 07–10 pendentes.
+**Próxima fase: [07 — Editorial, idiomas e mídia](07-editorial-and-media.md).**
+As fases 01–06 estão concluídas, com gates dos dados e do app aprovados na
+[validação 06](validation-06.md). As fases 07–10 estão pendentes.
 Contratos: [comum](../../common-contract.md), [compartilhados](../../shared-contract.md),
 [life](../../life-contract.md), [substâncias](../../substances-contract.md) e
 [condições](../../conditions-contract.md) e [catálogo](../../catalog-contract.md).
@@ -53,5 +53,7 @@ identidades e informações, tem autoria documentada e passa pelos gates de
 integridade, idiomas, mídia, leitura direta e escala. A evidência e as limitações
 editoriais ficam registradas em [state.md](state.md).
 
-Só então começa outra tarefa: revisar os planos de `knowledge-server`. Este
-plano não modifica Rails, SQLite de produção, app, CI, implantação ou distribuição.
+Só então começa outra tarefa: revisar os planos de `knowledge-server`.
+A adaptação de Rails, SQLite de produção, app, CI, implantação e distribuição
+não pertence a esta reforma. O usuário autoriza as correções de falhas do gate
+geral durante este plano, conforme [state.md](state.md).

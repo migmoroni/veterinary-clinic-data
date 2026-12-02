@@ -1,7 +1,7 @@
 # Validação Da Fase 06
 
 Data: 2026-12-02. Gates dos dados: **PASS**. Skill `validate-workspace`:
-**FAIL**: 13 comandos PASS e 1 FAIL, na suíte Rails.
+**PASS**, com os 14 comandos aprovados. Fase 06 concluída.
 
 ## Gates Dos Dados
 
@@ -76,6 +76,34 @@ Contrato, matriz e fontes: [catalog-contract.md](../../catalog-contract.md).
 Decisão: [ADR 009](adr/009-catalog-identity.md). Termos efetivos consultados ficam
 em `contracts/knowledge/standards.lock.json`.
 
+## Correção Autorizada No App
+
+O usuário autoriza corrigir normalmente falhas fora do escopo durante o plano
+atual. A correção do gate não adapta o servidor aos novos contratos dos dados.
+Não há instalação de dependências.
+
+O pipeline produz cada SQLite e seu journal dentro de `.spill`. Após commit,
+fechamento, integridade, FKs, fsync e SHA-256, move somente o arquivo concluído
+para o staging final. Um catálogo existente é recusado. O monitor conserva a
+rejeição de artefatos finais desaparecidos, symlinks e limites excedidos.
+
+A regressão Python lista um journal SQLite real, confirma a transação antes do
+lstat e verifica que a remoção ocorre exclusivamente no scratch. Esse teste
+falha no produtor sem a correção e passa com ela. Também prova ausência do
+artefato final durante commit/hash e confere o hash e a integridade publicados.
+A regressão Rails executa o commit entre glob/lstat no monitor de produção.
+Não se afirma que o stack da primeira falha editorial foi identificado; a corrida
+é reproduzida deterministicamente e a suíte completa corrigida passa.
+
+| Comando específico em apps/hub-server | Resultado |
+| --- | --- |
+| `pipeline/.venv/bin/python -m unittest discover -s pipeline/tests -p 'test_*.py' -v` | PASS — 6 testes |
+| `pipeline/.venv/bin/ruff check pipeline` | PASS |
+| `pipeline/.venv/bin/mypy --strict pipeline/src` | PASS |
+| `mise exec -- bin/rails test test/services/pipeline_process_test.rb` | PASS — 7 testes, 19 asserções |
+| `mise exec -- bin/rails test test/integration/editorial_build_test.rb` | PASS — 6 testes, 613 asserções |
+| Bundler, schema temporário e RuboCop de cada execução Rails específica | PASS |
+
 ## Skill No Repositório Do App
 
 Skill: `veterinary-clinic/.agents/skills/validate-workspace/SKILL.md`.
@@ -96,66 +124,27 @@ continuam reais. A raiz temporária é removida ao encerrar.
 | `cargo test --workspace --all-targets` | PASS |
 | `mise exec -- bundle check` | PASS |
 | `mise exec -- bin/rails hub:db:init` | PASS |
-| `mise exec -- ruby -e 'tests = Dir["test/**/*_test.rb"].sort; abort "Nenhum teste Rails encontrado" if tests.empty?; exec("bin/rails", "test", *tests)'` | FAIL |
+| `mise exec -- ruby -e 'tests = Dir["test/**/*_test.rb"].sort; abort "Nenhum teste Rails encontrado" if tests.empty?; exec("bin/rails", "test", *tests)'` | PASS |
 | `mise exec -- bin/rails zeitwerk:check` | PASS |
 | `mise exec -- bin/jobs check` | PASS |
 | `mise exec -- bin/rubocop` | PASS |
-| Comandos restantes da skill | Em execução |
 
-
-## Falha Rails E Diagnóstico
-
-A suíte completa executou 111 testes e 5012 asserções, com 1 falha, 0 erros e
-0 casos ignorados. Os oito comandos Node/Rust e os cinco outros comandos
-Ruby/Rails passaram. O aplicativo estava com `git status --short` vazio antes
-e depois da skill; nenhum código dele foi alterado nesta fase.
-
-Falha: `EditorialBuildTest#test_editorial_source_paths_and_record_order_do_not_alter_public_content_or_duplicate_objects`,
-em `apps/hub-server/test/integration/editorial_build_test.rb:163`, reportada na
-asserção auxiliar da linha 238. Um build esperado como succeeded retornou failed
-com `invalid_pipeline_result`. O ensaio de escala e os demais testes prosseguiram.
-A execução isolada de `test/integration/editorial_build_test.rb` passou: 6 testes,
-657 asserções, nenhum caso ignorado. Isso não anula a falha da suíte completa.
-
-A inspeção identificou uma condição de corrida concreta no monitor:
-`app/services/knowledge/pipeline_process.rb:99` enumera arquivos e depois chama
-lstat; desaparecimento fora de `.spill` resulta em `invalid_pipeline_result`.
-`pipeline/src/build.py:495` cria o SQLite diretamente no staging final com
-`journal_mode = DELETE` na linha 505; um commit remove seu journal normalmente.
-
-Um ensaio sem modificar o app criou um SQLite real, iniciou uma transação e
-confirmou-a entre a listagem e a inspeção do journal. Resultado:
-
-| SQLite | Integridade | Journal removido pelo commit | Monitor |
-| --- | --- | --- | --- |
-| No staging final | ok | Sim | invalid_pipeline_result |
-| Dentro de .spill | ok | Sim | accepted |
-
-O ensaio comprova a corrida para uma operação válida. Sua relação causal com a
-falha original é uma hipótese sustentada pelo código e pelo erro, a confirmar
-com correção e nova execução completa; a primeira execução não registrou o
-stack interno que originou o código público. O rastreamento isolado observou
-somente a remoção permitida de build.duckdb no scratch, sem falha inesperada.
-Não se declara causa original definitivamente confirmada nem aprovação geral.
-
-Correção proposta: produzir o SQLite em `.spill`, fechar/verificar o banco e
-publicar o arquivo concluído no staging final. Manter a rejeição de artefato final
-desaparecido, symlinks e excessos de limites. Incluir regressão para o commit do
-journal durante a inspeção, rodar testes afetados e repetir a skill completa.
-Não é necessário instalar dependências.
-
-A alteração do app depende de orientação explícita do usuário: a skill
-`veterinary-clinic/.agents/skills/validate-workspace/SKILL.md`, em Decidir Sobre
-Correções, determina não tocar em falhas preexistentes ou fora do escopo sem
-autorização expressa. A fase dos dados não altera o servidor para contornar o gate.
+Vitest: 211 testes. Rust: 40 testes. Rails: 112 runs, 5118 assertions, 0 failures, 0 errors, 0 skips.
+O ensaio de escala com corpus superior a 1 GiB está incluído na suíte Rails.
+As versões conferidas com os contratos são Node 22.21.1, pnpm 11.28.12,
+Rust/Cargo 1.95.0, Ruby 4.0.10, RubyGems/Bundler 4.0.20 e Rails 8.1.4.1.
+Python 3.14.10 e DuckDB 2.0.1 são verificados pelo pipeline real.
+O `git status --short` do app está vazio antes e depois da skill, executada
+após o commit da correção; as ferramentas não alteram arquivos rastreados.
 
 ## Integridade E Handoff
 
 Os 720 arquivos de knowledge preservam seus SHA-256. Nenhuma dependência
-foi adicionada. Não há mudança de código ou planos no app, conversor, migration,
-leitor de formato substituído ou corpus intermediário para DuckDB.
-A reforma da fonte é na fase 09; a leitura direta e a escala são provadas na 10.
+é adicionada. A correção do app trata a publicação temporária do SQLite;
+os planos knowledge-server e a adaptação do servidor aos dados não mudam.
+Não há conversor, migration, leitor de formato substituído ou corpus intermediário
+para DuckDB. A reforma da fonte ocorre na fase 09; leitura direta e escala na 10.
 
-Logs locais: `.work/evidence/phase06/`. A fase 06 está implementada, com gates
-específicos aprovados, e aguarda resolução/aprovação do gate geral. A fase
-[07 — Editorial, idiomas e mídia](07-editorial-and-media.md) começa após esse fechamento.
+Logs locais: `.work/evidence/phase06/`, incluindo `workspace-validation-corrected/`
+e os testes Rails específicos. A fase 06 está concluída. Próxima:
+[07 — Editorial, idiomas e mídia](07-editorial-and-media.md).

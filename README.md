@@ -24,4 +24,4 @@ Resultados: [fase 01](docs/plans/knowledge-reform/validation-01.md) e
 [fase 03](docs/plans/knowledge-reform/validation-03.md) e
 [fase 04](docs/plans/knowledge-reform/validation-04.md) e
 [fase 05](docs/plans/knowledge-reform/validation-05.md) e
-[fase 06 — dados PASS, skill Rails pendente](docs/plans/knowledge-reform/validation-06.md).
+[fase 06](docs/plans/knowledge-reform/validation-06.md).

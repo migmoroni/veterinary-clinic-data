@@ -1,0 +1,36 @@
+{
+  "id": "life-sizes",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "life.taxon",
+      "life.breed",
+      "life.group"
+    ],
+    "purpose": "Porte declarado em contexto veterinário",
+    "structure": "list",
+    "selection": {
+      "min": 0,
+      "max": 1
+    },
+    "concepts": [
+      {
+        "id": "medium",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Médio",
+            "en-US": "Medium"
+          }
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Portes",
+      "en-US": "Portes"
+    }
+  }
+}

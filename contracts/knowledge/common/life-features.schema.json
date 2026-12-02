@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "origin": {
+      "$ref": "../common/origin.schema.json"
+    },
+    "size": {
+      "allOf": [
+        {
+          "$ref": "../common/concept-selection.schema.json"
+        },
+        {
+          "properties": {
+            "vocabularyId": {
+              "const": "life-sizes"
+            },
+            "conceptIds": {
+              "maxItems": 1
+            }
+          }
+        }
+      ]
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/measurement"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "$defs": {
+    "measurement": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "bodyMass",
+            "heightAtWithers",
+            "bodyLength"
+          ]
+        },
+        "range": {
+          "allOf": [
+            {
+              "$ref": "../common/interval.schema.json"
+            },
+            {
+              "properties": {
+                "min": {
+                  "exclusiveMinimum": 0
+                },
+                "max": {
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "context": {
+          "type": "object",
+          "properties": {
+            "sex": {
+              "enum": [
+                "male",
+                "female",
+                "all"
+              ]
+            },
+            "lifeStage": {
+              "enum": [
+                "neonate",
+                "juvenile",
+                "adult",
+                "senior"
+              ]
+            },
+            "age": {
+              "allOf": [
+                {
+                  "$ref": "../common/interval.schema.json"
+                },
+                {
+                  "properties": {
+                    "unit": {
+                      "enum": [
+                        "d",
+                        "h",
+                        "min",
+                        "s"
+                      ]
+                    },
+                    "min": {
+                      "minimum": 0
+                    },
+                    "max": {
+                      "minimum": 0
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "minProperties": 1
+        },
+        "sourceId": {
+          "$ref": "../common/id.schema.json"
+        }
+      },
+      "required": [
+        "kind",
+        "range",
+        "sourceId"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "bodyMass"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "range": {
+                "properties": {
+                  "unit": {
+                    "enum": [
+                      "kg",
+                      "g",
+                      "mg"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "heightAtWithers",
+                  "bodyLength"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "range": {
+                "properties": {
+                  "unit": {
+                    "enum": [
+                      "m",
+                      "cm",
+                      "mm"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

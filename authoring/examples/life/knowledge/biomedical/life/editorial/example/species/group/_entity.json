@@ -1,0 +1,15 @@
+{
+  "id": "example-group",
+  "profile": "life.group",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "mixed-breed",
+    "taxonId": "example-species"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Sem raça definida",
+      "en-US": "Mixed breed"
+    }
+  }
+}

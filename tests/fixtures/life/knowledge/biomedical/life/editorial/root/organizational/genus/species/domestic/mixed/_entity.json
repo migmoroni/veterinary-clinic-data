@@ -1,0 +1,20 @@
+{
+  "id": "group-mixed",
+  "profile": "life.group",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "mixed-breed",
+    "taxonId": "taxon-domestic",
+    "features": {
+      "origin": {
+        "status": "variable"
+      }
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Sem raça definida",
+      "en-US": "Sem raça definida"
+    }
+  }
+}

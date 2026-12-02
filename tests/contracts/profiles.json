@@ -10,6 +10,16 @@
       "profile": "test.consumer",
       "schemaVersion": 1,
       "schema": "tests/contracts/consumer.schema.json"
+    },
+    {
+      "profile": "test.product",
+      "schemaVersion": 1,
+      "schema": "tests/contracts/life-consumer.schema.json"
+    },
+    {
+      "profile": "test.protocol",
+      "schemaVersion": 1,
+      "schema": "tests/contracts/life-consumer.schema.json"
     }
   ]
 }

@@ -14,7 +14,8 @@ from unittest.mock import patch
 from tools.io import Diagnostic, InputError, JSONValue, read_json, safe_relative
 from tools.model import Facts, Reference, Report
 from tools.schemas import Catalog, SchemaStore
-from tools.validation import interval_errors, validate
+from tools.validation import validate
+from tools.values import interval_errors
 
 REPO = Path(__file__).resolve().parents[1]
 

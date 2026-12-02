@@ -1,0 +1,25 @@
+{
+  "id": "example-species",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "scientificName": "Exemplus fictus",
+    "taxonRank": "species",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "classification",
+    "parentNameUsageID": "example-taxon"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Espécie de exemplo",
+      "en-US": "Example species"
+    }
+  },
+  "sources": [
+    {
+      "id": "classification",
+      "title": "Classificação sintética para testes",
+      "url": "https://example.org/checklist"
+    }
+  ]
+}

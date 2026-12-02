@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../../contracts/knowledge/common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "enum": [
+            "test.product",
+            "test.protocol"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "subject": {
+              "allOf": [
+                {
+                  "$ref": "../../contracts/knowledge/common/reference.schema.json"
+                },
+                {
+                  "properties": {
+                    "profile": {
+                      "enum": [
+                        "life.taxon",
+                        "life.breed",
+                        "life.group"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "subject"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

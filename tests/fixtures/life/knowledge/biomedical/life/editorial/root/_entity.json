@@ -1,0 +1,27 @@
+{
+  "id": "taxon-root",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "scientificName": "Examplia",
+    "taxonRank": "kingdom",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "classification"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Examplia",
+      "en-US": "Examplia"
+    },
+    "summary": {
+      "pt-BR": "Conhecimento do próprio ancestral, sem duplicar a árvore."
+    }
+  },
+  "sources": [
+    {
+      "id": "classification",
+      "title": "Classificação sintética para testes",
+      "url": "https://example.org/checklist"
+    }
+  ]
+}

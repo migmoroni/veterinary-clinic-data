@@ -1,0 +1,16 @@
+{
+  "id": "breed-variety",
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "variety",
+    "taxonId": "taxon-domestic",
+    "parentBreedId": "breed-example"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Variedade de exemplo",
+      "en-US": "Variedade de exemplo"
+    }
+  }
+}

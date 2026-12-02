@@ -1,0 +1,17 @@
+{
+  "id": "product-synthetic",
+  "profile": "test.product",
+  "schemaVersion": 1,
+  "data": {
+    "subject": {
+      "id": "breed-example",
+      "profile": "life.breed"
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Produto sintético",
+      "en-US": "Produto sintético"
+    }
+  }
+}

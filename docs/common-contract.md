@@ -2,7 +2,9 @@
 
 Contrato comum validado pelo metaschema Draft 2020-12. Os perfis dos domínios
 são definidos nas fases seguintes. Os perfis compartilhados vigentes estão em
-[shared-contract.md](shared-contract.md). O acervo ativo só é reformado na fase 09. Os exemplos de teste não são fonte de produção.
+[shared-contract.md](shared-contract.md), e os perfis life em
+[life-contract.md](life-contract.md). O acervo ativo só é reformado na fase 09.
+Os exemplos de teste não são fonte de produção.
 
 ## Identidade E Envelope
 
@@ -120,7 +122,8 @@ Python 3.14.10 é executado pelo mise. Dependências e hashes ficam em
 As tarefas não instalam dependências automaticamente. O comando
 `mise run setup` prepara o ambiente somente por ação explícita do operador.
 
-Os módulos seguem `io/model → schemas/shared → validation → cli`; testes usam essas
+Os módulos seguem `io/model/values → schemas/shared/life → validation → cli`;
+testes usam essas
 interfaces. Schemas não importam código e o validador não importa Rails nem
 DuckDB. Os perfis de testes ficam em `tests/contracts/`, fora do registro
 de produção. Cada perfil registrado também exige uma função específica de verificações;

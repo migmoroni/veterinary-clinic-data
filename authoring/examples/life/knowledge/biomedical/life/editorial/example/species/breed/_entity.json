@@ -1,0 +1,15 @@
+{
+  "id": "example-breed",
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "example-species"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Raça de exemplo",
+      "en-US": "Example breed"
+    }
+  }
+}

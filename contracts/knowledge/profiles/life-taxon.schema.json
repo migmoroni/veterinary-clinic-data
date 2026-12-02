@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "life.taxon"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "scientificName": {
+              "$ref": "../common/text.schema.json"
+            },
+            "taxonRank": {
+              "enum": [
+                "domain",
+                "kingdom",
+                "phylum",
+                "class",
+                "order",
+                "superfamily",
+                "family",
+                "subfamily",
+                "tribe",
+                "genus",
+                "subgenus",
+                "species",
+                "subspecies",
+                "varietas",
+                "forma"
+              ]
+            },
+            "taxonomicStatus": {
+              "enum": [
+                "accepted",
+                "synonym"
+              ]
+            },
+            "parentNameUsageID": {
+              "$ref": "../common/id.schema.json"
+            },
+            "acceptedNameUsageID": {
+              "$ref": "../common/id.schema.json"
+            },
+            "nameAccordingToSourceId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "nomenclaturalCode": {
+              "enum": [
+                "ICZN",
+                "ICN",
+                "ICNP",
+                "ICTV",
+                "ICNCP"
+              ]
+            },
+            "externalMatches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "relation": {
+                    "enum": [
+                      "exact",
+                      "close",
+                      "related"
+                    ]
+                  },
+                  "identifier": {
+                    "allOf": [
+                      {
+                        "$ref": "../common/identifier.schema.json"
+                      },
+                      {
+                        "required": [
+                          "sourceId"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "relation",
+                  "identifier"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "features": {
+              "$ref": "../common/life-features.schema.json"
+            }
+          },
+          "required": [
+            "scientificName",
+            "taxonRank",
+            "taxonomicStatus",
+            "nameAccordingToSourceId"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "taxonomicStatus": {
+                    "const": "synonym"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "acceptedNameUsageID"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "parentNameUsageID"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "features"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "taxonomicStatus": {
+                    "const": "accepted"
+                  }
+                }
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "acceptedNameUsageID"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "taxonRank": {
+                    "enum": [
+                      "species",
+                      "subspecies",
+                      "varietas",
+                      "forma"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "scientificName": {
+                    "pattern": "^[A-Z][A-Za-z-]+ [a-z][a-z-]+(?:\\b|$)"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "identifiers": {
+          "items": {
+            "allOf": [
+              {
+                "$ref": "../common/identifier.schema.json"
+              },
+              {
+                "required": [
+                  "sourceId"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

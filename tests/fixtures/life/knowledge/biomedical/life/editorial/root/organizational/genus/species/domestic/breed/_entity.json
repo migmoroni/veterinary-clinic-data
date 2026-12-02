@@ -1,0 +1,48 @@
+{
+  "id": "breed-example",
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "taxon-domestic",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "br"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      },
+      "measurements": [
+        {
+          "kind": "bodyMass",
+          "range": {
+            "min": 10,
+            "unit": "kg"
+          },
+          "context": {
+            "lifeStage": "adult"
+          },
+          "sourceId": "measurements"
+        }
+      ]
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Raça de exemplo",
+      "en-US": "Raça de exemplo"
+    }
+  },
+  "sources": [
+    {
+      "id": "measurements",
+      "title": "Medidas sintéticas para teste"
+    }
+  ]
+}

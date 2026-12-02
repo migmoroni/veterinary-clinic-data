@@ -1,0 +1,17 @@
+{
+  "id": "protocol-synthetic",
+  "profile": "test.protocol",
+  "schemaVersion": 1,
+  "data": {
+    "subject": {
+      "id": "taxon-domestic",
+      "profile": "life.taxon"
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Protocolo sintético",
+      "en-US": "Protocolo sintético"
+    }
+  }
+}

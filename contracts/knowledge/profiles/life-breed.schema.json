@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "life.breed"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "breed",
+                "variety"
+              ]
+            },
+            "taxonId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "parentBreedId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "features": {
+              "$ref": "../common/life-features.schema.json"
+            }
+          },
+          "required": [
+            "kind",
+            "taxonId"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "variety"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "parentBreedId"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "breed"
+                  }
+                }
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "parentBreedId"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

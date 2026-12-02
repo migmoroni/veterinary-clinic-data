@@ -10,6 +10,21 @@
       "profile": "geo.place",
       "schemaVersion": 1,
       "schema": "contracts/knowledge/profiles/place.schema.json"
+    },
+    {
+      "profile": "life.taxon",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/life-taxon.schema.json"
+    },
+    {
+      "profile": "life.breed",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/life-breed.schema.json"
+    },
+    {
+      "profile": "life.group",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/life-group.schema.json"
     }
   ]
 }

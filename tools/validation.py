@@ -6,9 +6,14 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from tools.io import Diagnostic, InputError, JSONValue, read_json
+from tools.life import INSPECTORS as LIFE_INSPECTORS
+from tools.life import LifeIndex
 from tools.model import Entity, Inspector, Report
 from tools.schemas import LOCALES, Catalog
-from tools.shared import INSPECTORS, SharedIndex
+from tools.shared import INSPECTORS as SHARED_INSPECTORS
+from tools.shared import SharedIndex
+
+INSPECTORS: Mapping[str, Inspector] = {**SHARED_INSPECTORS, **LIFE_INSPECTORS}
 
 MAX_ENTRIES = 500_000
 MAX_ENTITIES = 100_000
@@ -102,15 +107,6 @@ def _discover(root: Path, errors: list[Diagnostic]) -> list[str]:
     return found
 
 
-def interval_errors(
-    value: Mapping[str, JSONValue], pointer: str
-) -> tuple[tuple[str, str, str], ...]:
-    lower, upper = value.get("min"), value.get("max")
-    if isinstance(lower, (int, float)) and isinstance(upper, (int, float)) and lower > upper:
-        return (("value.interval", pointer, "min deve ser menor ou igual a max"),)
-    return ()
-
-
 def _common_errors(value: dict[str, JSONValue], filename: str) -> list[Diagnostic]:
     errors: list[Diagnostic] = []
     sources = value.get("sources", [])
@@ -174,6 +170,7 @@ def validate(
     errors: list[Diagnostic] = []
     rules = INSPECTORS if inspectors is None else inspectors
     shared = SharedIndex()
+    life = LifeIndex()
     entities: dict[str, Entity] = {}
     if mode not in ("authoring", "publication"):
         raise ValueError("Modo de validação desconhecido")
@@ -291,6 +288,7 @@ def validate(
             facts.selections,
         )
         shared.collect(value, filename)
+        life.collect(value, filename)
     selected: set[str] = set()
     for requested_id in ids:
         if catalog.store.errors("contracts/knowledge/common/id.schema.json", requested_id, "."):
@@ -367,6 +365,7 @@ def validate(
             entities, catalog.bindings.keys(), mode=mode, selected=selected, locale=locale
         )
     )
+    errors.extend(life.errors(entities))
     if len(errors) > MAX_DIAGNOSTICS:
         errors = errors[:MAX_DIAGNOSTICS] + [
             Diagnostic("limit.diagnostics", ".", "", "Limite de diagnósticos excedido")

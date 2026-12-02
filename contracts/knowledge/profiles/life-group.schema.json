@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "life.group"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "mixed-breed",
+                "veterinary"
+              ]
+            },
+            "taxonId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "parentGroupId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "features": {
+              "$ref": "../common/life-features.schema.json"
+            }
+          },
+          "required": [
+            "kind",
+            "taxonId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

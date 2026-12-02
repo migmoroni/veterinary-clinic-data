@@ -29,3 +29,6 @@ run = ".venv/bin/python -m tools.cli"
 
 [tasks."check:shared"]
 run = ".venv/bin/python -m tools.testing --pattern test_shared.py"
+
+[tasks."check:life"]
+run = ".venv/bin/python -m tools.testing --pattern test_life.py"

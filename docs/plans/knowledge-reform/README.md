@@ -13,13 +13,10 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 
 ## Comece Aqui
 
-**Fase atual: [02 — Vocabulários e localidades](02-vocabularies-and-places.md).**
-A fase 01 está concluída. A fase 02 está implementada, com os gates dos dados
-aprovados e uma falha no teste Rails do gate geral aguardando orientação.
-Consultar o [contrato comum](../../common-contract.md), os
-[perfis compartilhados](../../shared-contract.md), a
-[validação 01](validation-01.md) e a [validação 02](validation-02.md).
-As fases 03–10 estão pendentes.
+**Próxima fase: [03 — Life](03-life.md).**
+As fases 01 e 02 estão concluídas: [contrato comum](../../common-contract.md),
+[perfis compartilhados](../../shared-contract.md), [validação 01](validation-01.md)
+e [validação 02](validation-02.md). As fases 03–10 estão pendentes.
 
 Leia este índice, os contratos, o [state](state.md) e somente a fase em execução.
 O [Meta-Harness](../../meta-harness-simple.md) é uma cópia integral do protocolo

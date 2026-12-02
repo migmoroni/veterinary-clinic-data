@@ -1,8 +1,6 @@
 # Validação Da Fase 02
 
-Data: 2026-12-01. Gates dos dados: **PASS**. Skill `validate-workspace`:
-**FAIL**, com 13 comandos aprovados e um erro no teste Rails de timeout.
-A fase permanece com gate geral pendente de orientação do usuário.
+Data: 2026-12-01. Resultado dos gates e da skill `validate-workspace`: **PASS**.
 
 ## Fonte De Conhecimento
 
@@ -47,27 +45,13 @@ sem downloads automáticos; Cargo offline.
 | `cargo test --workspace --all-targets` | PASS |
 | `mise exec -- bundle check` | PASS |
 | `mise exec -- bin/rails hub:db:init` | PASS |
-| `mise exec -- ruby -e '… descoberta explícita de test/**/*_test.rb e exec("bin/rails", "test", *tests) …'` | FAIL |
+| `mise exec -- ruby -e '… descoberta explícita de test/**/*_test.rb e exec("bin/rails", "test", *tests) …'` | PASS |
 | `mise exec -- bin/rails zeitwerk:check` | PASS |
 | `mise exec -- bin/jobs check` | PASS |
 | `mise exec -- bin/rubocop` | PASS |
 
-Vitest: 211 testes aprovados; Rust: 40 testes aprovados. Rails:
-111 testes, 5159 asserções, zero falhas, um erro e zero casos ignorados.
-
-O erro ocorre em `apps/hub-server/test/jobs/knowledge_build_job_test.rb:101`,
-no teste de encerramento dos descendentes por timeout:
-
-```text
-Errno::ESRCH: No such process @ io_fread - /proc/617907/stat
-```
-
-O processo pode terminar entre `File.exist?` e `File.read`. O arquivo pertence
-ao app e não foi modificado pela fase. A correção proposta é ler o estado uma
-única vez e tratar somente `ENOENT`/`ESRCH` como processo encerrado, preservando
-a rejeição de descendentes vivos. Não foi aplicada: a skill exige orientação
-livre do usuário antes de corrigir uma falha encontrada no gate. Após autorização,
-executar a validação afetada e depois a suíte geral completa novamente.
+Vitest: 211 testes; Rust: 40 testes; Rails: 111 testes e
+6612 asserções, sem falhas, erros ou casos ignorados.
 
 Rails usou fonte vazia, estado e SQLite temporários, segredos gerados só para
 esses subprocessos, Bundler frozen e cache temporário. Os testes mantiveram
@@ -80,11 +64,13 @@ anterior à fase: todos permanecem idênticos. Não há importador, conversor de
 corpus, suporte a formatos substituídos ou alteração no pipeline Rails/app.
 A fonte real é reformada na fase 09; escala e DuckDB ficam para a fase 10.
 
-`git status --short` do app estava e permaneceu vazio. No repositório de dados,
-as alterações da fase se limitam a contratos, verificações, fixtures, modelos
+A correção autorizada em `apps/hub-server/test/jobs/knowledge_build_job_test.rb`
+lê `/proc` diretamente e trata `ENOENT`/`ESRCH` como processo encerrado. Seus
+14 testes específicos passaram, com 132 asserções; o RuboCop também. Na suíte
+geral, o status do app permaneceu restrito a esse arquivo, sem alterações
+produzidas pelas ferramentas. No repositório de dados, as alterações da fase se limitam a contratos, verificações, fixtures, modelos
 e documentação. Um `LICENSE.md` não rastreado apareceu durante a execução;
 foi preservado fora das alterações e commits desta implementação.
 
 Evidência local descartável: `.work/evidence/phase02/`, incluindo códigos de
-saída, logs e versões. Próxima ação: resolver a pendência do gate geral;
-[03 — Life](03-life.md) permanece pendente.
+saída, logs e versões. Próxima fase: [03 — Life](03-life.md).

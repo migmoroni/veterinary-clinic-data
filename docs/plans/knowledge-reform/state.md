@@ -2,10 +2,10 @@
 
 ## Situação
 
-**Fase 01 concluída. Fase 02 implementada, com gate geral pendente.**
-O validador cobre o envelope comum, `knowledge.vocabulary` e `geo.place`, com
-referências qualificadas, publicação por idioma, eixos, grupos, hierarquias
-e identidade geográfica verificáveis. As fases 03–10 estão pendentes.
+**Fases 01 e 02 concluídas em 2026-12-01.** O validador cobre o envelope comum,
+`knowledge.vocabulary` e `geo.place`, com referências qualificadas, publicação
+por idioma, eixos, grupos, hierarquias e identidade geográfica verificáveis.
+As fases 03–10 estão pendentes.
 
 A fonte é `veterinary-clinic-data/knowledge/`. Seus 720 arquivos permanecem
 idênticos ao inventário inicial SHA-256. Fixtures são sintéticas e ficam fora
@@ -14,12 +14,7 @@ são ajustados somente após concluir esta reforma.
 
 ## Próxima Ação
 
-Obter orientação do usuário sobre a correção da corrida no teste Rails de
-timeout, encontrada pelo gate geral. Não alterar esse teste antes da resposta.
-Após correção autorizada, executar as verificações afetadas e toda a skill.
-Detalhes e resultados por comando: [validação 02](validation-02.md).
-
-Consultar [contracts.md](contracts.md),
+Executar [03 — Life](03-life.md). Consultar [contracts.md](contracts.md),
 [common-contract.md](../../common-contract.md),
 [shared-contract.md](../../shared-contract.md) e
 [knowledge-standards.md](../../knowledge-standards.md).
@@ -29,7 +24,7 @@ Consultar [contracts.md](contracts.md),
 | Fase | Estado | Evidência |
 | --- | --- | --- |
 | 01 — Contrato comum | Concluída | [Validação 01](validation-01.md) |
-| 02 — Vocabulários/localidades | Implementada; gate geral pendente | [Validação 02](validation-02.md) |
+| 02 — Vocabulários/localidades | Concluída | [Validação 02](validation-02.md) |
 | 03 — Life | Pendente | — |
 | 04 — Substâncias | Pendente | — |
 | 05 — Condições | Pendente | — |
@@ -63,10 +58,10 @@ antes dos ensaios (10). Não inferir semântica clínica para aprovar um schema.
 - `mise run schemas:check`: PASS, exit 0, 24 schemas e registros locais.
 - `mise run check:shared`: PASS, exit 0, 26 testes específicos.
 - `mise run check`: PASS, exit 0, lint, formato, tipos estritos, 84 testes e diff.
-- Skill `validate-workspace`: FAIL nos testes Rails; outros 13 comandos PASS.
+- Skill `validate-workspace`: PASS em todos os comandos Node, Rust e Rails.
 - Dependências mantidas nas versões/hashes revisados na fase 01; sem instalação.
 - Evidência: [relatório por comando](validation-02.md) e
-  `.work/evidence/phase02/`. O app permaneceu sem alterações.
+  `.work/evidence/phase02/`. A suíte preservou a correção autorizada do teste Rails, sem outras alterações no app.
 
 Manter o estado compacto. Registrar decisões novas em ADR, sem guardar instruções
 obsoletas. Bibliotecas fora da base declarada, conflitos ou ambiguidades

@@ -8,4 +8,4 @@ não atribuição real aos produtos do exemplo.
 
 Validar com `mise run knowledge:check -- --root authoring/examples/catalog/enriched/knowledge --mode authoring`.
 Consulte [o contrato](../../../docs/catalog-contract.md). Condições referenciadas
-continuam aguardando a comprovação documental da fase 07 para publicação.
+exigem documento revisado no idioma solicitado para publicação.

@@ -83,19 +83,15 @@ as demais seções são opcionais conforme a condição e devem ser sustentadas
 por fontes quando presentes. Ausência não equivale a uma orientação clínica
 negativa. Tratamento não ganha dose universal na monografia.
 
-A sintaxe de identificação das seções, citações, documentos, mídia e sua validação
-CommonMark pertence à [fase 07](plans/knowledge-reform/07-editorial-and-media.md).
-O [roteiro de redação](../authoring/models/condition-monograph.md) é um guia,
-não uma representação intermediária nem um documento publicável.
-Não se adiciona ao manifesto uma lista manual duplicando seções Markdown.
+O [contrato editorial](editorial-contract.md) define CommonMark, citações,
+documentos, mídias e sua validação. O [roteiro de redação](../authoring/models/condition-monograph.md)
+organiza a monografia. Não há lista manual duplicando as seções Markdown.
 
-Até existir o verificador editorial da fase 07, autoria estrutural de condições
-é verificável, mas sua publicação recebe `condition.publication_editorial`.
-Um resumo, código ou fonte da definição não substitui o documento. Esta fase
-recusa publicação sem comprovação editorial; não simula leitura Markdown nem
-aprova uma monografia só porque seus metadados estão completos. A verificação
-de fonte da definição é independente. A fase 07 substitui essa barreira pela
-validação efetiva dos documentos no locale escolhido.
+Publicação exige documento revisado no locale escolhido, descrição com fonte
+associada à seção, bibliografia das fontes utilizadas e recursos locais válidos.
+A ausência de documento recebe `condition.publication_editorial`. Um resumo,
+código ou fonte da definição não substitui o documento; a verificação de
+`data.definitionSourceId` é independente da comprovação editorial.
 
 Publicação estrutural não é revisão clínica. As ferramentas não confirmam
 etiologia, eficácia, aplicabilidade taxonômica ou atualização de normas.

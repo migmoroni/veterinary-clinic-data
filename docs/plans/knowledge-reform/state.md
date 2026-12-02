@@ -2,11 +2,11 @@
 
 ## Situação
 
-**Fases 01–06 concluídas. Próxima: fase 07.**
-Organizações/produtos: 63 testes específicos. Gate dos dados: 41 schemas e
-263 testes. Skill do app: 14 PASS; Rails com 112 testes, sem falhas/erros/skips.
-O pipeline publica o SQLite somente depois de concluído no scratch, com
-regressões de journal, monitor e preservação de catálogo existente.
+**Fases 01–07 concluídas. Próxima: fase 08.**
+Editorial/mídia: 44 schemas, 68 testes específicos e 331 testes totais aprovados.
+Skill do app: 14 PASS; Rails com 112 testes e 5324 asserções, sem falhas/erros/skips.
+Contratos e modelos cobrem seis locales, CommonMark, proveniência, recursos locais,
+variantes e inventário técnico em fluxo. Publicação exige completude e revisão.
 
 O acervo ativo `knowledge/` preserva os SHA-256 dos seus 720 arquivos. A reforma
 acontece na fase 09. Não há conversor, migration ou adaptação do servidor aos
@@ -15,9 +15,9 @@ Os planos knowledge-server são ajustados somente após concluir a reforma.
 
 ## Próxima Ação
 
-Começar [07 — Editorial, idiomas e mídia](07-editorial-and-media.md), seguindo
-especificação → contrato/schema → teste → implementação mínima → quality gate.
-A [validação 06](validation-06.md) registra os gates e a correção do app.
+Começar [08 — Protocolos](08-treatment-protocols.md), seguindo especificação →
+contrato/schema → teste → implementação mínima → quality gate.
+A [validação 07](validation-07.md) registra as provas e limites editoriais.
 
 O usuário autoriza corrigir normalmente falhas fora do escopo durante este
 plano. Não pedir novamente autorização para essas correções. Dependências novas,
@@ -33,7 +33,7 @@ conflitos e ambiguidades estruturais/clínicas continuam sujeitos a Stop & Ask.
 | 04 — Substâncias | Concluída | [Validação 04](validation-04.md) |
 | 05 — Condições | Concluída | [Validação 05](validation-05.md) |
 | 06 — Fabricantes/produtos | Concluída | [Validação 06](validation-06.md) |
-| 07 — Editorial/mídia | Pendente | — |
+| 07 — Editorial/mídia | Concluída | [Validação 07](validation-07.md) |
 | 08 — Protocolos | Pendente | — |
 | 09 — Reforma do acervo | Pendente | — |
 | 10 — Escala/entrega | Pendente | — |
@@ -43,7 +43,7 @@ conflitos e ambiguidades estruturais/clínicas continuam sujeitos a Stop & Ask.
 O domínio e diretório adotam `substance`, no singular, com perfil
 `substance.definition`. A fase 09 aplica a renomeação de `active-ingredients`
 para `knowledge/biomedical/substance/`, preservando IDs, relações, textos e
-mídias. As fases 07 e 08 seguem antes dessa alteração física do acervo.
+mídias. A fase 08 antecede essa alteração física do acervo.
 
 - [ADR 001](adr/001-domain-profiles.md): envelope e perfis de domínio.
 - [ADR 002](adr/002-life-hierarchy.md): hierarquia física e taxonômica.
@@ -54,6 +54,7 @@ mídias. As fases 07 e 08 seguem antes dessa alteração física do acervo.
 - [ADR 007](adr/007-substance-identity.md): substância, denominação e classificação.
 - [ADR 008](adr/008-condition-monographs.md): monografias, causalidade e contexto.
 - [ADR 009](adr/009-catalog-identity.md): produto, preparação e unidade comercial.
+- [ADR 010](adr/010-editorial-identity.md): documentos, seções, variantes e publicação.
 
 Produto medicinal tem formulação única; composição/forma/concentração diferente
 exige outro produto. Embalagens compartilham a preparação e têm IDs locais;
@@ -62,7 +63,7 @@ subitem, sem posição ou concatenação. GTIN pertence à apresentação e GLN 
 é opcional da organização. Fontes, papéis e jurisdição são explícitos.
 Contrato e matriz: [catalog-contract.md](../../catalog-contract.md).
 
-Pontos a fechar: editorial/mídia (07); semântica temporal (08); prontidão e
+Pontos a fechar: semântica temporal (08); prontidão e
 preservação (09); orçamentos/leitura direta/escala (10). Ampliar ISO além de
 BR/US/BR-SP com revisão da fonte quando necessário. Unidades além do subconjunto
 UCUM também exigem revisão; não inferir potência, preparo ou unidades clínicas.

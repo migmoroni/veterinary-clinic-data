@@ -26,11 +26,10 @@ certificam existência do conceito, equivalência clínica ou direito de distrib
 
 O roteiro editorial inclui descrição, sinais, diagnóstico, manejo, prevenção e
 referências. Descrição e referências são exigidas por locale na publicação.
-A fase 07 define a sintaxe e implementa a comprovação dos documentos; não se
-cria agora um resumo estruturado ou inventário manual de seções para substituí-la.
-Até essa comprovação existir, o gate recusa publicação de condições, mesmo com
-metadados completos. O handoff da fase 07 troca essa barreira pela verificação
-efetiva; não há dois formatos de autoria ou leitor de compatibilidade.
+O contrato editorial usa seções identificadas em CommonMark, com fonte associada
+à descrição e bibliografia. A publicação verifica o documento no locale escolhido;
+metadados completos não substituem a monografia. Não há inventário autoral de
+seções ou leitor paralelo.
 
 A fonte ativa permanece intacta até a fase 09. Fixtures e exemplos são sintéticos.
 Não há download de terminologia, dependência nova ou adaptação de Rails nesta fase.

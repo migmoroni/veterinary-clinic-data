@@ -2,13 +2,14 @@ from __future__ import annotations
 
 import os
 import stat
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from pathlib import Path
 
 from tools.catalog import INSPECTORS as CATALOG_INSPECTORS
 from tools.catalog import CatalogIndex
 from tools.conditions import INSPECTORS as CONDITION_INSPECTORS
 from tools.conditions import ConditionIndex
+from tools.editorial import EditorialIndex
 from tools.io import Diagnostic, InputError, JSONValue, read_json
 from tools.life import INSPECTORS as LIFE_INSPECTORS
 from tools.life import LifeIndex
@@ -32,7 +33,7 @@ MAX_ENTITIES = 100_000
 MAX_DIAGNOSTICS = 1000
 
 
-def _discover(root: Path, errors: list[Diagnostic]) -> list[str]:
+def _discover(root: Path, errors: list[Diagnostic], editorial_files: list[str]) -> list[str]:
     found: list[str] = []
     if root.name != "knowledge" or not root.is_dir():
         errors.append(Diagnostic("path.root", ".", "", "Esperada pasta real chamada knowledge"))
@@ -74,24 +75,23 @@ def _discover(root: Path, errors: list[Diagnostic]) -> list[str]:
             elif stat.S_ISDIR(mode):
                 if name in (".git", ".work"):
                     directories.remove(name)
-                elif name in ("_content", "_media", "_standards"):
-                    directories.remove(name)
-                    owner = parent / "_entity.json"
-                    code = (
-                        "path.editorial_pending"
-                        if name == "_standards" or owner.is_file()
-                        else "path.owner"
-                    )
-                    errors.append(
-                        Diagnostic(
-                            code,
-                            relative,
-                            "",
-                            "Contrato editorial pendente da fase 07"
-                            if code.endswith("pending")
-                            else "Diretório editorial sem proprietário imediato",
+                elif name == "_standards":
+                    if parent != root:
+                        directories.remove(name)
+                        errors.append(
+                            Diagnostic("path.reserved", relative, "", "_standards pertence à raiz")
                         )
-                    )
+                elif name in ("_content", "_media"):
+                    if not (parent / "_entity.json").is_file():
+                        directories.remove(name)
+                        errors.append(
+                            Diagnostic(
+                                "path.owner",
+                                relative,
+                                "",
+                                "Diretório editorial sem proprietário imediato",
+                            )
+                        )
                 elif name.startswith(("_", ".")):
                     directories.remove(name)
                     errors.append(
@@ -99,6 +99,11 @@ def _discover(root: Path, errors: list[Diagnostic]) -> list[str]:
                     )
             elif not stat.S_ISREG(mode):
                 errors.append(Diagnostic("path.file", relative, "", "Esperado arquivo regular"))
+            elif any(
+                part in ("_content", "_media", "_standards")
+                for part in path.relative_to(root).parts[:-1]
+            ):
+                editorial_files.append(relative)
             elif name == "_entity.json":
                 if len(found) >= MAX_ENTITIES:
                     errors.append(
@@ -178,6 +183,7 @@ def validate(
     ids: tuple[str, ...] = (),
     locale: str | None = None,
     inspectors: Mapping[str, Inspector] | None = None,
+    media_sink: Callable[[dict[str, JSONValue]], None] | None = None,
 ) -> Report:
     errors: list[Diagnostic] = []
     rules = INSPECTORS if inspectors is None else inspectors
@@ -209,11 +215,15 @@ def validate(
             errors.append(
                 Diagnostic("publication.locale", ".", "", "Locale suportado é obrigatório")
             )
-    paths = _discover(root, errors)
+    editorial_files: list[str] = []
+    paths = _discover(root, errors, editorial_files)
+    editorial = EditorialIndex(
+        root, catalog, mode=mode, selected=set(ids), locale=locale, media_sink=media_sink
+    )
     if not paths and not errors:
         errors.append(Diagnostic("source.empty", ".", "", "Nenhuma entidade encontrada"))
     for filename in paths:
-        if len(errors) >= MAX_DIAGNOSTICS:
+        if len(errors) + len(editorial.errors) >= MAX_DIAGNOSTICS:
             errors.append(
                 Diagnostic("limit.diagnostics", ".", "", "Limite de diagnósticos excedido")
             )
@@ -308,6 +318,7 @@ def validate(
         substances.collect(value, filename)
         conditions.collect(value, filename)
         products.collect(value, filename)
+        editorial.collect(value, filename)
     selected: set[str] = set()
     for requested_id in ids:
         if catalog.store.errors("contracts/knowledge/common/id.schema.json", requested_id, "."):
@@ -390,6 +401,17 @@ def validate(
     errors.extend(
         products.errors(entities, life.nodes, mode=mode, selected=selected, locale=locale)
     )
+    errors.extend(editorial.resolve(entities))
+    for filename in editorial_files:
+        if filename != "_standards/sections.json" and filename not in editorial.registered:
+            errors.append(
+                Diagnostic(
+                    "path.unregistered",
+                    filename,
+                    "",
+                    "Arquivo editorial não declarado pelo proprietário",
+                )
+            )
     if len(errors) > MAX_DIAGNOSTICS:
         errors = errors[:MAX_DIAGNOSTICS] + [
             Diagnostic("limit.diagnostics", ".", "", "Limite de diagnósticos excedido")

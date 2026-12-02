@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "documents": {
+      "type": "object",
+      "properties": {
+        "pt-BR": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "id.schema.json"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^_content/(pt-BR|pt-PT|gn-PY|en-US|es-ES|fr-FR)\\.md$"
+            },
+            "status": {
+              "enum": [
+                "draft",
+                "reviewed"
+              ]
+            },
+            "sectionSources": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z][A-Za-z0-9-]{0,79}$"
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "id.schema.json"
+                },
+                "minItems": 1,
+                "maxItems": 1000,
+                "uniqueItems": true
+              },
+              "maxProperties": 100
+            }
+          },
+          "required": [
+            "id",
+            "path",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "pt-PT": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "id.schema.json"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^_content/(pt-BR|pt-PT|gn-PY|en-US|es-ES|fr-FR)\\.md$"
+            },
+            "status": {
+              "enum": [
+                "draft",
+                "reviewed"
+              ]
+            },
+            "sectionSources": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z][A-Za-z0-9-]{0,79}$"
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "id.schema.json"
+                },
+                "minItems": 1,
+                "maxItems": 1000,
+                "uniqueItems": true
+              },
+              "maxProperties": 100
+            }
+          },
+          "required": [
+            "id",
+            "path",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "gn-PY": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "id.schema.json"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^_content/(pt-BR|pt-PT|gn-PY|en-US|es-ES|fr-FR)\\.md$"
+            },
+            "status": {
+              "enum": [
+                "draft",
+                "reviewed"
+              ]
+            },
+            "sectionSources": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z][A-Za-z0-9-]{0,79}$"
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "id.schema.json"
+                },
+                "minItems": 1,
+                "maxItems": 1000,
+                "uniqueItems": true
+              },
+              "maxProperties": 100
+            }
+          },
+          "required": [
+            "id",
+            "path",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "en-US": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "id.schema.json"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^_content/(pt-BR|pt-PT|gn-PY|en-US|es-ES|fr-FR)\\.md$"
+            },
+            "status": {
+              "enum": [
+                "draft",
+                "reviewed"
+              ]
+            },
+            "sectionSources": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z][A-Za-z0-9-]{0,79}$"
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "id.schema.json"
+                },
+                "minItems": 1,
+                "maxItems": 1000,
+                "uniqueItems": true
+              },
+              "maxProperties": 100
+            }
+          },
+          "required": [
+            "id",
+            "path",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "es-ES": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "id.schema.json"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^_content/(pt-BR|pt-PT|gn-PY|en-US|es-ES|fr-FR)\\.md$"
+            },
+            "status": {
+              "enum": [
+                "draft",
+                "reviewed"
+              ]
+            },
+            "sectionSources": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z][A-Za-z0-9-]{0,79}$"
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "id.schema.json"
+                },
+                "minItems": 1,
+                "maxItems": 1000,
+                "uniqueItems": true
+              },
+              "maxProperties": 100
+            }
+          },
+          "required": [
+            "id",
+            "path",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "fr-FR": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "id.schema.json"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^_content/(pt-BR|pt-PT|gn-PY|en-US|es-ES|fr-FR)\\.md$"
+            },
+            "status": {
+              "enum": [
+                "draft",
+                "reviewed"
+              ]
+            },
+            "sectionSources": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z][A-Za-z0-9-]{0,79}$"
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "id.schema.json"
+                },
+                "minItems": 1,
+                "maxItems": 1000,
+                "uniqueItems": true
+              },
+              "maxProperties": 100
+            }
+          },
+          "required": [
+            "id",
+            "path",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "media-resource.schema.json"
+      },
+      "minItems": 0,
+      "maxItems": 1000,
+      "uniqueItems": true
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

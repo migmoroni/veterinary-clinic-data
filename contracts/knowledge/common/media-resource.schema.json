@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "id.schema.json"
+    },
+    "kind": {
+      "enum": [
+        "image",
+        "audio",
+        "video",
+        "document"
+      ]
+    },
+    "use": {
+      "enum": [
+        "informative",
+        "decorative"
+      ]
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^_media/[^\\\\\\x00-\\x1f]+$",
+            "maxLength": 1000
+          },
+          "mimeType": {
+            "enum": [
+              "image/png",
+              "image/jpeg",
+              "image/webp",
+              "audio/wav",
+              "audio/mpeg",
+              "video/mp4",
+              "application/pdf"
+            ]
+          },
+          "locale": {
+            "enum": [
+              "pt-BR",
+              "pt-PT",
+              "gn-PY",
+              "en-US",
+              "es-ES",
+              "fr-FR"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "mimeType"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "localizedContent": {
+      "type": "object",
+      "properties": {
+        "alt": {
+          "$ref": "localized-text.schema.json"
+        },
+        "caption": {
+          "$ref": "localized-text.schema.json"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "creators": {
+      "type": "array",
+      "items": {
+        "$ref": "text.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "license": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "text.schema.json"
+        },
+        "url": {
+          "$ref": "uri.schema.json"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "sourceIds": {
+      "type": "array",
+      "items": {
+        "$ref": "id.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 1000,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "use",
+    "variants"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "use": {
+            "const": "decorative"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "image"
+          }
+        }
+      }
+    }
+  ]
+}

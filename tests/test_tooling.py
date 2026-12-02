@@ -91,6 +91,8 @@ class ToolingTests(unittest.TestCase):
             REPO / "docs/substances-contract.md",
             REPO / "docs/conditions-contract.md",
             REPO / "docs/catalog-contract.md",
+            REPO / "docs/editorial-contract.md",
+            REPO / "authoring/examples/editorial/README.md",
             REPO / "authoring/examples/catalog/README.md",
             REPO / "authoring/models/condition-monograph.md",
             REPO / "authoring/examples/conditions/README.md",

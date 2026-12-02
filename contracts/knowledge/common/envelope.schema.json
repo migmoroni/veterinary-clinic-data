@@ -47,6 +47,9 @@
         "name"
       ],
       "additionalProperties": false
+    },
+    "editorial": {
+      "$ref": "editorial.schema.json"
     }
   },
   "required": [

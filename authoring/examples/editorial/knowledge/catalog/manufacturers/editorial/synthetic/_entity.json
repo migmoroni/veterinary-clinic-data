@@ -1,0 +1,251 @@
+{
+  "id": "example-entity",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "identifiers": [
+    {
+      "system": "https://example.org/catalog",
+      "value": "001",
+      "sourceId": "reference-a"
+    }
+  ],
+  "sources": [
+    {
+      "id": "reference-a",
+      "title": "Fonte sintética de teste",
+      "url": "https://example.org/reference",
+      "published": "2026-01-01"
+    }
+  ],
+  "data": {
+    "definitionSourceId": "reference-a"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Synthetic pt-BR",
+      "pt-PT": "Synthetic pt-PT",
+      "gn-PY": "Synthetic gn-PY",
+      "en-US": "Synthetic en-US",
+      "es-ES": "Synthetic es-ES",
+      "fr-FR": "Synthetic fr-FR"
+    }
+  },
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "reference-a"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "reference-a"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "reference-a"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "reference-a"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "reference-a"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "reference-a"
+          ]
+        }
+      }
+    },
+    "resources": [
+      {
+        "id": "image",
+        "kind": "image",
+        "use": "informative",
+        "variants": [
+          {
+            "path": "_media/image.png",
+            "mimeType": "image/png"
+          }
+        ],
+        "creators": [
+          "Synthetic author"
+        ],
+        "license": {
+          "name": "Synthetic test permission"
+        },
+        "localizedContent": {
+          "alt": {
+            "pt-BR": "Synthetic alt",
+            "pt-PT": "Synthetic alt",
+            "gn-PY": "Synthetic alt",
+            "en-US": "Synthetic alt",
+            "es-ES": "Synthetic alt",
+            "fr-FR": "Synthetic alt"
+          },
+          "caption": {
+            "pt-BR": "Synthetic caption",
+            "pt-PT": "Synthetic caption",
+            "gn-PY": "Synthetic caption",
+            "en-US": "Synthetic caption",
+            "es-ES": "Synthetic caption",
+            "fr-FR": "Synthetic caption"
+          }
+        },
+        "sourceIds": [
+          "reference-a"
+        ]
+      },
+      {
+        "id": "audio",
+        "kind": "audio",
+        "use": "informative",
+        "variants": [
+          {
+            "path": "_media/audio.wav",
+            "mimeType": "audio/wav"
+          }
+        ],
+        "creators": [
+          "Synthetic author"
+        ],
+        "license": {
+          "name": "Synthetic test permission"
+        },
+        "localizedContent": {
+          "alt": {
+            "pt-BR": "Synthetic alt",
+            "pt-PT": "Synthetic alt",
+            "gn-PY": "Synthetic alt",
+            "en-US": "Synthetic alt",
+            "es-ES": "Synthetic alt",
+            "fr-FR": "Synthetic alt"
+          },
+          "caption": {
+            "pt-BR": "Synthetic caption",
+            "pt-PT": "Synthetic caption",
+            "gn-PY": "Synthetic caption",
+            "en-US": "Synthetic caption",
+            "es-ES": "Synthetic caption",
+            "fr-FR": "Synthetic caption"
+          }
+        },
+        "sourceIds": [
+          "reference-a"
+        ]
+      },
+      {
+        "id": "video",
+        "kind": "video",
+        "use": "informative",
+        "variants": [
+          {
+            "path": "_media/video.mp4",
+            "mimeType": "video/mp4"
+          }
+        ],
+        "creators": [
+          "Synthetic author"
+        ],
+        "license": {
+          "name": "Synthetic test permission"
+        },
+        "localizedContent": {
+          "alt": {
+            "pt-BR": "Synthetic alt",
+            "pt-PT": "Synthetic alt",
+            "gn-PY": "Synthetic alt",
+            "en-US": "Synthetic alt",
+            "es-ES": "Synthetic alt",
+            "fr-FR": "Synthetic alt"
+          },
+          "caption": {
+            "pt-BR": "Synthetic caption",
+            "pt-PT": "Synthetic caption",
+            "gn-PY": "Synthetic caption",
+            "en-US": "Synthetic caption",
+            "es-ES": "Synthetic caption",
+            "fr-FR": "Synthetic caption"
+          }
+        },
+        "sourceIds": [
+          "reference-a"
+        ]
+      },
+      {
+        "id": "document",
+        "kind": "document",
+        "use": "informative",
+        "variants": [
+          {
+            "path": "_media/document.pdf",
+            "mimeType": "application/pdf"
+          }
+        ],
+        "creators": [
+          "Synthetic author"
+        ],
+        "license": {
+          "name": "Synthetic test permission"
+        },
+        "localizedContent": {
+          "alt": {
+            "pt-BR": "Synthetic alt",
+            "pt-PT": "Synthetic alt",
+            "gn-PY": "Synthetic alt",
+            "en-US": "Synthetic alt",
+            "es-ES": "Synthetic alt",
+            "fr-FR": "Synthetic alt"
+          },
+          "caption": {
+            "pt-BR": "Synthetic caption",
+            "pt-PT": "Synthetic caption",
+            "gn-PY": "Synthetic caption",
+            "en-US": "Synthetic caption",
+            "es-ES": "Synthetic caption",
+            "fr-FR": "Synthetic caption"
+          }
+        },
+        "sourceIds": [
+          "reference-a"
+        ]
+      }
+    ]
+  }
+}

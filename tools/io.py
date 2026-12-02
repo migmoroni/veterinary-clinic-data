@@ -4,8 +4,11 @@ import json
 import math
 import os
 import stat
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
+from typing import BinaryIO
 
 MAX_JSON_BYTES = 2 * 1024 * 1024
 MAX_JSON_DEPTH = 64
@@ -169,6 +172,46 @@ def read_json(root: Path, relative: str) -> JSONValue:
                 if error.strerror
                 else "Leitura segura falhou",
             )
+        ) from error
+    finally:
+        if directory is not None:
+            os.close(directory)
+
+
+@contextmanager
+def open_regular(root: Path, relative: str) -> Iterator[BinaryIO]:
+    """Open beneath root without following links; detect replacement while reading."""
+    local = safe_relative(relative)
+    directory: int | None = None
+    try:
+        directory = _open_directory(root)
+        for part in local.parts[:-1]:
+            following = os.open(
+                part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=directory
+            )
+            os.close(directory)
+            directory = following
+        descriptor = os.open(
+            local.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory
+        )
+        with os.fdopen(descriptor, "rb") as stream:
+            before = os.fstat(stream.fileno())
+            if not stat.S_ISREG(before.st_mode):
+                raise InputError(Diagnostic("path.file", relative, "", "Esperado arquivo regular"))
+            yield stream
+            after = os.fstat(stream.fileno())
+            current = os.stat(local.name, dir_fd=directory, follow_symlinks=False)
+            stamps = [
+                (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+                for s in (before, after, current)
+            ]
+            if stamps[0] != stamps[1] or stamps[0] != stamps[2]:
+                raise InputError(
+                    Diagnostic("source.changed", relative, "", "Arquivo mudou durante a leitura")
+                )
+    except OSError as error:
+        raise InputError(
+            Diagnostic("io.read", relative, "", "Leitura segura falhou: " + str(error.strerror))
         ) from error
     finally:
         if directory is not None:

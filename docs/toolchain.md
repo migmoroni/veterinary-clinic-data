@@ -27,6 +27,7 @@ mise run check:life
 mise run check:substances
 mise run check:conditions
 mise run check:catalog
+mise run check:editorial
 mise run check
 ```
 
@@ -35,13 +36,13 @@ formatação, mypy estrito, testes sem casos ignorados e diff íntegro. Os teste
 usam unittest; suíte vazia é falha. O parser CommonMark também verifica os links
 dos documentos e o modelo de autoria.
 
-O registro de produção contém vocabulário, localidade, táxon, raça, grupo e
-substância. Os demais perfis são definidos nas fases seguintes. `knowledge:check` fornece a interface do
+O registro contém vocabulário, localidade, táxon, raça, grupo, substância, condição,
+organização e produto. Documentos e mídias seguem o [contrato editorial](editorial-contract.md). `knowledge:check` fornece a interface do
 contrato atual; o acervo ativo só é reformado e passa a entrar no gate na fase 09. Não usar o perfil sintético
 de testes para cadastrar entidades de produção.
 
 ```bash
-mise run knowledge:check -- --root knowledge --mode authoring
+mise run knowledge:check -- --root knowledge --mode authoring --media-inventory .work/media.jsonl
 mise run knowledge:check -- --root knowledge --mode publication --id UUID --locale pt-BR
 ```
 

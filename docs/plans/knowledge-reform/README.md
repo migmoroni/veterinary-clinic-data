@@ -13,14 +13,16 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 
 ## Comece Aqui
 
-**Próxima fase: [07 — Editorial, idiomas e mídia](07-editorial-and-media.md).**
-As fases 01–06 estão concluídas, com gates dos dados e do app aprovados na
-[validação 06](validation-06.md). As fases 07–10 estão pendentes.
+**Próxima fase: [08 — Protocolos](08-treatment-protocols.md).**
+As fases 01–07 estão concluídas, com gates dos dados e do app aprovados na
+[validação 07](validation-07.md). As fases 08–10 estão pendentes.
+
 Contratos: [comum](../../common-contract.md), [compartilhados](../../shared-contract.md),
 [life](../../life-contract.md), [substâncias](../../substances-contract.md) e
-[condições](../../conditions-contract.md) e [catálogo](../../catalog-contract.md).
+[condições](../../conditions-contract.md) e [catálogo](../../catalog-contract.md) e
+[editorial](../../editorial-contract.md).
 Evidências: [01](validation-01.md), [02](validation-02.md),
-[03](validation-03.md), [04](validation-04.md), [05](validation-05.md) e [06](validation-06.md).
+[03](validation-03.md), [04](validation-04.md), [05](validation-05.md), [06](validation-06.md) e [07](validation-07.md).
 
 Leia este índice, os contratos, o [state](state.md) e somente a fase em execução.
 O [Meta-Harness](../../meta-harness-simple.md) é uma cópia integral do protocolo

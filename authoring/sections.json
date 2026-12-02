@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "sections": [
+    {
+      "key": "description",
+      "titles": {
+        "pt-BR": "Descrição",
+        "en-US": "Description"
+      }
+    },
+    {
+      "key": "references",
+      "titles": {
+        "pt-BR": "Referências",
+        "en-US": "References"
+      }
+    },
+    {
+      "key": "characteristics",
+      "titles": {
+        "pt-BR": "Características",
+        "en-US": "Characteristics"
+      }
+    },
+    {
+      "key": "morphology",
+      "titles": {
+        "pt-BR": "Morfologia",
+        "en-US": "Morphology"
+      }
+    },
+    {
+      "key": "behavior",
+      "titles": {
+        "pt-BR": "Comportamento",
+        "en-US": "Behavior"
+      }
+    },
+    {
+      "key": "clinicalSigns",
+      "titles": {
+        "pt-BR": "Sinais clínicos",
+        "en-US": "Clinical signs"
+      }
+    },
+    {
+      "key": "diagnosis",
+      "titles": {
+        "pt-BR": "Diagnóstico",
+        "en-US": "Diagnosis"
+      }
+    },
+    {
+      "key": "management",
+      "titles": {
+        "pt-BR": "Manejo",
+        "en-US": "Management"
+      }
+    },
+    {
+      "key": "prevention",
+      "titles": {
+        "pt-BR": "Prevenção",
+        "en-US": "Prevention"
+      }
+    },
+    {
+      "key": "uses",
+      "titles": {
+        "pt-BR": "Usos",
+        "en-US": "Uses"
+      }
+    },
+    {
+      "key": "safety",
+      "titles": {
+        "pt-BR": "Segurança",
+        "en-US": "Safety"
+      }
+    },
+    {
+      "key": "presentations",
+      "titles": {
+        "pt-BR": "Apresentações",
+        "en-US": "Presentations"
+      }
+    },
+    {
+      "key": "indications",
+      "titles": {
+        "pt-BR": "Indicações",
+        "en-US": "Indications"
+      }
+    },
+    {
+      "key": "administration",
+      "titles": {
+        "pt-BR": "Administração",
+        "en-US": "Administration"
+      }
+    },
+    {
+      "key": "interactions",
+      "titles": {
+        "pt-BR": "Interações",
+        "en-US": "Interactions"
+      }
+    },
+    {
+      "key": "pharmacology",
+      "titles": {
+        "pt-BR": "Farmacologia",
+        "en-US": "Pharmacology"
+      }
+    },
+    {
+      "key": "studies",
+      "titles": {
+        "pt-BR": "Estudos",
+        "en-US": "Studies"
+      }
+    },
+    {
+      "key": "support",
+      "titles": {
+        "pt-BR": "Suporte",
+        "en-US": "Support"
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "knowledge.vocabulary",
+      "allowedSections": [
+        "description",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "geo.place",
+      "allowedSections": [
+        "description",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "life.taxon",
+      "allowedSections": [
+        "description",
+        "characteristics",
+        "morphology",
+        "behavior",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "life.breed",
+      "allowedSections": [
+        "description",
+        "characteristics",
+        "morphology",
+        "behavior",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "life.group",
+      "allowedSections": [
+        "description",
+        "characteristics",
+        "morphology",
+        "behavior",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "substance.definition",
+      "allowedSections": [
+        "description",
+        "uses",
+        "safety",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "condition.monograph",
+      "allowedSections": [
+        "description",
+        "clinicalSigns",
+        "diagnosis",
+        "management",
+        "prevention",
+        "references"
+      ],
+      "requiredSections": [
+        "description",
+        "references"
+      ]
+    },
+    {
+      "profile": "catalog.organization",
+      "allowedSections": [
+        "description",
+        "support",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "catalog.product",
+      "allowedSections": [
+        "description",
+        "presentations",
+        "indications",
+        "administration",
+        "interactions",
+        "pharmacology",
+        "studies",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    }
+  ]
+}

@@ -1,36 +1,36 @@
 # Roteiro De Monografia Veterinária
 
-Este guia organiza a redação. Os textos ficam em `_content/<locale>.md` junto
-à entidade quando o contrato editorial da fase 07 estiver implementado.
-A sintaxe de identificação das seções será definida naquela fase; estes títulos
-não são IDs nem uma convenção de parsing.
+O documento `_content/<locale>.md` pertence à entidade. As seções usam
+`## [Título traduzido](#sectionKey)` conforme o [contrato editorial](../../docs/editorial-contract.md).
+O registro `_standards/sections.json` fica na raiz da fonte.
+Este roteiro explica a redação; o exemplo publicável é sintético.
 
-## Descrição — Obrigatória
+## Descrição — `description`, obrigatória
 
 Definir a condição e seus limites, distinguindo agente etiológico e doença.
-Apontar as fontes que sustentam a definição e registrar incerteza com precisão.
+Associar a fonte da seção em `sectionSources` ou por citação `source:<id>`.
+Registrar incerteza; não inventar informação para preencher uma seção.
 
-## Sinais — Quando Aplicável
+## Sinais — `clinicalSigns`, quando aplicável
 
-Descrever sinais e variações de apresentação, com evidência e contexto.
-Não transformar achados gerais em diagnóstico de um animal individual.
+Descrever sinais e variações com evidência e contexto. Achados gerais não são
+um diagnóstico de um animal individual.
 
-## Diagnóstico — Quando Aplicável
+## Diagnóstico — `diagnosis`, quando aplicável
 
 Descrever avaliação e diferenciais sem registrar resultados de pacientes.
 
-## Manejo — Quando Aplicável
+## Manejo — `management`, quando aplicável
 
-Apresentar medidas e limites clínicos com fontes. Detalhes de produto,
-concentração, prescrição individual e protocolo dosado têm contratos próprios.
+Apresentar medidas e limites com fontes. Prescrição individual e protocolo dosado
+têm contratos próprios; não introduzir dose universal na monografia.
 
-## Prevenção — Quando Aplicável
+## Prevenção — `prevention`, quando aplicável
 
-Descrever medidas preventivas e contexto de aplicação. Distinguir recomendações
-de obrigações regulatórias com jurisdição e data de referência.
+Distinguir recomendação e obrigação regulatória com jurisdição/data.
 
-## Referências — Obrigatória
+## Referências — `references`, obrigatória
 
-Relacionar a bibliografia realmente utilizada. A ligação com as fontes locais,
-as seções e as citações é definida pelo contrato editorial compartilhado.
-Uma referência geral não comprova automaticamente todas as afirmações.
+Listar as fontes utilizadas como `[Rótulo legível](source:<id>)`. A bibliografia
+completa fica em `sources` da entidade. Fonte geral não é prova de cada alegação.
+A publicação exige revisão explícita, locale completo e recursos válidos.

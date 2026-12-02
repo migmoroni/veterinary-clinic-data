@@ -36,7 +36,7 @@ conformidade integral GS1/IDMP, estoque, venda, lote ou prescrição.
 
 Os dados continuam JSON autoral lido diretamente pelo DuckDB na fase 10.
 As ferramentas não geram um corpus intermediário. Exemplos são sintéticos;
-`knowledge/` é reformado na fase 09. Documentos e mídia seguem a fase 07.
+`knowledge/` é reformado na fase 09. Documentos e mídia seguem o [contrato editorial](editorial-contract.md).
 
 ## Organização
 
@@ -181,5 +181,5 @@ Organização exige fonte da definição. Produto exige fonte da definição, ao
 uma apresentação e contentUnit; medicinal exige forma, vias, componentes e ao
 menos um active. Força pode continuar ausente quando desconhecida, sem insinuar
 que um catálogo é uma tabela de prescrição. Dependência de uma condição continua
-sujeita ao gate editorial dela, cuja comprovação é implementada na fase 07.
+sujeita à comprovação do documento revisado pelo gate editorial.
 Integridade/publicação estrutural não certifica revisão clínica ou regulatória.

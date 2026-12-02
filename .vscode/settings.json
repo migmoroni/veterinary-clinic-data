@@ -5,6 +5,13 @@
         "/knowledge/**/_entity.json"
       ],
       "url": "./contracts/knowledge/common/envelope.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/knowledge/_standards/sections.json",
+        "/authoring/sections.json"
+      ],
+      "url": "./contracts/knowledge/sections.schema.json"
     }
   ],
   "json.schemaDownload.enable": false

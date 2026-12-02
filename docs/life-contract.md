@@ -113,7 +113,7 @@ Sem contexto declarado, o consumidor não pode apresentar a faixa como específi
 de sexo, idade ou estágio. Expectativa de vida e unidades de calendário dependem
 do contrato temporal da fase 08.
 
-Os campos editoriais longos e as mídias recebem contrato na fase 07. Nomes,
+Textos longos e mídias seguem o [contrato editorial](editorial-contract.md). Nomes,
 aliases e resumo do nó já usam o envelope, inclusive nos ancestrais. Não é
 preciso criar um segundo nó de conteúdo para acrescentar conhecimento ao táxon.
 

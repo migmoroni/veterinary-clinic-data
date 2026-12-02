@@ -180,7 +180,8 @@ doença, e uso terapêutico não é inferido de relação causal.
 no contexto de paciente; não é o schema da monografia. Descrição, sinais,
 diagnóstico, manejo, prevenção e referências compõem o roteiro editorial.
 Descrição e referências serão verificadas por locale no contrato documental
-da fase 07. Até essa verificação existir, metadados válidos não aprovam publicação.
+do [contrato editorial](editorial-contract.md). Metadados válidos não substituem
+a comprovação do documento revisado.
 Não duplicamos o índice de seções dentro de `data`.
 
 [VetSCT](https://vtsl.vetmed.vt.edu/extension/) complementa SNOMED CT com termos
@@ -285,8 +286,9 @@ repetidos seis vezes como se fossem traduções.
 Textos longos usam [CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/), com
 um documento por locale junto à entidade. Seções possuem chaves estáveis como
 `characteristics`, com títulos localizados no registro de seções. A chave
-permanece ao reordenar ou traduzir; a fase 07 fixa e testa a sintaxe Markdown
-exata. Número de seção ou posição no arquivo não identifica o assunto.
+permanece ao reordenar ou traduzir: `## [Características](#characteristics)`.
+O [contrato editorial](editorial-contract.md) especifica registro, fontes,
+variantes e publicação. Número de seção ou posição não identifica o assunto.
 
 JSON descreve relações e metadados; Markdown apresenta a monografia. Mídias
 são arquivos locais referenciados, com identidade editorial, tipo, legenda,

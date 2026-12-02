@@ -537,11 +537,11 @@ class ConditionTests(unittest.TestCase):
             )
         )
 
-    def test_editorial_document_cannot_bypass_phase07_contract(self) -> None:
+    def test_undeclared_editorial_document_cannot_bypass_publication(self) -> None:
         content = self.root / BASE / "coded/_content"
         content.mkdir()
         (content / "pt-BR.md").write_text("# Descrição\n\nTexto fictício.\n")
-        self.assert_error(self.report(), "path.editorial_pending")
+        self.assert_error(self.report(), "path.unregistered")
         self.assert_error(self.publication(), "condition.publication_editorial")
 
     def test_names_and_paths_do_not_define_identity(self) -> None:

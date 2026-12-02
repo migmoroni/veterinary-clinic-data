@@ -223,14 +223,4 @@ class ConditionIndex:
                             related_id=identifier,
                         )
                     )
-                errors.append(
-                    Diagnostic(
-                        "condition.publication_editorial",
-                        condition.file,
-                        "/editorial",
-                        "Publicação exige documento com descrição e referências no locale; "
-                        "verificação editorial pertence à fase 07",
-                        related_id=identifier,
-                    )
-                )
         return errors

@@ -375,17 +375,15 @@ class CommonTests(unittest.TestCase):
         (self.root / "unknown.json").write_text("{}")
         self.assertTrue(any(e.code == "path.file" for e in self.report().diagnostics))
 
-    def test_editorial_requires_its_phase_and_has_explicit_owner(self) -> None:
+    def test_editorial_has_explicit_owner_and_root_registry(self) -> None:
         self.write(self.value)
-        for name in ("_content", "_media", "_standards"):
-            folder = self.root / "example" / name
+        for name in ("_content", "_media"):
+            folder = self.root / name
             folder.mkdir()
-            self.assertTrue(
-                any(e.code == "path.editorial_pending" for e in self.report().diagnostics)
-            )
+            self.assertTrue(any(e.code == "path.owner" for e in self.report().diagnostics))
             folder.rmdir()
-        (self.root / "_content").mkdir()
-        self.assertTrue(any(e.code == "path.owner" for e in self.report().diagnostics))
+        (self.root / "example/_standards").mkdir()
+        self.assertTrue(any(e.code == "path.reserved" for e in self.report().diagnostics))
 
     def test_readme_is_allowed(self) -> None:
         self.write(self.value)

@@ -41,3 +41,6 @@ run = ".venv/bin/python -m tools.testing --pattern test_conditions.py"
 
 [tasks."check:catalog"]
 run = ".venv/bin/python -m tools.testing --pattern test_catalog.py"
+
+[tasks."check:editorial"]
+run = ".venv/bin/python -m tools.testing --pattern test_editorial.py"

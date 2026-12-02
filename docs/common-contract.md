@@ -13,9 +13,9 @@ Os exemplos de teste não são fonte de produção.
 ## Identidade E Envelope
 
 `_entity.json` é um objeto JSON UTF-8, com `id`, `profile`, `schemaVersion`,
-`data` e `localizedContent`. Aceita opcionalmente `identifiers` e `sources`.
-Outros campos são erros. `editorial` ganha contrato na fase 07 e não é aceito
-antes disso. Cada perfil fecha também todos os campos dentro de `data`.
+`data` e `localizedContent`. Aceita opcionalmente `identifiers`, `sources` e `editorial`.
+Outros campos são erros. Documentos e recursos seguem o
+[contrato editorial](editorial-contract.md). Cada perfil fecha também os campos de `data`.
 
 IDs de entidades são únicos em toda a fonte e sensíveis a maiúsculas. Aceitam
 1–200 caracteres ASCII: letra ou número inicial, seguidos de letras, números,
@@ -90,16 +90,16 @@ reservados desconhecidos são erros. `_entity.json` define um proprietário;
 `_content/` e `_media/` pertencem exclusivamente ao manifesto da pasta imediata.
 Entidades descendentes têm sua própria propriedade, sem herança de arquivos.
 
-Na fase 01 são aceitos manifestos e `README.md` como guias. `_content/`, `_media/`
-e `_standards/` têm propriedade/caminhos verificados, mas seu conteúdo exige
-as verificações editoriais da fase 07 e é recusado até esse contrato existir.
+São aceitos manifestos e `README.md` como guias. `_content/` e `_media/` têm
+propriedade imediata e todos os seus arquivos precisam estar declarados.
+`_standards/sections.json` registra seções e regras editoriais na raiz.
 Outros arquivos na fonte são erros; não se ignora JSON desconhecido. Não executar
 código, seguir URLs, resolver schemas remotos ou escrever dentro da fonte.
 
 Manifestos têm no máximo 2 MiB e profundidade JSON 64. A descoberta tem limite
 inicial de 500 mil entradas e 100 mil entidades; exceder um limite é falha
-explícita. Mídia não é carregada pelo validador comum. Limites editoriais e de
-escala são definidos em suas fases. Cada manifesto é processado separadamente;
+explícita. Mídia é verificada em fluxo; Markdown tem limite de 4 MiB por documento e mídia
+de 8 GiB por arquivo. A prova geral de escala pertence à fase 10. Cada manifesto é processado separadamente;
 o índice retém só identidade, caminho, locales e referências necessárias.
 
 O relatório é limitado a mil diagnósticos e um erro explícito de limite,
@@ -126,7 +126,7 @@ Python 3.14.10 é executado pelo mise. Dependências e hashes ficam em
 As tarefas não instalam dependências automaticamente. O comando
 `mise run setup` prepara o ambiente somente por ação explícita do operador.
 
-Os módulos seguem `io/model/values → schemas/shared/life/substances/conditions/catalog → validation → cli`;
+Os módulos seguem `io/model/values → schemas/shared/life/substances/conditions/catalog/media/editorial → validation → cli`;
 testes usam essas
 interfaces. Schemas não importam código e o validador não importa Rails nem
 DuckDB. Os perfis de testes ficam em `tests/contracts/`, fora do registro

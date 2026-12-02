@@ -49,6 +49,15 @@ mise run check
 Todos retornam 0, com casos positivos e negativos verificando o domínio da
 relação. O teste de publicação estrutural não é apresentado como revisão clínica.
 
+## Fronteira Editorial Da Entrega
+
+O contrato de domínio e o roteiro de redação estão em
+[conditions-contract.md](../../conditions-contract.md). A fase 07 é responsável
+pela sintaxe e comprovação dos documentos. Até ela existir, publicação de
+condições retorna `condition.publication_editorial`; metadados completos não
+substituem texto verificado. Os testes desta fase comprovam essa recusa e as
+regras de fontes/referências, sem simular aprovação editorial ou clínica.
+
 ## Handoff
 
 Atualizar [state.md](state.md). Próxima fase:

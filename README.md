@@ -4,8 +4,8 @@ O acervo de autoria fica em `knowledge/`, com JSON, Markdown e mídias locais,
 sincronizados com a nuvem. Seus arquivos permanecem fora do Git do aplicativo.
 
 A validação local cobre contratos comuns, vocabulários, localidades, life,
-substâncias e condições. Os demais perfis e a reforma do acervo seguem as
-próximas fases:
+substâncias, condições, organizações e produtos. Os demais contratos e a reforma
+do acervo seguem as próximas fases:
 
 - [Comece pelo plano de reforma](docs/plans/knowledge-reform/README.md).
 - [Padrões e escolhas dos dados](docs/knowledge-standards.md).
@@ -23,4 +23,5 @@ Resultados: [fase 01](docs/plans/knowledge-reform/validation-01.md) e
 [fase 02](docs/plans/knowledge-reform/validation-02.md) e
 [fase 03](docs/plans/knowledge-reform/validation-03.md) e
 [fase 04](docs/plans/knowledge-reform/validation-04.md) e
-[fase 05](docs/plans/knowledge-reform/validation-05.md).
+[fase 05](docs/plans/knowledge-reform/validation-05.md) e
+[fase 06 — dados PASS, skill Rails pendente](docs/plans/knowledge-reform/validation-06.md).

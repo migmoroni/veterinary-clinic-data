@@ -2,23 +2,28 @@
 
 ## Situação
 
-**Fases 01–05 concluídas.** As fases 06–10 estão pendentes.
-O validador cobre envelope comum, vocabulários, localidades, life, substâncias e
-`condition.monograph`. A autoria de condições tem regras específicas; documentos
-e publicação editorial recebem comprovação efetiva na fase 07.
+**Fases 01–05 concluídas. Fase 06 implementada, com gate geral pendente.**
+Os contratos de organizações/produtos e seus 63 testes específicos passam.
+A validação completa dos dados passa com 41 schemas e 263 testes. A skill do
+app terminou com 13 PASS e 1 FAIL na suíte Rails; não considerar a fase concluída.
 
-A fonte é `veterinary-clinic-data/knowledge/`. Seus 720 arquivos permanecem
-idênticos ao inventário SHA-256. Fixtures e modelos são sintéticos. A reforma
-do acervo acontece na fase 09. Os planos knowledge-server são ajustados somente
-após concluir esta reforma.
+O acervo ativo `knowledge/` preserva os SHA-256 dos seus 720 arquivos. A reforma
+acontece na fase 09. Não há conversor, migration ou adaptação do servidor nesta fase.
+Os planos knowledge-server são ajustados somente após concluir a reforma.
 
 ## Próxima Ação
 
-Executar [06 — Fabricantes e produtos](06-catalog.md). Consultar
-[contracts.md](contracts.md), [knowledge-standards.md](../../knowledge-standards.md),
-[common-contract.md](../../common-contract.md), [shared-contract.md](../../shared-contract.md),
-[life-contract.md](../../life-contract.md), [substances-contract.md](../../substances-contract.md)
-e [conditions-contract.md](../../conditions-contract.md).
+Coletar orientação do usuário para a falha do app e a correção proposta no
+[relatório 06](validation-06.md). Ela ocorreu no build editorial Rails e não foi
+reproduzida pelo arquivo de integração isolado. Um ensaio real confirmou que
+remoção normal do journal SQLite entre glob/lstat é rejeitada fora de .spill.
+A relação causal com a falha original ainda precisa de confirmação.
+
+A proposta é gerar o SQLite em .spill e só publicar o banco concluído, com
+regressão e nova skill completa, preservando a rejeição de artefatos desaparecidos.
+A skill exige autorização para corrigir falhas preexistentes/fora do escopo.
+Nenhuma alteração foi feita no código do app. Depois do gate aprovado, fechar
+06 e começar [07 — Editorial, idiomas e mídia](07-editorial-and-media.md).
 
 ## Fases
 
@@ -29,7 +34,7 @@ e [conditions-contract.md](../../conditions-contract.md).
 | 03 — Life | Concluída | [Validação 03](validation-03.md) |
 | 04 — Substâncias | Concluída | [Validação 04](validation-04.md) |
 | 05 — Condições | Concluída | [Validação 05](validation-05.md) |
-| 06 — Fabricantes/produtos | Pendente | — |
+| 06 — Fabricantes/produtos | Dados PASS; skill FAIL | [Validação 06](validation-06.md) |
 | 07 — Editorial/mídia | Pendente | — |
 | 08 — Protocolos | Pendente | — |
 | 09 — Reforma do acervo | Pendente | — |
@@ -45,27 +50,19 @@ e [conditions-contract.md](../../conditions-contract.md).
 - [ADR 006](adr/006-life-relations.md): Taxon, nomes aceitos e grupos veterinários.
 - [ADR 007](adr/007-substance-identity.md): substância, denominação e classificação.
 - [ADR 008](adr/008-condition-monographs.md): monografias, causalidade e contexto.
+- [ADR 009](adr/009-catalog-identity.md): produto, preparação e unidade comercial.
 
-Condições são conhecimento reutilizável, com agente biológico separado da doença.
-Relações clínicas têm fonte e destinos tipados. Classificações por jurisdição
-incluem lugares e data. Códigos são opcionais e correspondências têm significado
-explícito, edição e proveniência. Metadados não aprovam publicação sem documento:
-a fase 07 implementa a comprovação editorial e substitui a barreira de recusa.
+Produto medicinal tem formulação única; composição/forma/concentração diferente
+exige outro produto. Embalagens compartilham a preparação e têm IDs locais;
+componentes têm outro espaço de IDs locais. Referências qualificam produto e
+subitem, sem posição ou concatenação. GTIN pertence à apresentação e GLN de parte
+é opcional da organização. Fontes, papéis e jurisdição são explícitos.
+Contrato e matriz: [catalog-contract.md](../../catalog-contract.md).
 
-Pontos a fechar: identidade comercial/composição (06); editorial/mídia (07);
-semântica temporal dos protocolos (08); preservação/prontidão (09); orçamentos
-antes dos ensaios (10). Ampliar o subconjunto ISO BR/US/BR-SP antes de reformar
-os demais lugares. Não inferir semântica clínica para aprovar um schema.
+Pontos a fechar: editorial/mídia (07); semântica temporal (08); prontidão e
+preservação (09); orçamentos/leitura direta/escala (10). Ampliar ISO além de
+BR/US/BR-SP com revisão da fonte quando necessário. Unidades além do subconjunto
+UCUM também exigem revisão; não inferir potência, preparo ou unidades clínicas.
 
-## Gates Da Fase 05
-
-- `mise run schemas:check`: PASS, exit 0, 34 schemas e registros locais.
-- `mise run check:conditions`: PASS, exit 0, 45 testes específicos.
-- `mise run check`: PASS, exit 0, lint, formato, tipos estritos, 200 testes e diff.
-- Skill `validate-workspace`: PASS em todos os 14 comandos.
-- Nenhuma dependência adicionada; versões/hashes revisados permanecem fixados.
-- Evidência: [relatório por comando](validation-05.md) e `.work/evidence/phase05/`.
-
-Manter o estado compacto. Registrar decisões em ADR. Bibliotecas fora da base,
-conflitos ou ambiguidades estruturais/clínicas acionam o Stop & Ask do protocolo.
-Não criar legado, migrations ou conversores de formatos.
+Bibliotecas fora da base, conflitos e ambiguidades estruturais/clínicas acionam
+Stop & Ask. Não criar legado, migrations ou conversores de formatos.

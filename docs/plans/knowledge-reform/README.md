@@ -13,13 +13,14 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 
 ## Comece Aqui
 
-**Próxima fase: [06 — Fabricantes e produtos](06-catalog.md).**
-As fases 01–05 estão concluídas; as fases 06–10 estão pendentes.
+**Fase atual: [06 — Fabricantes e produtos](06-catalog.md).**
+Dados e contratos aprovados; o gate geral aguarda a falha Rails registrada na
+[validação 06](validation-06.md). As fases 01–05 estão concluídas; 07–10 pendentes.
 Contratos: [comum](../../common-contract.md), [compartilhados](../../shared-contract.md),
 [life](../../life-contract.md), [substâncias](../../substances-contract.md) e
-[condições](../../conditions-contract.md).
+[condições](../../conditions-contract.md) e [catálogo](../../catalog-contract.md).
 Evidências: [01](validation-01.md), [02](validation-02.md),
-[03](validation-03.md), [04](validation-04.md) e [05](validation-05.md).
+[03](validation-03.md), [04](validation-04.md), [05](validation-05.md) e [06](validation-06.md).
 
 Leia este índice, os contratos, o [state](state.md) e somente a fase em execução.
 O [Meta-Harness](../../meta-harness-simple.md) é uma cópia integral do protocolo

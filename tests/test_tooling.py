@@ -88,6 +88,7 @@ class ToolingTests(unittest.TestCase):
             REPO / "docs/common-contract.md",
             REPO / "docs/shared-contract.md",
             REPO / "docs/life-contract.md",
+            REPO / "docs/substances-contract.md",
             REPO / "docs/toolchain.md",
             REPO / "docs/dependency-review.md",
             REPO / "docs/knowledge-standards.md",

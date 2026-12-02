@@ -1,0 +1,43 @@
+{
+  "id": "substance-mixture",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "data": {
+    "nature": "biological",
+    "definitionSourceId": "definition",
+    "compositionKind": "mixture",
+    "relationships": [
+      {
+        "type": "hasComponent",
+        "substanceId": "substance-biological",
+        "sourceId": "definition"
+      },
+      {
+        "type": "hasComponent",
+        "substanceId": "substance-salt",
+        "sourceId": "definition"
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Mistura biológica fictícia",
+      "en-US": "Mistura biológica fictícia"
+    }
+  },
+  "sources": [
+    {
+      "id": "definition",
+      "title": "Definição sintética; não é informação científica",
+      "url": "https://example.org/substances"
+    },
+    {
+      "id": "nomenclature",
+      "title": "Nomenclatura sintética para testes"
+    },
+    {
+      "id": "coding",
+      "title": "Códigos sintéticos; testa formato, sem atribuição real"
+    }
+  ]
+}

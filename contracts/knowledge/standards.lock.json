@@ -40,7 +40,20 @@
       "id": "fhir",
       "version": "R5 5.0.0",
       "source": "https://hl7.org/fhir/R5/",
-      "terms": []
+      "terms": [
+        "SubstanceDefinition.identifier",
+        "SubstanceDefinition.classification",
+        "SubstanceDefinition.source",
+        "SubstanceDefinition.name",
+        "SubstanceDefinition.name.type",
+        "SubstanceDefinition.name.language",
+        "SubstanceDefinition.name.official",
+        "SubstanceDefinition.name.source",
+        "SubstanceDefinition.relationship",
+        "SubstanceDefinition.relationship.type",
+        "SubstanceDefinition.relationship.substanceDefinitionReference",
+        "SubstanceDefinition.relationship.source"
+      ]
     },
     {
       "id": "skos",
@@ -116,7 +129,11 @@
     {
       "id": "chebi",
       "source": "https://www.ebi.ac.uk/chebi/about/",
-      "terms": []
+      "terms": [
+        "CHEBI identifiers",
+        "is_a",
+        "has_role"
+      ]
     },
     {
       "id": "vetsct",
@@ -130,6 +147,42 @@
       "terms": [
         "WGS 84",
         "latitude/longitude em graus decimais"
+      ]
+    },
+    {
+      "id": "cas",
+      "source": "https://www.cas.org/training/documentation/chemical-substances/checkdig",
+      "terms": [
+        "CAS Registry Number format",
+        "weighted modulo 10 check digit"
+      ]
+    },
+    {
+      "id": "who-inn",
+      "source": "https://www.who.int/teams/health-product-and-policy-standards/inn/guidance-on-inn",
+      "terms": [
+        "INN",
+        "proposed INN",
+        "recommended INN",
+        "INNM"
+      ]
+    },
+    {
+      "id": "dcb",
+      "source": "https://www.gov.br/anvisa/pt-br/assuntos/farmacopeia/dcb",
+      "version": "RDC 955/2024, artigo 9",
+      "terms": [
+        "denominação",
+        "número DCB de cinco dígitos"
+      ]
+    },
+    {
+      "id": "atcvet",
+      "source": "https://atcddd.fhi.no/atcvet/atcvet/",
+      "terms": [
+        "five classification levels",
+        "Q prefix",
+        "edition context"
       ]
     }
   ]

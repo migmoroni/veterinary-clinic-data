@@ -20,6 +20,11 @@
       "profile": "test.protocol",
       "schemaVersion": 1,
       "schema": "tests/contracts/life-consumer.schema.json"
+    },
+    {
+      "profile": "test.substance-product",
+      "schemaVersion": 1,
+      "schema": "tests/contracts/substance-product.schema.json"
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "id": "example-substance",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "data": {
+    "nature": "chemical"
+  },
+  "localizedContent": {
+    "name": {}
+  }
+}

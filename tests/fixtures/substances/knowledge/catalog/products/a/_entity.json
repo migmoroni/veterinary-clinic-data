@@ -1,0 +1,14 @@
+{
+  "id": "product-a",
+  "profile": "test.substance-product",
+  "schemaVersion": 1,
+  "data": {
+    "substanceId": "substance-base"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Produto sintético a",
+      "en-US": "Produto sintético a"
+    }
+  }
+}

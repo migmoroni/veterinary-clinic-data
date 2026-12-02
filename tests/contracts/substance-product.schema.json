@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../../contracts/knowledge/common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "test.substance-product"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "substanceId": {
+              "$ref": "../../contracts/knowledge/common/id.schema.json"
+            }
+          },
+          "required": [
+            "substanceId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

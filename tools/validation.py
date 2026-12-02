@@ -12,8 +12,14 @@ from tools.model import Entity, Inspector, Report
 from tools.schemas import LOCALES, Catalog
 from tools.shared import INSPECTORS as SHARED_INSPECTORS
 from tools.shared import SharedIndex
+from tools.substances import INSPECTORS as SUBSTANCE_INSPECTORS
+from tools.substances import SubstanceIndex
 
-INSPECTORS: Mapping[str, Inspector] = {**SHARED_INSPECTORS, **LIFE_INSPECTORS}
+INSPECTORS: Mapping[str, Inspector] = {
+    **SHARED_INSPECTORS,
+    **LIFE_INSPECTORS,
+    **SUBSTANCE_INSPECTORS,
+}
 
 MAX_ENTRIES = 500_000
 MAX_ENTITIES = 100_000
@@ -171,6 +177,7 @@ def validate(
     rules = INSPECTORS if inspectors is None else inspectors
     shared = SharedIndex()
     life = LifeIndex()
+    substances = SubstanceIndex()
     entities: dict[str, Entity] = {}
     if mode not in ("authoring", "publication"):
         raise ValueError("Modo de validação desconhecido")
@@ -289,6 +296,7 @@ def validate(
         )
         shared.collect(value, filename)
         life.collect(value, filename)
+        substances.collect(value, filename)
     selected: set[str] = set()
     for requested_id in ids:
         if catalog.store.errors("contracts/knowledge/common/id.schema.json", requested_id, "."):
@@ -366,6 +374,7 @@ def validate(
         )
     )
     errors.extend(life.errors(entities))
+    errors.extend(substances.errors(mode=mode, selected=selected))
     if len(errors) > MAX_DIAGNOSTICS:
         errors = errors[:MAX_DIAGNOSTICS] + [
             Diagnostic("limit.diagnostics", ".", "", "Limite de diagnósticos excedido")

@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "substance.definition"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "nature": {
+              "enum": [
+                "chemical",
+                "biological"
+              ]
+            },
+            "compositionKind": {
+              "enum": [
+                "single",
+                "mixture"
+              ]
+            },
+            "definitionSourceId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "names": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "system": {
+                    "enum": [
+                      "IUPAC",
+                      "INN",
+                      "INNM",
+                      "DCB"
+                    ]
+                  },
+                  "text": {
+                    "$ref": "../common/text.schema.json"
+                  },
+                  "language": {
+                    "enum": [
+                      "en",
+                      "fr",
+                      "es",
+                      "pt",
+                      "la",
+                      "ar",
+                      "zh",
+                      "ru",
+                      "pt-BR",
+                      "pt-PT",
+                      "gn-PY",
+                      "en-US",
+                      "es-ES",
+                      "fr-FR"
+                    ]
+                  },
+                  "sourceId": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "status": {
+                    "enum": [
+                      "proposed",
+                      "recommended"
+                    ]
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[0-9]{5}$"
+                  }
+                },
+                "required": [
+                  "system",
+                  "text",
+                  "language",
+                  "sourceId"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "system": {
+                          "const": "INN"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "status"
+                      ]
+                    },
+                    "else": {
+                      "not": {
+                        "required": [
+                          "status"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "system": {
+                          "const": "DCB"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "language": {
+                          "const": "pt-BR"
+                        }
+                      }
+                    },
+                    "else": {
+                      "not": {
+                        "required": [
+                          "code"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "categories": {
+              "allOf": [
+                {
+                  "$ref": "../common/concept-selection.schema.json"
+                },
+                {
+                  "properties": {
+                    "vocabularyId": {
+                      "const": "active-ingredient-types"
+                    }
+                  }
+                }
+              ]
+            },
+            "classifications": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "system": {
+                        "const": "https://atcddd.fhi.no/atcvet"
+                      },
+                      "code": {
+                        "type": "string",
+                        "pattern": "^Q[A-Z](?:[0-9]{2}(?:[A-Z](?:[A-Z](?:[0-9]{2})?)?)?)?$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "pattern": "^[0-9]{4}$"
+                      },
+                      "sourceId": {
+                        "$ref": "../common/id.schema.json"
+                      }
+                    },
+                    "required": [
+                      "system",
+                      "code",
+                      "version",
+                      "sourceId"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "system": {
+                        "const": "https://www.ebi.ac.uk/chebi"
+                      },
+                      "code": {
+                        "type": "string",
+                        "pattern": "^CHEBI:[1-9][0-9]*$"
+                      },
+                      "relation": {
+                        "enum": [
+                          "isA",
+                          "hasRole"
+                        ]
+                      },
+                      "version": {
+                        "$ref": "../common/text.schema.json"
+                      },
+                      "sourceId": {
+                        "$ref": "../common/id.schema.json"
+                      }
+                    },
+                    "required": [
+                      "system",
+                      "code",
+                      "relation",
+                      "version",
+                      "sourceId"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "relationships": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "saltOf",
+                      "hydrateOf",
+                      "hasComponent"
+                    ]
+                  },
+                  "substanceId": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "sourceId": {
+                    "$ref": "../common/id.schema.json"
+                  }
+                },
+                "required": [
+                  "type",
+                  "substanceId",
+                  "sourceId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "externalMatches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "relation": {
+                    "enum": [
+                      "exact",
+                      "close",
+                      "related"
+                    ]
+                  },
+                  "identifier": {
+                    "$ref": "../common/substance-identifier.schema.json"
+                  }
+                },
+                "required": [
+                  "relation",
+                  "identifier"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "nature"
+          ],
+          "additionalProperties": false
+        },
+        "identifiers": {
+          "items": {
+            "$ref": "../common/substance-identifier.schema.json"
+          }
+        }
+      }
+    }
+  ]
+}

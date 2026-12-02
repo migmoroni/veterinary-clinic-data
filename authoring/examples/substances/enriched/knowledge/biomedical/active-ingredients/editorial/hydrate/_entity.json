@@ -1,0 +1,37 @@
+{
+  "id": "substance-hydrate",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "data": {
+    "nature": "chemical",
+    "definitionSourceId": "definition",
+    "relationships": [
+      {
+        "type": "hydrateOf",
+        "substanceId": "substance-base",
+        "sourceId": "definition"
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Hidrato fictício Alfa",
+      "en-US": "Hidrato fictício Alfa"
+    }
+  },
+  "sources": [
+    {
+      "id": "definition",
+      "title": "Definição sintética; não é informação científica",
+      "url": "https://example.org/substances"
+    },
+    {
+      "id": "nomenclature",
+      "title": "Nomenclatura sintética para testes"
+    },
+    {
+      "id": "coding",
+      "title": "Códigos sintéticos; testa formato, sem atribuição real"
+    }
+  ]
+}

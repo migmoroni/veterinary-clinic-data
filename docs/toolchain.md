@@ -24,6 +24,7 @@ mise run schemas:check
 mise run check:common
 mise run check:shared
 mise run check:life
+mise run check:substances
 mise run check
 ```
 
@@ -32,8 +33,8 @@ formatação, mypy estrito, testes sem casos ignorados e diff íntegro. Os teste
 usam unittest; suíte vazia é falha. O parser CommonMark também verifica os links
 dos documentos e o modelo de autoria.
 
-O registro de produção contém vocabulário, localidade, táxon, raça e grupo; os demais
-são definidos nas fases seguintes. `knowledge:check` fornece a interface do
+O registro de produção contém vocabulário, localidade, táxon, raça, grupo e
+substância. Os demais perfis são definidos nas fases seguintes. `knowledge:check` fornece a interface do
 contrato atual; o acervo ativo só é reformado e passa a entrar no gate na fase 09. Não usar o perfil sintético
 de testes para cadastrar entidades de produção.
 

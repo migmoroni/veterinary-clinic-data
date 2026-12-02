@@ -1,0 +1,52 @@
+{
+  "id": "substance-salt",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "data": {
+    "nature": "chemical",
+    "definitionSourceId": "definition",
+    "names": [
+      {
+        "system": "INNM",
+        "text": "example-alpha fictional salt",
+        "language": "en",
+        "sourceId": "nomenclature"
+      }
+    ],
+    "relationships": [
+      {
+        "type": "saltOf",
+        "substanceId": "substance-base",
+        "sourceId": "definition"
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Sal fictício Alfa",
+      "en-US": "Sal fictício Alfa"
+    }
+  },
+  "sources": [
+    {
+      "id": "definition",
+      "title": "Definição sintética; não é informação científica",
+      "url": "https://example.org/substances"
+    },
+    {
+      "id": "nomenclature",
+      "title": "Nomenclatura sintética para testes"
+    },
+    {
+      "id": "coding",
+      "title": "Códigos sintéticos; testa formato, sem atribuição real"
+    }
+  ],
+  "identifiers": [
+    {
+      "system": "https://www.cas.org/cas-data/cas-registry",
+      "value": "76543-21-0",
+      "sourceId": "coding"
+    }
+  ]
+}

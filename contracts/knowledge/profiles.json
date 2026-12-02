@@ -25,6 +25,11 @@
       "profile": "life.group",
       "schemaVersion": 1,
       "schema": "contracts/knowledge/profiles/life-group.schema.json"
+    },
+    {
+      "profile": "substance.definition",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/substance.schema.json"
     }
   ]
 }

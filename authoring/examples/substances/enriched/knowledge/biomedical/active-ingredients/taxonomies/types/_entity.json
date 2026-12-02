@@ -1,0 +1,33 @@
+{
+  "id": "active-ingredient-types",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "substance.definition"
+    ],
+    "purpose": "Agrupamento editorial de substâncias",
+    "structure": "list",
+    "selection": {
+      "min": 0
+    },
+    "concepts": [
+      {
+        "id": "example-class",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Grupo fictício",
+            "en-US": "Example group"
+          }
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Categorias de substâncias",
+      "en-US": "Categorias de substâncias"
+    }
+  }
+}

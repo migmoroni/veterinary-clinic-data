@@ -5,6 +5,11 @@
       "profile": "test.record",
       "schemaVersion": 1,
       "schema": "tests/contracts/record.schema.json"
+    },
+    {
+      "profile": "test.consumer",
+      "schemaVersion": 1,
+      "schema": "tests/contracts/consumer.schema.json"
     }
   ]
 }

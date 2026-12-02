@@ -157,16 +157,21 @@ class Binding:
 
 
 class Catalog:
-    def __init__(self, store: SchemaStore, registry_path: Path | None = None) -> None:
+    def __init__(self, store: SchemaStore, extra_registry_path: Path | None = None) -> None:
         self.store = store
-        path = registry_path or store.root / "contracts/knowledge/profiles.json"
+        self.bindings: dict[str, Binding] = {}
+        self._load(store.root / "contracts/knowledge/profiles.json")
+        if extra_registry_path is not None:
+            self._load(extra_registry_path)
+
+    def _load(self, path: Path) -> None:
+        store = self.store
         relative = path.relative_to(store.root).as_posix()
         raw = read_json(store.root, relative)
         errors = store.errors("contracts/knowledge/registry.schema.json", raw, relative)
         if errors:
             raise InputError(errors[0])
         assert isinstance(raw, dict) and isinstance(raw["profiles"], list)
-        self.bindings: dict[str, Binding] = {}
         for index, entry in enumerate(raw["profiles"]):
             assert isinstance(entry, dict)
             name, version, schema = entry["profile"], entry["schemaVersion"], entry["schema"]

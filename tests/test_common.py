@@ -12,8 +12,9 @@ from typing import ClassVar
 from unittest.mock import patch
 
 from tools.io import Diagnostic, InputError, JSONValue, read_json, safe_relative
+from tools.model import Facts, Reference, Report
 from tools.schemas import Catalog, SchemaStore
-from tools.validation import Facts, Reference, Report, interval_errors, validate
+from tools.validation import interval_errors, validate
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -498,7 +499,7 @@ class CommonTests(unittest.TestCase):
         path = temp / "tests/contracts/profiles.json"
         raw = read_json(temp, "tests/contracts/profiles.json")
         assert isinstance(raw, dict) and isinstance(raw["profiles"], list)
-        raw["profiles"].append(copy.deepcopy(raw["profiles"][0]))
+        raw["profiles"].insert(1, copy.deepcopy(raw["profiles"][0]))
         path.write_text(json.dumps(raw))
         with self.assertRaises(InputError) as caught:
             Catalog(SchemaStore(temp, include_tests=True), path)

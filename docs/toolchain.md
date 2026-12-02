@@ -22,6 +22,7 @@ Após o preparo, os gates funcionam offline e não instalam dependências:
 ```bash
 mise run schemas:check
 mise run check:common
+mise run check:shared
 mise run check
 ```
 
@@ -30,9 +31,9 @@ formatação, mypy estrito, testes sem casos ignorados e diff íntegro. Os teste
 usam unittest; suíte vazia é falha. O parser CommonMark também verifica os links
 dos documentos e o modelo de autoria.
 
-O registro de produção ainda não contém perfis: eles são definidos nas fases
-seguintes. `knowledge:check` fornece a interface do contrato atual; o acervo ativo
-só é reformado e passa a entrar no gate na fase 09. Não usar o perfil sintético
+O registro de produção contém os perfis de vocabulário e localidade; os demais
+são definidos nas fases seguintes. `knowledge:check` fornece a interface do
+contrato atual; o acervo ativo só é reformado e passa a entrar no gate na fase 09. Não usar o perfil sintético
 de testes para cadastrar entidades de produção.
 
 ```bash

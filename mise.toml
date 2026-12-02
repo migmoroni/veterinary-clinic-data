@@ -26,3 +26,6 @@ run = ".venv/bin/python -m tools.gates"
 
 [tasks."knowledge:check"]
 run = ".venv/bin/python -m tools.cli"
+
+[tasks."check:shared"]
+run = ".venv/bin/python -m tools.testing --pattern test_shared.py"

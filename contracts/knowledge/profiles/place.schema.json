@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "geo.place"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "country",
+                "subdivision",
+                "region"
+              ]
+            },
+            "parentId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "centroid": {
+              "type": "object",
+              "properties": {
+                "latitude": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "longitude": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                }
+              },
+              "required": [
+                "latitude",
+                "longitude"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "country"
+                  }
+                }
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "parentId"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "subdivision"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "parentId"
+                ]
+              }
+            }
+          ]
+        },
+        "identifiers": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "../common/identifier.schema.json"
+              },
+              {
+                "if": {
+                  "properties": {
+                    "system": {
+                      "const": "urn:iso:std:iso:3166"
+                    }
+                  },
+                  "required": [
+                    "system"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "$ref": "../common/iso3166.schema.json#/$defs/countryCode"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "system": {
+                      "const": "urn:iso:std:iso:3166:-2"
+                    }
+                  },
+                  "required": [
+                    "system"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "$ref": "../common/iso3166.schema.json#/$defs/subdivisionCode"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "data": {
+            "properties": {
+              "kind": {
+                "const": "country"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "identifiers"
+        ],
+        "properties": {
+          "identifiers": {
+            "contains": {
+              "properties": {
+                "system": {
+                  "const": "urn:iso:std:iso:3166"
+                }
+              },
+              "required": [
+                "system"
+              ]
+            },
+            "minContains": 1,
+            "maxContains": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "data": {
+            "properties": {
+              "kind": {
+                "const": "subdivision"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "identifiers"
+        ],
+        "properties": {
+          "identifiers": {
+            "contains": {
+              "properties": {
+                "system": {
+                  "const": "urn:iso:std:iso:3166:-2"
+                }
+              },
+              "required": [
+                "system"
+              ]
+            },
+            "minContains": 1,
+            "maxContains": 1
+          }
+        }
+      }
+    }
+  ]
+}

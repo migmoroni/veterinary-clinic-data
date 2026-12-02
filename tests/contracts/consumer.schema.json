@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../../contracts/knowledge/common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "test.consumer"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "administrationRoutes": {
+              "allOf": [
+                {
+                  "$ref": "../../contracts/knowledge/common/concept-selection.schema.json"
+                },
+                {
+                  "properties": {
+                    "vocabularyId": {
+                      "const": "administration-routes"
+                    }
+                  }
+                }
+              ]
+            },
+            "pharmaceuticalForm": {
+              "allOf": [
+                {
+                  "$ref": "../../contracts/knowledge/common/concept-selection.schema.json"
+                },
+                {
+                  "properties": {
+                    "vocabularyId": {
+                      "const": "pharmaceutical-forms"
+                    }
+                  }
+                }
+              ]
+            },
+            "origin": {
+              "$ref": "../../contracts/knowledge/common/origin.schema.json"
+            },
+            "coveragePlaceIds": {
+              "type": "array",
+              "items": {
+                "$ref": "../../contracts/knowledge/common/id.schema.json"
+              },
+              "uniqueItems": true
+            },
+            "jurisdictionPlaceIds": {
+              "type": "array",
+              "items": {
+                "$ref": "../../contracts/knowledge/common/id.schema.json"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

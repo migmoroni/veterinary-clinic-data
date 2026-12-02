@@ -1,4 +1,15 @@
 {
   "schemaVersion": 1,
-  "profiles": []
+  "profiles": [
+    {
+      "profile": "knowledge.vocabulary",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/vocabulary.schema.json"
+    },
+    {
+      "profile": "geo.place",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/place.schema.json"
+    }
+  ]
 }

@@ -2,63 +2,17 @@ from __future__ import annotations
 
 import os
 import stat
-from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from collections.abc import Mapping
 from pathlib import Path
 
 from tools.io import Diagnostic, InputError, JSONValue, read_json
+from tools.model import Entity, Inspector, Report
 from tools.schemas import LOCALES, Catalog
+from tools.shared import INSPECTORS, SharedIndex
 
 MAX_ENTRIES = 500_000
 MAX_ENTITIES = 100_000
 MAX_DIAGNOSTICS = 1000
-
-
-@dataclass(frozen=True)
-class Reference:
-    pointer: str
-    target_id: str
-    profile: str
-
-
-@dataclass(frozen=True)
-class Facts:
-    references: tuple[Reference, ...] = ()
-    errors: tuple[tuple[str, str, str], ...] = ()
-
-
-type Inspector = Callable[[dict[str, JSONValue]], Facts]
-
-
-@dataclass(frozen=True)
-class Entity:
-    id: str
-    profile: str
-    file: str
-    locales: frozenset[str]
-    references: tuple[Reference, ...]
-
-
-@dataclass(frozen=True)
-class Report:
-    mode: str
-    entities: int
-    selected: int
-    diagnostics: tuple[Diagnostic, ...]
-
-    @property
-    def valid(self) -> bool:
-        return not self.diagnostics
-
-    def to_dict(self) -> dict[str, JSONValue]:
-        return {
-            "schemaVersion": 1,
-            "mode": self.mode,
-            "valid": self.valid,
-            "entities": self.entities,
-            "selected": self.selected,
-            "diagnostics": [item.to_dict() for item in self.diagnostics],
-        }
 
 
 def _discover(root: Path, errors: list[Diagnostic]) -> list[str]:
@@ -218,7 +172,8 @@ def validate(
     inspectors: Mapping[str, Inspector] | None = None,
 ) -> Report:
     errors: list[Diagnostic] = []
-    rules = inspectors or {}
+    rules = INSPECTORS if inspectors is None else inspectors
+    shared = SharedIndex()
     entities: dict[str, Entity] = {}
     if mode not in ("authoring", "publication"):
         raise ValueError("Modo de validação desconhecido")
@@ -328,8 +283,14 @@ def validate(
         localized = value["localizedContent"]
         assert isinstance(localized, dict) and isinstance(localized["name"], dict)
         entities[identifier] = Entity(
-            identifier, profile, filename, frozenset(localized["name"]), facts.references
+            identifier,
+            profile,
+            filename,
+            frozenset(localized["name"]),
+            facts.references,
+            facts.selections,
         )
+        shared.collect(value, filename)
     selected: set[str] = set()
     for requested_id in ids:
         if catalog.store.errors("contracts/knowledge/common/id.schema.json", requested_id, "."):
@@ -401,6 +362,11 @@ def validate(
                     related_id=identifier,
                 )
             )
+    errors.extend(
+        shared.errors(
+            entities, catalog.bindings.keys(), mode=mode, selected=selected, locale=locale
+        )
+    )
     if len(errors) > MAX_DIAGNOSTICS:
         errors = errors[:MAX_DIAGNOSTICS] + [
             Diagnostic("limit.diagnostics", ".", "", "Limite de diagnósticos excedido")

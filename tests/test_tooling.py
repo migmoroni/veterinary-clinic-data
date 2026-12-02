@@ -86,6 +86,7 @@ class ToolingTests(unittest.TestCase):
         documents = [
             REPO / "README.md",
             REPO / "docs/common-contract.md",
+            REPO / "docs/shared-contract.md",
             REPO / "docs/toolchain.md",
             REPO / "docs/dependency-review.md",
             REPO / "docs/knowledge-standards.md",

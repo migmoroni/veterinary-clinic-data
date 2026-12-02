@@ -1,0 +1,20 @@
+{
+  "id": "us",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "United States",
+      "en-US": "United States"
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "US"
+    }
+  ]
+}

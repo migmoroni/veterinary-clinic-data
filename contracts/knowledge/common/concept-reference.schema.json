@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "vocabularyId": {
+      "$ref": "id.schema.json"
+    },
+    "conceptId": {
+      "$ref": "id.schema.json"
+    }
+  },
+  "required": [
+    "vocabularyId",
+    "conceptId"
+  ],
+  "additionalProperties": false
+}

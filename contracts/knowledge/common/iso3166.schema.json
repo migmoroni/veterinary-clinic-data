@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Subconjunto revisado em 2026-12-01. Fonte: https://www.iso.org/obp/ui/#iso:code:3166:BR e https://www.iso.org/obp/ui/#iso:code:3166:US. Ampliar mediante revisão explícita; não é lista mundial.",
+  "$defs": {
+    "countryCode": {
+      "type": "string",
+      "enum": [
+        "BR",
+        "US"
+      ]
+    },
+    "subdivisionCode": {
+      "type": "string",
+      "enum": [
+        "BR-SP"
+      ]
+    }
+  }
+}

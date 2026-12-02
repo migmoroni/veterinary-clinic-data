@@ -1,0 +1,55 @@
+{
+  "id": "administration-routes",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "test.consumer"
+    ],
+    "purpose": "Via de administração — exemplo sintético",
+    "structure": "tree",
+    "selection": {
+      "min": 0
+    },
+    "concepts": [
+      {
+        "id": "routes",
+        "role": "group",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Vias",
+            "en-US": "Routes"
+          }
+        },
+        "children": [
+          {
+            "id": "oral",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Oral",
+                "en-US": "Oral"
+              }
+            }
+          },
+          {
+            "id": "topical",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Topical",
+                "en-US": "Topical"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Vias de teste",
+      "en-US": "Vias de teste"
+    }
+  }
+}

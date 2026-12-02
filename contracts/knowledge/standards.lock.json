@@ -34,7 +34,18 @@
       "id": "skos",
       "version": "2009-08-18",
       "source": "https://www.w3.org/TR/2009/REC-skos-reference-20090818/",
-      "terms": []
+      "terms": [
+        "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+        "http://www.w3.org/2004/02/skos/core#Concept",
+        "http://www.w3.org/2004/02/skos/core#Collection",
+        "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "http://www.w3.org/2004/02/skos/core#altLabel",
+        "http://www.w3.org/2004/02/skos/core#broader",
+        "http://www.w3.org/2004/02/skos/core#member",
+        "http://www.w3.org/2004/02/skos/core#exactMatch",
+        "http://www.w3.org/2004/02/skos/core#closeMatch",
+        "http://www.w3.org/2004/02/skos/core#relatedMatch"
+      ]
     },
     {
       "id": "commonmark",
@@ -85,7 +96,10 @@
     {
       "id": "iso3166",
       "source": "https://www.iso.org/iso-3166-country-codes.html",
-      "terms": []
+      "terms": [
+        "ISO 3166-1 alpha-2",
+        "ISO 3166-2"
+      ]
     },
     {
       "id": "chebi",
@@ -96,6 +110,15 @@
       "id": "vetsct",
       "source": "https://vtsl.vetmed.vt.edu/extension/",
       "terms": []
+    },
+    {
+      "id": "wgs84",
+      "source": "https://www.rfc-editor.org/rfc/rfc7946",
+      "version": "RFC 7946, seção 4",
+      "terms": [
+        "WGS 84",
+        "latitude/longitude em graus decimais"
+      ]
     }
   ]
 }

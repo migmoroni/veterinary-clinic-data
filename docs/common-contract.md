@@ -1,8 +1,8 @@
 # Contrato Comum De Autoria
 
 Contrato comum validado pelo metaschema Draft 2020-12. Os perfis dos domínios
-são definidos nas fases seguintes; o registro de produção ainda não contém perfis. O acervo ativo
-só é reformado na fase 09. Os exemplos de teste não são fonte de produção.
+são definidos nas fases seguintes. Os perfis compartilhados vigentes estão em
+[shared-contract.md](shared-contract.md). O acervo ativo só é reformado na fase 09. Os exemplos de teste não são fonte de produção.
 
 ## Identidade E Envelope
 
@@ -120,9 +120,9 @@ Python 3.14.10 é executado pelo mise. Dependências e hashes ficam em
 As tarefas não instalam dependências automaticamente. O comando
 `mise run setup` prepara o ambiente somente por ação explícita do operador.
 
-Os módulos seguem `types/io → schemas → validation → cli`; testes usam essas
+Os módulos seguem `io/model → schemas/shared → validation → cli`; testes usam essas
 interfaces. Schemas não importam código e o validador não importa Rails nem
-DuckDB. O único perfil de testes fica em `tests/contracts/`, fora do registro
+DuckDB. Os perfis de testes ficam em `tests/contracts/`, fora do registro
 de produção. Cada perfil registrado também exige uma função específica de verificações;
 registrar somente seu schema não habilita publicação.
 O comando do acervo nunca recebe um parâmetro para trocar por esse

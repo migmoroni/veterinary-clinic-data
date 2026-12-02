@@ -1,0 +1,14 @@
+{
+  "id": "sample-region",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "region"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Região de exemplo",
+      "en-US": "Região de exemplo"
+    }
+  }
+}

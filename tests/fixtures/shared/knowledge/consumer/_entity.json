@@ -1,0 +1,35 @@
+{
+  "id": "sample-consumer",
+  "profile": "test.consumer",
+  "schemaVersion": 1,
+  "data": {
+    "administrationRoutes": {
+      "vocabularyId": "administration-routes",
+      "conceptIds": [
+        "oral",
+        "topical"
+      ]
+    },
+    "pharmaceuticalForm": {
+      "vocabularyId": "pharmaceutical-forms",
+      "conceptIds": [
+        "tablet"
+      ]
+    },
+    "origin": {
+      "status": "variable"
+    },
+    "coveragePlaceIds": [
+      "br"
+    ],
+    "jurisdictionPlaceIds": [
+      "us"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Consumidor sintético",
+      "en-US": "Consumidor sintético"
+    }
+  }
+}

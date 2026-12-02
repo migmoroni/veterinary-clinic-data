@@ -1,0 +1,44 @@
+{
+  "id": "pharmaceutical-forms",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "test.consumer"
+    ],
+    "purpose": "Forma — exemplo sintético",
+    "structure": "list",
+    "selection": {
+      "min": 0,
+      "max": 1
+    },
+    "concepts": [
+      {
+        "id": "tablet",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Tablet",
+            "en-US": "Tablet"
+          }
+        }
+      },
+      {
+        "id": "oral",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Oral solution",
+            "en-US": "Oral solution"
+          }
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Formas de teste",
+      "en-US": "Formas de teste"
+    }
+  }
+}

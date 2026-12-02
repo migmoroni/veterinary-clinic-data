@@ -5,8 +5,9 @@ import json
 from pathlib import Path
 
 from tools.io import InputError
+from tools.model import Report
 from tools.schemas import Catalog, SchemaStore
-from tools.validation import Report, validate
+from tools.validation import validate
 
 
 def main() -> int:

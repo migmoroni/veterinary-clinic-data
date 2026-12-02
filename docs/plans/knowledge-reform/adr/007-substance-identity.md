@@ -1,8 +1,13 @@
 # ADR 007 — Identidade De Substância E Nomenclatura Contextualizada
 
-Status: adotado na fase 04.
+Status: adotado; organização física do acervo aplicada na fase 09.
 
 ## Decisão
+
+O domínio autoral chama-se `substance`, no singular. Seu diretório é
+`knowledge/biomedical/substance/`, com entidades em `editorial/` e vocabulários
+locais em `taxonomies/`. A fase 09 aplica essa organização ao acervo ativo,
+preservando IDs e atualizando caminhos e referências editoriais.
 
 substance.definition identifica a substância independentemente do uso em
 produtos. Natureza chemical/biological e composição single/mixture têm campos

@@ -16,6 +16,12 @@ e apresentação; nomenclatura de substâncias; campos temporais; seções edito
 O plano não autoriza apagar informação, unir entidades diferentes ou inventar
 fatos para eliminar uma pendência.
 
+O domínio de substâncias adota `substance`, no singular. Nesta fase, renomear
+`knowledge/biomedical/active-ingredients/` para `knowledge/biomedical/substance/`,
+incluindo `editorial/` e `taxonomies/`. O perfil das entidades é
+`substance.definition`; princípio ativo e excipiente são papéis na composição
+do produto.
+
 ## Contrato/Schema
 
 Congelar o conjunto de perfis aprovados, seus schemas e matriz de referências.
@@ -37,7 +43,9 @@ Além de executar os testes dos perfis, validar a fonte inteira. Comparar:
 - conteúdo localizado e seções, incluindo texto, links e referências;
 - identidade e bytes das mídias presentes, além dos testes sintéticos existentes;
 - composição, unidades, jurisdição e campos clínicos com decisão documentada;
-- táxons, raças e grupos, com parentesco e organização física coerentes.
+- táxons, raças e grupos, com parentesco e organização física coerentes;
+- domínio `substance` como único caminho de autoria, com IDs preservados e
+  referências locais válidas para textos, mídias e vocabulários.
 
 Asserções de preservação usam o relatório de revisão. Não escrever um conversor
 ou um leitor de formato substituído para testar compatibilidade. Contagem igual
@@ -47,7 +55,10 @@ e JSON válido sozinhos não provam preservação de significado.
 
 Editar a fonte por domínio, seguindo as dependências: referências compartilhadas,
 life, substâncias, condições, organizações/produtos, documentos/mídia e protocolos.
-Atualizar todos os consumidores de cada referência dentro do acervo. Não ativar
+Atualizar todos os consumidores de cada referência dentro do acervo. Na
+renomeação para `substance`, ajustar caminhos em documentos, configurações,
+modelos e testes deste repositório, preservando a identidade das entidades e
+dos conceitos. Não manter alias ou diretório paralelo de autoria. Não ativar
 leitura pelo servidor durante uma edição parcial.
 
 Remover da fonte ativa estruturas autorais substituídas, incluindo a árvore de

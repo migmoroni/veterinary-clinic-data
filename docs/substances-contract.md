@@ -1,8 +1,8 @@
 # Substâncias E Princípios Ativos
 
 Perfil vigente: `substance.definition`, versão 1. Cada substância ocupa um
-manifesto em `biomedical/active-ingredients/editorial/`. A identidade é a da
-substância; seu papel como princípio ativo ou excipiente pertence à composição
+manifesto em `biomedical/substance/editorial/` no acervo reformado. A identidade
+é a da substância; seu papel como princípio ativo ou excipiente pertence à composição
 do produto. Os contratos e modelos desta fase são sintéticos; a fase 09 reforma
 o acervo ativo.
 

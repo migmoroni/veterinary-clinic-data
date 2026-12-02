@@ -40,6 +40,11 @@ conflitos e ambiguidades estruturais/clínicas continuam sujeitos a Stop & Ask.
 
 ## Decisões
 
+O domínio e diretório adotam `substance`, no singular, com perfil
+`substance.definition`. A fase 09 aplica a renomeação de `active-ingredients`
+para `knowledge/biomedical/substance/`, preservando IDs, relações, textos e
+mídias. As fases 07 e 08 seguem antes dessa alteração física do acervo.
+
 - [ADR 001](adr/001-domain-profiles.md): envelope e perfis de domínio.
 - [ADR 002](adr/002-life-hierarchy.md): hierarquia física e taxonômica.
 - [ADR 003](adr/003-source-and-consumers.md): fonte direta e fronteira do servidor.

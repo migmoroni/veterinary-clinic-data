@@ -61,7 +61,7 @@ veterinary-clinic-data/
 │   ├── _standards/                    # seções e configuração editorial
 │   ├── biomedical/
 │   │   ├── life/editorial/<hierarquia>/<nó>/
-│   │   ├── active-ingredients/editorial/<substância>/
+│   │   ├── substance/editorial/<substância>/
 │   │   └── conditions/editorial/<condição>/
 │   ├── catalog/
 │   │   ├── manufacturers/editorial/<organização>/

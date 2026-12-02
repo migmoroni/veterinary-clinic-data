@@ -41,7 +41,7 @@ schemas, nem obrigação de preencher informação que não se conhece.
 | Envelope e estrutura | JSON Schema Draft 2020-12 | Contratos locais completos e verificáveis |
 | `life` | Darwin Core, classe Taxon | Termos taxonômicos e relações; extensões próprias para raças e conhecimento veterinário |
 | Vocabulários | SKOS | Conceitos, rótulos, hierarquia e correspondências; serialização JSON própria |
-| `active-ingredients` | FHIR R5 SubstanceDefinition; ChEBI quando aplicável | Semântica selecionada e identificação externa opcional |
+| `substance` | FHIR R5 SubstanceDefinition; ChEBI quando aplicável | Semântica selecionada e identificação externa opcional |
 | `conditions` | Monografia própria; VetSCT/SNOMED CT quando aplicável | Estrutura editorial própria e codificação externa opcional |
 | Fabricantes | Schema.org Organization | Organização identificável e seus papéis |
 | Produtos em geral | Schema.org Product e GS1 Web Vocabulary | Identidade comercial, fabricante, apresentações e identificadores |
@@ -138,7 +138,7 @@ com que cardinalidade. Chaves legíveis são opacas: seus pontos não criam pais
 **Efeito na autoria:** opções relacionadas ficam juntas, enquanto entidades com
 identidade, textos e mídia próprios mantêm pastas próprias.
 
-## Active Ingredients: Substância Separada De Seu Uso No Produto
+## Substance: Substância Separada De Seu Uso No Produto
 
 A base semântica é
 [FHIR R5 SubstanceDefinition](https://hl7.org/fhir/R5/substancedefinition.html):

@@ -1,6 +1,6 @@
 # ADR 002 — Life Com Hierarquia Física E Relações Explícitas
 
-Status: adotado para o plano; implementação pendente.
+Status: adotado e implementado na fase 03.
 
 ## Contexto
 

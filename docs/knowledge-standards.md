@@ -113,6 +113,9 @@ adicional para reproduzir os mesmos nós e nomes.
 O detalhamento implementado de vocabulários, localidades e referências está em
 [shared-contract.md](shared-contract.md).
 
+O contrato implementado, com mapeamentos Darwin Core, matriz de relações e
+regras das pastas, está em [life-contract.md](life-contract.md).
+
 ## Vocabulários: SKOS Como Referência Semântica
 
 Tipos, classificações, vias de administração e portes são vocabulários

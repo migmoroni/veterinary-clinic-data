@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "productId": {
+          "$ref": "id.schema.json"
+        },
+        "presentationId": {
+          "$ref": "id.schema.json"
+        }
+      },
+      "required": [
+        "productId",
+        "presentationId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "productId": {
+          "$ref": "id.schema.json"
+        },
+        "componentId": {
+          "$ref": "id.schema.json"
+        }
+      },
+      "required": [
+        "productId",
+        "componentId"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

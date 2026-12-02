@@ -5,7 +5,7 @@
 Este documento registra as escolhas adotadas pelo
 [plano de reforma](plans/knowledge-reform/README.md). O contrato comum está implementado; os perfis de domínio e a reforma do
 acervo seguem as fases restantes. A versão de referência deste documento é de
-2026-12-01; versões externas não se atualizam automaticamente.
+2026-12-02; versões externas não se atualizam automaticamente.
 
 O objetivo é tornar simples criar e manter conhecimento bem relacionado,
 incluindo taxonomia, produtos, monografias, traduções e mídia. O contrato deve
@@ -201,44 +201,45 @@ Modelos sintéticos ficam em `authoring/examples/conditions/` e o roteiro em
 
 ## Fabricantes E Produtos: Comercial E Farmacológico Com Limites Claros
 
-[Schema.org Organization](https://schema.org/Organization) é a referência para
-organizações: identidade, nome, localização, contatos e identificadores.
-Fabricante é um papel que a organização exerce. Titular da marca, distribuidor
-e titular de registro podem ser organizações diferentes; seus vínculos são
-declarados no produto quando necessários. Não se mantém uma lista inversa
-manual de todos os produtos dentro do fabricante.
+Os perfis próprios `catalog.organization` e `catalog.product`, versão 1, estão
+implementados. [Schema.org Organization](https://schema.org/Organization) e
+[Product](https://schema.org/Product), com referência 30.1, e
+[GS1 Product](https://ref.gs1.org/voc/Product) orientam identidade comercial,
+organizações e unidades de venda. O [módulo FHIR R5 Medication Definition](https://hl7.org/fhir/R5/medication-definition-module.html)
+e [Ingredient](https://hl7.org/fhir/R5/ingredient.html) orientam preparação,
+composição, papel e força. Selecionamos esses conceitos sem implementar todos
+os recursos regulatórios ou certificar conformidade integral GS1/IDMP/FHIR.
 
-[Schema.org Product](https://schema.org/Product) fornece a base comercial;
-[GS1 Web Vocabulary](https://ref.gs1.org/voc/Product) orienta identificadores,
-marca e apresentação de itens comercializáveis. Adotamos o subconjunto útil,
-sem impor GLN ou GTIN a toda entidade e sem implementar logística, estoque,
-lotes ou um sistema de preços. A referência Schema.org é a
-[release 30.1](https://schema.org/docs/releases.html).
+Um produto medicinal representa uma preparação/formulação definida. Forma ou
+concentração diferente recebe outro ID de produto; embalagens da mesma preparação
+têm IDs locais dentro dele. Isso permite uma monografia e uma composição com
+frascos de vários volumes, sem copiar os ingredientes por embalagem. Produto
+comum não exige campos medicinais. A distinção entre correção editorial e nova
+preparação depende de revisão da fonte, sem inferência por nome ou histórico.
 
-O perfil medicinal acrescenta conceitos do
-[FHIR R5 Medication Definition](https://hl7.org/fhir/R5/medication-definition-module.html):
-produto, componente/substância, forma, apresentação e autorização. O módulo
-permite selecionar os recursos necessários; nosso contrato também separa
-esses conceitos sem reproduzir todo o conjunto de recursos regulatórios.
-As [descrições públicas de IDMP pela EMA](https://www.ema.europa.eu/en/human-regulatory-overview/research-development/data-medicines-iso-idmp-standards-overview)
-orientam a distinção de conceitos; não equivalem a implementar ou certificar
-conformidade com as normas ISO completas.
+Fabricante, titular de marca e distribuidor são vínculos tipados e sustentados
+por fonte. A mesma organização pode exercer vários papéis e participar de vários
+produtos. Autoridade e titular de autorização ficam no vínculo regulatório,
+com sistema/código, jurisdição e escopo do produto/apresentações. Não há lista
+inversa de produtos na organização nem schema diferente para cada país.
 
-Um produto possui identidade comercial e farmacológica definida. Embalagens
-ou apresentações diferentes têm identidade própria dentro do escopo declarado,
-sem transformar cada volume em uma cópia integral da monografia. Composição
-diferente não é escondida como simples texto de apresentação. O contrato fecha
-essas regras com exemplos de produto comum, medicamento combinado e múltiplas
-apresentações antes de tocar o acervo.
+Componentes têm ID local, substância, papel e fonte; força, quando conhecida,
+é razão explícita. Quantidade da embalagem, força da preparação fornecida e dose
+administrada são distintas. Unidades verificam dimensão e positividade, sem
+conversão numérica ou suposição de potência. Força desconhecida permanece ausente.
 
-Componentes referenciam substâncias e podem informar papel e concentração.
-Concentração, quantidade por embalagem e dose administrada são conceitos
-separados. Registros regulatórios são listas contextualizadas por autoridade e
-jurisdição, em vez de um campo novo no schema a cada país. GTIN é texto para
-preservar zeros; sua validação e a unidade comercial identificada são explícitas.
+GTIN é opcional e pertence à apresentação. O texto preserva zeros; formato,
+checksum e colisões entre representações preenchidas até 14 dígitos são
+verificados offline. GLN de parte é uma identificação opcional da organização.
+Esses testes não comprovam atribuição comercial. Disponibilidade é um fato
+contextualizado por lugar/data na apresentação, sem significar estoque ou
+situação de autorização.
 
-**Efeito na autoria:** a pasta do produto reúne sua descrição, apresentações e
-mídias. Fabricantes e substâncias continuam reutilizáveis por ID, sem duplicação.
+Aplicabilidade usa táxons aceitos. Alvos usam referências explícitas a condição,
+táxon ou conceitos de product-targets, sem transformar grupo editorial em doença.
+IDs de subitens são qualificados pelo produto e sobrevivem a reordenação/tradução.
+Contrato, exemplos e matriz: [catalog-contract.md](catalog-contract.md).
+Modelos sintéticos: `authoring/examples/catalog/`. O acervo é reformado na fase 09.
 
 ## Protocolos Clínicos: Perfil Próprio E Semântica Confirmada
 

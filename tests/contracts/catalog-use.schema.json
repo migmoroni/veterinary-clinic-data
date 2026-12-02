@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../../contracts/knowledge/common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "test.catalog-use"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "$ref": "../../contracts/knowledge/common/catalog-item-reference.schema.json"
+            }
+          },
+          "required": [
+            "item"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

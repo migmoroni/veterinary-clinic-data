@@ -35,6 +35,16 @@
       "profile": "condition.monograph",
       "schemaVersion": 1,
       "schema": "contracts/knowledge/profiles/condition.schema.json"
+    },
+    {
+      "profile": "catalog.organization",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/organization.schema.json"
+    },
+    {
+      "profile": "catalog.product",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/product.schema.json"
     }
   ]
 }

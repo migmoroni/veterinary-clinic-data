@@ -1,0 +1,44 @@
+{
+  "id": "product-targets",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "catalog.product"
+    ],
+    "purpose": "Eixo sintético de catálogo",
+    "structure": "list",
+    "selection": {
+      "min": 0
+    },
+    "concepts": [
+      {
+        "id": "target-example",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Conceito fictício target-example",
+            "en-US": "Conceito fictício target-example"
+          }
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Exemplo sintético product-targets",
+      "en-US": "Exemplo sintético product-targets"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte fictícia; sem alegação clínica/regulatória",
+      "url": "https://example.org/catalog"
+    },
+    {
+      "id": "other",
+      "title": "Outra fonte sintética"
+    }
+  ]
+}

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Literal
 
 from tools.io import Diagnostic, JSONValue
 
@@ -21,10 +22,19 @@ class Selection:
 
 
 @dataclass(frozen=True)
+class ProductItemReference:
+    pointer: str
+    product_id: str
+    kind: Literal["presentation", "component"]
+    item_id: str
+
+
+@dataclass(frozen=True)
 class Facts:
     references: tuple[Reference, ...] = ()
     errors: tuple[tuple[str, str, str], ...] = ()
     selections: tuple[Selection, ...] = ()
+    product_items: tuple[ProductItemReference, ...] = ()
 
 
 type Inspector = Callable[[dict[str, JSONValue]], Facts]
@@ -38,6 +48,7 @@ class Entity:
     locales: frozenset[str]
     references: tuple[Reference, ...]
     selections: tuple[Selection, ...] = ()
+    product_items: tuple[ProductItemReference, ...] = ()
 
 
 @dataclass(frozen=True)

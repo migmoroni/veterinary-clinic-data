@@ -5,7 +5,8 @@ são definidos nas fases seguintes. Os perfis compartilhados vigentes estão em
 [shared-contract.md](shared-contract.md), e os perfis life em
 [life-contract.md](life-contract.md). Substâncias seguem
 [substances-contract.md](substances-contract.md), e condições
-[conditions-contract.md](conditions-contract.md). O acervo ativo só é reformado
+[conditions-contract.md](conditions-contract.md). Organizações e produtos seguem
+[catalog-contract.md](catalog-contract.md). O acervo ativo só é reformado
 na fase 09.
 Os exemplos de teste não são fonte de produção.
 
@@ -125,7 +126,7 @@ Python 3.14.10 é executado pelo mise. Dependências e hashes ficam em
 As tarefas não instalam dependências automaticamente. O comando
 `mise run setup` prepara o ambiente somente por ação explícita do operador.
 
-Os módulos seguem `io/model/values → schemas/shared/life/substances → validation → cli`;
+Os módulos seguem `io/model/values → schemas/shared/life/substances/conditions/catalog → validation → cli`;
 testes usam essas
 interfaces. Schemas não importam código e o validador não importa Rails nem
 DuckDB. Os perfis de testes ficam em `tests/contracts/`, fora do registro

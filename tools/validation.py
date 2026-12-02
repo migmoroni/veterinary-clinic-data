@@ -5,6 +5,8 @@ import stat
 from collections.abc import Mapping
 from pathlib import Path
 
+from tools.catalog import INSPECTORS as CATALOG_INSPECTORS
+from tools.catalog import CatalogIndex
 from tools.conditions import INSPECTORS as CONDITION_INSPECTORS
 from tools.conditions import ConditionIndex
 from tools.io import Diagnostic, InputError, JSONValue, read_json
@@ -22,6 +24,7 @@ INSPECTORS: Mapping[str, Inspector] = {
     **LIFE_INSPECTORS,
     **SUBSTANCE_INSPECTORS,
     **CONDITION_INSPECTORS,
+    **CATALOG_INSPECTORS,
 }
 
 MAX_ENTRIES = 500_000
@@ -182,6 +185,7 @@ def validate(
     life = LifeIndex()
     substances = SubstanceIndex()
     conditions = ConditionIndex()
+    products = CatalogIndex()
     entities: dict[str, Entity] = {}
     if mode not in ("authoring", "publication"):
         raise ValueError("Modo de validação desconhecido")
@@ -297,11 +301,13 @@ def validate(
             frozenset(localized["name"]),
             facts.references,
             facts.selections,
+            facts.product_items,
         )
         shared.collect(value, filename)
         life.collect(value, filename)
         substances.collect(value, filename)
         conditions.collect(value, filename)
+        products.collect(value, filename)
     selected: set[str] = set()
     for requested_id in ids:
         if catalog.store.errors("contracts/knowledge/common/id.schema.json", requested_id, "."):
@@ -381,6 +387,9 @@ def validate(
     errors.extend(life.errors(entities))
     errors.extend(substances.errors(mode=mode, selected=selected))
     errors.extend(conditions.errors(life.nodes, mode=mode, selected=selected))
+    errors.extend(
+        products.errors(entities, life.nodes, mode=mode, selected=selected, locale=locale)
+    )
     if len(errors) > MAX_DIAGNOSTICS:
         errors = errors[:MAX_DIAGNOSTICS] + [
             Diagnostic("limit.diagnostics", ".", "", "Limite de diagnósticos excedido")

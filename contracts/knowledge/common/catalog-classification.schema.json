@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "selection": {
+      "$ref": "concept-selection.schema.json"
+    },
+    "sourceId": {
+      "$ref": "id.schema.json"
+    },
+    "context": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "scope": {
+              "const": "general"
+            }
+          },
+          "required": [
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "scope": {
+              "const": "jurisdiction"
+            },
+            "placeIds": {
+              "type": "array",
+              "items": {
+                "$ref": "id.schema.json"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "asOf": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "required": [
+            "scope",
+            "placeIds",
+            "asOf"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "selection",
+    "sourceId",
+    "context"
+  ],
+  "additionalProperties": false
+}

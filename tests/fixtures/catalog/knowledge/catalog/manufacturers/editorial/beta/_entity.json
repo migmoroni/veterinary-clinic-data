@@ -1,0 +1,25 @@
+{
+  "id": "org-beta",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "data": {
+    "definitionSourceId": "evidence"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Exemplo sintético org-beta",
+      "en-US": "Exemplo sintético org-beta"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte fictícia; sem alegação clínica/regulatória",
+      "url": "https://example.org/catalog"
+    },
+    {
+      "id": "other",
+      "title": "Outra fonte sintética"
+    }
+  ]
+}

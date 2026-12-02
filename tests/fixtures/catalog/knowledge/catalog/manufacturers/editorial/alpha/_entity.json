@@ -1,0 +1,67 @@
+{
+  "id": "org-alpha",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "data": {
+    "definitionSourceId": "evidence",
+    "website": "https://example.org/alpha",
+    "categories": {
+      "vocabularyId": "manufacturer-types",
+      "conceptIds": [
+        "organization-example"
+      ]
+    },
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "manufacturer-classifications",
+          "conceptIds": [
+            "organization-class"
+          ]
+        },
+        "sourceId": "evidence",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "contacts": [
+      {
+        "purpose": "Atendimento",
+        "email": "info@example.org",
+        "telephone": "+55 00 0000-0000",
+        "sourceId": "evidence"
+      }
+    ],
+    "locations": [
+      {
+        "placeId": "br",
+        "address": "Endereço fictício",
+        "sourceId": "evidence"
+      }
+    ],
+    "serviceAreas": [
+      {
+        "placeId": "us",
+        "sourceId": "evidence"
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Exemplo sintético org-alpha",
+      "en-US": "Exemplo sintético org-alpha"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte fictícia; sem alegação clínica/regulatória",
+      "url": "https://example.org/catalog"
+    },
+    {
+      "id": "other",
+      "title": "Outra fonte sintética"
+    }
+  ]
+}

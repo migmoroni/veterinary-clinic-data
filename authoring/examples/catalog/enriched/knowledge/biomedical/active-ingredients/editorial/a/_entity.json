@@ -1,0 +1,26 @@
+{
+  "id": "substance-a",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "data": {
+    "nature": "chemical",
+    "definitionSourceId": "evidence"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Exemplo sintético substance-a",
+      "en-US": "Exemplo sintético substance-a"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte fictícia; sem alegação clínica/regulatória",
+      "url": "https://example.org/catalog"
+    },
+    {
+      "id": "other",
+      "title": "Outra fonte sintética"
+    }
+  ]
+}

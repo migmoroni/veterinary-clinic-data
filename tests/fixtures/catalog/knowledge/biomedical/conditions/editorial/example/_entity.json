@@ -1,0 +1,25 @@
+{
+  "id": "condition-example",
+  "profile": "condition.monograph",
+  "schemaVersion": 1,
+  "data": {
+    "definitionSourceId": "evidence"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Exemplo sintético condition-example",
+      "en-US": "Exemplo sintético condition-example"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte fictícia; sem alegação clínica/regulatória",
+      "url": "https://example.org/catalog"
+    },
+    {
+      "id": "other",
+      "title": "Outra fonte sintética"
+    }
+  ]
+}

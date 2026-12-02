@@ -1,0 +1,25 @@
+{
+  "id": "org-authority-us",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "data": {
+    "definitionSourceId": "evidence"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Exemplo sintético org-authority-us",
+      "en-US": "Exemplo sintético org-authority-us"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte fictícia; sem alegação clínica/regulatória",
+      "url": "https://example.org/catalog"
+    },
+    {
+      "id": "other",
+      "title": "Outra fonte sintética"
+    }
+  ]
+}

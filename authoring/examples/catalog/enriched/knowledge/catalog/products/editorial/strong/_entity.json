@@ -1,0 +1,136 @@
+{
+  "id": "product-strong",
+  "profile": "catalog.product",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "medicinal",
+    "definitionSourceId": "evidence",
+    "contentUnit": "mL",
+    "categories": {
+      "vocabularyId": "product-types",
+      "conceptIds": [
+        "medicinal-example"
+      ]
+    },
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "product-classifications",
+          "conceptIds": [
+            "product-class"
+          ]
+        },
+        "sourceId": "evidence",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "organizations": [
+      {
+        "organizationId": "org-alpha",
+        "role": "manufacturer",
+        "sourceId": "evidence"
+      },
+      {
+        "organizationId": "org-alpha",
+        "role": "distributor",
+        "sourceId": "evidence"
+      },
+      {
+        "organizationId": "org-beta",
+        "role": "brandOwner",
+        "sourceId": "evidence"
+      }
+    ],
+    "applicableTaxa": [
+      {
+        "taxonId": "taxon-species",
+        "sourceId": "evidence"
+      }
+    ],
+    "formulation": {
+      "form": {
+        "vocabularyId": "pharmaceutical-forms",
+        "conceptIds": [
+          "solution-example"
+        ]
+      },
+      "routes": {
+        "vocabularyId": "administration-routes",
+        "conceptIds": [
+          "route-example"
+        ]
+      },
+      "components": [
+        {
+          "id": "component-a",
+          "substanceId": "substance-a",
+          "role": "active",
+          "sourceId": "evidence",
+          "strength": {
+            "numerator": {
+              "value": 20,
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": 1,
+              "unit": "mL"
+            }
+          }
+        },
+        {
+          "id": "component-b",
+          "substanceId": "substance-b",
+          "role": "active",
+          "sourceId": "evidence",
+          "strength": {
+            "numerator": {
+              "value": 5,
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": 1,
+              "unit": "mL"
+            }
+          }
+        }
+      ]
+    },
+    "presentations": [
+      {
+        "id": "bottle-20",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Embalagem fictícia bottle-20",
+            "en-US": "Embalagem fictícia bottle-20"
+          }
+        },
+        "packageCount": 1,
+        "content": {
+          "value": 20,
+          "unit": "mL"
+        },
+        "sourceId": "evidence",
+        "gtin": "95200002"
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Exemplo sintético product-combo",
+      "en-US": "Exemplo sintético product-combo"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte fictícia; sem alegação clínica/regulatória",
+      "url": "https://example.org/catalog"
+    },
+    {
+      "id": "other",
+      "title": "Outra fonte sintética"
+    }
+  ]
+}

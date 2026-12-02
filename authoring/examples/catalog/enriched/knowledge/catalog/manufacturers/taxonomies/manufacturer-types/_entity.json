@@ -1,0 +1,44 @@
+{
+  "id": "manufacturer-types",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "catalog.organization"
+    ],
+    "purpose": "Eixo sintético de catálogo",
+    "structure": "list",
+    "selection": {
+      "min": 0
+    },
+    "concepts": [
+      {
+        "id": "organization-example",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Conceito fictício organization-example",
+            "en-US": "Conceito fictício organization-example"
+          }
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Exemplo sintético manufacturer-types",
+      "en-US": "Exemplo sintético manufacturer-types"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte fictícia; sem alegação clínica/regulatória",
+      "url": "https://example.org/catalog"
+    },
+    {
+      "id": "other",
+      "title": "Outra fonte sintética"
+    }
+  ]
+}

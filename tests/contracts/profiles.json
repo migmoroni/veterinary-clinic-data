@@ -25,6 +25,11 @@
       "profile": "test.substance-product",
       "schemaVersion": 1,
       "schema": "tests/contracts/substance-product.schema.json"
+    },
+    {
+      "profile": "test.catalog-use",
+      "schemaVersion": 1,
+      "schema": "tests/contracts/catalog-use.schema.json"
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "id": "taxon-synonym",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "scientificName": "Exemplus alternativus",
+    "taxonRank": "species",
+    "taxonomicStatus": "synonym",
+    "acceptedNameUsageID": "taxon-species",
+    "nameAccordingToSourceId": "evidence"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Exemplo sintético taxon-synonym",
+      "en-US": "Exemplo sintético taxon-synonym"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte fictícia; sem alegação clínica/regulatória",
+      "url": "https://example.org/catalog"
+    },
+    {
+      "id": "other",
+      "title": "Outra fonte sintética"
+    }
+  ]
+}

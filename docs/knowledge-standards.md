@@ -153,12 +153,16 @@ Relações químicas só entram quando identificadas e sustentadas por fonte.
 
 [ChEBI](https://www.ebi.ac.uk/chebi/about/) oferece identificadores e classificação
 química úteis, sobretudo para pequenas moléculas. Não cobre automaticamente
-toda substância biológica. Um identificador ChEBI é opcional e verificado; não
-exige importar a ontologia inteira ou excluir substâncias sem correspondência.
+toda substância biológica. Um identificador ChEBI é opcional; formato e fonte
+são verificados offline. Isso não exige importar a ontologia inteira ou excluir
+substâncias sem correspondência.
 
 CAS, INN/DCI, DCB e classificações como ATCvet precisam de papéis próprios:
 identificador, denominação ou classificação, com sistema, escopo e fonte. Não
 tratamos uma denominação regulatória como mera tradução livre do nome químico.
+
+O contrato implementado, com mapeamento FHIR e matriz dos campos, está em
+[substances-contract.md](substances-contract.md).
 
 **Efeito na autoria:** um arquivo por substância, reutilizado por vários produtos,
 com nomenclatura organizada e informações opcionais conforme sua natureza.

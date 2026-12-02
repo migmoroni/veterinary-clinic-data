@@ -13,11 +13,12 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 
 ## Comece Aqui
 
-**Próxima fase: [04 — Substâncias](04-substances.md).**
-As fases 01–03 estão concluídas; as fases 04–10 estão pendentes.
-Contratos: [comum](../../common-contract.md), [compartilhados](../../shared-contract.md)
-e [life](../../life-contract.md). Evidências: [01](validation-01.md),
-[02](validation-02.md) e [03](validation-03.md).
+**Próxima fase: [05 — Condições](05-conditions.md).**
+As fases 01–04 estão concluídas; as fases 05–10 estão pendentes.
+Contratos: [comum](../../common-contract.md), [compartilhados](../../shared-contract.md),
+[life](../../life-contract.md) e [substâncias](../../substances-contract.md).
+Evidências: [01](validation-01.md), [02](validation-02.md),
+[03](validation-03.md) e [04](validation-04.md).
 
 Leia este índice, os contratos, o [state](state.md) e somente a fase em execução.
 O [Meta-Harness](../../meta-harness-simple.md) é uma cópia integral do protocolo

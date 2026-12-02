@@ -2,22 +2,23 @@
 
 ## Situação
 
-**Fases 01, 02 e 03 concluídas.** As fases 04–10 estão pendentes.
-O validador cobre o envelope comum, vocabulários, localidades e os perfis
-`life.taxon`, `life.breed` e `life.group`. Relações, ranks, pastas, medidas,
-origem e publicação por idioma têm verificações específicas.
+**Fases 01–04 concluídas.** As fases 05–10 estão pendentes.
+O validador cobre o envelope comum, vocabulários, localidades, life e
+`substance.definition`. Identidade, nomes contextualizados, relações, fontes,
+classificações e publicação por idioma têm verificações específicas.
 
 A fonte é `veterinary-clinic-data/knowledge/`. Seus 720 arquivos permanecem
-idênticos ao inventário inicial SHA-256. Fixtures e modelos são sintéticos.
-A reforma do acervo acontece na fase 09. Os planos knowledge-server são
-ajustados somente após concluir esta reforma.
+idênticos ao inventário SHA-256. Fixtures e modelos são sintéticos. A reforma
+do acervo acontece na fase 09. Os planos knowledge-server são ajustados somente
+após concluir esta reforma.
 
 ## Próxima Ação
 
-Executar [04 — Substâncias](04-substances.md). Consultar [contracts.md](contracts.md),
+Executar [05 — Condições](05-conditions.md). Consultar [contracts.md](contracts.md),
 [knowledge-standards.md](../../knowledge-standards.md),
 [common-contract.md](../../common-contract.md),
-[shared-contract.md](../../shared-contract.md) e [life-contract.md](../../life-contract.md).
+[shared-contract.md](../../shared-contract.md), [life-contract.md](../../life-contract.md)
+e [substances-contract.md](../../substances-contract.md).
 
 ## Fases
 
@@ -26,7 +27,7 @@ Executar [04 — Substâncias](04-substances.md). Consultar [contracts.md](contr
 | 01 — Contrato comum | Concluída | [Validação 01](validation-01.md) |
 | 02 — Vocabulários/localidades | Concluída | [Validação 02](validation-02.md) |
 | 03 — Life | Concluída | [Validação 03](validation-03.md) |
-| 04 — Substâncias | Pendente | — |
+| 04 — Substâncias | Concluída | [Validação 04](validation-04.md) |
 | 05 — Condições | Pendente | — |
 | 06 — Fabricantes/produtos | Pendente | — |
 | 07 — Editorial/mídia | Pendente | — |
@@ -42,27 +43,28 @@ Executar [04 — Substâncias](04-substances.md). Consultar [contracts.md](contr
 - [ADR 004](adr/004-common-contract.md): identidade global e contratos locais.
 - [ADR 005](adr/005-shared-profiles.md): eixos e identidade geográfica.
 - [ADR 006](adr/006-life-relations.md): Taxon, nomes aceitos e grupos veterinários.
+- [ADR 007](adr/007-substance-identity.md): substância, denominação e classificação.
 
-Life usa o ID do envelope como taxonID, sem duplicá-lo em data. Nome/rank/status
-são explícitos; a interpretação resolve numa fonte local. Sinônimo fica junto
-do nome aceito, sem virar descendente taxonômico. Raça, variedade e grupo possuem
-relações próprias e referência a táxon aceito. Não há herança automática de
-características. Limites do subconjunto de ranks/medidas estão no contrato life.
+Substâncias usam identidade própria independente do produto, inspirada em FHIR
+R5. CAS/ChEBI, INN/INNM/DCB/IUPAC e ATCvet têm campos distintos. Natureza e
+composição são informações separadas; misturas biológicas são representáveis.
+Relações saltOf/hydrateOf/hasComponent têm fonte, destino e integridade própria.
+Não há equivalência por nome, dose universal ou concentração fora do produto.
 
-Pontos ainda a fechar: substâncias (04); relações clínicas (05); identidade
-comercial/composição (06); editorial/mídia (07); significado temporal dos
-protocolos (08); preservação/prontidão (09); orçamentos antes dos ensaios (10).
-Ampliar ISO BR/US/BR-SP antes de reformar os demais lugares do acervo.
-Não inferir semântica clínica para aprovar um schema.
+Pontos ainda a fechar: relações clínicas (05); identidade comercial/composição
+(06); editorial/mídia (07); significado temporal dos protocolos (08);
+preservação/prontidão (09); orçamentos antes dos ensaios (10). Ampliar o
+subconjunto ISO BR/US/BR-SP antes de reformar os demais lugares. Não inferir
+semântica clínica para aprovar um schema.
 
-## Gates Da Fase 03
+## Gates Da Fase 04
 
-- `mise run schemas:check`: PASS, exit 0, 29 schemas e registros locais.
-- `mise run check:life`: PASS, exit 0, 35 testes específicos.
-- `mise run check`: PASS, exit 0, lint, formato, tipos estritos, 119 testes e diff.
+- `mise run schemas:check`: PASS, exit 0, 32 schemas e registros locais.
+- `mise run check:substances`: PASS, exit 0, 36 testes específicos.
+- `mise run check`: PASS, exit 0, lint, formato, tipos estritos, 155 testes e diff.
 - Skill `validate-workspace`: PASS em todos os 14 comandos.
 - Nenhuma dependência adicionada; versões/hashes revisados permanecem fixados.
-- Evidência: [relatório por comando](validation-03.md) e `.work/evidence/phase03/`.
+- Evidência: [relatório por comando](validation-04.md) e `.work/evidence/phase04/`.
 
 Manter o estado compacto. Registrar decisões novas em ADR. Bibliotecas fora da
 base declarada, conflitos ou ambiguidades estruturais/clínicas acionam o

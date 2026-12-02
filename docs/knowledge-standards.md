@@ -110,6 +110,9 @@ informação de origem, não uma localidade fictícia.
 Editar pai/rank passa a ter validação explícita. Não há uma árvore central
 adicional para reproduzir os mesmos nós e nomes.
 
+O detalhamento implementado de vocabulários, localidades e referências está em
+[shared-contract.md](shared-contract.md).
+
 ## Vocabulários: SKOS Como Referência Semântica
 
 Tipos, classificações, vias de administração e portes são vocabulários

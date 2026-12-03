@@ -201,6 +201,7 @@ class ConditionIndex:
                 if (
                     taxon is not None
                     and taxon.profile == "life.taxon"
+                    and taxon.status is not None
                     and taxon.status != "accepted"
                 ):
                     errors.append(

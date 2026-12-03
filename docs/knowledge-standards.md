@@ -198,7 +198,7 @@ lugares e data de referência, sem país derivado do locale. A validação estru
 não decide se uma classificação legal está correta ou vigente.
 Contrato, matriz de referências e limites: [conditions-contract.md](conditions-contract.md).
 Modelos sintéticos ficam em `authoring/examples/conditions/` e o roteiro em
-`authoring/models/condition-monograph.md`. O acervo ativo é reformado na fase 09.
+`authoring/models/condition-monograph.md`. Os acervos oficial e de teste usam o mesmo contrato.
 
 ## Fabricantes E Produtos: Comercial E Farmacológico Com Limites Claros
 
@@ -240,7 +240,7 @@ Aplicabilidade usa táxons aceitos. Alvos usam referências explícitas a condi�
 táxon ou conceitos de product-targets, sem transformar grupo editorial em doença.
 IDs de subitens são qualificados pelo produto e sobrevivem a reordenação/tradução.
 Contrato, exemplos e matriz: [catalog-contract.md](catalog-contract.md).
-Modelos sintéticos: `authoring/examples/catalog/`. O acervo é reformado na fase 09.
+Modelos sintéticos: `authoring/examples/catalog/`. A autoria permite fatos desconhecidos omitidos.
 
 ## Clinical: Moldes E Instâncias Locais
 
@@ -252,7 +252,7 @@ consultar o template por ID não é necessário para reconstruí-la. Atualizaç�
 retirada do molde no catálogo não alteram instâncias existentes.
 
 O protocolo é o primeiro perfil dessa dinâmica. O nome de diretório adotado é
-`clinical/protocol/`, aplicado na reforma física da fase 09. IDs do molde e das
+`clinical/protocol/`. IDs do molde e das
 etapas identificam o conteúdo autoral e suas relações internas. Produtos,
 substâncias e condições conservam suas referências de catálogo.
 Decisão: [ADR 012](plans/knowledge-reform/adr/012-clinical-templates.md).

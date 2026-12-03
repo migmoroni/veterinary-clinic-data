@@ -2,8 +2,8 @@
 
 Perfis vigentes: `life.taxon`, `life.breed` e `life.group`, versão 1. Cada nó
 tem um `_entity.json` em `knowledge/biomedical/life/editorial/`. Diretórios
-organizacionais sem manifesto são permitidos. A fase 09 aplica os perfis ao
-acervo; exemplos e fixtures desta fase são sintéticos.
+organizacionais sem manifesto são permitidos. Os perfis são usados pelos
+acervos oficial e de teste; modelos de autoria e fixtures são sintéticos.
 
 ## Taxon E Darwin Core
 
@@ -23,7 +23,8 @@ JSON seleciona esses termos; não declara um Darwin Core Archive completo.
 | `data.nomenclaturalCode` opcional | Código nomenclatural declarado pela fonte |
 | `localizedContent.name` e aliases | Nomes populares e variantes por locale |
 
-Nome, rank, status e fonte da interpretação são obrigatórios. O `sourceId`
+Nome, rank, status e fonte da interpretação podem faltar na autoria e são
+obrigatórios na publicação. Ausência não autoriza inferência. O `sourceId`
 resolve em `sources` da própria entidade. O título da fonte fornece o contexto
 de `nameAccordingTo`; seu URL, se houver, corresponde a `nameAccordingToID`.
 Isso evita copiar uma citação no corpo e novamente no envelope. Ausência de URL
@@ -55,7 +56,9 @@ nome igual. Não consultamos GBIF ou outros serviços durante a validação.
 ## Raças E Grupos
 
 `life.breed.data` contém `kind: breed` ou `kind: variety` e `taxonId` apontando
-para táxon aceito em rank species/subspecies. `variety` exige `parentBreedId`;
+para táxon em rank species/subspecies. Na autoria, status e rank do destino podem
+estar ausentes; se declarados, devem cumprir essas regras. Publicação exige táxon
+aceito com definição completa. `variety` exige `parentBreedId`;
 `breed` não aceita esse campo. Pai e variedade devem apontar ao mesmo táxon.
 Variedades podem ter variedades, mantendo a semântica veterinária e sem ciclos.
 

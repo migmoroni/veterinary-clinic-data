@@ -71,7 +71,8 @@ def inspect_life(value: dict[str, JSONValue]) -> Facts:
         if field in data:
             references.append(Reference("/data/" + field, _text(data[field]), target_profile))
     if profile == "life.taxon":
-        source(data["nameAccordingToSourceId"], "/data/nameAccordingToSourceId")
+        if "nameAccordingToSourceId" in data:
+            source(data["nameAccordingToSourceId"], "/data/nameAccordingToSourceId")
         matches = data.get("externalMatches", [])
         assert isinstance(matches, list)
         seen: set[tuple[str, str, str | None]] = set()
@@ -130,6 +131,7 @@ class LifeNode:
     taxon_id: str | None
     status: str | None
     rank: str | None
+    fields: frozenset[str]
 
 
 class LifeIndex:
@@ -144,7 +146,7 @@ class LifeIndex:
         if profile == "life.taxon":
             field = (
                 "acceptedNameUsageID"
-                if data["taxonomicStatus"] == "synonym"
+                if data.get("taxonomicStatus") == "synonym"
                 else "parentNameUsageID"
             )
             taxon_id = None
@@ -160,9 +162,12 @@ class LifeIndex:
             taxon_id,
             _optional_text(data.get("taxonomicStatus")),
             _optional_text(data.get("taxonRank")),
+            frozenset(data),
         )
 
-    def errors(self, entities: Mapping[str, Entity]) -> list[Diagnostic]:
+    def errors(
+        self, entities: Mapping[str, Entity], *, mode: str, selected: set[str]
+    ) -> list[Diagnostic]:
         errors: list[Diagnostic] = []
         folders = {
             PurePosixPath(entity.file).parent: identifier for identifier, entity in entities.items()
@@ -170,9 +175,26 @@ class LifeIndex:
         for identifier, node in self.nodes.items():
             errors.extend(self._path_errors(node, folders, entities))
             if node.profile == "life.taxon":
+                if mode == "publication" and identifier in selected:
+                    required = {
+                        "scientificName",
+                        "taxonRank",
+                        "taxonomicStatus",
+                        "nameAccordingToSourceId",
+                    }
+                    for field in sorted(required - node.fields):
+                        errors.append(
+                            Diagnostic(
+                                "life.publication_required",
+                                node.file,
+                                "/data/" + field,
+                                "Publicação exige definição taxonômica completa",
+                                related_id=identifier,
+                            )
+                        )
                 parent = self.nodes.get(node.parent_id or "")
                 if parent is not None and parent.profile == "life.taxon":
-                    if parent.status != "accepted":
+                    if parent.status is not None and parent.status != "accepted":
                         errors.append(
                             Diagnostic(
                                 "life.accepted",
@@ -183,7 +205,7 @@ class LifeIndex:
                             )
                         )
                     elif (
-                        node.status == "accepted"
+                        node.status != "synonym"
                         and node.rank is not None
                         and parent.rank is not None
                         and RANKS.index(parent.rank) >= RANKS.index(node.rank)
@@ -200,7 +222,7 @@ class LifeIndex:
             else:
                 taxon = self.nodes.get(node.taxon_id or "")
                 if taxon is not None and taxon.profile == "life.taxon":
-                    if taxon.status != "accepted":
+                    if taxon.status is not None and taxon.status != "accepted":
                         errors.append(
                             Diagnostic(
                                 "life.accepted",
@@ -210,7 +232,7 @@ class LifeIndex:
                                 related_id=node.taxon_id,
                             )
                         )
-                    elif taxon.rank not in ("species", "subspecies"):
+                    elif taxon.rank is not None and taxon.rank not in ("species", "subspecies"):
                         errors.append(
                             Diagnostic(
                                 "life.taxon_rank",

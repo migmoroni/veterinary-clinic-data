@@ -180,6 +180,25 @@ def inspect_catalog(value: dict[str, JSONValue]) -> Facts:
                 seen_places.add(key)
         return Facts(tuple(references), tuple(errors), tuple(selections))
 
+    seen_markets: set[str] = set()
+    for index, market in enumerate(_items(data.get("marketAreas", []))):
+        pointer = f"/data/marketAreas/{index}"
+        source(market, pointer)
+        reference(market, "placeId", "geo.place", pointer)
+        place = _text(market["placeId"])
+        if place in seen_markets:
+            errors.append(("catalog.relationship_duplicate", pointer, "Mercado repetido"))
+        seen_markets.add(place)
+    seen_stages: set[str] = set()
+    for index, stage in enumerate(_items(data.get("applicableLifeStages", []))):
+        pointer = f"/data/applicableLifeStages/{index}"
+        source(stage, pointer)
+        kind = _text(stage["stage"])
+        if kind in seen_stages:
+            errors.append(("catalog.relationship_duplicate", pointer, "Estágio de vida repetido"))
+        seen_stages.add(kind)
+    if "therapeuticSpectrum" in data:
+        source(_object(data["therapeuticSpectrum"]), "/data/therapeuticSpectrum")
     seen_roles: set[tuple[str, str]] = set()
     for index, item in enumerate(_items(data.get("organizations", []))):
         pointer = f"/data/organizations/{index}"
@@ -205,7 +224,7 @@ def inspect_catalog(value: dict[str, JSONValue]) -> Facts:
         pointer = f"/data/targets/{index}"
         source(item, pointer)
         target = _object(item["target"])
-        purpose = _text(item["purpose"])
+        purpose = _text(item.get("purpose", ""))
         target_keys: tuple[tuple[str, str, str], ...]
         if "profile" in target:
             reference(target, "id", _text(target["profile"]), pointer + "/target")
@@ -363,6 +382,7 @@ class CatalogNode:
     medicinal: bool
     taxa: tuple[tuple[str, str], ...]
     glns: tuple[tuple[str, str], ...]
+    missing_target_purposes: tuple[str, ...]
 
 
 class CatalogIndex:
@@ -410,6 +430,11 @@ class CatalogIndex:
             data.get("kind") == "medicinal",
             tuple(taxa),
             glns,
+            tuple(
+                f"/data/targets/{index}/purpose"
+                for index, target in enumerate(_items(data.get("targets", [])))
+                if "purpose" not in target
+            ),
         )
 
     def errors(
@@ -476,6 +501,7 @@ class CatalogIndex:
                 if (
                     taxon is not None
                     and taxon.profile == "life.taxon"
+                    and taxon.status is not None
                     and taxon.status != "accepted"
                 ):
                     error(
@@ -492,6 +518,12 @@ class CatalogIndex:
                         "Publicação exige fonte da definição",
                     )
                 if node.profile == PRODUCT:
+                    for pointer in node.missing_target_purposes:
+                        error(
+                            "catalog.publication_target_purpose",
+                            pointer,
+                            "Publicação exige finalidade explícita do alvo",
+                        )
                     if not node.presentations:
                         error(
                             "catalog.publication_presentations",

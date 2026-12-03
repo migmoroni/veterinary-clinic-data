@@ -16,7 +16,7 @@ from tools.schemas import Catalog, SchemaStore
 from tools.validation import INSPECTORS, validate
 
 REPO = Path(__file__).resolve().parents[1]
-BASE = "biomedical/active-ingredients/editorial/"
+BASE = "biomedical/substance/editorial/"
 CAS = "https://www.cas.org/cas-data/cas-registry"
 CHEBI = "https://www.ebi.ac.uk/chebi"
 ATCVET = "https://atcddd.fhi.no/atcvet"

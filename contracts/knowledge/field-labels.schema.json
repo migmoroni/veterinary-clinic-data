@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "vocabularyId": {
+            "$ref": "common/id.schema.json"
+          },
+          "id": {
+            "$ref": "common/id.schema.json"
+          },
+          "titles": {
+            "$ref": "common/localized-text.schema.json"
+          }
+        },
+        "required": [
+          "vocabularyId",
+          "id",
+          "titles"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "labels"
+  ],
+  "additionalProperties": false
+}

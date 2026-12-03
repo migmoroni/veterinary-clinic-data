@@ -99,12 +99,6 @@
               "$ref": "../common/life-features.schema.json"
             }
           },
-          "required": [
-            "scientificName",
-            "taxonRank",
-            "taxonomicStatus",
-            "nameAccordingToSourceId"
-          ],
           "additionalProperties": false,
           "allOf": [
             {
@@ -113,7 +107,10 @@
                   "taxonomicStatus": {
                     "const": "synonym"
                   }
-                }
+                },
+                "required": [
+                  "taxonomicStatus"
+                ]
               },
               "then": {
                 "required": [
@@ -141,7 +138,10 @@
                   "taxonomicStatus": {
                     "const": "accepted"
                   }
-                }
+                },
+                "required": [
+                  "taxonomicStatus"
+                ]
               },
               "then": {
                 "not": {
@@ -162,7 +162,10 @@
                       "forma"
                     ]
                   }
-                }
+                },
+                "required": [
+                  "taxonRank"
+                ]
               },
               "then": {
                 "properties": {
@@ -172,7 +175,12 @@
                 }
               }
             }
-          ]
+          ],
+          "dependentRequired": {
+            "acceptedNameUsageID": [
+              "taxonomicStatus"
+            ]
+          }
         },
         "identifiers": {
           "items": {

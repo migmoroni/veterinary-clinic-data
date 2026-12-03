@@ -271,9 +271,6 @@
               "uniqueItems": true
             }
           },
-          "required": [
-            "nature"
-          ],
           "additionalProperties": false
         },
         "identifiers": {

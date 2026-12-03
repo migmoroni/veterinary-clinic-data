@@ -1,7 +1,7 @@
 # Vocabulários E Localidades
 
 Os perfis vigentes são `knowledge.vocabulary` e `geo.place`, versão 1. São
-contratos de autoria; o acervo é reformado na fase 09. Os exemplos desta fase
+contratos compartilhados pelos acervos oficial e de teste. Os exemplos desta fase
 são sintéticos e não publicam afirmações clínicas.
 
 ## Vocabulários
@@ -88,12 +88,13 @@ subdivisões têm pai country/subdivision e terminam no país do prefixo ISO;
 regiões podem ter pai country/subdivision/region. Não deduzimos país de idioma, nome ou
 coordenadas. Ciclos e duas localidades com o mesmo código ISO são erros.
 
-O subconjunto inicial revisado, em `common/iso3166.schema.json`, contém `BR`,
-`US` e `BR-SP`, usados pelas fixtures. Ele verifica atribuição, além de sintaxe.
-Um código fora dele falha: ampliar o subconjunto exige revisão explícita da
-[ISO](https://www.iso.org/iso-3166-country-codes.html), sua procedência e testes.
-Não importamos uma lista mundial nem aceitamos `ZZ` como país desconhecido.
-Antes da reforma do acervo, o subconjunto deverá cobrir os códigos reais usados.
+O subconjunto revisado em `common/iso3166.schema.json` contém os 70 códigos de
+país/território usados pelo acervo e `BR-SP`, das fixtures. Verifica atribuição,
+além de sintaxe. Fontes de revisão: [ISO](https://www.iso.org/iso-3166-country-codes.html),
+[UNSD](https://unstats.un.org/unsd/methodology/m49/overview/) e
+[enumeração HL7 R5](https://hl7.org/fhir/R5/valueset-iso3166-1-2.html).
+Ampliar o subconjunto exige revisão explícita e testes. Não há lista mundial
+importada nem código `ZZ` para país desconhecido.
 
 `centroid` possui `latitude` e `longitude`, ambos presentes ou ambos ausentes,
 em graus decimais WGS 84. Latitude está em [-90, 90], longitude em [-180, 180];

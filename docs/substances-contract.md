@@ -3,8 +3,8 @@
 Perfil vigente: `substance.definition`, versão 1. Cada substância ocupa um
 manifesto em `biomedical/substance/editorial/` no acervo reformado. A identidade
 é a da substância; seu papel como princípio ativo ou excipiente pertence à composição
-do produto. Os contratos e modelos desta fase são sintéticos; a fase 09 reforma
-o acervo ativo.
+do produto. Os modelos de autoria e os exemplos de `knowledge-test/` têm finalidade de teste.
+O acervo oficial permite fatos desconhecidos omitidos, sem completar ciência por inferência.
 
 ## Base E Limites
 
@@ -24,7 +24,8 @@ de produção não são exigidos de substâncias às quais não se aplicam.
 | relationships | relationship/type, substanceDefinitionReference e source |
 | externalMatches | Correspondência explícita própria; não é substituição de ID |
 
-`data.nature` é `chemical` ou `biological`, conforme a definição documentada.
+`data.nature`, quando conhecida, é `chemical` ou `biological`, conforme a definição
+documentada. Pode faltar na autoria; publicação exige sua declaração.
 Não é deduzida de um nome ou código. `compositionKind`, opcional, declara
 `single` ou `mixture`; assim uma mistura pode continuar tendo natureza
 biológica. Campo ausente não significa substância pura ou composição conhecida.

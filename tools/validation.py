@@ -38,8 +38,12 @@ MAX_DIAGNOSTICS = 1000
 
 def _discover(root: Path, errors: list[Diagnostic], editorial_files: list[str]) -> list[str]:
     found: list[str] = []
-    if root.name != "knowledge" or not root.is_dir():
-        errors.append(Diagnostic("path.root", ".", "", "Esperada pasta real chamada knowledge"))
+    if root.name not in ("knowledge", "knowledge-test") or not root.is_dir():
+        errors.append(
+            Diagnostic(
+                "path.root", ".", "", "Esperada pasta real chamada knowledge ou knowledge-test"
+            )
+        )
         return found
     if root.absolute() != root.resolve():
         errors.append(Diagnostic("path.symlink", ".", "", "A raiz não pode atravessar symlinks"))
@@ -400,7 +404,7 @@ def validate(
             entities, catalog.bindings.keys(), mode=mode, selected=selected, locale=locale
         )
     )
-    errors.extend(life.errors(entities))
+    errors.extend(life.errors(entities, mode=mode, selected=selected))
     errors.extend(substances.errors(mode=mode, selected=selected))
     errors.extend(conditions.errors(life.nodes, mode=mode, selected=selected))
     errors.extend(

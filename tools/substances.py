@@ -10,7 +10,7 @@ from tools.shared import selection_facts
 
 CAS = "https://www.cas.org/cas-data/cas-registry"
 CHEBI = "https://www.ebi.ac.uk/chebi"
-ROOT = PurePosixPath("biomedical/active-ingredients/editorial")
+ROOT = PurePosixPath("biomedical/substance/editorial")
 PROFILE = "substance.definition"
 
 
@@ -143,7 +143,7 @@ def inspect_substance(value: dict[str, JSONValue]) -> Facts:
                     "hasComponent exige compositionKind mixture",
                 )
             )
-        if kind in ("saltOf", "hydrateOf") and data["nature"] != "chemical":
+        if kind in ("saltOf", "hydrateOf") and data.get("nature") not in (None, "chemical"):
             errors.append(
                 (
                     "substance.relationship_nature",
@@ -171,7 +171,7 @@ class Relation:
 @dataclass(frozen=True)
 class Substance:
     file: str
-    nature: str
+    nature: str | None
     definition_source: bool
     relationships: tuple[Relation, ...]
     identifiers: tuple[tuple[str, str, str], ...]
@@ -200,7 +200,7 @@ class SubstanceIndex:
         )
         self.nodes[_text(value["id"])] = Substance(
             filename,
-            _text(data["nature"]),
+            _text(data["nature"]) if "nature" in data else None,
             "definitionSourceId" in data,
             relationships,
             identifiers,
@@ -218,6 +218,16 @@ class SubstanceIndex:
                         node.file,
                         "/profile",
                         "Substância deve ocupar pasta própria dentro de " + str(ROOT),
+                        related_id=identifier,
+                    )
+                )
+            if mode == "publication" and identifier in selected and node.nature is None:
+                errors.append(
+                    Diagnostic(
+                        "substance.publication_nature",
+                        node.file,
+                        "/data/nature",
+                        "Publicação exige natureza da substância",
                         related_id=identifier,
                     )
                 )
@@ -250,6 +260,7 @@ class SubstanceIndex:
                 if (
                     target is not None
                     and relation.kind in ("saltOf", "hydrateOf")
+                    and target.nature is not None
                     and target.nature != "chemical"
                 ):
                     errors.append(

@@ -35,8 +35,8 @@ substância, papel e força no produto. Não se implementa serialização FHIR,
 conformidade integral GS1/IDMP, estoque, venda, lote ou prescrição.
 
 Os dados continuam JSON autoral lido diretamente pelo DuckDB na fase 10.
-As ferramentas não geram um corpus intermediário. Exemplos são sintéticos;
-`knowledge/` é reformado na fase 09. Documentos e mídia seguem o [contrato editorial](editorial-contract.md).
+As ferramentas não geram um corpus intermediário. `knowledge/` é a fonte oficial;
+`knowledge-test/` contém exemplos completos sem certificação factual. Documentos e mídia seguem o [contrato editorial](editorial-contract.md).
 
 ## Organização
 
@@ -155,7 +155,14 @@ partir de um número, da disponibilidade comercial ou da mera presença do vínc
 
 `applicableTaxa` contém taxonId e fonte. Destinos são `life.taxon` aceitos; não
 se expande automaticamente para descendentes nem se aceita sinônimo silenciosamente.
-`targets` contém `target`, `purpose` (prevents/treats/controls) e fonte. `target`
+`marketAreas` contém lugar e fonte de cobertura comercial declarada para o produto.
+Não significa disponibilidade atual de uma apresentação, estoque ou autorização.
+`applicableLifeStages` contém `stage` (neonate/juvenile/adult/senior) e fonte por
+entrada. `therapeuticSpectrum`, opcional em medicinal, contém `kind` (broad/narrow)
+e fonte; não determina dose, equivalência ou indicação individual.
+
+`targets` contém `target`, `purpose` (prevents/treats/controls) e fonte.
+`purpose` pode faltar na autoria quando desconhecido; a publicação exige o campo. `target`
 é referência explícita a `condition.monograph` ou `life.taxon`, ou seleção de
 conceitos de `product-targets`. Grupo de busca não se transforma em doença ou
 agente. Táxon-alvo não é a espécie que pode receber o produto.

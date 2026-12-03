@@ -114,7 +114,7 @@ class LifeTests(unittest.TestCase):
         assert isinstance(data, dict)
         del data["taxonRank"]
         self.update(GENUS, value)
-        self.check_error("schema.required", "/data")
+        self.assertTrue(validate(self.root, self.catalog, inspectors=self.rules).valid)
         data["taxonRank"] = "breed"
         self.update(GENUS, value)
         self.check_error("schema.enum", "/data/taxonRank")
@@ -164,10 +164,10 @@ class LifeTests(unittest.TestCase):
 
     def test_foreign_manifest_is_not_skipped_as_organizational(self) -> None:
         shutil.copyfile(
-            self.root / "clinical/treatment-protocols/sample/_entity.json",
+            self.root / "clinical/protocol/sample/_entity.json",
             self.root / ROOT / "organizational/_entity.json",
         )
-        shutil.rmtree(self.root / "clinical/treatment-protocols/sample")
+        shutil.rmtree(self.root / "clinical/protocol/sample")
         self.check_error("life.path_parent")
 
     def test_move_and_reclassify_preserves_consumers_and_ids(self) -> None:

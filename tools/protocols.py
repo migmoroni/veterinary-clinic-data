@@ -17,7 +17,7 @@ from tools.model import (
 from tools.values import interval_errors
 
 PROFILE = "clinical.protocol"
-ROOT = PurePosixPath("clinical/treatment-protocols")
+ROOT = PurePosixPath("clinical/protocol")
 
 
 def obj(value: JSONValue) -> dict[str, JSONValue]:
@@ -289,6 +289,7 @@ class ProtocolIndex:
                 if (
                     taxon is not None
                     and taxon.profile == "life.taxon"
+                    and taxon.status is not None
                     and taxon.status != "accepted"
                 ):
                     error(

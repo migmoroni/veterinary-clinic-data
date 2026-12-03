@@ -16,7 +16,7 @@ from tools.schemas import LOCALES, Catalog, SchemaStore
 from tools.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
-BASE = "clinical/treatment-protocols/"
+BASE = "clinical/protocol/"
 
 
 def obj(value: JSONValue) -> dict[str, JSONValue]:

@@ -184,7 +184,6 @@
                 },
                 "required": [
                   "target",
-                  "purpose",
                   "sourceId"
                 ],
                 "additionalProperties": false
@@ -456,6 +455,72 @@
               },
               "minItems": 1,
               "uniqueItems": true
+            },
+            "marketAreas": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "placeId": {
+                    "$ref": "../common/id.schema.json"
+                  },
+                  "sourceId": {
+                    "$ref": "../common/id.schema.json"
+                  }
+                },
+                "required": [
+                  "placeId",
+                  "sourceId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "applicableLifeStages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "stage": {
+                    "enum": [
+                      "neonate",
+                      "juvenile",
+                      "adult",
+                      "senior"
+                    ]
+                  },
+                  "sourceId": {
+                    "$ref": "../common/id.schema.json"
+                  }
+                },
+                "required": [
+                  "stage",
+                  "sourceId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "therapeuticSpectrum": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "broad",
+                    "narrow"
+                  ]
+                },
+                "sourceId": {
+                  "$ref": "../common/id.schema.json"
+                }
+              },
+              "required": [
+                "kind",
+                "sourceId"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -478,8 +543,17 @@
               },
               "then": {
                 "not": {
-                  "required": [
-                    "formulation"
+                  "anyOf": [
+                    {
+                      "required": [
+                        "formulation"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "therapeuticSpectrum"
+                      ]
+                    }
                   ]
                 }
               }

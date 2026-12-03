@@ -1,7 +1,7 @@
 # Contrato De Protocolos Reutilizáveis
 
 `clinical.protocol` versão 1 é o primeiro perfil de molde em `clinical`.
-A fase 09 estabelece a pasta `clinical/protocol/<nome-legível>/`, com identidade
+Usa a pasta `clinical/protocol/<nome-legível>/`, com identidade
 no manifesto. Aplicações realizadas, agendamento e prescrição não são executados
 pelo validador de autoria.
 

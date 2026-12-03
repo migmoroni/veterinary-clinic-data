@@ -3,7 +3,7 @@
 `editorial` é opcional no envelope. `_content/` e `_media/` pertencem somente à
 entidade da pasta imediata. `_standards/sections.json` registra seções e regras
 por perfil; o modelo fica em [authoring/sections.json](../authoring/sections.json).
-Os exemplos são sintéticos; o acervo ativo é reformado na fase 09.
+Os acervos oficial e de teste seguem as mesmas regras; exemplos são sintéticos.
 
 ## Documentos E Seções
 

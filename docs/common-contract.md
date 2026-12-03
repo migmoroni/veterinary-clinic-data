@@ -7,8 +7,8 @@ são definidos nas fases seguintes. Os perfis compartilhados vigentes estão em
 [substances-contract.md](substances-contract.md), e condições
 [conditions-contract.md](conditions-contract.md). Organizações e produtos seguem
 [catalog-contract.md](catalog-contract.md), e protocolos
-[protocols-contract.md](protocols-contract.md). O acervo ativo só é reformado
-na fase 09.
+[protocols-contract.md](protocols-contract.md). Os acervos oficial e de teste
+seguem o mesmo contrato.
 Os exemplos de teste não são fonte de produção.
 
 ## Identidade E Envelope
@@ -136,3 +136,15 @@ de produção. Cada perfil registrado também exige uma função específica de 
 registrar somente seu schema não habilita publicação.
 O comando do acervo nunca recebe um parâmetro para trocar por esse
 registro; os testes constroem sua instância isolada.
+
+## Acervos Oficial E De Teste
+
+`knowledge/` e `knowledge-test/` seguem o mesmo contrato. O primeiro é a fonte
+oficial; o segundo reúne exemplos completos para testes de integração e autoria,
+sem certificação factual. Cada validação recebe uma única raiz e resolve somente
+seus arquivos e referências. Não há fallback ou combinação dos acervos.
+
+Fatos desconhecidos são omitidos na autoria. Completar um cadastro não exige
+inventar nome científico, rank, natureza ou fonte. A publicação exige os campos
+de cada perfil, dependências e traduções. Integridade dos valores e relações
+presentes continua obrigatória. Decisão: [ADR 013](plans/knowledge-reform/adr/013-authoring-and-test-corpus.md).

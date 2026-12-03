@@ -1,6 +1,6 @@
 {
-  "id": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
-  "profile": "life.taxon",
+  "id": "6b8873b3-914e-52db-86c0-32d27b3f3598",
+  "profile": "life.animal",
   "schemaVersion": 1,
   "localizedContent": {
     "name": {
@@ -13,16 +13,76 @@
     }
   },
   "data": {
-    "scientificName": "Canis lupus familiaris",
-    "taxonRank": "subspecies",
-    "taxonomicStatus": "accepted",
-    "nameAccordingToSourceId": "test-editorial",
-    "parentNameUsageID": "31506c0d-2f55-4e0c-b5c9-b272fe279f0b"
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb"
   },
   "sources": [
     {
       "id": "test-editorial",
-      "title": "Acervo de teste: Cão doméstico. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+      "title": "Acervo de teste: Cão doméstico. Conteúdo ilustrativo sem conferência científica."
     }
-  ]
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
 }

@@ -1,0 +1,28 @@
+{
+  "id": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Gato doméstico",
+      "pt-PT": "Gato doméstico",
+      "gn-PY": "Mbarakaja",
+      "en-US": "Domestic cat",
+      "es-ES": "Gato doméstico",
+      "fr-FR": "Chat domestique"
+    }
+  },
+  "data": {
+    "scientificName": "Felis catus",
+    "taxonRank": "species",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "test-editorial",
+    "parentNameUsageID": "afb96b28-05ae-4da1-9b8c-1e2f266389ac"
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Gato doméstico. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ]
+}

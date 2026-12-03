@@ -1,0 +1,19 @@
+{
+  "id": "animal-example",
+  "profile": "life.animal",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Animal doméstico de exemplo",
+      "en-US": "Example domestic animal"
+    }
+  },
+  "data": {
+    "taxonId": "taxon-domestic",
+    "features": {
+      "origin": {
+        "status": "variable"
+      }
+    }
+  }
+}

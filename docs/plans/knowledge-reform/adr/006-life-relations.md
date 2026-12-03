@@ -1,29 +1,22 @@
-# ADR 006 — Taxon E Relações Veterinárias De Life
+# ADR 006 — Definições Biológicas E Objetos De Life
 
-Status: adotado na fase 03.
+Status: adotado.
 
 ## Decisão
 
-Life possui três perfis: taxon, breed e group. O ID do envelope é o taxonID;
-nome científico, rank e status são explícitos, com fonte local da interpretação.
-Táxon aceito usa parentNameUsageID; sinônimo usa acceptedNameUsageID e ocupa
-pasta junto do destino aceito. A proximidade editorial não cria descendência.
+`life.taxon` define o registro taxonômico em `taxonomies/biological/`: identidade,
+nome científico, rank, status, pai ou nome aceito e fonte.
+`life.animal` e `life.breed` são objetos em `editorial/`, com `taxonId` explícito.
+Raças e variedades concretas mantêm suas relações veterinárias tipadas.
 
-Raças e variedades têm vínculo ao táxon e, quando aplicável, parentBreedId.
-Grupos veterinários usam parentGroupId. Não recebem ranks ou nomes científicos
-inventados. O manifesto ancestral mais próximo deve corresponder à relação
-canônica. Diretórios sem manifesto continuam organizacionais.
-
-Características opcionais mantêm origem, porte e medidas tipadas no nó.
-Medidas têm unidade e fonte; contexto informa apenas o que é conhecido.
-Nenhum valor é herdado ou convertido automaticamente. Identificação externa e
-correspondência entre conceitos têm papéis distintos e fonte explícita.
+Porte, conformação craniana e condição racial são classificações em vocabulários.
+Os objetos selecionam conceitos por ID. Não há animais editoriais que representem
+apenas agrupamentos por características.
 
 ## Consequências
 
-Pastas continuam úteis para autoria; relações continuam resolvíveis sem nomes
-de caminho. Reclassificar ou traduzir preserva ID e consumidores. A validação
-retém metadados compactos, sem agregar textos/mídias nem reescrever a fonte.
-Dados ativos são reformados na fase 09, sem migrations ou leitores alternativos.
+Classificação biológica e características possuem responsabilidades distintas.
+Pastas não estabelecem relação. Objetos preservam identidade ao reorganizar a
+autoria; referências e dependências continuam verificáveis.
 
-Contrato e limites: [life-contract.md](../../../life-contract.md).
+Contrato: [life-contract.md](../../../life-contract.md).

@@ -7,10 +7,20 @@ Os mesmos schemas de `knowledge/` validam esta raiz. Cada referência resolve aq
 
 ## Organização
 
-`biomedical/life/editorial/eukaryota/animalia/` reúne a hierarquia zoológica.
-O ramo de cordados contém cães, gatos, raças, variedades e grupos veterinários.
-O ramo de nematódeos contém `Toxocara canis`, separado das espécies hospedeiras.
-Um sinônimo acompanha o nome aceito; gêneros não ficam avulsos na raiz.
+Todos os objetos ficam em `editorial/` do domínio; as classificações ficam
+em `taxonomies/`. A organização interna é livre, com relações explícitas por ID.
+
+Em life, `taxonomies/biological/` define a classificação científica.
+`editorial/eukaryota/animalia/` organiza cães, gatos, lobo, Toxocara canis e
+raças como convenção de navegação. Os níveis intermediários são apenas pastas;
+seus dados taxonômicos pertencem às definições em taxonomies.
+Cada objeto declara seu `taxonId`. Raças e variedades concretas mantêm relações
+próprias. Sinônimos científicos pertencem à classificação.
+
+`taxonomies/skull-conformations/` define braquicefalia, selecionada pelo objeto
+Pug. `taxonomies/breed-status/` define condição racial; “sem raça definida”
+não cria raça ou objeto que represente uma espécie inteira. Porte usa seu eixo
+próprio em `taxonomies/sizes/`.
 
 `catalog/products/editorial/medications/` contém quatro produtos individuais:
 
@@ -29,7 +39,7 @@ com hospedeiros e agentes etiológicos em relações distintas.
 como controles de mídia, com autoria, direitos, legendas e referências no texto.
 Não representam fotografias, publicidade ou documentos oficiais do fabricante.
 
-`clinical/protocol/` contém moldes de vermifugação canina e vacinação antirrábica,
+`clinical/protocol/editorial/` contém moldes de vermifugação canina e vacinação antirrábica,
 com produtos correspondentes, etapas, períodos e encerramento explícitos. Os
 períodos testam a estrutura; não constituem calendários clínicos certificados.
 

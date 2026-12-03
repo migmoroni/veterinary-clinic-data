@@ -19,9 +19,9 @@ três períodos finais de um ano, com semântica de calendário.
 
 | Protocolo | ID | Sequência dos períodos |
 | --- | --- | --- |
-| [2 doses](../../../knowledge/clinical/protocol/4fca71f3-4ac4-4502-a99c-746ef7fe2bbd/_entity.json) | `4fca71f3-4ac4-4502-a99c-746ef7fe2bbd` | 21 dias; 1 ano |
-| [4 doses](../../../knowledge/clinical/protocol/d190d65a-6219-47dc-b43b-6d99aa84cbe5/_entity.json) | `d190d65a-6219-47dc-b43b-6d99aa84cbe5` | 21 dias; 21 dias; 21 dias; 1 ano |
-| [3 doses](../../../knowledge/clinical/protocol/ed61d6a3-ff00-49a7-8777-9488421204d7/_entity.json) | `ed61d6a3-ff00-49a7-8777-9488421204d7` | 21 dias; 21 dias; 1 ano |
+| [2 doses](../../../knowledge/clinical/protocol/editorial/4fca71f3-4ac4-4502-a99c-746ef7fe2bbd/_entity.json) | `4fca71f3-4ac4-4502-a99c-746ef7fe2bbd` | 21 dias; 1 ano |
+| [4 doses](../../../knowledge/clinical/protocol/editorial/d190d65a-6219-47dc-b43b-6d99aa84cbe5/_entity.json) | `d190d65a-6219-47dc-b43b-6d99aa84cbe5` | 21 dias; 21 dias; 21 dias; 1 ano |
+| [3 doses](../../../knowledge/clinical/protocol/editorial/ed61d6a3-ff00-49a7-8777-9488421204d7/_entity.json) | `ed61d6a3-ff00-49a7-8777-9488421204d7` | 21 dias; 21 dias; 1 ano |
 
 O encerramento, o próximo item após o prazo final e a revisão clínica estão
 em elaboração. A autoria permite essa ausência e a publicação a recusa. O valor
@@ -29,7 +29,7 @@ permanece no molde; não se apaga um prazo ou inventa um sucessor para aprová-l
 
 ## Base De Teste
 
-`knowledge-test/clinical/protocol/` demonstra moldes completos com parada e
+`knowledge-test/clinical/protocol/editorial/` demonstra moldes completos com parada e
 retorno finito. Eles exercitam o contrato, sem certificar uma conduta clínica.
 O validador não calcula agenda, prescrição ou aplicações de um paciente.
 A integração do app ocorre após a reforma da fonte e o handoff do plano.

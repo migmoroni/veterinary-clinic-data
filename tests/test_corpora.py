@@ -108,7 +108,8 @@ class CorporaTests(unittest.TestCase):
             root = Path(temporary)
             for name in ("knowledge", "knowledge-test"):
                 shutil.copytree(
-                    REPO / "knowledge-test/geo/places/br", root / name / "geo/places/br"
+                    REPO / "knowledge-test/geo/places/editorial/br",
+                    root / name / "geo/places/editorial/br",
                 )
             (root / "authoring").mkdir()
             shutil.copyfile(
@@ -120,7 +121,8 @@ class CorporaTests(unittest.TestCase):
             for expected in (1, 2):
                 if expected == 2:
                     shutil.copytree(
-                        REPO / "knowledge-test/geo/places/us", root / "knowledge-test/geo/places/us"
+                        REPO / "knowledge-test/geo/places/editorial/us",
+                        root / "knowledge-test/geo/places/editorial/us",
                     )
                 output = io.StringIO()
                 with (
@@ -143,7 +145,7 @@ class CorporaTests(unittest.TestCase):
     def test_review_accepts_current_facts_and_detects_interval_loss(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            target = root / "knowledge/clinical/protocol/example/_entity.json"
+            target = root / "knowledge/clinical/protocol/editorial/example/_entity.json"
             target.parent.mkdir(parents=True)
             (root / "knowledge-test").mkdir()
             value: dict[str, JSONValue] = {
@@ -213,7 +215,9 @@ class CorporaTests(unittest.TestCase):
                 "localizedContent": {"name": {"pt-BR": "Produto"}},
             }
             product.write_text(json.dumps(value))
-            shutil.copytree(REPO / "knowledge-test/geo/places/br", testing / "geo/places/br")
+            shutil.copytree(
+                REPO / "knowledge-test/geo/places/editorial/br", testing / "geo/places/editorial/br"
+            )
             report = validate(official, self.catalog)
             self.assertIn("reference.missing", {d.code for d in report.diagnostics})
 
@@ -221,7 +225,7 @@ class CorporaTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             for name in ("knowledge", "knowledge-test"):
                 root = Path(temporary) / name
-                target = root / "biomedical/life/editorial/example/_entity.json"
+                target = root / "biomedical/life/taxonomies/biological/example/_entity.json"
                 target.parent.mkdir(parents=True)
                 value: dict[str, JSONValue] = {
                     "id": "example",

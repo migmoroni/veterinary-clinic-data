@@ -21,7 +21,7 @@ entidades, relações, termos, textos por idioma e recursos existentes, com hash
 dos arquivos para revisão. Isso é evidência da tarefa, não input do pipeline.
 
 Preparar uma lista explícita de correspondências semânticas que precisam de
-revisão: táxons/raças/grupos; conceitos e agrupadores; origem variável; composição
+revisão: definições taxonômicas, objetos de animais/raças e classificações; conceitos e agrupadores; origem variável; composição
 e apresentação; nomenclatura de substâncias; campos temporais; seções editoriais.
 O plano não autoriza apagar informação da fonte oficial, unir entidades diferentes
 ou inventar fatos para eliminar uma pendência editorial oficial.
@@ -32,7 +32,7 @@ O perfil das entidades é
 `substance.definition`; princípio ativo e excipiente são papéis na composição
 do produto.
 
-Em `clinical`, usar `knowledge/clinical/protocol/`, no singular, preservando IDs,
+Em `clinical`, usar `knowledge/clinical/protocol/editorial/`, no singular, preservando IDs,
 sequência, períodos,
 textos e mídias. O perfil permanece `clinical.protocol`. Todo `clinical` fornece
 moldes; a estrutura aplicada passa a pertencer ao banco privado do app, conforme
@@ -59,10 +59,11 @@ Além de executar os testes dos perfis, validar a fonte inteira. Comparar:
 - conteúdo localizado e seções, incluindo texto, links e referências;
 - identidade e bytes das mídias presentes, além dos testes sintéticos existentes;
 - composição, unidades, jurisdição e campos clínicos com decisão documentada;
-- táxons, raças e grupos, com parentesco e organização física coerentes;
+- definições biológicas em taxonomies e objetos de animais/raças em editorial,
+  com relações explícitas independentes da organização física;
 - domínio `substance` como único caminho de autoria, com IDs preservados e
   referências locais válidas para textos, mídias e vocabulários;
-- protocolos sob `clinical/protocol/`, com IDs autorais, sequência, intervalos e
+- protocolos sob `clinical/protocol/editorial/`, com IDs autorais, sequência, intervalos e
   retorno interno preservados; referências do molde não definem a identidade
   nem a organização da instância privada do app.
 
@@ -75,14 +76,14 @@ e JSON válido sozinhos não provam preservação de significado.
 Editar a fonte por domínio, seguindo as dependências: referências compartilhadas,
 life, substâncias, condições, organizações/produtos, documentos/mídia e protocolos.
 Atualizar todos os consumidores de cada referência dentro do acervo. Na
-renomeação para `substance` e `clinical/protocol/`, ajustar caminhos nos validadores,
+renomeação para `substance` e `clinical/protocol/editorial/`, ajustar caminhos nos validadores,
 documentos, configurações, modelos e testes deste repositório, preservando a
 identidade das entidades, dos conceitos e das etapas autorais. Não manter alias
 ou diretório paralelo de autoria. Não ativar leitura pelo servidor durante uma
 edição parcial.
 
-Remover da fonte ativa estruturas autorais substituídas, incluindo a árvore de
-life redundante, e tirar inventários/relatórios derivados de dentro de `knowledge/`.
+Manter uma definição canônica para cada classificação em taxonomies, com os
+objetos em editorial. Inventários e relatórios ficam fora das raízes autorais.
 Reescrever `knowledge/README.md`, `knowledge-authoring.md` e modelos de `authoring/`
 para um único formato vigente. Corrigir suas referências locais e eliminar
 instruções operacionais de autoria que exijam um contrato substituído.
@@ -102,7 +103,7 @@ mise run check:publication
 
 Todos retornam 0. `check:corpus` valida os contratos, referências e recursos do
 estado atual das duas raízes. A preservação da reforma tem evidência separada do
-gate corrente; a revisão do teste comprova os hashes da fonte oficial. Os testes
+gate corrente; a revisão registra a integridade dos fatos e recursos mantidos. Os testes
 de organização verificam raízes taxonômicas, papéis de hospedeiro/alvo e produtos
 compatíveis com o domínio dos protocolos.
 `check:publication` testa seleções explícitas, não vazias, por locale e seus

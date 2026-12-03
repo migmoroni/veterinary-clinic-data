@@ -1,6 +1,6 @@
 {
-  "id": "31506c0d-2f55-4e0c-b5c9-b272fe279f0b",
-  "profile": "life.taxon",
+  "id": "b461f1d6-16cd-5361-9e30-c55bb72aa31a",
+  "profile": "life.animal",
   "schemaVersion": 1,
   "localizedContent": {
     "name": {
@@ -13,16 +13,76 @@
     }
   },
   "data": {
-    "scientificName": "Canis lupus",
-    "taxonRank": "species",
-    "taxonomicStatus": "accepted",
-    "nameAccordingToSourceId": "test-editorial",
-    "parentNameUsageID": "97234742-ff36-4a78-90d5-90a776782ccf"
+    "taxonId": "31506c0d-2f55-4e0c-b5c9-b272fe279f0b"
   },
   "sources": [
     {
       "id": "test-editorial",
-      "title": "Acervo de teste: Lobo-cinzento. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+      "title": "Acervo de teste: Lobo-cinzento. Conteúdo ilustrativo sem conferência científica."
     }
-  ]
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
 }

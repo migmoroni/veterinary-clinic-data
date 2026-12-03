@@ -29,7 +29,7 @@
                       "enum": [
                         "life.taxon",
                         "life.breed",
-                        "life.group"
+                        "life.animal"
                       ]
                     }
                   }

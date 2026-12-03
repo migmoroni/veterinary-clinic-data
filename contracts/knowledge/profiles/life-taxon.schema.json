@@ -94,9 +94,6 @@
               },
               "minItems": 1,
               "uniqueItems": true
-            },
-            "features": {
-              "$ref": "../common/life-features.schema.json"
             }
           },
           "additionalProperties": false,
@@ -117,17 +114,8 @@
                   "acceptedNameUsageID"
                 ],
                 "not": {
-                  "anyOf": [
-                    {
-                      "required": [
-                        "parentNameUsageID"
-                      ]
-                    },
-                    {
-                      "required": [
-                        "features"
-                      ]
-                    }
+                  "required": [
+                    "parentNameUsageID"
                   ]
                 }
               }

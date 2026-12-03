@@ -25,9 +25,9 @@ publicação, geração de pacotes ou um segundo pipeline operacional.
 3. **Pasta como unidade editorial.** Manifesto, textos e mídias de uma entidade
    ficam próximos. Coleções de entidades não viram grandes arquivos agregados.
    Um vocabulário pequeno e coeso pode continuar em um arquivo próprio.
-4. **Hierarquia útil e verificável.** Em `life`, a organização de pastas acompanha
-   a relação explícita entre os nós. O validador aponta divergências; não infere
-   rank pela profundidade nem reescreve pais silenciosamente.
+4. **Objetos e classificações separados.** Todos os objetos ficam em `editorial/`
+   e as classificações em `taxonomies/`. A organização interna é livre; relações
+   e classificações são declaradas por ID. Pastas não definem pai, rank ou escopo.
 5. **Perfil por domínio.** Um envelope pequeno compartilha identidade, versão,
    identificação externa e proveniência. Campos de domínio têm schemas próprios.
    Os padrões informam esses perfis, sem promessa de conformidade integral com
@@ -55,25 +55,24 @@ publicação, geração de pacotes ou um segundo pipeline operacional.
     do template e de suas etapas organizam a autoria; a instância opera com sua
     estrutura local. Atualizações do catálogo não reescrevem instâncias existentes.
 
-## Topologia Alvo
+## Topologia
 
-Os caminhos abaixo são entregas planejadas, não uma descrição de arquivos já
-implementados. Preservar os agrupamentos úteis existentes; não renomear pastas
-apenas para produzir uma árvore visualmente uniforme.
+Cada domínio separa objetos e classificações. Preservar agrupamentos úteis
+na autoria; sua estrutura interna não estabelece relações entre registros.
 
 ```text
 veterinary-clinic-data/
 ├── knowledge/
 │   ├── _standards/                    # seções e configuração editorial
 │   ├── biomedical/
-│   │   ├── life/editorial/<hierarquia>/<nó>/
+│   │   ├── life/{editorial,taxonomies}/
 │   │   ├── substance/editorial/<substância>/
 │   │   └── conditions/editorial/<condição>/
 │   ├── catalog/
 │   │   ├── manufacturers/editorial/<organização>/
 │   │   └── products/editorial/<grupo>/<produto>/
-│   ├── clinical/protocol/<nome-legível>/
-│   └── geo/places/<localidade>/
+│   ├── clinical/protocol/editorial/<nome-legível>/
+│   └── geo/places/editorial/<localidade>/
 ├── knowledge-test/                    # mesmo formato, dados para integração
 ├── contracts/knowledge/
 │   ├── common/                        # envelope e tipos reutilizáveis
@@ -94,9 +93,10 @@ veterinary-clinic-data/
 └── _media/<arquivos com nomes legíveis>
 ```
 
-Vocabulários locais continuam em `taxonomies/<vocabulário>/` dentro do domínio
-que os mantém. A árvore biológica de `life` é definida pelos próprios nós,
-sem uma cópia autoral em `life/taxonomies/types/`.
+Classificações ficam em `taxonomies/` do domínio. Definições biológicas usam
+`life/taxonomies/biological/`; os objetos de life usam `taxonId` e seleções de
+vocabulários. Cada definição existe uma única vez. A estrutura de diretórios
+é uma convenção de organização, sem impor relações entre os registros.
 
 `backups/` e `nao-usar/` não participam de buscas, validação ou leitura DuckDB;
 não são fallback e não são apagados por este plano. `.work/` não fica dentro da

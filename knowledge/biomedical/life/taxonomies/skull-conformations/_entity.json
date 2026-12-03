@@ -1,0 +1,41 @@
+{
+  "id": "life-skull-conformations",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Conformação craniana",
+      "pt-PT": "Conformação craniana",
+      "en-US": "Skull conformation",
+      "es-ES": "Conformación craneal",
+      "fr-FR": "Conformation crânienne"
+    }
+  },
+  "data": {
+    "scope": [
+      "life.animal",
+      "life.breed"
+    ],
+    "purpose": "skull-conformation",
+    "structure": "list",
+    "selection": {
+      "min": 0,
+      "max": 1
+    },
+    "concepts": [
+      {
+        "id": "brachycephalic",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Braquicefálico",
+            "pt-PT": "Braquicéfalo",
+            "en-US": "Brachycephalic",
+            "es-ES": "Braquicéfalo",
+            "fr-FR": "Brachycéphale"
+          }
+        }
+      }
+    ]
+  }
+}

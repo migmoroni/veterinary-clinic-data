@@ -404,7 +404,7 @@ def validate(
             entities, catalog.bindings.keys(), mode=mode, selected=selected, locale=locale
         )
     )
-    errors.extend(life.errors(entities, mode=mode, selected=selected))
+    errors.extend(life.errors(mode=mode, selected=selected))
     errors.extend(substances.errors(mode=mode, selected=selected))
     errors.extend(conditions.errors(life.nodes, mode=mode, selected=selected))
     errors.extend(

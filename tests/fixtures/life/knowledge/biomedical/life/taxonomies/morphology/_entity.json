@@ -1,0 +1,56 @@
+{
+  "id": "life-morphology",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Morfologia",
+      "en-US": "Morphology"
+    }
+  },
+  "data": {
+    "scope": [
+      "life.breed"
+    ],
+    "purpose": "skull-shape",
+    "structure": "tree",
+    "selection": {
+      "min": 0,
+      "max": 1
+    },
+    "concepts": [
+      {
+        "id": "shapes",
+        "role": "group",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Conformações",
+            "en-US": "Conformações"
+          }
+        },
+        "children": [
+          {
+            "id": "brachycephalic",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Braquicefálico",
+                "en-US": "Braquicefálico"
+              }
+            }
+          },
+          {
+            "id": "mesocephalic",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Mesocéfalo",
+                "en-US": "Mesocéfalo"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

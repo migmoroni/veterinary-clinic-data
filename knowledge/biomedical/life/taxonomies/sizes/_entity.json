@@ -4,9 +4,8 @@
   "schemaVersion": 1,
   "data": {
     "scope": [
-      "life.taxon",
-      "life.breed",
-      "life.group"
+      "life.animal",
+      "life.breed"
     ],
     "purpose": "size",
     "structure": "list",

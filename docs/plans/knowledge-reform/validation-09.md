@@ -19,7 +19,7 @@ Cada raiz resolve suas próprias referências, sem consulta à outra.
 
 Os cinco registros fictícios e os 102 documentos demonstrativos presentes na
 fonte foram destinados ao acervo de teste. A hierarquia física de life permanece.
-Os caminhos canônicos são `biomedical/substance/` e `clinical/protocol/`.
+Os caminhos canônicos são `biomedical/substance/` e `clinical/protocol/editorial/`.
 
 A auditoria independente confirma 607 identidades originais preservadas entre
 as duas raízes, 575 termos/rótulos não biológicos e os parágrafos dos 102 textos.

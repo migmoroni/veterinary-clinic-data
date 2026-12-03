@@ -1,6 +1,6 @@
 {
-  "id": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
-  "profile": "life.taxon",
+  "id": "2724a996-a38e-514f-ba24-d6c57a720af2",
+  "profile": "life.animal",
   "schemaVersion": 1,
   "localizedContent": {
     "name": {
@@ -13,16 +13,76 @@
     }
   },
   "data": {
-    "scientificName": "Felis catus",
-    "taxonRank": "species",
-    "taxonomicStatus": "accepted",
-    "nameAccordingToSourceId": "test-editorial",
-    "parentNameUsageID": "afb96b28-05ae-4da1-9b8c-1e2f266389ac"
+    "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a"
   },
   "sources": [
     {
       "id": "test-editorial",
-      "title": "Acervo de teste: Gato doméstico. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+      "title": "Acervo de teste: Gato doméstico. Conteúdo ilustrativo sem conferência científica."
     }
-  ]
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
 }

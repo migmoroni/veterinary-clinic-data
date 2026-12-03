@@ -6,7 +6,7 @@ são sintéticos e não publicam afirmações clínicas.
 
 ## Vocabulários
 
-Cada eixo coeso ocupa um `_entity.json` em seu domínio. `data` contém:
+Cada eixo coeso ocupa um `_entity.json` em `taxonomies/` de seu domínio. `data` contém:
 
 - `scope`: perfis que podem selecionar suas opções, registrados no catálogo.
 - `purpose`: finalidade editorial; o nome traduzido fica no envelope.
@@ -51,7 +51,7 @@ não declaramos uma serialização RDF nem conformidade integral com SKOS.
 | Classificação por jurisdição | Preserva contexto geográfico; não vira regra regulatória automática |
 | `baseGroup`, `gtinEan`, nomes de campos | Rótulos de interface/esquema, não opções selecionáveis |
 | Grupos de navegação | Nós `group`, separados de opções |
-| Árvore biológica de life | Perfis taxonômicos na fase 03, fora deste vocabulário genérico |
+| Classificação biológica de life | Definições `life.taxon` em `life/taxonomies/biological/`, referenciadas pelos objetos |
 
 A matriz executável desta fase usa os eixos **sintéticos**
 `administration-routes` (0..N) e `pharmaceutical-forms` (0..1), ambos no escopo
@@ -66,6 +66,9 @@ cabeçalho. `selection.min/max` são metadados explícitos do eixo, sem express�
 queries ou linguagem de regras em JSON.
 
 ## Localidades E Identificação Externa
+
+Localidades são objetos em `geo/places/editorial/`, com organização livre.
+O parentesco geográfico usa IDs, independentemente das pastas.
 
 `geo.place.data` contém `kind` (`country`, `subdivision` ou `region`),
 `parentId` quando aplicável e `centroid` opcional.

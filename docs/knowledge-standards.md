@@ -3,8 +3,8 @@
 ## Estado E Objetivo
 
 Este documento registra as escolhas adotadas pelo
-[plano de reforma](plans/knowledge-reform/README.md). O contrato comum está implementado; os perfis de domínio e a reforma do
-acervo seguem as fases restantes. A versão de referência deste documento é de
+[plano de reforma](plans/knowledge-reform/README.md). Os contratos e as duas fontes estão implementados; a prova de leitura
+direta e escala é a fase 10. A versão de referência deste documento é de
 2026-12-02; versões externas não se atualizam automaticamente.
 
 O objetivo é tornar simples criar e manter conhecimento bem relacionado,
@@ -72,49 +72,41 @@ se o destino existe e pertence ao perfil permitido.
 [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12) é o contrato
 estrutural, com schemas locais, campos desconhecidos rejeitados e validação de
 formatos explicitamente habilitada. Ele não resolve sozinho referências entre
-arquivos, ciclos ou coerência entre uma pasta e seu pai taxonômico.
+arquivos, ciclos ou validade das classificações selecionadas.
 
-## Life: Darwin Core E Hierarquia Taxonômica
+## Life: Darwin Core, Objetos E Classificações
 
-Usamos a classe Taxon do [Darwin Core](https://dwc.tdwg.org/list/), com atenção a
-`scientificName`, `taxonRank`, `parentNameUsageID`, `acceptedNameUsageID` e à fonte
-da interpretação taxonômica. A referência fixada é a lista de 2026-10-13.
-O ID interno representa a identidade do registro; seu mapeamento para `taxonID`
-é documentado, sem pedir ao autor que escreva a mesma identidade duas vezes.
+A classificação biológica usa `life.taxon`, com os termos escolhidos do
+[Darwin Core](https://dwc.tdwg.org/terms/#taxon). Definições de nome científico,
+rank, pai, nome aceito e fonte ficam em `life/taxonomies/biological/`.
+O ID interno corresponde a `taxonID`, escrito uma única vez.
 
-Um nó taxonômico ocupa sua própria pasta e manifesto. Nome científico, rank e
-referência ao pai são explícitos. Conhecimento editorial do nó, quando houver,
-fica junto dele. A pasta acompanha a classificação, mas não cria o rank.
-As [recomendações de checklists do GBIF](https://www.gbif.org/pt/data-quality-requirements-checklists)
-também destacam identidade estável e relações entre registros taxonômicos.
+Os objetos de animais e raças ficam em `life/editorial/`, nos perfis
+`life.animal` e `life.breed`, com `taxonId` explícito. Um animal editorial é
+um objeto do catálogo, não um paciente individual. Definições classificatórias
+como reino, família e gênero não criam objetos editoriais.
 
-Raça, variedade de raça e agrupamentos como “sem raça definida” recebem perfis
-ou discriminadores veterinários explícitos. Não se declara um grupo editorial
-como espécie científica, nem se inventa nome latino para preencher um campo.
-O vínculo com a espécie/táxon usa ID; a relação de subgrupo tem sua própria
-semântica. Isso permite manter a navegação hierárquica útil sem falsificar ranks.
+A organização das pastas é livre em todos os domínios. Por convenção, life
+aproveita a hierarquia biológica para localizar objetos. Essa organização não
+substitui as referências nem exige manifestos classificatórios em editorial.
+Mudar uma pasta não altera classificação ou relações.
 
-Sinônimo científico, nome popular traduzido e mudança de classificação são
-conceitos distintos. Nome popular e aliases ficam por locale; identidade e
-relações taxonômicas não mudam com a tradução. Referências externas informam
-também a interpretação taxonômica quando isso é necessário para evitar falsa
-equivalência entre registros de fontes diferentes.
+Raças e variedades concretas possuem semântica veterinária própria, sem ranks
+científicos inventados. Braquicefalia, porte e condição racial são eixos de
+classificação em `taxonomies/`, selecionados pelos objetos. Grupos por
+características não são animais ou raças.
 
-Origem, porte, medidas por estágio de vida e características veterinárias são
-extensões próprias. Cada medida informa unidade e contexto; idade, sexo e
-estágio podem ser parciais quando a evidência disponível é parcial. Não inferimos
-medidas para ancestrais ou descendentes. Uma origem variável é uma condição da
-informação de origem, não uma localidade fictícia.
+Características numéricas, origem, documentos e mídia pertencem ao objeto.
+Medidas informam unidade, fonte e contexto conhecido; não há herança automática
+entre táxon, animal e raça. A autoria permite fatos desconhecidos ausentes,
+mas toda referência presente deve resolver.
 
-**Efeito na autoria:** encontrar o animal continua sendo navegar pela hierarquia.
-Editar pai/rank passa a ter validação explícita. Não há uma árvore central
-adicional para reproduzir os mesmos nós e nomes.
+**Efeito na autoria:** editar uma classificação é editar sua definição em
+taxonomies; cadastrar um objeto é identificá-lo em editorial e referenciar
+as classificações pertinentes. O autor não copia a cadeia de ancestrais.
 
-O detalhamento implementado de vocabulários, localidades e referências está em
+Detalhes: [life-contract.md](life-contract.md) e
 [shared-contract.md](shared-contract.md).
-
-O contrato implementado, com mapeamentos Darwin Core, matriz de relações e
-regras das pastas, está em [life-contract.md](life-contract.md).
 
 ## Vocabulários: SKOS Como Referência Semântica
 
@@ -252,7 +244,7 @@ consultar o template por ID não é necessário para reconstruí-la. Atualizaç�
 retirada do molde no catálogo não alteram instâncias existentes.
 
 O protocolo é o primeiro perfil dessa dinâmica. O nome de diretório adotado é
-`clinical/protocol/`. IDs do molde e das
+`clinical/protocol/editorial/`. IDs do molde e das
 etapas identificam o conteúdo autoral e suas relações internas. Produtos,
 substâncias e condições conservam suas referências de catálogo.
 Decisão: [ADR 012](plans/knowledge-reform/adr/012-clinical-templates.md).

@@ -18,24 +18,28 @@ critérios do acervo de teste.
 | `clinical.protocol` | 3 | 2 |
 | `condition.monograph` | 0 | 3 |
 | `geo.place` | 83 | 84 |
-| `knowledge.vocabulary` | 12 | 12 |
-| `life.breed` | 406 | 4 |
-| `life.group` | 2 | 3 |
+| `knowledge.vocabulary` | 14 | 14 |
+| `life.animal` | 2 | 4 |
+| `life.breed` | 406 | 5 |
 | `life.taxon` | 11 | 19 |
 | `substance.definition` | 15 | 13 |
 
-A fonte oficial contém 604 entidades em 606 arquivos. A revisão do acervo de teste
-preserva os SHA-256 desses 606 arquivos. O acervo de teste reúne 155 entidades,
-240 documentos localizados e quatro mídias em 401 arquivos.
+A fonte oficial contém 606 entidades em 608 arquivos. O acervo de teste reúne
+159 entidades, 252 documentos localizados e quatro mídias em 417 arquivos.
+
+As definições biológicas mantêm seus IDs e dados: 11 na fonte oficial e 19
+na fonte de teste. As 406 raças oficiais e as quatro raças/variedades já
+representadas no teste mantêm seus arquivos. O teste inclui também o Pug.
+As localidades e os protocolos mantêm seus conteúdos em pastas editoriais.
 
 ## Relações Revisadas
 
 | Parte | Organização |
 | --- | --- |
-| Life | Eukaryota → Animalia; cordados e nematódeos em ramos próprios |
-| Cães | Canis → Canis lupus → Canis lupus familiaris; raças e grupos sob o táxon |
-| Raças | Labrador Retriever, Poodle, variedade anã e Siamês em seus contextos |
-| Sinônimo | Canis familiaris aponta ao nome aceito do cão, sem novo ramo raiz |
+| Life | Definições científicas em taxonomies; objetos de animais e raças em editorial, com taxonId |
+| Cães | Classificação biológica por ID; conformação craniana e condição racial em eixos próprios |
+| Raças | Labrador Retriever, Poodle, variedade anã, Siamês e Pug, com vínculos explícitos |
+| Sinônimo | Canis familiaris é uma definição taxonômica que aponta ao nome aceito do cão |
 | Substâncias | Identidades de bases, sais, hidrato, antígeno e cal sodada; relações químicas explícitas |
 | Condições | Toxocaríase, raiva e piodermite; hospedeiros separados de agentes etiológicos |
 | Produtos | Drontal Plus, Drontal Puppy, Defensor e Synulox 50 mg; cada um é um produto individual |
@@ -52,7 +56,7 @@ preserva os SHA-256 desses 606 arquivos. O acervo de teste reúne 155 entidades,
 - [Defensor](../../../knowledge-test/catalog/products/editorial/medications/vaccines/defensor/_entity.json).
 - [Synulox 50 mg](../../../knowledge-test/catalog/products/editorial/medications/antibiotics/synulox-50-mg/_entity.json).
 - [Toxocaríase](../../../knowledge-test/biomedical/conditions/editorial/toxocariasis/_entity.json).
-- [Vacinação antirrábica canina](../../../knowledge-test/clinical/protocol/canine-rabies-vaccination/_entity.json).
+- [Vacinação antirrábica canina](../../../knowledge-test/clinical/protocol/editorial/canine-rabies-vaccination/_entity.json).
 
 ## Verificação E Evidências
 
@@ -64,5 +68,7 @@ nos seis idiomas e exige fechamento de dependências.
 O [inventário de preservação da reforma](preservation-review.json) é evidência
 da aceitação original, fora das raízes autorais. Sua comparação congelada não
 integra o gate corrente; a validação do estado atual é independente dessa evidência.
-A evidência da revisão atual fica em `.work/evidence/knowledge-test-review/`.
-Resultados: [validação da revisão](validation-test-corpus.md).
+A revisão de objetos e taxonomias mantém evidências em
+`.work/evidence/editorial-taxonomies/`. Seu contrato está na
+[fase 09b](09b-editorial-and-taxonomies.md); os resultados estão na
+[validação 09b](validation-09b.md).

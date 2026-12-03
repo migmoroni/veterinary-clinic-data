@@ -50,13 +50,22 @@ class SharedTests(unittest.TestCase):
         )
         self.rules = {**INSPECTORS, "test.consumer": inspect_consumer}
 
+    def path(self, folder: str) -> Path:
+        if folder in ("routes", "forms", "renamed-forms", "vocabulary"):
+            return self.root / "catalog/products/taxonomies" / folder
+        if folder == "consumer":
+            return self.root / folder
+        return self.root / "geo/places/editorial" / folder
+
     def value(self, folder: str) -> dict[str, JSONValue]:
-        value = read_json(self.root, folder + "/_entity.json")
+        value = read_json(
+            self.root, self.path(folder).relative_to(self.root).as_posix() + "/_entity.json"
+        )
         assert isinstance(value, dict)
         return value
 
     def update(self, folder: str, value: JSONValue) -> None:
-        (self.root / folder / "_entity.json").write_text(json.dumps(value, ensure_ascii=False))
+        (self.path(folder) / "_entity.json").write_text(json.dumps(value, ensure_ascii=False))
 
     def data(self, folder: str) -> dict[str, JSONValue]:
         value = self.value(folder)["data"]
@@ -189,7 +198,7 @@ class SharedTests(unittest.TestCase):
         nodes[0]["localizedContent"] = {"name": {"en-US": "Renamed", "pt-BR": "Renomeado"}}
         nodes.reverse()
         self.update("forms", value)
-        (self.root / "forms").rename(self.root / "renamed-forms")
+        self.path("forms").rename(self.path("renamed-forms"))
         self.assertTrue(validate(self.root, self.catalog, inspectors=self.rules).valid)
 
     def test_pref_label_is_distinct_from_aliases(self) -> None:
@@ -276,7 +285,7 @@ class SharedTests(unittest.TestCase):
         self.check_error("place.cycle", "/data/parentId")
         value = self.value("br")
         value["id"] = "another-br"
-        (self.root / "duplicate").mkdir()
+        self.path("duplicate").mkdir()
         self.update("duplicate", value)
         self.check_error("place.code_duplicate")
 
@@ -316,7 +325,7 @@ class SharedTests(unittest.TestCase):
         shutil.rmtree(self.root)
         self.root.mkdir()
         for name in ("vocabulary", "place"):
-            shutil.copytree(REPO / "authoring/examples" / name, self.root / name)
+            shutil.copytree(REPO / "authoring/examples" / name, self.path(name))
         result = subprocess.run(
             [sys.executable, "-m", "tools.cli", "--root", str(self.root)],
             cwd=REPO,
@@ -404,7 +413,7 @@ class SharedTests(unittest.TestCase):
                 "data": {"kind": "region", "parentId": previous},
                 "localizedContent": {"name": {"pt-BR": "Região sintética"}},
             }
-            (self.root / folder).mkdir()
+            self.path(folder).mkdir()
             self.update(folder, value)
             previous = folder
         report = validate(self.root, self.catalog, inspectors=self.rules)

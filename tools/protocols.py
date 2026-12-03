@@ -17,7 +17,7 @@ from tools.model import (
 from tools.values import interval_errors
 
 PROFILE = "clinical.protocol"
-ROOT = PurePosixPath("clinical/protocol")
+ROOT = PurePosixPath("clinical/protocol/editorial")
 
 
 def obj(value: JSONValue) -> dict[str, JSONValue]:

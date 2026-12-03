@@ -4,10 +4,12 @@ Edite `knowledge/` para conteúdo oficial e `knowledge-test/` para exemplos de
 integração. Cada raiz é autocontida e usa o mesmo contrato. JSON, Markdown e
 mídia são sincronizados integralmente com a máquina que executará o pipeline.
 
-1. Copie o modelo do perfil em `authoring/examples/` para uma pasta legível.
+1. Copie o modelo do perfil em `authoring/examples/`: objetos em `editorial/`,
+   classificações em `taxonomies/` do domínio.
 2. Crie um ID estável e preencha os nomes e fatos conhecidos no `_entity.json`.
-3. Declare relações por ID nos campos próprios. Em life, mantenha a hierarquia
-   de pastas coerente com os pais e contextos declarados.
+3. Declare relações e classificações por ID nos campos próprios. A organização
+   de pastas é livre. Em life, usamos a hierarquia biológica como convenção,
+   com as definições científicas em `taxonomies/biological/`.
 4. Omita fatos desconhecidos. Nome científico, rank, status taxonômico, natureza
    da substância e fontes podem estar em elaboração, conforme o perfil. Relações,
    unidades e identificadores presentes continuam sujeitos à integridade.
@@ -34,7 +36,7 @@ selecionáveis do catálogo. Os vocabulários de domínio ficam em `taxonomies/`
 Via e forma farmacêutica usam eixos distintos. Origem variável usa o estado de
 `origin`; não é uma localidade. O registro de seções fica em `_standards/sections.json`.
 
-`clinical/protocol/` fornece moldes de sequência e períodos. Seus IDs organizam
+`clinical/protocol/editorial/` fornece moldes de sequência e períodos. Seus IDs organizam
 a autoria; o uso no app materializa estrutura e relações próprias no banco privado.
 
 A preservação da reforma tem evidência específica no plano. Ela não é inventário

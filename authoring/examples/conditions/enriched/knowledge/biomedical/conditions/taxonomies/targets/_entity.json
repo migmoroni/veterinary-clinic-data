@@ -1,0 +1,45 @@
+{
+  "id": "targets",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "catalog.product"
+    ],
+    "purpose": "targets",
+    "structure": "list",
+    "selection": {
+      "min": 0
+    },
+    "concepts": [
+      {
+        "id": "example-target",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Grupo de alvos",
+            "en-US": "Target group"
+          }
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Alvos editoriais fictícios",
+      "en-US": "Alvos editoriais fictícios"
+    }
+  },
+  "sources": [
+    {
+      "id": "evidence",
+      "title": "Fonte sintética; não é informação clínica",
+      "url": "https://example.org/evidence"
+    },
+    {
+      "id": "coding",
+      "title": "Terminologia fictícia; sem atribuição clínica",
+      "url": "https://example.org/codes"
+    }
+  ]
+}

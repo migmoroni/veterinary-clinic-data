@@ -16,7 +16,7 @@ from tools.schemas import LOCALES, Catalog, SchemaStore
 from tools.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
-BASE = "clinical/protocol/"
+BASE = "clinical/protocol/editorial/"
 
 
 def obj(value: JSONValue) -> dict[str, JSONValue]:
@@ -519,8 +519,13 @@ class ProtocolTests(unittest.TestCase):
         self.assertTrue(self.publish().valid, self.publish().to_dict())
 
     def test_life_age_uses_the_same_canonical_temporal_range(self) -> None:
-        path = "biomedical/life/editorial/genus/species/_entity.json"
+        path = "biomedical/life/taxonomies/biological/genus/species/_entity.json"
         value = obj(read_json(self.root, path))
+        value["id"] = "animal-measurement"
+        value["profile"] = "life.animal"
+        value["data"] = {"taxonId": "taxon-species"}
+        path = "biomedical/life/editorial/animal/_entity.json"
+        (self.root / path).parent.mkdir(parents=True)
         age: dict[str, JSONValue] = {"basis": "calendar", "min": 1, "max": 3, "unit": "month"}
         obj(value["data"])["features"] = {
             "measurements": [

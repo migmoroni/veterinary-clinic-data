@@ -31,4 +31,5 @@ Resultados: [fase 01](docs/plans/knowledge-reform/validation-01.md) e
 [fase 07](docs/plans/knowledge-reform/validation-07.md) e
 [fase 08](docs/plans/knowledge-reform/validation-08.md) e
 [fase 09](docs/plans/knowledge-reform/validation-09.md) e
-[revisão de knowledge-test](docs/plans/knowledge-reform/validation-test-corpus.md).
+[revisão de knowledge-test](docs/plans/knowledge-reform/validation-test-corpus.md) e
+[objetos e taxonomias](docs/plans/knowledge-reform/validation-09b.md).

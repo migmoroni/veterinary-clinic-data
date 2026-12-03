@@ -1,6 +1,6 @@
 {
-  "id": "d5da8ac7-1ccd-46c4-8ca7-c26dbfde7fb9",
-  "profile": "life.taxon",
+  "id": "4db71455-5ff7-5698-b800-10c4f15a0b90",
+  "profile": "life.animal",
   "schemaVersion": 1,
   "localizedContent": {
     "name": {
@@ -13,16 +13,76 @@
     }
   },
   "data": {
-    "scientificName": "Toxocara canis",
-    "taxonRank": "species",
-    "taxonomicStatus": "accepted",
-    "nameAccordingToSourceId": "test-editorial",
-    "parentNameUsageID": "c729d72a-b3d1-4c05-9825-1312ed4754c2"
+    "taxonId": "d5da8ac7-1ccd-46c4-8ca7-c26dbfde7fb9"
   },
   "sources": [
     {
       "id": "test-editorial",
-      "title": "Acervo de teste: Toxocara canis. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+      "title": "Acervo de teste: Toxocara canis. Conteúdo ilustrativo sem conferência científica."
     }
-  ]
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
 }

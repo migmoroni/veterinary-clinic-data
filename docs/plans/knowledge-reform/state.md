@@ -2,21 +2,27 @@
 
 ## Situação
 
-**Fases 01–09 concluídas, com a organização de knowledge-test revisada. Fase 10 pendente.**
+**Fases 01–09 e revisão 09b concluídas. Fase 10 pendente.**
 
-`knowledge/` contém 604 entidades oficiais, com autoria incompleta permitida.
-`knowledge-test/` contém 155 entidades com nomes e contextos concretos, dez perfis,
-240 documentos localizados e quatro mídias. A publicação estrutural passa nos seis
-locales. A [revisão](corpus-review.md) registra organização e decisões.
+`knowledge/` contém 606 entidades oficiais, com autoria incompleta permitida.
+`knowledge-test/` contém 159 entidades nos dez perfis, 252 documentos localizados
+e quatro mídias. Sua publicação estrutural passa nos seis locales.
+
+Objetos ficam em `editorial/`; classificações em `taxonomies/` de cada domínio.
+A organização interna é livre. Em life, a hierarquia biológica é uma convenção
+de pastas; a classificação de cada objeto é explícita por `taxonId`.
+Braquicefalia e condição racial são conceitos de vocabulários.
 
 ## Próxima Ação
 
-Iniciar [10 — Escala e entrega](10-scale-and-handoff.md). A
-[validação da organização de knowledge-test](validation-test-corpus.md) registra
-407 testes dos dados, 14 checks gerais e os 606 hashes oficiais preservados.
-O gate corrente valida as duas raízes; o inventário de preservação da reforma
-permanece como evidência separada. A fonte oficial mantém pendências editoriais.
-A adaptação de knowledge-server e do app começa somente após concluir a reforma.
+Iniciar [10 — Escala e entrega](10-scale-and-handoff.md).
+A [validação 09b](validation-09b.md) registra 414 testes dos dados, a publicação
+nos seis locales e as 14 verificações gerais em PASS, incluindo 112 testes Rails.
+A [revisão dos acervos](corpus-review.md) registra inventário e integridade.
+
+A seleção oficial de 95 entidades é publicável; a fonte oficial completa
+mantém pendências editoriais. A adaptação de knowledge-server e do app começa
+somente após a prova de leitura direta e escala da fase 10.
 
 O usuário autoriza corrigir normalmente falhas fora do escopo durante este
 plano. Não pedir novamente autorização para essas correções. Dependências novas,
@@ -28,20 +34,21 @@ conflitos e ambiguidades estruturais/clínicas continuam sujeitos a Stop & Ask.
 | --- | --- | --- |
 | 01 — Contrato comum | Concluída | [Validação 01](validation-01.md) |
 | 02 — Vocabulários/localidades | Concluída | [Validação 02](validation-02.md) |
-| 03 — Life | Concluída | [Validação 03](validation-03.md) |
+| 03 — Life | Concluída; contrato revisto em 09b | [Validação 09b](validation-09b.md) |
 | 04 — Substâncias | Concluída | [Validação 04](validation-04.md) |
 | 05 — Condições | Concluída | [Validação 05](validation-05.md) |
 | 06 — Fabricantes/produtos | Concluída | [Validação 06](validation-06.md) |
 | 07 — Editorial/mídia | Concluída | [Validação 07](validation-07.md) |
 | 08 — Protocolos | Concluída | [Validação 08](validation-08.md) |
 | 09 — Reforma do acervo | Concluída; organização do teste revisada | [Validação da revisão](validation-test-corpus.md) |
+| 09b — Objetos e taxonomias | Concluída | [Validação 09b](validation-09b.md) |
 | 10 — Escala/entrega | Pendente | — |
 
 ## Decisões
 
 O domínio e diretório adotam `substance`, no singular, com perfil
 `substance.definition`. O acervo segue os caminhos
-`knowledge/biomedical/substance/` e `knowledge/clinical/protocol/`, com IDs
+`knowledge/biomedical/substance/` e `knowledge/clinical/protocol/editorial/`, com IDs
 estáveis e referências explícitas. A autoria admite fatos incompletos; os
 exemplos demonstrativos pertencem a `knowledge-test/`.
 
@@ -50,7 +57,7 @@ exemplos demonstrativos pertencem a `knowledge-test/`.
 - [ADR 003](adr/003-source-and-consumers.md): fonte direta e fronteira do servidor.
 - [ADR 004](adr/004-common-contract.md): identidade global e contratos locais.
 - [ADR 005](adr/005-shared-profiles.md): eixos e identidade geográfica.
-- [ADR 006](adr/006-life-relations.md): Taxon, nomes aceitos e grupos veterinários.
+- [ADR 006](adr/006-life-relations.md): definições biológicas, animais, raças e classificações.
 - [ADR 007](adr/007-substance-identity.md): substância, denominação e classificação.
 - [ADR 008](adr/008-condition-monographs.md): monografias, causalidade e contexto.
 - [ADR 009](adr/009-catalog-identity.md): produto, preparação e unidade comercial.

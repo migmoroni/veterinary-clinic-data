@@ -32,7 +32,8 @@ na seleção explícita; não inclui alvos automaticamente. Dentro de cada lista
 clínica, o mesmo alvo não se repete com fontes diferentes: a fonte pode descrever
 a evidência reunida. Um táxon pode ser relevante e agente em papéis diferentes.
 Não há relações inversas autorais nem inferência de todos os descendentes do táxon.
-Raça, grupo veterinário e conceito de vocabulário não são agentes etiológicos.
+Objetos de animais/raças e conceitos de vocabulário não substituem a definição
+taxonômica referenciada como agente etiológico.
 A validação exige táxon aceito, sem substituir automaticamente um sinônimo.
 
 Categorias usam o vocabulário compartilhado, seu escopo e sua cardinalidade.

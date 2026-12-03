@@ -11,7 +11,7 @@ IDs de etapas resolvem relações internas da autoria; produtos, substâncias e
 condições conservam seus contratos de catálogo.
 
 O [contrato](../../protocols-contract.md), os padrões, os modelos de autoria e o
-handoff seguem essa fronteira. A fase 09 estabelece `clinical/protocol/` e preserva
+handoff seguem essa fronteira. A fase 09 estabelece `clinical/protocol/editorial/` e preserva
 identidades e informações. A validação de autoria mantém retorno no próprio molde,
 IDs locais únicos, ordem autoral, traduções, fontes, períodos e publicação.
 
@@ -70,4 +70,4 @@ de independência das instâncias ficam exigidos no handoff para a futura adapta
 do consumidor, após a reforma dos dados.
 
 Evidências locais: `.work/evidence/clinical-templates/`. A próxima fase permanece
-[09 — Reforma do acervo](09-corpus-reform.md), incluindo o caminho `clinical/protocol/`.
+[09 — Reforma do acervo](09-corpus-reform.md), incluindo o caminho `clinical/protocol/editorial/`.

@@ -3,7 +3,8 @@
 ## Invariantes E Fronteiras
 
 A autoria permanece em `knowledge/`, organizada por entidades e seus contextos.
-`life` preserva a hierarquia taxonômica de pastas. IDs estáveis, relações
+Objetos ficam em `editorial/`, classificações em `taxonomies/`; a organização
+de pastas é livre. IDs estáveis, relações
 explícitas, padrões adequados a cada domínio e leitura direta pelo DuckDB
 orientam o contrato. Não há acervo intermediário, suporte paralelo a formatos
 substituídos nem dependência do aplicativo para editar os dados.
@@ -15,12 +16,13 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 
 **Próxima fase: [10 — Escala e entrega](10-scale-and-handoff.md).**
 A [revisão dos acervos](corpus-review.md) registra a fonte oficial e `knowledge-test/`.
-As fases 01–09 estão concluídas. A [validação da organização do teste](validation-test-corpus.md)
-registra os gates da revisão; a [validação 09](validation-09.md) registra a reforma.
+As fases 01–09 e a revisão 09b estão concluídas. A
+[validação de objetos e taxonomias](validation-09b.md) registra o contrato atual,
+os 414 testes dos dados e as 14 verificações gerais aprovadas.
 A fonte oficial mantém suas pendências editoriais.
 A [revisão temporal](protocol-time-review.md) registra a semântica confirmada.
 A [ADR 012](adr/012-clinical-templates.md) define `clinical` como moldes que o app
-materializa com estrutura própria; a fase 09 adota `clinical/protocol/`.
+materializa com estrutura própria; a fase 09 adota `clinical/protocol/editorial/`.
 Os [gates do ajuste de clinical](validation-clinical-templates.md) estão aprovados.
 
 Contratos: [comum](../../common-contract.md), [compartilhados](../../shared-contract.md),
@@ -40,14 +42,15 @@ indicado pelo usuário, mantida aqui para que o plano seja autocontido.
 | --- | --- | --- |
 | [01](01-common-contract.md) | Envelope, schemas comuns e validação local | — |
 | [02](02-vocabularies-and-places.md) | Vocabulários e localidades referenciáveis | 01 |
-| [03](03-life.md) | Perfis de vida, Darwin Core e hierarquia de pastas | 02 |
+| [03](03-life.md) | Definições Darwin Core e objetos de animais/raças | 02 |
 | [04](04-substances.md) | Princípios ativos e identidade de substâncias | 02 |
 | [05](05-conditions.md) | Monografias de condições veterinárias | 03, 04 |
 | [06](06-catalog.md) | Fabricantes, produtos, composição e apresentações | 03, 04, 05 |
 | [07](07-editorial-and-media.md) | Markdown, idiomas, referências e mídias | 01–06 |
 | [08](08-treatment-protocols.md) | Protocolos clínicos reutilizáveis | 03–07 |
 | [09](09-corpus-reform.md) | Acervo ativo reformado, revisado e validado | 01–08 |
-| [10](10-scale-and-handoff.md) | Prova de leitura direta, escala e entrega ao servidor | 09 |
+| [09b](09b-editorial-and-taxonomies.md) | Objetos, classificações e organização livre em todos os domínios | 09 |
+| [10](10-scale-and-handoff.md) | Prova de leitura direta, escala e entrega ao servidor | 09b |
 
 Nas fases 01–08, schemas e exemplos sintéticos estabelecem o contrato; o acervo
 ativo é reformado na fase 09. Essa ordem evita alterar centenas de registros

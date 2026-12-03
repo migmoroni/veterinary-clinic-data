@@ -1,145 +1,141 @@
-# Life: Taxonomia E Conhecimento Veterinário
+# Life: Objetos E Classificações
 
-Perfis vigentes: `life.taxon`, `life.breed` e `life.group`, versão 1. Cada nó
-tem um `_entity.json` em `knowledge/biomedical/life/editorial/`. Diretórios
-organizacionais sem manifesto são permitidos. Os perfis são usados pelos
-acervos oficial e de teste; modelos de autoria e fixtures são sintéticos.
+Os perfis vigentes são `life.taxon`, `life.animal` e `life.breed`, versão 1.
+Cada entidade tem ID estável e manifesto próprio. As duas fontes usam os mesmos
+contratos; fatos desconhecidos podem permanecer ausentes na autoria.
 
-## Taxon E Darwin Core
+## Responsabilidades E Organização
 
-Adotamos termos da classe Taxon do [Darwin Core 2026-10-13](https://dwc.tdwg.org/list/).
-O vocabulário define relações distintas para pai e nome aceito. Nosso contrato
-JSON seleciona esses termos; não declara um Darwin Core Archive completo.
-
-| Campo autoral | Significado/mapeamento |
-| --- | --- |
-| `id` do envelope | `taxonID`; não existe uma segunda cópia em data |
-| `data.scientificName` | Nome científico completo, com autoria quando conhecida |
-| `data.taxonRank` | Rank explícito de uma lista fechada; não é profundidade |
-| `data.taxonomicStatus` | `accepted` ou `synonym` na classificação documentada |
-| `data.parentNameUsageID` | Pai aceito mais próximo representado no recorte |
-| `data.acceptedNameUsageID` | Destino aceito do sinônimo; não é pai |
-| `data.nameAccordingToSourceId` | Fonte local da interpretação taxonômica |
-| `data.nomenclaturalCode` opcional | Código nomenclatural declarado pela fonte |
-| `localizedContent.name` e aliases | Nomes populares e variantes por locale |
-
-Nome, rank, status e fonte da interpretação podem faltar na autoria e são
-obrigatórios na publicação. Ausência não autoriza inferência. O `sourceId`
-resolve em `sources` da própria entidade. O título da fonte fornece o contexto
-de `nameAccordingTo`; seu URL, se houver, corresponde a `nameAccordingToID`.
-Isso evita copiar uma citação no corpo e novamente no envelope. Ausência de URL
-não autoriza inventar um; uma fonte impressa pode ser identificada por citação.
-
-Os ranks permitidos estão no schema. Pai e filho podem pular ranks; se ambos
-estão na lista ordenada, o pai deve ser mais amplo. Um nó sem pai representa
-uma raiz do recorte, sem afirmar que é raiz universal. Não se escreve kingdom,
-family, genus e uma lista de ancestrais novamente em cada descendente.
-
-O teste estrutural recusa um nome de espécie com apenas um termo, como
-`Cachorro`. Ele verifica a forma mínima gênero/epíteto, sem certificar validade
-nomenclatural ou existência do táxon. A fonte e a revisão editorial continuam
-necessárias. Não inferimos a classificação científica dos dados atuais.
-
-Um sinônimo exige `acceptedNameUsageID`, não aceita `parentNameUsageID` nem
-características próprias e aponta diretamente para um táxon `accepted`.
-Sua pasta fica dentro do táxon aceito, podendo usar um diretório organizacional
-`synonyms/`. Essa proximidade é editorial: não cria descendência taxonômica.
-Sinônimos em cadeia, referência a si e ciclos são erros.
-
-Identificadores externos do táxon exigem `sourceId`, além de sistema e valor.
-Eles identificam o próprio registro. Correspondências com outros conceitos
-ficam em `data.externalMatches`: `relation` (`exact`, `close` ou `related`) e
-`identifier`, também com fonte local. `exact` declara circunscrição equivalente
-após revisão; não funde IDs nem implica equivalência de outros registros com
-nome igual. Não consultamos GBIF ou outros serviços durante a validação.
-
-## Raças E Grupos
-
-`life.breed.data` contém `kind: breed` ou `kind: variety` e `taxonId` apontando
-para táxon em rank species/subspecies. Na autoria, status e rank do destino podem
-estar ausentes; se declarados, devem cumprir essas regras. Publicação exige táxon
-aceito com definição completa. `variety` exige `parentBreedId`;
-`breed` não aceita esse campo. Pai e variedade devem apontar ao mesmo táxon.
-Variedades podem ter variedades, mantendo a semântica veterinária e sem ciclos.
-
-`life.group.data` contém `kind: mixed-breed` ou `kind: veterinary`, `taxonId`
-aceito e `parentGroupId` opcional. Subgrupos usam o mesmo táxon. Um grupo “sem
-raça definida” não é uma raça ou um rank científico. Estes perfis não aceitam
-`scientificName`, `taxonRank` ou relação de sinônimo.
-
-A entidade de raça ou grupo recebe nomes por locale. O contrato não exige nome
-latino inventado. Alterar nome ou tradução não altera ID nem referências de
-produto/protocolo. Este modelo representa grupos dentro de um táxon; não afirma
-filiação genética, cruzamento ou reconhecimento por uma associação de criadores.
-
-## Coerência Das Pastas
-
-O validador encontra o manifesto ancestral mais próximo, ignorando apenas
-diretórios organizacionais sem manifesto. Não usa o nome de uma pasta como ID.
-
-| Nó | Ancestral editorial exigido |
-| --- | --- |
-| Táxon aceito com pai | Entidade de `parentNameUsageID`, também aceita |
-| Táxon aceito sem pai | Nenhuma entidade ancestral; raiz do recorte |
-| Sinônimo | Entidade de `acceptedNameUsageID` |
-| Raça | Entidade de `taxonId` |
-| Variedade | Entidade de `parentBreedId` |
-| Grupo sem pai | Entidade de `taxonId` |
-| Grupo com pai | Entidade de `parentGroupId` |
-
-Um manifesto de outro perfil também conta como ancestral: não é ignorado para
-aprovar um caminho incorreto. Divergência informa ID declarado, ID esperado e
-os caminhos envolvidos. Referências ausentes ou de perfil errado são erros.
-Mover uma pasta com seu nó preserva IDs; ao reclassificar, atualizar a relação
-canônica. O validador não move arquivos ou corrige pais automaticamente.
-
-## Características Veterinárias
-
-Táxons aceitos, raças e grupos podem conter `data.features`:
-
-- `origin`: o tipo comum known/variable/unknown; lugares resolvem em `geo.place`.
-- `size`: seleção de zero ou um conceito do eixo `life-sizes`. O próprio eixo
-  deve permitir os perfis life; porte não determina medidas numéricas.
-- `measurements`: faixas de massa corporal, altura na cernelha ou comprimento
-  corporal, cada uma com `kind`, `range` e `sourceId` local obrigatório.
-
-Massa usa kg/g/mg; comprimento/altura usam m/cm/mm. A faixa tem ao menos min ou
-max, limites positivos e min <= max. Valores parciais são válidos: um limite
-omitido não equivale a zero, ilimitado ou desconhecimento universal.
-
-`context`, quando informado, tem campos tipados `sex` (male/female/all),
-`lifeStage` (neonate/juvenile/adult/senior) e `age` (faixa temporal não negativa
-com `basis` e unidade explícitos). Pode informar apenas o que a fonte sustenta. `all` é informação
-afirmada pela fonte, nunca preenchimento automático. Não há conversão automática
-de unidade, limiar etário universal nem herança de características entre nós.
-Sem contexto declarado, o consumidor não pode apresentar a faixa como específica
-de sexo, idade ou estágio. A idade usa o tipo temporal canônico descrito em
-[protocols-contract.md](protocols-contract.md): calendário e tempo decorrido
-são distintos, sem conversão automática. Não se deriva expectativa de vida
-de uma faixa etária contextual.
-
-Textos longos e mídias seguem o [contrato editorial](editorial-contract.md). Nomes,
-aliases e resumo do nó já usam o envelope, inclusive nos ancestrais. Não é
-preciso criar um segundo nó de conteúdo para acrescentar conhecimento ao táxon.
-
-## Matriz De Referências E Publicação
-
-| Campo | Destino | Ausência e publicação |
+| Local | Conteúdo | Relações canônicas |
 | --- | --- | --- |
-| parentNameUsageID | life.taxon accepted, rank superior | Ausente só em raiz; presente entra na seleção |
-| acceptedNameUsageID | life.taxon accepted | Obrigatório em synonym; destino entra na seleção |
-| taxonId | life.taxon accepted species/subspecies | Obrigatório em raça/grupo; destino entra na seleção |
-| parentBreedId | life.breed, mesmo táxon | Obrigatório em variety; destino entra na seleção |
-| parentGroupId | life.group, mesmo táxon | Opcional; presente entra na seleção |
-| nameAccordingToSourceId, sourceId | sources/id da própria entidade | Presente sempre resolve, sem dependência global |
-| features/origin/placeIds | geo.place | Apenas known; destinos entram na seleção |
-| features/size | knowledge.vocabulary life-sizes + conceito local | Opcional; eixo, conceito, escopo e cardinalidade são verificados |
+| `biomedical/life/taxonomies/biological/` | Definições `life.taxon` | Pai taxonômico ou nome aceito |
+| `biomedical/life/taxonomies/<eixo>/` | Vocabulários de porte, conformação e condição racial | Conceitos e seleções por ID |
+| `biomedical/life/editorial/` | Objetos `life.animal` e `life.breed` | `taxonId` e classificações declaradas |
 
-Publicação exige nome no locale para cada entidade e rótulos dos vocabulários
-selecionados. Sinônimo não recebe fallback de nome ou relações do registro aceito.
-O autor seleciona explicitamente todas as dependências; o validador não completa
-o pacote. Fontes e medidas são verificadas estruturalmente, sem certificar fatos.
+`editorial/` contém objetos do catálogo. Um `life.animal` descreve um animal
+identificado no catálogo por espécie/subespécie; não representa um paciente
+individual do app. Raças e variedades concretas usam `life.breed`. Um nível
+classificatório, como família ou gênero, é uma definição em `taxonomies/`.
 
-`tools/life.py` retém só metadados necessários de identidade, caminhos, rank,
-status e referências. Não agrega textos/mídias nem gera outro corpus antes do
-DuckDB. Gates: `mise run schemas:check`, `mise run check:life`, `mise run check`.
+A organização interna das pastas é livre. Por convenção, o acervo de life usa
+a hierarquia biológica para facilitar a navegação. A pasta não determina
+classificação, pai, rank ou aplicabilidade; o validador não exige concordância
+entre caminho e parentesco. Mover qualquer objeto ou definição preserva relações
+sem editar IDs. Cada perfil deve apenas permanecer na sua raiz de responsabilidade.
+
+Não é obrigatório criar objeto editorial para cada táxon definido. Um táxon pode
+existir somente para classificar outros registros. A definição científica é
+escrita uma vez; o objeto aponta para ela, sem copiar a cadeia de ancestrais.
+Nomes de apresentação do objeto e rótulos da classificação têm funções próprias.
+Não há sincronização automática entre esses textos.
+
+## Definição Biológica E Darwin Core
+
+Adotamos os termos selecionados da classe Taxon do
+[Darwin Core](https://dwc.tdwg.org/terms/#taxon), conforme a referência fixada em
+`standards.lock.json`. É um perfil JSON próprio, não um Darwin Core Archive.
+
+| Campo em `life.taxon` | Significado |
+| --- | --- |
+| `id` do envelope | Identidade do registro, mapeada a `taxonID` |
+| `data.scientificName` | Nome científico completo, incluindo autoria quando conhecida |
+| `data.taxonRank` | Rank explícito, independente da profundidade da pasta |
+| `data.taxonomicStatus` | `accepted` ou `synonym` |
+| `data.parentNameUsageID` | Pai aceito mais próximo representado no recorte |
+| `data.acceptedNameUsageID` | Nome aceito de um sinônimo |
+| `data.nameAccordingToSourceId` | Fonte local da interpretação taxonômica |
+| `data.nomenclaturalCode` | Código nomenclatural opcional |
+| `localizedContent` | Nomes e aliases por locale |
+
+Nome científico, rank, status e fonte são obrigatórios na publicação. Na autoria,
+eles podem faltar; quando presentes são validados. Fontes resolvem no próprio
+envelope. O título contextualiza `nameAccordingTo`; URL, quando existente,
+corresponde a `nameAccordingToID`. Não inventar URL de uma fonte impressa.
+
+Pais podem pular ranks, mas o rank conhecido do pai deve ser superior ao do
+filho. Uma raiz sem pai representa o recorte, sem afirmar uma raiz universal.
+Nomes de espécie e infraespecíficos recebem verificação mínima de forma, sem
+certificar a nomenclatura. O conjunto rejeita ciclos e referências inexistentes
+ou de perfil incorreto.
+
+Sinônimos exigem `acceptedNameUsageID` e apontam diretamente ao nome aceito,
+sem `parentNameUsageID`. Não criam animais nem descendência biológica. Sua
+pasta é livre dentro da taxonomia. Nome popular traduzido não é sinônimo
+científico. Características veterinárias pertencem aos objetos, não à definição
+taxonômica.
+
+Identificadores externos do táxon exigem `sourceId`. Correspondências ficam em
+`externalMatches`, com relação `exact`, `close` ou `related` e identificador
+com fonte local. Correspondência não funde identidades. Nenhum serviço externo
+é consultado durante a validação.
+
+## Objetos De Animais E Raças
+
+`life.animal.data.taxonId` é obrigatório e aponta a `life.taxon`.
+`life.breed.data` contém `kind: breed` ou `kind: variety` e o mesmo vínculo
+`taxonId`. Uma variedade concreta exige `parentBreedId`; uma raça não recebe
+esse campo. Pai e variedade apontam ao mesmo táxon, sem ciclos. Variedade não
+é um rank científico nem um agrupamento por uma característica isolada.
+
+O táxon do objeto deve ser aceito e ter rank species/subspecies quando esses
+fatos estão declarados. A autoria permite referenciar um táxon em elaboração;
+a publicação exige sua definição completa e inclusão na seleção.
+
+Exemplo estrutural de objeto:
+
+```json
+{
+  "id": "animal-id",
+  "profile": "life.animal",
+  "schemaVersion": 1,
+  "localizedContent": {"name": {"pt-BR": "Nome do animal"}},
+  "data": {"taxonId": "taxon-id"}
+}
+```
+
+## Características E Classificações
+
+Os objetos podem selecionar eixos de `knowledge.vocabulary` em
+`data.classifications`: cada entrada tem `vocabularyId` e `conceptIds`.
+O conjunto verifica existência, escopo do perfil, cardinalidade e se cada ID
+é um conceito selecionável. Um eixo aparece uma única vez no objeto, incluindo
+o eixo de porte selecionado em `features.size`. Agrupadores de navegação
+(`role: group`) não são opções selecionáveis.
+
+Braquicefalia pertence ao eixo de conformação craniana. A classificação é
+selecionada por um objeto pertinente, como uma raça, sem criar um animal
+chamado “cães braquicefálicos”. Condição racial, incluindo “sem raça definida”,
+é um eixo próprio. Isso não cria uma raça e não caracteriza todos os indivíduos
+de uma espécie. O app pode usar esse vocabulário para classificar seus pacientes.
+
+`data.features` permite:
+
+- `origin`: estado known/variable/unknown; lugares de known resolvem em `geo.place`.
+- `size`: zero ou um conceito de `life-sizes`, com escopo validado.
+- `measurements`: faixas de massa, altura na cernelha e comprimento, com unidade
+  e `sourceId` local.
+
+As faixas têm min e/ou max, limites positivos e min <= max. Massa usa kg/g/mg;
+comprimento e altura usam m/cm/mm. Contexto opcional declara sexo, estágio e
+faixa etária, somente quando conhecidos. Idade usa o
+[contrato temporal](protocols-contract.md); calendário e tempo decorrido são
+distintos. Não há herança automática, limiares universais ou conversão implícita.
+
+## Referências E Publicação
+
+| Origem | Destino exigido |
+| --- | --- |
+| `parentNameUsageID` | `life.taxon` aceito e mais amplo |
+| `acceptedNameUsageID` | `life.taxon` aceito |
+| `taxonId` do objeto | `life.taxon` aceito species/subspecies |
+| `parentBreedId` | `life.breed` com o mesmo `taxonId` |
+| `classifications`, `features.size` | Vocabulário e conceitos existentes, no escopo e cardinalidade |
+| `features.origin.placeIds` | `geo.place` |
+| `sourceId` e `nameAccordingToSourceId` | Fontes locais da entidade |
+
+Publicação exige dependências explícitas e nomes/rótulos no locale selecionado.
+Textos e mídias seguem o [contrato editorial](editorial-contract.md).
+O validador retém apenas metadados compactos; não agrega documentos ou mídia
+nem produz corpus intermediário antes do DuckDB.
+
+Gates: `mise run schemas:check`, `mise run check:life`, `mise run check`.

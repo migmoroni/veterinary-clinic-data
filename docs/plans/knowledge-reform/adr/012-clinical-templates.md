@@ -3,9 +3,9 @@
 Status: adotado; semântica e nome de diretório confirmados pelo autor.
 
 Todo conteúdo de `clinical` é um molde que fornece organização padronizada ao
-fluxo consumidor. O protocolo é o primeiro perfil, `clinical.protocol`. Seu
-diretório é `clinical/protocol/`, no singular; a fase 09 aplica a renomeação física
-junto à reforma do acervo, preservando identidade e informação.
+fluxo consumidor. O protocolo é o primeiro perfil, `clinical.protocol`. Seus
+objetos ficam em `clinical/protocol/editorial/`, com identidade própria.
+A organização interna das pastas é livre.
 
 Ao aplicar um molde, o app materializa sua estrutura e parâmetros no banco
 privado, com identidade e relações próprias. No protocolo, isso inclui sequência,

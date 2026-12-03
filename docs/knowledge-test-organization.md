@@ -6,15 +6,26 @@ Seus fatos, traduções e períodos não recebem conferência científica nesta 
 
 ## Life
 
-As raízes representam domínios biológicos. Os descendentes ocupam a hierarquia
-de sua classificação; cada relação explícita corresponde ao ancestral editorial.
-Um gênero ou uma espécie não constitui uma raiz avulsa deste recorte de teste.
-Sinônimos ficam junto do nome aceito. Raças pertencem à espécie/subespécie;
-variedades pertencem à raça. Grupos veterinários não recebem rank científico.
+A classificação biológica fica em `life/taxonomies/biological/`. As raízes deste
+recorte representam domínios biológicos, com pais e nomes aceitos explícitos.
+Animais, raças e variedades concretas ficam em `life/editorial/` e indicam
+`taxonId`. A organização editorial é livre; este acervo usa a hierarquia como
+convenção. Pastas de níveis classificatórios não têm manifesto editorial.
+
+Conformação craniana e condição racial são eixos em `taxonomies/`. A raça Pug
+exemplifica a seleção de braquicefalia. “Sem raça definida” não cria uma raça
+nem um objeto que represente toda a espécie.
 
 O ramo de cães e gatos e o ramo de nematódeos permitem distinguir hospedeiros,
 população de um produto e agentes etiológicos. O táxon da população atendida
 não é reutilizado como alvo a tratar, prevenir ou controlar no mesmo produto.
+
+## Regra Comum
+
+Todos os objetos, incluindo localidades e protocolos, vivem em `editorial/`
+de seu domínio. As definições de vocabulários vivem em `taxonomies/`.
+Mover uma pasta não muda relações ou classificações; os IDs escritos nos
+manifestos são a fonte de verdade.
 
 ## Catálogo
 

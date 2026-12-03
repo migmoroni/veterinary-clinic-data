@@ -29,6 +29,9 @@
             },
             "features": {
               "$ref": "../common/life-features.schema.json"
+            },
+            "classifications": {
+              "$ref": "../common/life-classifications.schema.json"
             }
           },
           "required": [

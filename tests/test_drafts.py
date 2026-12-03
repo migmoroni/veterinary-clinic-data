@@ -52,7 +52,7 @@ class DraftTests(unittest.TestCase):
 
     def test_unknown_taxonomy_is_omitted_in_authoring_and_required_for_publication(self) -> None:
         value = self.entity("life.taxon", {})
-        self.write("biomedical/life/editorial/draft", value)
+        self.write("biomedical/life/taxonomies/biological/draft", value)
         self.assertTrue(self.report().valid, self.report().to_dict())
         result = self.report("publication")
         self.assertFalse(result.valid)
@@ -66,7 +66,7 @@ class DraftTests(unittest.TestCase):
             },
         )
         self.assertEqual(
-            read_json(self.root, "biomedical/life/editorial/draft/_entity.json"), value
+            read_json(self.root, "biomedical/life/taxonomies/biological/draft/_entity.json"), value
         )
 
     def test_unknown_substance_nature_is_authoring_only(self) -> None:
@@ -85,19 +85,19 @@ class DraftTests(unittest.TestCase):
 
     def test_present_scientific_name_and_status_remain_validated(self) -> None:
         self.write(
-            "biomedical/life/editorial/draft",
+            "biomedical/life/taxonomies/biological/draft",
             self.entity("life.taxon", {"taxonRank": "species", "scientificName": "Cachorro"}),
         )
         self.assertIn("schema.pattern", {d.code for d in self.report().diagnostics})
         self.write(
-            "biomedical/life/editorial/draft",
+            "biomedical/life/taxonomies/biological/draft",
             self.entity("life.taxon", {"taxonomicStatus": "synonym"}),
         )
         self.assertIn("schema.required", {d.code for d in self.report().diagnostics})
 
     def test_present_source_and_parent_still_resolve(self) -> None:
         self.write(
-            "biomedical/life/editorial/draft",
+            "biomedical/life/taxonomies/biological/draft",
             self.entity(
                 "life.taxon", {"nameAccordingToSourceId": "missing", "parentNameUsageID": "missing"}
             ),
@@ -109,7 +109,7 @@ class DraftTests(unittest.TestCase):
     def test_consumers_can_author_against_taxa_under_review(self) -> None:
         shutil.rmtree(self.root)
         shutil.copytree(REPO / "tests/fixtures/protocols/knowledge", self.root)
-        relative = "biomedical/life/editorial/genus/species/_entity.json"
+        relative = "biomedical/life/taxonomies/biological/genus/species/_entity.json"
         value = obj(read_json(self.root, relative))
         data = obj(value["data"])
         for field in ("scientificName", "taxonRank", "taxonomicStatus", "nameAccordingToSourceId"):

@@ -2,21 +2,23 @@
 
 `knowledge/` é a fonte oficial de autoria. Cada entidade ocupa uma pasta com
 `_entity.json`; textos por idioma ficam em `_content/` e mídias em `_media/`.
-A árvore de `biomedical/life/editorial/` mantém a hierarquia taxonômica e as
-relações explícitas dos manifestos. IDs não dependem de nomes ou caminhos.
+Objetos ficam em `editorial/`, classificações em `taxonomies/` de cada domínio.
+As pastas são livres. Em life, usamos a hierarquia biológica como convenção;
+as definições científicas ficam em `taxonomies/biological/` e cada objeto
+de animal ou raça declara seu `taxonId`. IDs não dependem de nomes ou caminhos.
 
 ```text
 knowledge/
 ├── _standards/sections.json
 ├── biomedical/
-│   ├── life/editorial/<hierarquia>/<nó>/
+│   ├── life/{editorial,taxonomies}/
 │   ├── substance/{editorial,taxonomies}/
 │   └── conditions/{editorial,taxonomies}/
 ├── catalog/
 │   ├── manufacturers/{editorial,taxonomies}/
 │   └── products/{editorial,taxonomies}/
-├── clinical/protocol/<molde>/
-└── geo/places/<lugar>/
+├── clinical/protocol/editorial/<molde>/
+└── geo/places/editorial/<lugar>/
 ```
 
 Dados científicos desconhecidos podem ficar omitidos na autoria. Valores e

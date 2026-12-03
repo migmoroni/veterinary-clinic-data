@@ -1,0 +1,43 @@
+{
+  "id": "life-breed-status",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Condição racial",
+      "pt-PT": "Condição racial",
+      "gn-PY": "Rása",
+      "en-US": "Breed status",
+      "es-ES": "Condición racial",
+      "fr-FR": "Statut racial"
+    }
+  },
+  "data": {
+    "scope": [
+      "life.animal",
+      "life.breed"
+    ],
+    "purpose": "breed-status",
+    "structure": "list",
+    "selection": {
+      "min": 0,
+      "max": 1
+    },
+    "concepts": [
+      {
+        "id": "mixed-breed",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Sem raça definida",
+            "pt-PT": "Sem raça definida",
+            "gn-PY": "Rása jehe’a",
+            "en-US": "Mixed breed",
+            "es-ES": "Mestizo",
+            "fr-FR": "Croisé"
+          }
+        }
+      }
+    ]
+  }
+}

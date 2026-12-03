@@ -18,7 +18,7 @@ from tools.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 BASE = "biomedical/conditions/editorial/"
-LIFE = "biomedical/life/editorial/genus/"
+LIFE = "biomedical/life/taxonomies/biological/genus/"
 SNOMED = "http://snomed.info/sct"
 
 
@@ -468,12 +468,12 @@ class ConditionTests(unittest.TestCase):
         self.assertTrue(self.report().valid, self.report().to_dict())
 
     def test_reordering_places_cannot_hide_duplicate_classification(self) -> None:
-        place = self.read("geo/places/br")
+        place = self.read("geo/places/editorial/br")
         place["id"] = "place-us"
         obj(items(place["identifiers"])[0])["value"] = "US"
-        destination = self.root / "geo/places/us"
+        destination = self.root / "geo/places/editorial/us"
         destination.mkdir()
-        self.write("geo/places/us", place)
+        self.write("geo/places/editorial/us", place)
         entries = items(self.data()["classifications"])
         obj(obj(entries[0])["context"])["placeIds"] = ["place-br", "place-us"]
         extra = copy.deepcopy(obj(entries[0]))

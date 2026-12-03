@@ -1,0 +1,14 @@
+{
+  "id": "animal-example",
+  "profile": "life.animal",
+  "schemaVersion": 1,
+  "data": {
+    "taxonId": "example-species"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Animal de exemplo",
+      "en-US": "Example animal"
+    }
+  }
+}

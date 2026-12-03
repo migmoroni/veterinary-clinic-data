@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "life.animal"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "taxonId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "classifications": {
+              "$ref": "../common/life-classifications.schema.json"
+            },
+            "features": {
+              "$ref": "../common/life-features.schema.json"
+            }
+          },
+          "required": [
+            "taxonId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

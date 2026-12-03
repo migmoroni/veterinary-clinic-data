@@ -1,0 +1,26 @@
+{
+  "id": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "parentNameUsageID": "97234742-ff36-4a78-90d5-90a776782ccf"
+  },
+  "localizedContent": {
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Cão doméstico",
+      "pt-PT": "Cão doméstico",
+      "gn-PY": "Jaguarã",
+      "en-US": "Domestic dog",
+      "es-ES": "Perro doméstico",
+      "fr-FR": "Chien domestique"
+    }
+  }
+}

@@ -2,12 +2,26 @@ from __future__ import annotations
 
 from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass
+from pathlib import PurePosixPath
 
 from tools.io import Diagnostic, JSONValue, pointer_part
 from tools.model import Entity, Facts, Inspector, Reference, Selection
 
 COUNTRY = "urn:iso:std:iso:3166"
 SUBDIVISION = "urn:iso:std:iso:3166:-2"
+PLACE_ROOT = PurePosixPath("geo/places/editorial")
+TAXONOMY_ROOTS = tuple(
+    PurePosixPath(domain) / "taxonomies"
+    for domain in (
+        "biomedical/life",
+        "biomedical/substance",
+        "biomedical/conditions",
+        "catalog/products",
+        "catalog/manufacturers",
+        "clinical/protocol",
+        "geo/places",
+    )
+)
 
 
 def _object(value: JSONValue) -> dict[str, JSONValue]:
@@ -256,6 +270,16 @@ class SharedIndex:
     ) -> list[Diagnostic]:
         errors: list[Diagnostic] = []
         for identifier, vocabulary in self.vocabularies.items():
+            folder = PurePosixPath(vocabulary.file).parent
+            if not any(folder != root and folder.is_relative_to(root) for root in TAXONOMY_ROOTS):
+                errors.append(
+                    Diagnostic(
+                        "vocabulary.path_root",
+                        vocabulary.file,
+                        "/profile",
+                        "Vocabulário exige pasta própria em taxonomies de seu domínio",
+                    )
+                )
             for index, profile in enumerate(vocabulary.scope):
                 if profile not in known_profiles:
                     errors.append(
@@ -373,6 +397,16 @@ class SharedIndex:
         codes: dict[str, str] = {}
         roots: dict[str, str | None] = {}
         for identifier, place in self.places.items():
+            folder = PurePosixPath(place.file).parent
+            if folder == PLACE_ROOT or not folder.is_relative_to(PLACE_ROOT):
+                errors.append(
+                    Diagnostic(
+                        "place.path_root",
+                        place.file,
+                        "/profile",
+                        "Localidade exige pasta própria sob " + str(PLACE_ROOT),
+                    )
+                )
             if place.code is not None:
                 if place.code in codes:
                     errors.append(

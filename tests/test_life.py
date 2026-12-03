@@ -15,15 +15,14 @@ from tools.schemas import Catalog, SchemaStore
 from tools.validation import INSPECTORS, validate
 
 REPO = Path(__file__).resolve().parents[1]
-BASE = "biomedical/life/editorial"
+BASE = "biomedical/life/taxonomies/biological"
 ROOT = BASE + "/root"
 GENUS = ROOT + "/organizational/genus"
 SPECIES = GENUS + "/species"
 DOMESTIC = SPECIES + "/domestic"
-BREED = DOMESTIC + "/breed"
+BREED = "biomedical/life/editorial/root/organizational/genus/species/domestic/breed"
 VARIETY = BREED + "/variety"
-GROUP = DOMESTIC + "/mixed"
-SUBGROUP = GROUP + "/subgroup"
+ANIMAL = "biomedical/life/editorial/animals/domestic"
 SYNONYM = DOMESTIC + "/synonyms/alternate"
 
 
@@ -76,7 +75,7 @@ class LifeTests(unittest.TestCase):
             report.to_dict()
         )
 
-    def test_taxa_breeds_groups_and_closed_publication(self) -> None:
+    def test_taxa_animals_breeds_and_closed_publication(self) -> None:
         report = validate(self.root, self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         values = [
@@ -86,7 +85,7 @@ class LifeTests(unittest.TestCase):
         counts = Counter(str(value["profile"]) for value in values)
         self.assertEqual(counts["life.taxon"], 5)
         self.assertEqual(counts["life.breed"], 2)
-        self.assertEqual(counts["life.group"], 2)
+        self.assertEqual(counts["life.animal"], 1)
         self.assertEqual(report.entities, 13)
         report = validate(
             self.root,
@@ -141,44 +140,42 @@ class LifeTests(unittest.TestCase):
         self.check_error("life.accepted", "/data/acceptedNameUsageID")
         self.check_error("life.cycle")
 
-    def test_folder_mismatch_shows_expected_declared_and_paths(self) -> None:
+    def test_taxonomic_parent_is_independent_of_folder(self) -> None:
         self.change(DOMESTIC, "parentNameUsageID", "taxon-genus")
         report = validate(self.root, self.catalog, inspectors=self.rules)
-        errors = [e for e in report.diagnostics if e.code == "life.path_parent"]
-        self.assertEqual(len(errors), 1, report.to_dict())
-        self.assertEqual(errors[0].related_id, "taxon-species")
-        for detail in ("taxon-genus", "taxon-species", GENUS, SPECIES):
-            self.assertIn(detail, errors[0].message)
+        self.assertTrue(report.valid, report.to_dict())
 
-    def test_root_cannot_be_nested_under_another_entity(self) -> None:
+    def test_nested_definition_does_not_infer_parent(self) -> None:
         value = self.value(GENUS)
         data = value["data"]
         assert isinstance(data, dict)
         del data["parentNameUsageID"]
         self.update(GENUS, value)
-        self.check_error("life.path_parent")
-
-    def test_life_nodes_stay_inside_editorial_root(self) -> None:
-        shutil.move(self.root / ROOT, self.root / "outside")
-        self.check_error("life.path_root")
-
-    def test_foreign_manifest_is_not_skipped_as_organizational(self) -> None:
-        shutil.copyfile(
-            self.root / "clinical/protocol/sample/_entity.json",
-            self.root / ROOT / "organizational/_entity.json",
-        )
-        shutil.rmtree(self.root / "clinical/protocol/sample")
-        self.check_error("life.path_parent")
-
-    def test_move_and_reclassify_preserves_consumers_and_ids(self) -> None:
-        original = self.value("catalog/products/sample")
-        before = self.value(BREED)["id"]
-        self.change(BREED, "taxonId", "taxon-species")
-        self.change(VARIETY, "taxonId", "taxon-species")
-        shutil.move(self.root / BREED, self.root / SPECIES / "new-name")
         report = validate(self.root, self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
-        self.assertEqual(self.value(SPECIES + "/new-name")["id"], before)
+
+    def test_taxon_definition_stays_inside_taxonomies(self) -> None:
+        target = self.root / "biomedical/life/editorial/classification"
+        shutil.move(self.root / ROOT, target)
+        self.check_error("life.path_root")
+
+    def test_object_nesting_does_not_create_a_relation(self) -> None:
+        original = self.value(ANIMAL)
+        target = self.root / BREED / "nested-animal"
+        shutil.move(self.root / ANIMAL, target)
+        report = validate(self.root, self.catalog, inspectors=self.rules)
+        self.assertTrue(report.valid, report.to_dict())
+        self.assertEqual(self.value(BREED + "/nested-animal"), original)
+
+    def test_move_without_reclassification_preserves_consumers_and_ids(self) -> None:
+        original = self.value("catalog/products/sample")
+        before = self.value(BREED)
+        target = "biomedical/life/editorial/another-group/renamed-breed"
+        (self.root / target).parent.mkdir(parents=True)
+        shutil.move(self.root / BREED, self.root / target)
+        report = validate(self.root, self.catalog, inspectors=self.rules)
+        self.assertTrue(report.valid, report.to_dict())
+        self.assertEqual(self.value(target), before)
         self.assertEqual(self.value("catalog/products/sample"), original)
 
     def test_renaming_and_translation_preserve_references(self) -> None:
@@ -207,25 +204,29 @@ class LifeTests(unittest.TestCase):
         self.update(VARIETY, value)
         self.check_error("schema.required", "/data")
 
-    def test_group_parent_must_share_taxon_and_profile(self) -> None:
-        self.change(SUBGROUP, "taxonId", "taxon-species")
-        self.check_error("life.taxon_context", "/data/parentGroupId")
-        self.change(SUBGROUP, "parentGroupId", "breed-example")
-        self.check_error("reference.profile", "/data/parentGroupId")
+    def test_animal_requires_explicit_classification(self) -> None:
+        self.change(ANIMAL, "taxonId", "missing")
+        self.check_error("reference.missing", "/data/taxonId")
+        self.change(ANIMAL, "taxonId", "breed-example")
+        self.check_error("reference.profile", "/data/taxonId")
+        value = self.value(ANIMAL)
+        value["data"] = {}
+        self.update(ANIMAL, value)
+        self.check_error("schema.required", "/data")
 
-    def test_breed_and_group_need_accepted_species_or_subspecies(self) -> None:
+    def test_breed_and_animal_need_accepted_species_or_subspecies(self) -> None:
         self.change(BREED, "taxonId", "taxon-genus")
         self.check_error("life.taxon_rank", "/data/taxonId")
         self.change(BREED, "taxonId", "taxon-synonym")
         self.check_error("life.accepted", "/data/taxonId")
 
-    def test_groups_have_no_scientific_rank(self) -> None:
-        self.change(GROUP, "taxonRank", "species")
+    def test_animals_reference_science_instead_of_redeclaring_it(self) -> None:
+        self.change(ANIMAL, "taxonRank", "species")
         self.check_error("schema.additional_properties", "/data")
 
-    def test_group_cycle(self) -> None:
-        self.change(GROUP, "parentGroupId", "group-subgroup")
-        self.check_error("life.cycle")
+    def test_animal_object_cannot_live_in_taxonomies(self) -> None:
+        shutil.move(self.root / ANIMAL, self.root / BASE / "animal")
+        self.check_error("life.path_root")
 
     def test_breed_cycle(self) -> None:
         self.change(BREED, "kind", "variety")
@@ -240,7 +241,7 @@ class LifeTests(unittest.TestCase):
         report = validate(self.root, self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         self.assertNotIn("max", json.dumps(self.value(BREED)))
-        self.assertNotIn('"varied"', json.dumps(self.value(GROUP)))
+        self.assertNotIn('"varied"', json.dumps(self.value(ANIMAL)))
 
     def test_measurement_interval_bounds_and_units(self) -> None:
         cases: tuple[tuple[JSONValue, str], ...] = (
@@ -402,7 +403,7 @@ class LifeTests(unittest.TestCase):
         data["acceptedNameUsageID"] = "taxon-domestic"
         data["features"] = {"origin": {"status": "unknown"}}
         self.update(SYNONYM, value)
-        self.check_error("schema.not", "/data")
+        self.check_error("schema.additional_properties", "/data")
 
     def test_positive_length_and_zero_age_with_partial_context(self) -> None:
         self.change(
@@ -429,6 +430,67 @@ class LifeTests(unittest.TestCase):
         )
         report = validate(self.root, self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
+
+    def test_classifications_resolve_concepts_scope_and_cardinality(self) -> None:
+        self.change(
+            BREED,
+            "classifications",
+            [{"vocabularyId": "life-morphology", "conceptIds": ["brachycephalic"]}],
+        )
+        report = validate(self.root, self.catalog, inspectors=self.rules)
+        self.assertTrue(report.valid, report.to_dict())
+        cases: tuple[tuple[dict[str, JSONValue], str], ...] = (
+            ({"vocabularyId": "life-morphology", "conceptIds": ["missing"]}, "concept.missing"),
+            ({"vocabularyId": "life-morphology", "conceptIds": ["shapes"]}, "concept.group"),
+            (
+                {
+                    "vocabularyId": "life-morphology",
+                    "conceptIds": ["brachycephalic", "mesocephalic"],
+                },
+                "selection.cardinality",
+            ),
+        )
+        for selection, code in cases:
+            with self.subTest(code=code):
+                self.change(BREED, "classifications", [selection])
+                self.check_error(code)
+        self.change(
+            ANIMAL,
+            "classifications",
+            [{"vocabularyId": "life-morphology", "conceptIds": ["brachycephalic"]}],
+        )
+        self.check_error("selection.scope")
+
+    def test_one_selection_per_axis_including_size(self) -> None:
+        self.change(
+            BREED,
+            "classifications",
+            [
+                {"vocabularyId": "life-morphology", "conceptIds": ["brachycephalic"]},
+                {"vocabularyId": "life-morphology", "conceptIds": ["mesocephalic"]},
+            ],
+        )
+        self.check_error("life.classification_duplicate", "/data/classifications/1/vocabularyId")
+        self.change(
+            BREED, "classifications", [{"vocabularyId": "life-sizes", "conceptIds": ["medium"]}]
+        )
+        self.check_error("life.classification_duplicate")
+
+    def test_publication_requires_the_selected_taxonomy(self) -> None:
+        report = validate(
+            self.root,
+            self.catalog,
+            mode="publication",
+            ids=("animal-example",),
+            locale="pt-BR",
+            inspectors=self.rules,
+        )
+        errors = [e for e in report.diagnostics if e.code == "publication.dependency"]
+        self.assertEqual({e.related_id for e in errors}, {"taxon-domestic"})
+
+    def test_taxonomy_definitions_reject_animal_measurements(self) -> None:
+        self.change(SPECIES, "features", {"origin": {"status": "variable"}})
+        self.check_error("schema.additional_properties", "/data")
 
 
 if __name__ == "__main__":

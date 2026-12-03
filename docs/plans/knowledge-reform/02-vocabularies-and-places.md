@@ -6,7 +6,7 @@ compartilhados que os demais perfis precisam resolver.
 ## Especificação
 
 Definir vocabulários controlados pequenos e localidades reutilizáveis, mantendo
-seus contextos editoriais. Inspecionar `taxonomies/` e `geo/places/` apenas para
+seus contextos editoriais. Inspecionar `taxonomies/` e `geo/places/editorial/` apenas para
 fechar os casos de contrato. Não reformar ainda os registros ativos.
 
 Separar conceitos selecionáveis, agrupadores e rótulos de interface. Um eixo

@@ -5,11 +5,15 @@ from dataclasses import dataclass
 from pathlib import PurePosixPath
 
 from tools.io import Diagnostic, JSONValue
-from tools.model import Entity, Facts, Inspector, Reference, Selection
+from tools.model import Facts, Inspector, Reference, Selection
 from tools.shared import origin_references, selection_facts
 from tools.values import interval_errors
 
-LIFE_ROOT = PurePosixPath("biomedical/life/editorial")
+ROOTS = {
+    "life.taxon": PurePosixPath("biomedical/life/taxonomies/biological"),
+    "life.animal": PurePosixPath("biomedical/life/editorial"),
+    "life.breed": PurePosixPath("biomedical/life/editorial"),
+}
 RANKS = (
     "domain",
     "kingdom",
@@ -64,7 +68,6 @@ def inspect_life(value: dict[str, JSONValue]) -> Facts:
         else (
             ("taxonId", "life.taxon"),
             ("parentBreedId", "life.breed"),
-            ("parentGroupId", "life.group"),
         )
     )
     for field, target_profile in fields:
@@ -106,6 +109,23 @@ def inspect_life(value: dict[str, JSONValue]) -> Facts:
             context = _object(item.get("context", {}))
             if "age" in context:
                 errors.extend(interval_errors(_object(context["age"]), pointer + "/context/age"))
+    classifications = data.get("classifications", [])
+    assert isinstance(classifications, list)
+    for index, raw_selection in enumerate(classifications):
+        facts = selection_facts(raw_selection, f"/data/classifications/{index}")
+        references.extend(facts.references)
+        selections.extend(facts.selections)
+    axes: set[str] = set()
+    for selection in selections:
+        if selection.vocabulary_id in axes:
+            errors.append(
+                (
+                    "life.classification_duplicate",
+                    selection.pointer + "/vocabularyId",
+                    "Eixo já selecionado neste objeto: " + selection.vocabulary_id,
+                )
+            )
+        axes.add(selection.vocabulary_id)
     return Facts(tuple(references), tuple(errors), tuple(selections))
 
 
@@ -118,7 +138,7 @@ def _sources(value: dict[str, JSONValue]) -> list[JSONValue]:
 INSPECTORS: Mapping[str, Inspector] = {
     "life.taxon": inspect_life,
     "life.breed": inspect_life,
-    "life.group": inspect_life,
+    "life.animal": inspect_life,
 }
 
 
@@ -151,8 +171,7 @@ class LifeIndex:
             )
             taxon_id = None
         else:
-            parent_field = "parentBreedId" if profile == "life.breed" else "parentGroupId"
-            field = parent_field if parent_field in data else "taxonId"
+            field = "parentBreedId" if "parentBreedId" in data else "taxonId"
             taxon_id = _text(data["taxonId"])
         self.nodes[_text(value["id"])] = LifeNode(
             profile,
@@ -165,15 +184,10 @@ class LifeIndex:
             frozenset(data),
         )
 
-    def errors(
-        self, entities: Mapping[str, Entity], *, mode: str, selected: set[str]
-    ) -> list[Diagnostic]:
+    def errors(self, *, mode: str, selected: set[str]) -> list[Diagnostic]:
         errors: list[Diagnostic] = []
-        folders = {
-            PurePosixPath(entity.file).parent: identifier for identifier, entity in entities.items()
-        }
         for identifier, node in self.nodes.items():
-            errors.extend(self._path_errors(node, folders, entities))
+            errors.extend(self._path_errors(node))
             if node.profile == "life.taxon":
                 if mode == "publication" and identifier in selected:
                     required = {
@@ -238,7 +252,7 @@ class LifeIndex:
                                 "life.taxon_rank",
                                 node.file,
                                 "/data/taxonId",
-                                "Raça/grupo requer táxon em rank species ou subspecies",
+                                "Objeto requer táxon em rank species ou subspecies",
                                 related_id=node.taxon_id,
                             )
                         )
@@ -253,50 +267,26 @@ class LifeIndex:
                             "life.taxon_context",
                             node.file,
                             node.parent_pointer,
-                            "Pai e subgrupo devem referenciar o mesmo táxon",
+                            "Raça e variedade devem referenciar o mesmo táxon",
                             related_id=node.parent_id,
                         )
                     )
-            assert identifier in entities
         errors.extend(self._cycle_errors())
         return errors
 
-    def _path_errors(
-        self, node: LifeNode, folders: Mapping[PurePosixPath, str], entities: Mapping[str, Entity]
-    ) -> list[Diagnostic]:
+    def _path_errors(self, node: LifeNode) -> list[Diagnostic]:
+        root = ROOTS[node.profile]
         folder = PurePosixPath(node.file).parent
-        if folder == LIFE_ROOT or not folder.is_relative_to(LIFE_ROOT):
+        if folder == root or not folder.is_relative_to(root):
             return [
                 Diagnostic(
                     "life.path_root",
                     node.file,
                     "/profile",
-                    "Nó life deve ocupar pasta própria dentro de " + str(LIFE_ROOT),
+                    "Perfil " + node.profile + " exige pasta própria sob " + str(root),
                 )
             ]
-        expected: str | None = None
-        for ancestor in folder.parents:
-            if not ancestor.is_relative_to(LIFE_ROOT):
-                break
-            if ancestor in folders:
-                expected = folders[ancestor]
-                break
-        if expected == node.parent_id:
-            return []
-        declared_entity = entities.get(node.parent_id) if node.parent_id is not None else None
-        expected_entity = entities.get(expected) if expected is not None else None
-        declared_path = declared_entity.file if declared_entity is not None else "sem manifesto"
-        expected_path = expected_entity.file if expected_entity is not None else str(LIFE_ROOT)
-        return [
-            Diagnostic(
-                "life.path_parent",
-                node.file,
-                node.parent_pointer,
-                f"Pai declarado {node.parent_id or '(raiz)'} em {declared_path}; "
-                f"ancestral esperado {expected or '(raiz)'} em {expected_path}",
-                related_id=expected,
-            )
-        ]
+        return []
 
     def _cycle_errors(self) -> list[Diagnostic]:
         errors: list[Diagnostic] = []

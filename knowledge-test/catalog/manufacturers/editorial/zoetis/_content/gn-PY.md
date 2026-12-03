@@ -1,17 +1,15 @@
 ## [Rehegua](#description)
 
-Zoetis. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Zoetis omba’apo mymba tesãi rehe. Ko registro ombojoaju chupe umi producto catálogo rehegua ndive.
 
-## [Portfólio](#portfolio)
+![Ta’anga sa’ykuéra rehegua](../_media/image.png)
 
-Produtos e linhas comerciais cadastrados para consulta clínica.
+[Pu oñeha’ã hag̃ua](../_media/audio.wav)
 
-## [Pytyvõ](#support)
+[Ta’ãngamýi oñeha’ã hag̃ua](../_media/video.mp4)
 
-Informações de suporte e contato poderão ser estruturadas em etapa futura.
+[Kuatiapy catálogo rehegua](../_media/document.pdf)
 
 ## [Referencias](#references)
 
-Referências institucionais e bibliográficas poderão ser adicionadas aqui.
-
-[Fonte sintética deste exemplo](source:synthetic)
+[Acervo de teste: Zoetis. Dados editoriais ilustrativos, sem conferência científica ou regulatória.](source:test-editorial)

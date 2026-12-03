@@ -7,20 +7,24 @@ Dependências: todas as fases 01–08 aprovadas. Esta é a primeira fase que alt
 
 Reformar `knowledge/` e criar `knowledge-test/`, fonte independente de exemplos
 completos usando os mesmos schemas. Retirar registros e textos demonstrativos da
-fonte oficial, preservando-os no acervo de teste com valores sintéticos válidos.
+fonte oficial. O acervo de teste usa entidades com nomes e contextos concretos,
+organizadas como um catálogo veterinário, com fatos ilustrativos válidos no contrato.
+A [política de organização](../../knowledge-test-organization.md) fixa seus critérios.
 Permitir fatos científicos ausentes na autoria, mantendo os requisitos de
 publicação. Decisão: [ADR 013](adr/013-authoring-and-test-corpus.md).
 
 Reformar os arquivos ativos diretamente para os perfis definidos, preservando
-informação e identidades. Fazer leitura prévia e registrar o inventário factual:
+informações e identidades da fonte oficial. Exemplos de teste são editáveis e
+podem ser substituídos por outros; cada entidade representada tem sua própria
+identidade, com as referências internas atualizadas. Fazer leitura prévia e registrar o inventário factual:
 entidades, relações, termos, textos por idioma e recursos existentes, com hashes
 dos arquivos para revisão. Isso é evidência da tarefa, não input do pipeline.
 
 Preparar uma lista explícita de correspondências semânticas que precisam de
 revisão: táxons/raças/grupos; conceitos e agrupadores; origem variável; composição
 e apresentação; nomenclatura de substâncias; campos temporais; seções editoriais.
-O plano não autoriza apagar informação, unir entidades diferentes ou inventar
-fatos para eliminar uma pendência.
+O plano não autoriza apagar informação da fonte oficial, unir entidades diferentes
+ou inventar fatos para eliminar uma pendência editorial oficial.
 
 O domínio de substâncias usa `substance`, no singular, em
 `knowledge/biomedical/substance/`, incluindo `editorial/` e `taxonomies/`.
@@ -96,8 +100,11 @@ mise run check:corpus
 mise run check:publication
 ```
 
-Todos retornam 0. `check:corpus` comprova a revisão de preservação e ausência de
-referências quebradas, ambiguidades estruturais e recursos perdidos.
+Todos retornam 0. `check:corpus` valida os contratos, referências e recursos do
+estado atual das duas raízes. A preservação da reforma tem evidência separada do
+gate corrente; a revisão do teste comprova os hashes da fonte oficial. Os testes
+de organização verificam raízes taxonômicas, papéis de hospedeiro/alvo e produtos
+compatíveis com o domínio dos protocolos.
 `check:publication` testa seleções explícitas, não vazias, por locale e seus
 casos negativos; publica-se apenas conteúdo que atende ao contrato. O relatório
 lista separadamente cobertura de todo o acervo e lacunas editoriais por idioma,

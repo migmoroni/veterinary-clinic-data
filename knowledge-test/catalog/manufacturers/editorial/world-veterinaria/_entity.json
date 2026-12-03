@@ -2,37 +2,6 @@
   "id": "33e5bfd1-2843-46c9-9afd-a30f78f4b087",
   "profile": "catalog.organization",
   "schemaVersion": 1,
-  "data": {
-    "categories": {
-      "vocabularyId": "manufacturer-types",
-      "conceptIds": [
-        "veterinaryIndustrial.veterinaryIndustrialLaboratory"
-      ]
-    },
-    "classifications": [
-      {
-        "selection": {
-          "vocabularyId": "manufacturer-classifications",
-          "conceptIds": [
-            "regulatoryStatus.veterinaryIndustrial",
-            "commercialFlow.distributorNetwork",
-            "qualityStandard.gmpCertified"
-          ]
-        },
-        "sourceId": "editorial",
-        "context": {
-          "scope": "general"
-        }
-      }
-    ],
-    "serviceAreas": [
-      {
-        "placeId": "br",
-        "sourceId": "editorial"
-      }
-    ],
-    "definitionSourceId": "synthetic"
-  },
   "localizedContent": {
     "name": {
       "pt-BR": "World Veterinária",
@@ -41,24 +10,27 @@
       "en-US": "World Veterinária",
       "es-ES": "World Veterinária",
       "fr-FR": "World Veterinária"
-    },
-    "aliases": {
-      "pt-BR": [],
-      "pt-PT": [],
-      "gn-PY": [],
-      "en-US": [],
-      "es-ES": [],
-      "fr-FR": []
     }
+  },
+  "data": {
+    "definitionSourceId": "test-editorial",
+    "categories": {
+      "vocabularyId": "manufacturer-types",
+      "conceptIds": [
+        "veterinaryIndustrial.veterinaryIndustrialLaboratory"
+      ]
+    },
+    "serviceAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "test-editorial"
+      }
+    ]
   },
   "sources": [
     {
-      "id": "editorial",
-      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
-    },
-    {
-      "id": "synthetic",
-      "title": "Dados sintéticos de demonstração; sem verificação científica, clínica ou regulatória"
+      "id": "test-editorial",
+      "title": "Acervo de teste: World Veterinária. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
     }
   ],
   "editorial": {
@@ -69,16 +41,7 @@
         "status": "reviewed",
         "sectionSources": {
           "description": [
-            "synthetic"
-          ],
-          "portfolio": [
-            "synthetic"
-          ],
-          "support": [
-            "synthetic"
-          ],
-          "references": [
-            "synthetic"
+            "test-editorial"
           ]
         }
       },
@@ -88,16 +51,7 @@
         "status": "reviewed",
         "sectionSources": {
           "description": [
-            "synthetic"
-          ],
-          "portfolio": [
-            "synthetic"
-          ],
-          "support": [
-            "synthetic"
-          ],
-          "references": [
-            "synthetic"
+            "test-editorial"
           ]
         }
       },
@@ -107,16 +61,7 @@
         "status": "reviewed",
         "sectionSources": {
           "description": [
-            "synthetic"
-          ],
-          "portfolio": [
-            "synthetic"
-          ],
-          "support": [
-            "synthetic"
-          ],
-          "references": [
-            "synthetic"
+            "test-editorial"
           ]
         }
       },
@@ -126,16 +71,7 @@
         "status": "reviewed",
         "sectionSources": {
           "description": [
-            "synthetic"
-          ],
-          "portfolio": [
-            "synthetic"
-          ],
-          "support": [
-            "synthetic"
-          ],
-          "references": [
-            "synthetic"
+            "test-editorial"
           ]
         }
       },
@@ -145,16 +81,7 @@
         "status": "reviewed",
         "sectionSources": {
           "description": [
-            "synthetic"
-          ],
-          "portfolio": [
-            "synthetic"
-          ],
-          "support": [
-            "synthetic"
-          ],
-          "references": [
-            "synthetic"
+            "test-editorial"
           ]
         }
       },
@@ -164,16 +91,7 @@
         "status": "reviewed",
         "sectionSources": {
           "description": [
-            "synthetic"
-          ],
-          "portfolio": [
-            "synthetic"
-          ],
-          "support": [
-            "synthetic"
-          ],
-          "references": [
-            "synthetic"
+            "test-editorial"
           ]
         }
       }

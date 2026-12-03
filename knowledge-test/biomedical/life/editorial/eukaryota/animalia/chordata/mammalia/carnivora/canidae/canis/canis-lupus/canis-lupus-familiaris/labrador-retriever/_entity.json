@@ -1,0 +1,162 @@
+{
+  "id": "7a9b4c14-136c-4e1f-be76-fa5cfc6b6794",
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Labrador Retriever",
+      "pt-PT": "Labrador Retriever",
+      "gn-PY": "Labrador Retriever",
+      "en-US": "Labrador Retriever",
+      "es-ES": "Labrador Retriever",
+      "fr-FR": "Labrador Retriever"
+    }
+  },
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "ca"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "large"
+        ]
+      },
+      "measurements": [
+        {
+          "kind": "bodyMass",
+          "range": {
+            "min": 25,
+            "max": 36,
+            "unit": "kg"
+          },
+          "context": {
+            "sex": "all",
+            "lifeStage": "adult",
+            "age": {
+              "basis": "calendar",
+              "min": 2,
+              "max": 8,
+              "unit": "year"
+            }
+          },
+          "sourceId": "test-editorial"
+        },
+        {
+          "kind": "heightAtWithers",
+          "range": {
+            "min": 54,
+            "max": 62,
+            "unit": "cm"
+          },
+          "context": {
+            "sex": "all",
+            "lifeStage": "adult",
+            "age": {
+              "basis": "calendar",
+              "min": 2,
+              "max": 8,
+              "unit": "year"
+            }
+          },
+          "sourceId": "test-editorial"
+        },
+        {
+          "kind": "bodyLength",
+          "range": {
+            "min": 55,
+            "max": 75,
+            "unit": "cm"
+          },
+          "context": {
+            "sex": "all",
+            "lifeStage": "adult",
+            "age": {
+              "basis": "calendar",
+              "min": 2,
+              "max": 8,
+              "unit": "year"
+            }
+          },
+          "sourceId": "test-editorial"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Labrador Retriever. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
+}

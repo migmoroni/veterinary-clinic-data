@@ -1,0 +1,227 @@
+{
+  "id": "a2dfdb74-2a2f-4b8b-a0fc-aec8a6a6d64b",
+  "profile": "catalog.product",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Drontal Puppy",
+      "pt-PT": "Drontal Puppy",
+      "gn-PY": "Drontal Puppy",
+      "en-US": "Drontal Puppy",
+      "es-ES": "Drontal Puppy",
+      "fr-FR": "Drontal Puppy"
+    }
+  },
+  "data": {
+    "kind": "medicinal",
+    "definitionSourceId": "test-editorial",
+    "contentUnit": "mL",
+    "categories": {
+      "vocabularyId": "product-types",
+      "conceptIds": [
+        "medication.antiparasitic.endoparasiticide"
+      ]
+    },
+    "organizations": [
+      {
+        "organizationId": "f12a7466-ea74-4d71-b923-5e714c671f8a",
+        "role": "manufacturer",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "marketAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "applicableTaxa": [
+      {
+        "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "formulation": {
+      "form": {
+        "vocabularyId": "pharmaceutical-forms",
+        "conceptIds": [
+          "pharmaceuticalForm.oralSuspension"
+        ]
+      },
+      "routes": {
+        "vocabularyId": "administration-routes",
+        "conceptIds": [
+          "administrationRoute.oral"
+        ]
+      },
+      "components": [
+        {
+          "id": "febantel",
+          "substanceId": "dfc38256-ecf1-4f1e-8571-6647b678c3be",
+          "role": "active",
+          "sourceId": "test-editorial",
+          "strength": {
+            "numerator": {
+              "value": 15,
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": 1,
+              "unit": "mL"
+            }
+          }
+        },
+        {
+          "id": "pyrantel-pamoate",
+          "substanceId": "1abdddb0-c611-4ef5-aabd-1c5026a286c6",
+          "role": "active",
+          "sourceId": "test-editorial",
+          "strength": {
+            "numerator": {
+              "value": 14.4,
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": 1,
+              "unit": "mL"
+            }
+          }
+        }
+      ]
+    },
+    "presentations": [
+      {
+        "id": "bottle-20-ml",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Frasco de 20 mL",
+            "pt-PT": "Frasco de 20 mL",
+            "gn-PY": "20 mL ryru",
+            "en-US": "20 mL bottle",
+            "es-ES": "Frasco de 20 mL",
+            "fr-FR": "Flacon de 20 mL"
+          }
+        },
+        "packageCount": 1,
+        "content": {
+          "value": 20,
+          "unit": "mL"
+        },
+        "sourceId": "test-editorial"
+      },
+      {
+        "id": "bottle-50-ml",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Frasco de 50 mL",
+            "pt-PT": "Frasco de 50 mL",
+            "gn-PY": "50 mL ryru",
+            "en-US": "50 mL bottle",
+            "es-ES": "Frasco de 50 mL",
+            "fr-FR": "Flacon de 50 mL"
+          }
+        },
+        "packageCount": 1,
+        "content": {
+          "value": 50,
+          "unit": "mL"
+        },
+        "sourceId": "test-editorial"
+      }
+    ],
+    "targets": [
+      {
+        "target": {
+          "profile": "life.taxon",
+          "id": "d5da8ac7-1ccd-46c4-8ca7-c26dbfde7fb9"
+        },
+        "purpose": "controls",
+        "sourceId": "test-editorial"
+      },
+      {
+        "target": {
+          "profile": "condition.monograph",
+          "id": "94927c3c-d677-451c-8f96-3090cf5ba18e"
+        },
+        "purpose": "treats",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "applicableLifeStages": [
+      {
+        "stage": "juvenile",
+        "sourceId": "test-editorial"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Drontal Puppy. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
+}

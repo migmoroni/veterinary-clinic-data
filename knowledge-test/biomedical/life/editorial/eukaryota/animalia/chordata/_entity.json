@@ -2,22 +2,7 @@
   "id": "3a4e7d47-44c1-4cb0-8a14-85fc1247d78b",
   "profile": "life.taxon",
   "schemaVersion": 1,
-  "data": {
-    "parentNameUsageID": "b4f19af0-1cb9-4c11-b9d8-f09de5024fa0",
-    "scientificName": "Chordata",
-    "taxonRank": "phylum",
-    "taxonomicStatus": "accepted",
-    "nameAccordingToSourceId": "synthetic"
-  },
   "localizedContent": {
-    "aliases": {
-      "pt-BR": [],
-      "pt-PT": [],
-      "gn-PY": [],
-      "en-US": [],
-      "es-ES": [],
-      "fr-FR": []
-    },
     "name": {
       "pt-BR": "Cordados",
       "pt-PT": "Cordados",
@@ -27,10 +12,17 @@
       "fr-FR": "Chordés"
     }
   },
+  "data": {
+    "scientificName": "Chordata",
+    "taxonRank": "phylum",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "test-editorial",
+    "parentNameUsageID": "b4f19af0-1cb9-4c11-b9d8-f09de5024fa0"
+  },
   "sources": [
     {
-      "id": "synthetic",
-      "title": "Dados sintéticos de demonstração; sem verificação científica, clínica ou regulatória"
+      "id": "test-editorial",
+      "title": "Acervo de teste: Cordados. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
     }
   ]
 }

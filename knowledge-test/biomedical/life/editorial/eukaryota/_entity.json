@@ -2,21 +2,7 @@
   "id": "d9d46563-c0dc-42ef-8b64-0df212868344",
   "profile": "life.taxon",
   "schemaVersion": 1,
-  "data": {
-    "scientificName": "Eukaryota",
-    "taxonRank": "domain",
-    "taxonomicStatus": "accepted",
-    "nameAccordingToSourceId": "synthetic"
-  },
   "localizedContent": {
-    "aliases": {
-      "pt-BR": [],
-      "pt-PT": [],
-      "gn-PY": [],
-      "en-US": [],
-      "es-ES": [],
-      "fr-FR": []
-    },
     "name": {
       "pt-BR": "Eucariotos",
       "pt-PT": "Eucariotas",
@@ -26,10 +12,16 @@
       "fr-FR": "Eucaryotes"
     }
   },
+  "data": {
+    "scientificName": "Eukaryota",
+    "taxonRank": "domain",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "test-editorial"
+  },
   "sources": [
     {
-      "id": "synthetic",
-      "title": "Dados sintéticos de demonstração; sem verificação científica, clínica ou regulatória"
+      "id": "test-editorial",
+      "title": "Acervo de teste: Eucariotos. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
     }
   ]
 }

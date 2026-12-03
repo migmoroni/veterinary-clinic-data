@@ -1,0 +1,167 @@
+{
+  "id": "a7ebc467-4143-4db7-ac0c-0df0207c8445",
+  "profile": "clinical.protocol",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Vermifugação de filhotes caninos",
+      "pt-PT": "Vermifugação de filhotes caninos",
+      "gn-PY": "Jaguarã michĩ vermifugación",
+      "en-US": "Puppy deworming",
+      "es-ES": "Desparasitación de cachorros",
+      "fr-FR": "Vermifugation des chiots"
+    }
+  },
+  "data": {
+    "kind": "antiparasitic",
+    "definitionSourceId": "test-editorial",
+    "applicability": [
+      {
+        "subject": {
+          "profile": "life.taxon",
+          "id": "872001ce-fd37-4d7f-ad1f-3f588d9639fb"
+        },
+        "sourceId": "test-editorial"
+      }
+    ],
+    "productOptions": [
+      {
+        "productId": "a2dfdb74-2a2f-4b8b-a0fc-aec8a6a6d64b",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "indications": [
+      {
+        "conditionId": "94927c3c-d677-451c-8f96-3090cf5ba18e",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "start": {
+      "kind": "age",
+      "age": {
+        "basis": "calendar",
+        "min": 6,
+        "max": 12,
+        "unit": "week"
+      },
+      "sourceId": "test-editorial"
+    },
+    "steps": [
+      {
+        "id": "initial",
+        "kind": "initial",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Aplicação inicial",
+            "pt-PT": "Aplicação inicial",
+            "gn-PY": "Ñepyrũ",
+            "en-US": "Initial application",
+            "es-ES": "Aplicación inicial",
+            "fr-FR": "Application initiale"
+          }
+        },
+        "sourceId": "test-editorial",
+        "intervalToNext": {
+          "basis": "calendar",
+          "value": 21,
+          "unit": "day"
+        }
+      },
+      {
+        "id": "follow-up",
+        "kind": "continuation",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Aplicação de acompanhamento",
+            "pt-PT": "Aplicação de acompanhamento",
+            "gn-PY": "Jehecha jey",
+            "en-US": "Follow-up application",
+            "es-ES": "Aplicación de seguimiento",
+            "fr-FR": "Application de suivi"
+          }
+        },
+        "sourceId": "test-editorial"
+      }
+    ],
+    "ending": {
+      "kind": "stop"
+    },
+    "review": {
+      "reviewer": "Revisão estrutural do acervo de teste",
+      "reviewedOn": "2026-12-02",
+      "sourceIds": [
+        "test-editorial"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Vermifugação de filhotes caninos. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
+}

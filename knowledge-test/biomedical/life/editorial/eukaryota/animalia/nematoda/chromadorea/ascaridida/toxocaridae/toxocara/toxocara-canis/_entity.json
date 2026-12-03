@@ -1,0 +1,28 @@
+{
+  "id": "d5da8ac7-1ccd-46c4-8ca7-c26dbfde7fb9",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Toxocara canis",
+      "pt-PT": "Toxocara canis",
+      "gn-PY": "Toxocara canis",
+      "en-US": "Toxocara canis",
+      "es-ES": "Toxocara canis",
+      "fr-FR": "Toxocara canis"
+    }
+  },
+  "data": {
+    "scientificName": "Toxocara canis",
+    "taxonRank": "species",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "test-editorial",
+    "parentNameUsageID": "c729d72a-b3d1-4c05-9825-1312ed4754c2"
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Toxocara canis. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ]
+}

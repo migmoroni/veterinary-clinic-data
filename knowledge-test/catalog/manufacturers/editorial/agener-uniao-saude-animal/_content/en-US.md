@@ -1,17 +1,7 @@
 ## [About](#description)
 
-Agener União Saúde Animal. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-
-## [Portfolio](#portfolio)
-
-Produtos e linhas comerciais cadastrados para consulta clínica.
-
-## [Support](#support)
-
-Informações de suporte e contato poderão ser estruturadas em etapa futura.
+Agener União Saúde Animal is an animal health organization. This record groups its identity and relationships with catalog products. It does not certify registrations or commercial availability.
 
 ## [References](#references)
 
-Referências institucionais e bibliográficas poderão ser adicionadas aqui.
-
-[Fonte sintética deste exemplo](source:synthetic)
+[Acervo de teste: Agener União Saúde Animal. Dados editoriais ilustrativos, sem conferência científica ou regulatória.](source:test-editorial)

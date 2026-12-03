@@ -1,0 +1,28 @@
+{
+  "id": "a62d6ded-1ba6-408a-b1b5-149d06b78903",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Ascaridida",
+      "pt-PT": "Ascaridida",
+      "gn-PY": "Ascaridida",
+      "en-US": "Ascaridida",
+      "es-ES": "Ascaridida",
+      "fr-FR": "Ascaridida"
+    }
+  },
+  "data": {
+    "scientificName": "Ascaridida",
+    "taxonRank": "order",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "test-editorial",
+    "parentNameUsageID": "2a8988e2-8920-4176-a54a-ed251e2d0572"
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Ascaridida. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ]
+}

@@ -2,22 +2,7 @@
   "id": "b4f19af0-1cb9-4c11-b9d8-f09de5024fa0",
   "profile": "life.taxon",
   "schemaVersion": 1,
-  "data": {
-    "parentNameUsageID": "d9d46563-c0dc-42ef-8b64-0df212868344",
-    "scientificName": "Animalia",
-    "taxonRank": "kingdom",
-    "taxonomicStatus": "accepted",
-    "nameAccordingToSourceId": "synthetic"
-  },
   "localizedContent": {
-    "aliases": {
-      "pt-BR": [],
-      "pt-PT": [],
-      "gn-PY": [],
-      "en-US": [],
-      "es-ES": [],
-      "fr-FR": []
-    },
     "name": {
       "pt-BR": "Animais",
       "pt-PT": "Animais",
@@ -27,10 +12,17 @@
       "fr-FR": "Animaux"
     }
   },
+  "data": {
+    "scientificName": "Animalia",
+    "taxonRank": "kingdom",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "test-editorial",
+    "parentNameUsageID": "d9d46563-c0dc-42ef-8b64-0df212868344"
+  },
   "sources": [
     {
-      "id": "synthetic",
-      "title": "Dados sintéticos de demonstração; sem verificação científica, clínica ou regulatória"
+      "id": "test-editorial",
+      "title": "Acervo de teste: Animais. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
     }
   ]
 }

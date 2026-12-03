@@ -2,37 +2,6 @@
   "id": "93249ad0-f3b1-4d3b-b482-8bff9a419603",
   "profile": "catalog.organization",
   "schemaVersion": 1,
-  "data": {
-    "categories": {
-      "vocabularyId": "manufacturer-types",
-      "conceptIds": [
-        "veterinaryIndustrial.veterinaryIndustrialLaboratory"
-      ]
-    },
-    "classifications": [
-      {
-        "selection": {
-          "vocabularyId": "manufacturer-classifications",
-          "conceptIds": [
-            "regulatoryStatus.veterinaryIndustrial",
-            "commercialFlow.distributorNetwork",
-            "qualityStandard.gmpCertified"
-          ]
-        },
-        "sourceId": "editorial",
-        "context": {
-          "scope": "general"
-        }
-      }
-    ],
-    "serviceAreas": [
-      {
-        "placeId": "br",
-        "sourceId": "editorial"
-      }
-    ],
-    "definitionSourceId": "synthetic"
-  },
   "localizedContent": {
     "name": {
       "pt-BR": "Zoetis",
@@ -41,24 +10,27 @@
       "en-US": "Zoetis",
       "es-ES": "Zoetis",
       "fr-FR": "Zoetis"
-    },
-    "aliases": {
-      "pt-BR": [],
-      "pt-PT": [],
-      "gn-PY": [],
-      "en-US": [],
-      "es-ES": [],
-      "fr-FR": []
     }
+  },
+  "data": {
+    "definitionSourceId": "test-editorial",
+    "categories": {
+      "vocabularyId": "manufacturer-types",
+      "conceptIds": [
+        "veterinaryIndustrial.veterinaryIndustrialLaboratory"
+      ]
+    },
+    "serviceAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "test-editorial"
+      }
+    ]
   },
   "sources": [
     {
-      "id": "editorial",
-      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
-    },
-    {
-      "id": "synthetic",
-      "title": "Dados sintéticos de demonstração; sem verificação científica, clínica ou regulatória"
+      "id": "test-editorial",
+      "title": "Acervo de teste: Zoetis. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
     }
   ],
   "editorial": {
@@ -69,16 +41,7 @@
         "status": "reviewed",
         "sectionSources": {
           "description": [
-            "synthetic"
-          ],
-          "portfolio": [
-            "synthetic"
-          ],
-          "support": [
-            "synthetic"
-          ],
-          "references": [
-            "synthetic"
+            "test-editorial"
           ]
         }
       },
@@ -88,16 +51,7 @@
         "status": "reviewed",
         "sectionSources": {
           "description": [
-            "synthetic"
-          ],
-          "portfolio": [
-            "synthetic"
-          ],
-          "support": [
-            "synthetic"
-          ],
-          "references": [
-            "synthetic"
+            "test-editorial"
           ]
         }
       },
@@ -107,16 +61,7 @@
         "status": "reviewed",
         "sectionSources": {
           "description": [
-            "synthetic"
-          ],
-          "portfolio": [
-            "synthetic"
-          ],
-          "support": [
-            "synthetic"
-          ],
-          "references": [
-            "synthetic"
+            "test-editorial"
           ]
         }
       },
@@ -126,16 +71,7 @@
         "status": "reviewed",
         "sectionSources": {
           "description": [
-            "synthetic"
-          ],
-          "portfolio": [
-            "synthetic"
-          ],
-          "support": [
-            "synthetic"
-          ],
-          "references": [
-            "synthetic"
+            "test-editorial"
           ]
         }
       },
@@ -145,16 +81,7 @@
         "status": "reviewed",
         "sectionSources": {
           "description": [
-            "synthetic"
-          ],
-          "portfolio": [
-            "synthetic"
-          ],
-          "support": [
-            "synthetic"
-          ],
-          "references": [
-            "synthetic"
+            "test-editorial"
           ]
         }
       },
@@ -164,19 +91,164 @@
         "status": "reviewed",
         "sectionSources": {
           "description": [
-            "synthetic"
-          ],
-          "portfolio": [
-            "synthetic"
-          ],
-          "support": [
-            "synthetic"
-          ],
-          "references": [
-            "synthetic"
+            "test-editorial"
           ]
         }
       }
-    }
+    },
+    "resources": [
+      {
+        "id": "image",
+        "kind": "image",
+        "use": "informative",
+        "variants": [
+          {
+            "path": "_media/image.png",
+            "mimeType": "image/png"
+          }
+        ],
+        "creators": [
+          "Veterinary Clinic — materiais de controle do acervo de teste"
+        ],
+        "license": {
+          "name": "Uso nos testes do projeto"
+        },
+        "localizedContent": {
+          "alt": {
+            "pt-BR": "Cartela de cores do teste de imagens",
+            "pt-PT": "Cartela de cores do teste de imagens",
+            "gn-PY": "Ta’anga sa’ykuéra rehegua",
+            "en-US": "Image test color chart",
+            "es-ES": "Carta de colores de prueba",
+            "fr-FR": "Mire de couleurs de test"
+          },
+          "caption": {
+            "pt-BR": "Cartela de cores do teste de imagens",
+            "pt-PT": "Cartela de cores do teste de imagens",
+            "gn-PY": "Ta’anga sa’ykuéra rehegua",
+            "en-US": "Image test color chart",
+            "es-ES": "Carta de colores de prueba",
+            "fr-FR": "Mire de couleurs de test"
+          }
+        },
+        "sourceIds": [
+          "test-editorial"
+        ]
+      },
+      {
+        "id": "audio",
+        "kind": "audio",
+        "use": "informative",
+        "variants": [
+          {
+            "path": "_media/audio.wav",
+            "mimeType": "audio/wav"
+          }
+        ],
+        "creators": [
+          "Veterinary Clinic — materiais de controle do acervo de teste"
+        ],
+        "license": {
+          "name": "Uso nos testes do projeto"
+        },
+        "localizedContent": {
+          "alt": {
+            "pt-BR": "Tom de controle de reprodução de áudio",
+            "pt-PT": "Tom de controle de reprodução de áudio",
+            "gn-PY": "Pu oñeha’ã hag̃ua",
+            "en-US": "Audio playback test tone",
+            "es-ES": "Tono de prueba de audio",
+            "fr-FR": "Signal de test audio"
+          },
+          "caption": {
+            "pt-BR": "Tom de controle de reprodução de áudio",
+            "pt-PT": "Tom de controle de reprodução de áudio",
+            "gn-PY": "Pu oñeha’ã hag̃ua",
+            "en-US": "Audio playback test tone",
+            "es-ES": "Tono de prueba de audio",
+            "fr-FR": "Signal de test audio"
+          }
+        },
+        "sourceIds": [
+          "test-editorial"
+        ]
+      },
+      {
+        "id": "video",
+        "kind": "video",
+        "use": "informative",
+        "variants": [
+          {
+            "path": "_media/video.mp4",
+            "mimeType": "video/mp4"
+          }
+        ],
+        "creators": [
+          "Veterinary Clinic — materiais de controle do acervo de teste"
+        ],
+        "license": {
+          "name": "Uso nos testes do projeto"
+        },
+        "localizedContent": {
+          "alt": {
+            "pt-BR": "Vídeo de controle de reprodução",
+            "pt-PT": "Vídeo de controle de reprodução",
+            "gn-PY": "Ta’ãngamýi oñeha’ã hag̃ua",
+            "en-US": "Video playback sample",
+            "es-ES": "Vídeo de control de reproducción",
+            "fr-FR": "Vidéo de contrôle de lecture"
+          },
+          "caption": {
+            "pt-BR": "Vídeo de controle de reprodução",
+            "pt-PT": "Vídeo de controle de reprodução",
+            "gn-PY": "Ta’ãngamýi oñeha’ã hag̃ua",
+            "en-US": "Video playback sample",
+            "es-ES": "Vídeo de control de reproducción",
+            "fr-FR": "Vidéo de contrôle de lecture"
+          }
+        },
+        "sourceIds": [
+          "test-editorial"
+        ]
+      },
+      {
+        "id": "document",
+        "kind": "document",
+        "use": "informative",
+        "variants": [
+          {
+            "path": "_media/document.pdf",
+            "mimeType": "application/pdf"
+          }
+        ],
+        "creators": [
+          "Veterinary Clinic — materiais de controle do acervo de teste"
+        ],
+        "license": {
+          "name": "Uso nos testes do projeto"
+        },
+        "localizedContent": {
+          "alt": {
+            "pt-BR": "Documento de controle do catálogo",
+            "pt-PT": "Documento de controle do catálogo",
+            "gn-PY": "Kuatiapy catálogo rehegua",
+            "en-US": "Catalog document sample",
+            "es-ES": "Documento de control del catálogo",
+            "fr-FR": "Document de contrôle du catalogue"
+          },
+          "caption": {
+            "pt-BR": "Documento de controle do catálogo",
+            "pt-PT": "Documento de controle do catálogo",
+            "gn-PY": "Kuatiapy catálogo rehegua",
+            "en-US": "Catalog document sample",
+            "es-ES": "Documento de control del catálogo",
+            "fr-FR": "Document de contrôle du catalogue"
+          }
+        },
+        "sourceIds": [
+          "test-editorial"
+        ]
+      }
+    ]
   }
 }

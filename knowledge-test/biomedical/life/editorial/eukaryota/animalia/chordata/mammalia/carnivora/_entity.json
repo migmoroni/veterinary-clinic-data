@@ -2,22 +2,7 @@
   "id": "b92e0157-576c-4909-aeea-ed65c7b5f3d3",
   "profile": "life.taxon",
   "schemaVersion": 1,
-  "data": {
-    "parentNameUsageID": "d508a1be-2ed3-4f20-a1ab-e9494e6b9355",
-    "scientificName": "Carnivora",
-    "taxonRank": "order",
-    "taxonomicStatus": "accepted",
-    "nameAccordingToSourceId": "synthetic"
-  },
   "localizedContent": {
-    "aliases": {
-      "pt-BR": [],
-      "pt-PT": [],
-      "gn-PY": [],
-      "en-US": [],
-      "es-ES": [],
-      "fr-FR": []
-    },
     "name": {
       "pt-BR": "Carnívoros",
       "pt-PT": "Carnívoros",
@@ -27,10 +12,17 @@
       "fr-FR": "Carnivores"
     }
   },
+  "data": {
+    "scientificName": "Carnivora",
+    "taxonRank": "order",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "test-editorial",
+    "parentNameUsageID": "d508a1be-2ed3-4f20-a1ab-e9494e6b9355"
+  },
   "sources": [
     {
-      "id": "synthetic",
-      "title": "Dados sintéticos de demonstração; sem verificação científica, clínica ou regulatória"
+      "id": "test-editorial",
+      "title": "Acervo de teste: Carnívoros. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
     }
   ]
 }

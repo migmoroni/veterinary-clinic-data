@@ -1,0 +1,106 @@
+{
+  "id": "94927c3c-d677-451c-8f96-3090cf5ba18e",
+  "profile": "condition.monograph",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Toxocaríase",
+      "pt-PT": "Toxocaríase",
+      "gn-PY": "Toxocariasis",
+      "en-US": "Toxocariasis",
+      "es-ES": "Toxocariasis",
+      "fr-FR": "Toxocarose"
+    }
+  },
+  "data": {
+    "definitionSourceId": "test-editorial",
+    "categories": {
+      "vocabularyId": "condition-types",
+      "conceptIds": [
+        "disease.infectiousAndParasitic.parasitic"
+      ]
+    },
+    "relevantTaxa": [
+      {
+        "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "etiologicAgents": [
+      {
+        "taxonId": "d5da8ac7-1ccd-46c4-8ca7-c26dbfde7fb9",
+        "sourceId": "test-editorial"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Toxocaríase. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
+}

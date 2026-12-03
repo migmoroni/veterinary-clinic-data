@@ -1,0 +1,253 @@
+{
+  "id": "1d8a7fc6-52da-47e4-9b57-62a5a8fb3ad7",
+  "profile": "catalog.product",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Drontal Plus",
+      "pt-PT": "Drontal Plus",
+      "gn-PY": "Drontal Plus",
+      "en-US": "Drontal Plus",
+      "es-ES": "Drontal Plus",
+      "fr-FR": "Drontal Plus"
+    }
+  },
+  "data": {
+    "kind": "medicinal",
+    "definitionSourceId": "test-editorial",
+    "contentUnit": "1",
+    "categories": {
+      "vocabularyId": "product-types",
+      "conceptIds": [
+        "medication.antiparasitic.endoparasiticide"
+      ]
+    },
+    "organizations": [
+      {
+        "organizationId": "f12a7466-ea74-4d71-b923-5e714c671f8a",
+        "role": "manufacturer",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "marketAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "applicableTaxa": [
+      {
+        "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "formulation": {
+      "form": {
+        "vocabularyId": "pharmaceutical-forms",
+        "conceptIds": [
+          "pharmaceuticalForm.tablet"
+        ]
+      },
+      "routes": {
+        "vocabularyId": "administration-routes",
+        "conceptIds": [
+          "administrationRoute.oral"
+        ]
+      },
+      "components": [
+        {
+          "id": "febantel",
+          "substanceId": "dfc38256-ecf1-4f1e-8571-6647b678c3be",
+          "role": "active",
+          "sourceId": "test-editorial",
+          "strength": {
+            "numerator": {
+              "value": 150,
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": 1,
+              "unit": "1"
+            }
+          }
+        },
+        {
+          "id": "pyrantel-pamoate",
+          "substanceId": "1abdddb0-c611-4ef5-aabd-1c5026a286c6",
+          "role": "active",
+          "sourceId": "test-editorial",
+          "strength": {
+            "numerator": {
+              "value": 144,
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": 1,
+              "unit": "1"
+            }
+          }
+        },
+        {
+          "id": "praziquantel",
+          "substanceId": "43e22778-1801-4c2a-ad8d-434de9654eaa",
+          "role": "active",
+          "sourceId": "test-editorial",
+          "strength": {
+            "numerator": {
+              "value": 50,
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": 1,
+              "unit": "1"
+            }
+          }
+        }
+      ]
+    },
+    "presentations": [
+      {
+        "id": "box-2-tablets",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Caixa com 2 comprimidos",
+            "pt-PT": "Caixa com 2 comprimidos",
+            "gn-PY": "2 comprimidos ryru",
+            "en-US": "Box of 2 tablets",
+            "es-ES": "Caja de 2 comprimidos",
+            "fr-FR": "Boîte de 2 comprimés"
+          }
+        },
+        "packageCount": 1,
+        "content": {
+          "value": 2,
+          "unit": "1"
+        },
+        "sourceId": "test-editorial"
+      },
+      {
+        "id": "box-4-tablets",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Caixa com 4 comprimidos",
+            "pt-PT": "Caixa com 4 comprimidos",
+            "gn-PY": "4 comprimidos ryru",
+            "en-US": "Box of 4 tablets",
+            "es-ES": "Caja de 4 comprimidos",
+            "fr-FR": "Boîte de 4 comprimés"
+          }
+        },
+        "packageCount": 1,
+        "content": {
+          "value": 4,
+          "unit": "1"
+        },
+        "sourceId": "test-editorial"
+      }
+    ],
+    "targets": [
+      {
+        "target": {
+          "profile": "life.taxon",
+          "id": "d5da8ac7-1ccd-46c4-8ca7-c26dbfde7fb9"
+        },
+        "purpose": "controls",
+        "sourceId": "test-editorial"
+      },
+      {
+        "target": {
+          "profile": "condition.monograph",
+          "id": "94927c3c-d677-451c-8f96-3090cf5ba18e"
+        },
+        "purpose": "treats",
+        "sourceId": "test-editorial"
+      },
+      {
+        "target": {
+          "vocabularyId": "product-targets",
+          "conceptIds": [
+            "parasite.nematode"
+          ]
+        },
+        "purpose": "controls",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "applicableLifeStages": [
+      {
+        "stage": "adult",
+        "sourceId": "test-editorial"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Drontal Plus. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,17 +1,7 @@
 ## [Sobre](#description)
 
-Ceva Saúde Animal. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-
-## [Portafolio](#portfolio)
-
-Produtos e linhas comerciais cadastrados para consulta clínica.
-
-## [Soporte](#support)
-
-Informações de suporte e contato poderão ser estruturadas em etapa futura.
+Ceva Saúde Animal es una organización del sector de salud animal. El registro reúne su identidad y relaciones con productos del catálogo, sin certificar registros ni disponibilidad comercial.
 
 ## [Referencias](#references)
 
-Referências institucionais e bibliográficas poderão ser adicionadas aqui.
-
-[Fonte sintética deste exemplo](source:synthetic)
+[Acervo de teste: Ceva Saúde Animal. Dados editoriais ilustrativos, sem conferência científica ou regulatória.](source:test-editorial)

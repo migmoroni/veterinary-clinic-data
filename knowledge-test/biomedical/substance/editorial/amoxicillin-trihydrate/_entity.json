@@ -1,0 +1,102 @@
+{
+  "id": "f47c299d-5da3-4f28-a8cd-025f7379cefe",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Amoxicilina tri-hidratada",
+      "pt-PT": "Amoxicilina tri-hidratada",
+      "gn-PY": "Amoxicillin trihydrate",
+      "en-US": "Amoxicillin trihydrate",
+      "es-ES": "Amoxicilina trihidrato",
+      "fr-FR": "Amoxicilline trihydratée"
+    }
+  },
+  "data": {
+    "nature": "chemical",
+    "definitionSourceId": "test-editorial",
+    "categories": {
+      "vocabularyId": "active-ingredient-types",
+      "conceptIds": [
+        "antiInfective.antibacterial.betaLactams"
+      ]
+    },
+    "relationships": [
+      {
+        "type": "hydrateOf",
+        "substanceId": "f149c54e-ffc5-48ba-9399-0cc3120c2276",
+        "sourceId": "test-editorial"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Amoxicilina tri-hidratada. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
+}

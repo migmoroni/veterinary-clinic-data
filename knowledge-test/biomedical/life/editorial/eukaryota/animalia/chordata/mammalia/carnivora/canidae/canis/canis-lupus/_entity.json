@@ -1,0 +1,28 @@
+{
+  "id": "31506c0d-2f55-4e0c-b5c9-b272fe279f0b",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Lobo-cinzento",
+      "pt-PT": "Lobo-cinzento",
+      "gn-PY": "Canis lupus",
+      "en-US": "Gray wolf",
+      "es-ES": "Lobo gris",
+      "fr-FR": "Loup gris"
+    }
+  },
+  "data": {
+    "scientificName": "Canis lupus",
+    "taxonRank": "species",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "test-editorial",
+    "parentNameUsageID": "97234742-ff36-4a78-90d5-90a776782ccf"
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Lobo-cinzento. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ]
+}

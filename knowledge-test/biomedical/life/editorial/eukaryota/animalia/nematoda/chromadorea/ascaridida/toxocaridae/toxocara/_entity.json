@@ -1,0 +1,28 @@
+{
+  "id": "c729d72a-b3d1-4c05-9825-1312ed4754c2",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Toxocara",
+      "pt-PT": "Toxocara",
+      "gn-PY": "Toxocara",
+      "en-US": "Toxocara",
+      "es-ES": "Toxocara",
+      "fr-FR": "Toxocara"
+    }
+  },
+  "data": {
+    "scientificName": "Toxocara",
+    "taxonRank": "genus",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "test-editorial",
+    "parentNameUsageID": "b9dffa0e-1e95-4b73-9db9-248847b2c5b4"
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Toxocara. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ]
+}

@@ -2,18 +2,20 @@
 
 ## Situação
 
-**Fases 01–09 concluídas. Fase 10 pendente.**
+**Fases 01–09 concluídas, com a organização de knowledge-test revisada. Fase 10 pendente.**
 
 `knowledge/` contém 604 entidades oficiais, com autoria incompleta permitida.
-`knowledge-test/` contém 151 exemplos, com os dez perfis e dados completos para
-publicação estrutural nos seis locales. Os 102 documentos demonstrativos estão
-na base de teste. A [revisão](corpus-review.md) registra preservação e decisões.
+`knowledge-test/` contém 155 entidades com nomes e contextos concretos, dez perfis,
+240 documentos localizados e quatro mídias. A publicação estrutural passa nos seis
+locales. A [revisão](corpus-review.md) registra organização e decisões.
 
 ## Próxima Ação
 
-Iniciar [10 — Escala e entrega](10-scale-and-handoff.md). A [validação 09](validation-09.md)
-registra 404 testes dos dados, preservação dos acervos e os 14 checks gerais
-aprovados. A publicação integral do acervo oficial ainda tem pendências editoriais.
+Iniciar [10 — Escala e entrega](10-scale-and-handoff.md). A
+[validação da organização de knowledge-test](validation-test-corpus.md) registra
+407 testes dos dados, 14 checks gerais e os 606 hashes oficiais preservados.
+O gate corrente valida as duas raízes; o inventário de preservação da reforma
+permanece como evidência separada. A fonte oficial mantém pendências editoriais.
 A adaptação de knowledge-server e do app começa somente após concluir a reforma.
 
 O usuário autoriza corrigir normalmente falhas fora do escopo durante este
@@ -32,7 +34,7 @@ conflitos e ambiguidades estruturais/clínicas continuam sujeitos a Stop & Ask.
 | 06 — Fabricantes/produtos | Concluída | [Validação 06](validation-06.md) |
 | 07 — Editorial/mídia | Concluída | [Validação 07](validation-07.md) |
 | 08 — Protocolos | Concluída | [Validação 08](validation-08.md) |
-| 09 — Reforma do acervo | Concluída | [Validação 09](validation-09.md) |
+| 09 — Reforma do acervo | Concluída; organização do teste revisada | [Validação da revisão](validation-test-corpus.md) |
 | 10 — Escala/entrega | Pendente | — |
 
 ## Decisões

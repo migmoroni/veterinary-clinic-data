@@ -1,0 +1,144 @@
+{
+  "id": "b3abc8ec-2122-46ac-9424-9f703c68fd47",
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Poodle anão",
+      "pt-PT": "Poodle anão",
+      "gn-PY": "Poodle anão",
+      "en-US": "Miniature Poodle",
+      "es-ES": "Caniche enano",
+      "fr-FR": "Caniche nain"
+    }
+  },
+  "data": {
+    "kind": "variety",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "fr"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      },
+      "measurements": [
+        {
+          "kind": "bodyMass",
+          "range": {
+            "min": 4,
+            "max": 8,
+            "unit": "kg"
+          },
+          "context": {
+            "sex": "all",
+            "lifeStage": "adult",
+            "age": {
+              "basis": "calendar",
+              "min": 2,
+              "max": 8,
+              "unit": "year"
+            }
+          },
+          "sourceId": "test-editorial"
+        },
+        {
+          "kind": "heightAtWithers",
+          "range": {
+            "min": 28,
+            "max": 35,
+            "unit": "cm"
+          },
+          "context": {
+            "sex": "all",
+            "lifeStage": "adult",
+            "age": {
+              "basis": "calendar",
+              "min": 2,
+              "max": 8,
+              "unit": "year"
+            }
+          },
+          "sourceId": "test-editorial"
+        }
+      ]
+    },
+    "parentBreedId": "b614e691-9116-4e2f-855f-fb2f1bfe210a"
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Poodle anão. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
+}

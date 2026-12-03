@@ -1,0 +1,28 @@
+{
+  "id": "2a8988e2-8920-4176-a54a-ed251e2d0572",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Chromadorea",
+      "pt-PT": "Chromadorea",
+      "gn-PY": "Chromadorea",
+      "en-US": "Chromadorea",
+      "es-ES": "Chromadorea",
+      "fr-FR": "Chromadorea"
+    }
+  },
+  "data": {
+    "scientificName": "Chromadorea",
+    "taxonRank": "class",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "test-editorial",
+    "parentNameUsageID": "469fb8a2-aed8-4339-a43f-ed131d4b99ae"
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Chromadorea. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ]
+}

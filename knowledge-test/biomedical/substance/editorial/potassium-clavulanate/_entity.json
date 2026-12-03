@@ -1,0 +1,96 @@
+{
+  "id": "458bd59b-4a21-481e-bc8c-01f1f2a87599",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Clavulanato de potássio",
+      "pt-PT": "Clavulanato de potássio",
+      "gn-PY": "Potassium clavulanate",
+      "en-US": "Potassium clavulanate",
+      "es-ES": "Clavulanato de potasio",
+      "fr-FR": "Clavulanate de potassium"
+    }
+  },
+  "data": {
+    "nature": "chemical",
+    "definitionSourceId": "test-editorial",
+    "relationships": [
+      {
+        "type": "saltOf",
+        "substanceId": "23d3c050-b298-4365-a022-372c405ac10a",
+        "sourceId": "test-editorial"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Clavulanato de potássio. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
+}

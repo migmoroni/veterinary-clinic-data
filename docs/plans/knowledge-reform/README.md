@@ -15,8 +15,9 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 
 **Próxima fase: [10 — Escala e entrega](10-scale-and-handoff.md).**
 A [revisão dos acervos](corpus-review.md) registra a fonte oficial e `knowledge-test/`.
-As fases 01–09 estão concluídas. A [validação 09](validation-09.md) registra os
-gates dos dados e do app aprovados e as pendências editoriais da fonte oficial.
+As fases 01–09 estão concluídas. A [validação da organização do teste](validation-test-corpus.md)
+registra os gates da revisão; a [validação 09](validation-09.md) registra a reforma.
+A fonte oficial mantém suas pendências editoriais.
 A [revisão temporal](protocol-time-review.md) registra a semântica confirmada.
 A [ADR 012](adr/012-clinical-templates.md) define `clinical` como moldes que o app
 materializa com estrutura própria; a fase 09 adota `clinical/protocol/`.

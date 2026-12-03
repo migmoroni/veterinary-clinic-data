@@ -1,0 +1,198 @@
+{
+  "id": "e2734f9b-0a64-4132-91cb-d99acabd2851",
+  "profile": "catalog.product",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Synulox 50 mg",
+      "pt-PT": "Synulox 50 mg",
+      "gn-PY": "Synulox 50 mg",
+      "en-US": "Synulox 50 mg",
+      "es-ES": "Synulox 50 mg",
+      "fr-FR": "Synulox 50 mg"
+    }
+  },
+  "data": {
+    "kind": "medicinal",
+    "definitionSourceId": "test-editorial",
+    "contentUnit": "1",
+    "categories": {
+      "vocabularyId": "product-types",
+      "conceptIds": [
+        "medication.antimicrobial.antibiotic"
+      ]
+    },
+    "organizations": [
+      {
+        "organizationId": "93249ad0-f3b1-4d3b-b482-8bff9a419603",
+        "role": "manufacturer",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "marketAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "applicableTaxa": [
+      {
+        "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+        "sourceId": "test-editorial"
+      },
+      {
+        "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "formulation": {
+      "form": {
+        "vocabularyId": "pharmaceutical-forms",
+        "conceptIds": [
+          "pharmaceuticalForm.tablet"
+        ]
+      },
+      "routes": {
+        "vocabularyId": "administration-routes",
+        "conceptIds": [
+          "administrationRoute.oral"
+        ]
+      },
+      "components": [
+        {
+          "id": "amoxicillin",
+          "substanceId": "f149c54e-ffc5-48ba-9399-0cc3120c2276",
+          "role": "active",
+          "sourceId": "test-editorial",
+          "strength": {
+            "numerator": {
+              "value": 40,
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": 1,
+              "unit": "1"
+            }
+          }
+        },
+        {
+          "id": "clavulanic-acid",
+          "substanceId": "23d3c050-b298-4365-a022-372c405ac10a",
+          "role": "active",
+          "sourceId": "test-editorial",
+          "strength": {
+            "numerator": {
+              "value": 10,
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": 1,
+              "unit": "1"
+            }
+          }
+        }
+      ]
+    },
+    "presentations": [
+      {
+        "id": "box-10-tablets",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Caixa com 10 comprimidos",
+            "pt-PT": "Caixa com 10 comprimidos",
+            "gn-PY": "10 comprimidos ryru",
+            "en-US": "Box of 10 tablets",
+            "es-ES": "Caja de 10 comprimidos",
+            "fr-FR": "Boîte de 10 comprimés"
+          }
+        },
+        "packageCount": 1,
+        "content": {
+          "value": 10,
+          "unit": "1"
+        },
+        "sourceId": "test-editorial"
+      }
+    ],
+    "targets": [
+      {
+        "target": {
+          "profile": "condition.monograph",
+          "id": "c959622c-b184-4095-b207-df6be88d709d"
+        },
+        "purpose": "treats",
+        "sourceId": "test-editorial"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Synulox 50 mg. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
+}

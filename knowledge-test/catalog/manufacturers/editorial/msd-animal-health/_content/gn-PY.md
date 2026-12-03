@@ -1,17 +1,7 @@
 ## [Rehegua](#description)
 
-MSD Animal Health. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-
-## [Portfólio](#portfolio)
-
-Produtos e linhas comerciais cadastrados para consulta clínica.
-
-## [Pytyvõ](#support)
-
-Informações de suporte e contato poderão ser estruturadas em etapa futura.
+MSD Animal Health omba’apo mymba tesãi rehe. Ko registro ombojoaju chupe umi producto catálogo rehegua ndive.
 
 ## [Referencias](#references)
 
-Referências institucionais e bibliográficas poderão ser adicionadas aqui.
-
-[Fonte sintética deste exemplo](source:synthetic)
+[Acervo de teste: MSD Animal Health. Dados editoriais ilustrativos, sem conferência científica ou regulatória.](source:test-editorial)

@@ -59,6 +59,6 @@ e preencher seu corpo.
 DuckDB participa da prova na fase 10. Este ambiente não importa o pipeline,
 o código ou as dependências do servidor Rails.
 
-Os gates da reforma são `mise run check:corpus` (evidência de preservação da fase 09)
-e `mise run check:publication` (seleções de teste e relatório de prontidão por locale).
+Os gates dos acervos são `mise run check:corpus` (contratos e referências das duas
+raízes) e `mise run check:publication` (seleções de teste e prontidão por locale).
 A autoria cotidiana usa `knowledge:check` e não mantém inventário manual global.

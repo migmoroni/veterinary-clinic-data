@@ -2,22 +2,7 @@
   "id": "c59aedd2-20b0-4895-a79c-7c46063bb8c6",
   "profile": "life.taxon",
   "schemaVersion": 1,
-  "data": {
-    "parentNameUsageID": "b92e0157-576c-4909-aeea-ed65c7b5f3d3",
-    "scientificName": "Canidae",
-    "taxonRank": "family",
-    "taxonomicStatus": "accepted",
-    "nameAccordingToSourceId": "synthetic"
-  },
   "localizedContent": {
-    "aliases": {
-      "pt-BR": [],
-      "pt-PT": [],
-      "gn-PY": [],
-      "en-US": [],
-      "es-ES": [],
-      "fr-FR": []
-    },
     "name": {
       "pt-BR": "Canídeos",
       "pt-PT": "Canídeos",
@@ -27,10 +12,17 @@
       "fr-FR": "Canidés"
     }
   },
+  "data": {
+    "scientificName": "Canidae",
+    "taxonRank": "family",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "test-editorial",
+    "parentNameUsageID": "b92e0157-576c-4909-aeea-ed65c7b5f3d3"
+  },
   "sources": [
     {
-      "id": "synthetic",
-      "title": "Dados sintéticos de demonstração; sem verificação científica, clínica ou regulatória"
+      "id": "test-editorial",
+      "title": "Acervo de teste: Canídeos. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
     }
   ]
 }

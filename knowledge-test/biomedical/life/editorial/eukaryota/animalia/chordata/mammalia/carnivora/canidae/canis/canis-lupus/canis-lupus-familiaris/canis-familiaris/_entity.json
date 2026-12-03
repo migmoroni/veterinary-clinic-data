@@ -1,0 +1,28 @@
+{
+  "id": "665989ec-24e6-49fe-8d91-c40ff29b001d",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Canis familiaris",
+      "pt-PT": "Canis familiaris",
+      "gn-PY": "Canis familiaris",
+      "en-US": "Canis familiaris",
+      "es-ES": "Canis familiaris",
+      "fr-FR": "Canis familiaris"
+    }
+  },
+  "data": {
+    "scientificName": "Canis familiaris",
+    "taxonRank": "species",
+    "taxonomicStatus": "synonym",
+    "nameAccordingToSourceId": "test-editorial",
+    "acceptedNameUsageID": "872001ce-fd37-4d7f-ad1f-3f588d9639fb"
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Canis familiaris. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ]
+}

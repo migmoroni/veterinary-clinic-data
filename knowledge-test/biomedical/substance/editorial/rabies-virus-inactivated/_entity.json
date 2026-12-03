@@ -1,0 +1,95 @@
+{
+  "id": "4cc74b34-5767-47fd-a6a0-af889dac353c",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Antígeno inativado do vírus da raiva",
+      "pt-PT": "Antígeno inativado do vírus da raiva",
+      "gn-PY": "Antígeno inactivado rabia rehegua",
+      "en-US": "Inactivated rabies virus antigen",
+      "es-ES": "Antígeno inactivado del virus de la rabia",
+      "fr-FR": "Antigène inactivé du virus de la rage"
+    }
+  },
+  "data": {
+    "nature": "biological",
+    "definitionSourceId": "test-editorial",
+    "categories": {
+      "vocabularyId": "active-ingredient-types",
+      "conceptIds": [
+        "immunobiological.activeImmunogen.inactivatedVaccine"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Antígeno inativado do vírus da raiva. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
+}

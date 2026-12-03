@@ -1,17 +1,15 @@
 ## [About](#description)
 
-Zoetis. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Zoetis is an animal health organization. This record groups its identity and relationships with catalog products. It does not certify registrations or commercial availability.
 
-## [Portfolio](#portfolio)
+![Color chart for catalog image checks](../_media/image.png)
 
-Produtos e linhas comerciais cadastrados para consulta clínica.
+[Audio tone for playback checks](../_media/audio.wav)
 
-## [Support](#support)
+[Video playback sample](../_media/video.mp4)
 
-Informações de suporte e contato poderão ser estruturadas em etapa futura.
+[Catalog document sample](../_media/document.pdf)
 
 ## [References](#references)
 
-Referências institucionais e bibliográficas poderão ser adicionadas aqui.
-
-[Fonte sintética deste exemplo](source:synthetic)
+[Acervo de teste: Zoetis. Dados editoriais ilustrativos, sem conferência científica ou regulatória.](source:test-editorial)

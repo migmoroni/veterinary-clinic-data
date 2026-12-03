@@ -216,8 +216,6 @@ def main() -> int:
                 "authoring/field-labels.json",
             )
         )
-        if not errors and args.mode == "corpus":
-            errors.extend(audit_preservation(REPO, store))
         if not errors and args.mode == "publication":
             selection = obj(read_json(REPO, "tests/corpus/publication.json"))
             errors.extend(

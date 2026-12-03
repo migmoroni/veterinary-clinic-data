@@ -1,17 +1,7 @@
 ## [À propos](#description)
 
-Chemitec. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-
-## [Portefeuille](#portfolio)
-
-Produtos e linhas comerciais cadastrados para consulta clínica.
-
-## [Support](#support)
-
-Informações de suporte e contato poderão ser estruturadas em etapa futura.
+Chemitec est une organisation du secteur de la santé animale. Cette fiche regroupe son identité et ses liens avec les produits du catalogue, sans certifier leur disponibilité.
 
 ## [Références](#references)
 
-Referências institucionais e bibliográficas poderão ser adicionadas aqui.
-
-[Fonte sintética deste exemplo](source:synthetic)
+[Acervo de teste: Chemitec. Dados editoriais ilustrativos, sem conferência científica ou regulatória.](source:test-editorial)

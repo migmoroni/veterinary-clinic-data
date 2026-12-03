@@ -48,6 +48,61 @@ class CorporaTests(unittest.TestCase):
                 self.assertTrue(report.valid, report.to_dict())
                 self.assertEqual(report.selected, len(ids))
 
+    def test_test_corpus_taxonomic_roots_are_biological_domains(self) -> None:
+        roots = []
+        for path in manifest_paths(REPO / "knowledge-test").values():
+            value = obj(read_json(REPO / "knowledge-test", path))
+            data = obj(value["data"])
+            if (
+                value["profile"] == "life.taxon"
+                and data.get("taxonomicStatus") == "accepted"
+                and "parentNameUsageID" not in data
+            ):
+                roots.append(value["id"])
+                self.assertEqual(data.get("taxonRank"), "domain", path)
+        self.assertTrue(roots)
+
+    def test_test_products_distinguish_patient_taxa_from_therapeutic_targets(self) -> None:
+        for path in manifest_paths(REPO / "knowledge-test").values():
+            value = obj(read_json(REPO / "knowledge-test", path))
+            if value["profile"] != "catalog.product":
+                continue
+            data = obj(value["data"])
+            population = data.get("applicableTaxa", [])
+            targets = data.get("targets", [])
+            assert isinstance(population, list) and isinstance(targets, list)
+            patient_ids = {obj(item)["taxonId"] for item in population}
+            for item in targets:
+                target = obj(obj(item)["target"])
+                if target.get("profile") == "life.taxon":
+                    self.assertNotIn(target["id"], patient_ids, path)
+
+    def test_test_protocol_products_match_the_protocol_domain(self) -> None:
+        root = REPO / "knowledge-test"
+        paths = manifest_paths(root)
+        for path in paths.values():
+            value = obj(read_json(root, path))
+            if value["profile"] != "clinical.protocol":
+                continue
+            data = obj(value["data"])
+            family = {
+                "vaccine": "medication.biologicalAndImmunological.vaccine",
+                "antiparasitic": "medication.antiparasitic",
+            }[str(data["kind"])]
+            options = data.get("productOptions", [])
+            assert isinstance(options, list)
+            for option in options:
+                product = obj(read_json(root, paths[str(obj(option)["productId"])]))
+                categories = obj(obj(product["data"])["categories"])["conceptIds"]
+                assert isinstance(categories, list)
+                self.assertTrue(
+                    any(
+                        str(category) == family or str(category).startswith(family + ".")
+                        for category in categories
+                    ),
+                    path,
+                )
+
     def test_publication_gate_includes_new_test_entities_without_an_id_inventory(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

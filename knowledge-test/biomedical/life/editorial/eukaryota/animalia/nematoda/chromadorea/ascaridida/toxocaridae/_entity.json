@@ -1,0 +1,28 @@
+{
+  "id": "b9dffa0e-1e95-4b73-9db9-248847b2c5b4",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Toxocaridae",
+      "pt-PT": "Toxocaridae",
+      "gn-PY": "Toxocaridae",
+      "en-US": "Toxocaridae",
+      "es-ES": "Toxocaridae",
+      "fr-FR": "Toxocaridae"
+    }
+  },
+  "data": {
+    "scientificName": "Toxocaridae",
+    "taxonRank": "family",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "test-editorial",
+    "parentNameUsageID": "a62d6ded-1ba6-408a-b1b5-149d06b78903"
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Toxocaridae. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ]
+}

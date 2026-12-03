@@ -1,17 +1,15 @@
 ## [Sobre](#description)
 
-Zoetis. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Zoetis é uma organização do setor de saúde animal. O registro reúne sua identidade e as relações com os produtos do catálogo. A presença neste acervo não comprova certificações, registros sanitários ou disponibilidade comercial.
 
-## [Portfólio](#portfolio)
+![Cartela de cores para verificar imagens do catálogo](../_media/image.png)
 
-Produtos e linhas comerciais cadastrados para consulta clínica.
+[Tom de áudio para verificar reprodução](../_media/audio.wav)
 
-## [Suporte](#support)
+[Vídeo de controle de reprodução](../_media/video.mp4)
 
-Informações de suporte e contato poderão ser estruturadas em etapa futura.
+[Documento de controle do catálogo](../_media/document.pdf)
 
 ## [Referências](#references)
 
-Referências institucionais e bibliográficas poderão ser adicionadas aqui.
-
-[Fonte sintética deste exemplo](source:synthetic)
+[Acervo de teste: Zoetis. Dados editoriais ilustrativos, sem conferência científica ou regulatória.](source:test-editorial)

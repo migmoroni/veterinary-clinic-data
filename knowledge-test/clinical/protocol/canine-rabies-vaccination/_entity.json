@@ -1,0 +1,173 @@
+{
+  "id": "b33f3bc9-c62f-46d9-9bcb-716750e42bb1",
+  "profile": "clinical.protocol",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Vacinação antirrábica canina",
+      "pt-PT": "Vacinação antirrábica canina",
+      "gn-PY": "Jaguarã vacunación rabia rehegua",
+      "en-US": "Canine rabies vaccination",
+      "es-ES": "Vacunación antirrábica canina",
+      "fr-FR": "Vaccination antirabique canine"
+    }
+  },
+  "data": {
+    "kind": "vaccine",
+    "definitionSourceId": "test-editorial",
+    "applicability": [
+      {
+        "subject": {
+          "profile": "life.taxon",
+          "id": "872001ce-fd37-4d7f-ad1f-3f588d9639fb"
+        },
+        "sourceId": "test-editorial"
+      }
+    ],
+    "productOptions": [
+      {
+        "productId": "1561482d-af41-41a1-ba42-bee005c14ac9",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "indications": [
+      {
+        "conditionId": "2d886d34-5bba-47d9-8dd8-1da90a458709",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "start": {
+      "kind": "age",
+      "age": {
+        "basis": "calendar",
+        "min": 3,
+        "unit": "month"
+      },
+      "sourceId": "test-editorial"
+    },
+    "steps": [
+      {
+        "id": "primary",
+        "kind": "initial",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Vacinação inicial",
+            "pt-PT": "Vacinação inicial",
+            "gn-PY": "Vacunación ñepyrũ",
+            "en-US": "Primary vaccination",
+            "es-ES": "Vacunación inicial",
+            "fr-FR": "Primo-vaccination"
+          }
+        },
+        "sourceId": "test-editorial",
+        "intervalToNext": {
+          "basis": "calendar",
+          "value": 1,
+          "unit": "year"
+        }
+      },
+      {
+        "id": "annual-booster",
+        "kind": "booster",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Reforço anual",
+            "pt-PT": "Reforço anual",
+            "gn-PY": "Refuerzo peteĩ arýpe",
+            "en-US": "Annual booster",
+            "es-ES": "Refuerzo anual",
+            "fr-FR": "Rappel annuel"
+          }
+        },
+        "sourceId": "test-editorial",
+        "intervalToNext": {
+          "basis": "calendar",
+          "value": 1,
+          "unit": "year"
+        }
+      }
+    ],
+    "ending": {
+      "kind": "repeat",
+      "fromStepId": "annual-booster",
+      "mode": "continuous"
+    },
+    "review": {
+      "reviewer": "Revisão estrutural do acervo de teste",
+      "reviewedOn": "2026-12-02",
+      "sourceIds": [
+        "test-editorial"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Vacinação antirrábica canina. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "71dcb0d1-27b4-4022-8a3b-1e3c860ca88b",
-  "classifications": {
-    "originPlaceIds": [
-      "ca"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "ca"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Nova Scotia Duck Tolling Retriever",
+      "pt-PT": "Nova Scotia Duck Tolling Retriever",
+      "gn-PY": "Nova Scotia Duck Tolling Retriever",
+      "en-US": "Nova Scotia Duck Tolling Retriever",
+      "es-ES": "Nova Scotia Duck Tolling Retriever",
+      "fr-FR": "Retriever de la Nouvelle-Écosse"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.novaScotiaDuckTollingRetriever"
+  }
 }

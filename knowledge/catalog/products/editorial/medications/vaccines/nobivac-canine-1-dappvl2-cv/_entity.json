@@ -1,22 +1,67 @@
 {
-  "schemaVersion": 1,
-  "entityType": "product",
   "id": "f4e49a9e-5a5b-4132-b957-320d3e12c3a6",
-  "typeTermKey": "medication.biologicalAndImmunological.vaccine",
-  "classificationTermKeys": [
-    "origin.biological",
-    "therapeuticAction.prophylactic"
-  ],
-  "regions": [
-    "BRA"
-  ],
-  "manufacturerId": "453bf23c-08cf-4b91-a370-483b1ef6646d",
-  "activeIngredientIds": [],
-  "regulatoryIdentifiers": {
-    "brazilMapa": null,
-    "unitedStatesNada": null,
-    "unitedStatesAnada": null,
-    "gtinEan": null
+  "profile": "catalog.product",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "medicinal",
+    "categories": {
+      "vocabularyId": "product-types",
+      "conceptIds": [
+        "medication.biologicalAndImmunological.vaccine"
+      ]
+    },
+    "organizations": [
+      {
+        "organizationId": "453bf23c-08cf-4b91-a370-483b1ef6646d",
+        "role": "manufacturer",
+        "sourceId": "editorial"
+      }
+    ],
+    "marketAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "editorial"
+      }
+    ],
+    "applicableTaxa": [
+      {
+        "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+        "sourceId": "editorial"
+      }
+    ],
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "product-classifications",
+          "conceptIds": [
+            "origin.biological",
+            "therapeuticAction.prophylactic"
+          ]
+        },
+        "sourceId": "editorial",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "targets": [
+      {
+        "target": {
+          "vocabularyId": "product-targets",
+          "conceptIds": [
+            "disease.canineDistemper",
+            "pathogen.canineAdenovirusType2",
+            "disease.canineCoronavirusInfection",
+            "pathogen.canineCoronavirus",
+            "disease.canineParainfluenza",
+            "disease.canineParvovirosis",
+            "pathogen.canineParvovirus",
+            "disease.canineLeptospirosis"
+          ]
+        },
+        "sourceId": "editorial"
+      }
+    ]
   },
   "localizedContent": {
     "name": {
@@ -60,17 +105,10 @@
       ]
     }
   },
-  "targetTermKeys": [
-    "disease.canineDistemper",
-    "pathogen.canineAdenovirusType2",
-    "disease.canineCoronavirusInfection",
-    "pathogen.canineCoronavirus",
-    "disease.canineParainfluenza",
-    "disease.canineParvovirosis",
-    "pathogen.canineParvovirus",
-    "disease.canineLeptospirosis"
-  ],
-  "applicableTaxonTermKeys": [
-    "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris"
+  "sources": [
+    {
+      "id": "editorial",
+      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
+    }
   ]
 }

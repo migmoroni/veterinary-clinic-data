@@ -1,22 +1,64 @@
 {
-  "schemaVersion": 1,
-  "entityType": "product",
   "id": "ae407967-8756-49a6-8946-21d53bc3a159",
-  "typeTermKey": "medication.biologicalAndImmunological.vaccine",
-  "classificationTermKeys": [
-    "origin.biological",
-    "therapeuticAction.prophylactic"
-  ],
-  "regions": [
-    "BRA"
-  ],
-  "manufacturerId": "453bf23c-08cf-4b91-a370-483b1ef6646d",
-  "activeIngredientIds": [],
-  "regulatoryIdentifiers": {
-    "brazilMapa": null,
-    "unitedStatesNada": null,
-    "unitedStatesAnada": null,
-    "gtinEan": null
+  "profile": "catalog.product",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "medicinal",
+    "categories": {
+      "vocabularyId": "product-types",
+      "conceptIds": [
+        "medication.biologicalAndImmunological.vaccine"
+      ]
+    },
+    "organizations": [
+      {
+        "organizationId": "453bf23c-08cf-4b91-a370-483b1ef6646d",
+        "role": "manufacturer",
+        "sourceId": "editorial"
+      }
+    ],
+    "marketAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "editorial"
+      }
+    ],
+    "applicableTaxa": [
+      {
+        "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+        "sourceId": "editorial"
+      },
+      {
+        "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+        "sourceId": "editorial"
+      }
+    ],
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "product-classifications",
+          "conceptIds": [
+            "origin.biological",
+            "therapeuticAction.prophylactic"
+          ]
+        },
+        "sourceId": "editorial",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "targets": [
+      {
+        "target": {
+          "vocabularyId": "product-targets",
+          "conceptIds": [
+            "disease.rabies"
+          ]
+        },
+        "sourceId": "editorial"
+      }
+    ]
   },
   "localizedContent": {
     "name": {
@@ -36,11 +78,10 @@
       "fr-FR": []
     }
   },
-  "targetTermKeys": [
-    "disease.rabies"
-  ],
-  "applicableTaxonTermKeys": [
-    "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris",
-    "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus"
+  "sources": [
+    {
+      "id": "editorial",
+      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
+    }
   ]
 }

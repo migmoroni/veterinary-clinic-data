@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "56ec6621-41df-4b41-a6c1-6279aad21613",
-  "classifications": {
-    "originPlaceIds": [
-      "tr"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "tr"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Angorá",
+      "pt-PT": "Angorá",
+      "gn-PY": "Angora",
+      "en-US": "Angora",
+      "es-ES": "Angora",
+      "fr-FR": "Angora"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus.angora"
+  }
 }

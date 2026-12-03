@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "ad0a7d4e-2381-40d8-bfcd-3975fb342e74",
-  "classifications": {
-    "originPlaceIds": [
-      "us"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "us"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "American Curl",
+      "pt-PT": "American Curl",
+      "gn-PY": "American Curl",
+      "en-US": "American Curl",
+      "es-ES": "American Curl",
+      "fr-FR": "American Curl"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus.americanCurl"
+  }
 }

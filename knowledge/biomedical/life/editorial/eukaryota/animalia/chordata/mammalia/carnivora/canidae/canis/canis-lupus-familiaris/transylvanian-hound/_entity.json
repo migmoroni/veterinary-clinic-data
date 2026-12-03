@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "9a7253c7-f101-42e2-ad65-46a7fd58be93",
-  "classifications": {
-    "originPlaceIds": [
-      "hu"
-    ],
-    "bodyMetrics": {
-      "size": "large"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "hu"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "large"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Sabujo da Transilvânia",
+      "pt-PT": "Sabujo da Transilvânia",
+      "gn-PY": "Sabueso de Transilvania",
+      "en-US": "Transylvanian Hound",
+      "es-ES": "Sabueso de Transilvania",
+      "fr-FR": "Chien courant de Transylvanie"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.transylvanianHound"
+  }
 }

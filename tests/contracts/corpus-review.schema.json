@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "baselineCommit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "enum": [
+              "knowledge",
+              "knowledge-test"
+            ]
+          },
+          "id": {
+            "$ref": "../../contracts/knowledge/common/id.schema.json"
+          },
+          "profile": {
+            "$ref": "../../contracts/knowledge/common/profile.schema.json"
+          },
+          "nameDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pointer": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "value": {
+                  "type": [
+                    "object",
+                    "array",
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "pointer",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "root",
+          "id",
+          "profile",
+          "nameDigest",
+          "facts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "../../contracts/knowledge/common/id.schema.json"
+          },
+          "locale": {
+            "enum": [
+              "pt-BR",
+              "pt-PT",
+              "gn-PY",
+              "en-US",
+              "es-ES",
+              "fr-FR"
+            ]
+          },
+          "paragraphs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "locale",
+          "paragraphs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "retired": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "../../contracts/knowledge/common/id.schema.json"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "baselineCommit",
+    "entities",
+    "documents",
+    "retired"
+  ],
+  "additionalProperties": false
+}

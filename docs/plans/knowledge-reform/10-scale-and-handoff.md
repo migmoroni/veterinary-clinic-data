@@ -2,6 +2,9 @@
 
 Dependência: [09](09-corpus-reform.md). Esta fase prova que o contrato de autoria
 é consumível; não implementa o pipeline Rails ou o banco SQLite de produção.
+Os ensaios selecionam uma raiz por vez: oficial `knowledge/` ou de integração
+`knowledge-test/`, sem combinação ou fallback. Autoria incompleta não se torna
+publicável; o acervo de teste comprova o contrato preenchido sem certificação factual.
 
 ## Especificação
 

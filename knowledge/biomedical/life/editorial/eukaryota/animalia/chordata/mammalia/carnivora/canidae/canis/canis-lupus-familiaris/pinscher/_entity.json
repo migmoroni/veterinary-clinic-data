@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "5cfdc2fb-a322-4574-a29c-bc3d8221e6b4",
-  "classifications": {
-    "originPlaceIds": [
-      "de"
-    ],
-    "bodyMetrics": {
-      "size": "small"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "de"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Pinscher",
+      "pt-PT": "Pinscher",
+      "gn-PY": "Pinscher",
+      "en-US": "Pinscher",
+      "es-ES": "Pinscher",
+      "fr-FR": "Pinscher"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.pinscher"
+  }
 }

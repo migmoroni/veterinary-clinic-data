@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "ebba5767-51d9-4836-9e8d-4e0888814ef1",
-  "classifications": {
-    "originPlaceIds": [
-      "ro"
-    ],
-    "bodyMetrics": {
-      "size": "giant"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "ro"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "giant"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Pastor da Bucovina",
+      "pt-PT": "Pastor da Bucovina",
+      "gn-PY": "Pastor de Bucovina",
+      "en-US": "Bucovina Shepherd Dog",
+      "es-ES": "Pastor de Bucovina",
+      "fr-FR": "Berger roumain de Bucovine"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.bucovinaShepherdDog"
+  }
 }

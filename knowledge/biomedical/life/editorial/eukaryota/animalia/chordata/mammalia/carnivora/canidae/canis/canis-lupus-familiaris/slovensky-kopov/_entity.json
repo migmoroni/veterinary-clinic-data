@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "33c3e95a-f699-4a80-b5e1-d8fb1657fcdc",
-  "classifications": {
-    "originPlaceIds": [
-      "sk"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "sk"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Slovensky Kopov",
+      "pt-PT": "Slovensky Kopov",
+      "gn-PY": "Slovensky Kopov",
+      "en-US": "Slovensky Kopov",
+      "es-ES": "Slovensky Kopov",
+      "fr-FR": "Slovensky Kopov"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.slovenskyKopov"
+  }
 }

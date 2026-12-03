@@ -39,18 +39,26 @@ dos documentos e o modelo de autoria.
 
 O registro contém vocabulário, localidade, táxon, raça, grupo, substância, condição,
 organização, produto e protocolo clínico. Documentos e mídias seguem o [contrato editorial](editorial-contract.md). `knowledge:check` fornece a interface do
-contrato atual; o acervo ativo só é reformado e passa a entrar no gate na fase 09. Não usar o perfil sintético
-de testes para cadastrar entidades de produção.
+contrato atual em `knowledge/` e `knowledge-test/`. As duas fontes usam somente
+os perfis de produção. Registros do catálogo privado de testes unitários não
+integram nenhum desses acervos.
 
 ```bash
+mkdir -p .work
 mise run knowledge:check -- --root knowledge --mode authoring --media-inventory .work/media.jsonl
-mise run knowledge:check -- --root knowledge --mode publication --id UUID --locale pt-BR
+mise run knowledge:check -- --root knowledge-test --mode authoring
+mise run knowledge:check -- --root knowledge --mode publication --id br --locale pt-BR
 ```
 
 JSON Schema e a resolução de schemas são locais. A configuração de editor
-em `.vscode/settings.json` aponta para o envelope comum; o snippet
+em `.vscode/settings.json` cobre as duas fontes e os modelos pelo envelope comum;
+a CLI verifica também o perfil e as relações. O snippet
 `.vscode/knowledge.code-snippets` gera um UUID novo, exige escolher um perfil
 e preencher seu corpo.
 
 DuckDB participa da prova na fase 10. Este ambiente não importa o pipeline,
 o código ou as dependências do servidor Rails.
+
+Os gates da reforma são `mise run check:corpus` (evidência de preservação da fase 09)
+e `mise run check:publication` (seleções de teste e relatório de prontidão por locale).
+A autoria cotidiana usa `knowledge:check` e não mantém inventário manual global.

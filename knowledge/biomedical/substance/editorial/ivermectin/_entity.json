@@ -1,0 +1,31 @@
+{
+  "id": "456d6f0e-e862-4c3c-ae30-15e96b5e7459",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "data": {
+    "categories": {
+      "vocabularyId": "active-ingredient-types",
+      "conceptIds": [
+        "antiInfective.antiparasitic.macrocyclicLactones"
+      ]
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Ivermectina",
+      "pt-PT": "Ivermectina",
+      "gn-PY": "Ivermectina",
+      "en-US": "Ivermectin",
+      "es-ES": "Ivermectina",
+      "fr-FR": "Ivermectine"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  }
+}

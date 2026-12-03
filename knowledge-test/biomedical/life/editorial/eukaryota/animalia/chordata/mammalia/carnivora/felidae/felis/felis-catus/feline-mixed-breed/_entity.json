@@ -1,0 +1,38 @@
+{
+  "id": "952e0741-0ee5-4cfc-863c-053b760ad817",
+  "profile": "life.group",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "mixed-breed",
+    "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+    "features": {
+      "origin": {
+        "status": "variable"
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
+    }
+  },
+  "localizedContent": {
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Felino sem raça definida",
+      "pt-PT": "Gato sem raça definida",
+      "gn-PY": "Mbarakaja rása jehe’a",
+      "en-US": "Mixed-breed cat",
+      "es-ES": "Gato mestizo",
+      "fr-FR": "Chat croisé"
+    }
+  }
+}

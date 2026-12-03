@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "5c7da7e9-b659-4fc8-a9bb-b4bf248bc127",
-  "classifications": {
-    "originPlaceIds": [
-      "es"
-    ],
-    "bodyMetrics": {
-      "size": "giant"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "es"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "giant"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Mastim Espanhol",
+      "pt-PT": "Mastim Espanhol",
+      "gn-PY": "Mastín español",
+      "en-US": "Spanish Mastiff",
+      "es-ES": "Mastín español",
+      "fr-FR": "Mâtin espagnol"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.spanishMastiff"
+  }
 }

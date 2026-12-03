@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "c9ece2ef-e891-43ac-abf2-fa4b0aec36f2",
-  "classifications": {
-    "originPlaceIds": [
-      "ch"
-    ],
-    "bodyMetrics": {
-      "size": "giant"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "ch"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "giant"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Grande Boiadeiro Suíço",
+      "pt-PT": "Grande Boiadeiro Suíço",
+      "gn-PY": "Gran boyero suizo",
+      "en-US": "Greater Swiss Mountain Dog",
+      "es-ES": "Gran boyero suizo",
+      "fr-FR": "Grand bouvier suisse"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.greaterSwissMountainDog"
+  }
 }

@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "7649504b-e3e5-46d8-be32-e40595abb303",
-  "classifications": {
-    "originPlaceIds": [
-      "tr"
-    ],
-    "bodyMetrics": {
-      "size": "giant"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "tr"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "giant"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Cão de Kars",
+      "pt-PT": "Cão de Kars",
+      "gn-PY": "Perro de Kars",
+      "en-US": "Kars Dog",
+      "es-ES": "Perro de Kars",
+      "fr-FR": "Chien de Kars"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.karsDog"
+  }
 }

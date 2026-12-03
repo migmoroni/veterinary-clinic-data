@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "26a99fc4-e22e-4cda-bf84-4b2382a1ebbb",
-  "classifications": {
-    "originPlaceIds": [
-      "scotland"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "scotland"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Border Collie",
+      "pt-PT": "Border Collie",
+      "gn-PY": "Border Collie",
+      "en-US": "Border Collie",
+      "es-ES": "Border Collie",
+      "fr-FR": "Border Collie"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.borderCollie"
+  }
 }

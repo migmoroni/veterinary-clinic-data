@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "71cf98f7-e2a0-4272-96b1-04f51501737a",
-  "classifications": {
-    "originPlaceIds": [
-      "es"
-    ],
-    "bodyMetrics": {
-      "size": "large"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "es"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "large"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Galgo Espanhol",
+      "pt-PT": "Galgo Espanhol",
+      "gn-PY": "Galgo español",
+      "en-US": "Galgo Español",
+      "es-ES": "Galgo español",
+      "fr-FR": "Lévrier espagnol"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.galgoEspanol"
+  }
 }

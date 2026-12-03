@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "80cfa453-129d-44f6-a4d4-eae1f6ccc60b",
-  "classifications": {
-    "originPlaceIds": [
-      "de"
-    ],
-    "bodyMetrics": {
-      "size": "small"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "de"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Pomerânia",
+      "pt-PT": "Pomerânia",
+      "gn-PY": "Pomerania",
+      "en-US": "Pomeranian",
+      "es-ES": "Pomerania",
+      "fr-FR": "Spitz nain (Poméranien)"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.pomeranian"
+  }
 }

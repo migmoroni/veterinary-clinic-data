@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "a77f8ff8-8881-494c-aa73-9fdb025e1e67",
-  "classifications": {
-    "originPlaceIds": [
-      "england"
-    ],
-    "bodyMetrics": {
-      "size": "small"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "england"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Parson Russell Terrier",
+      "pt-PT": "Parson Russell Terrier",
+      "gn-PY": "Parson Russell Terrier",
+      "en-US": "Parson Russell Terrier",
+      "es-ES": "Parson Russell Terrier",
+      "fr-FR": "Parson Russell Terrier"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.parsonRussellTerrier"
+  }
 }

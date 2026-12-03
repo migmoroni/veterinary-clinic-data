@@ -1,0 +1,36 @@
+{
+  "id": "pr",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 18.2,
+      "longitude": -66.6
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Porto Rico",
+      "pt-PT": "Porto Rico",
+      "gn-PY": "Puerto Rico",
+      "en-US": "Puerto Rico",
+      "es-ES": "Puerto Rico",
+      "fr-FR": "Porto Rico"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "PR"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mt",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 35.9,
+      "longitude": 14.4
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Malta",
+      "pt-PT": "Malta",
+      "gn-PY": "Malta",
+      "en-US": "Malta",
+      "es-ES": "Malta",
+      "fr-FR": "Malte"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "MT"
+    }
+  ]
+}

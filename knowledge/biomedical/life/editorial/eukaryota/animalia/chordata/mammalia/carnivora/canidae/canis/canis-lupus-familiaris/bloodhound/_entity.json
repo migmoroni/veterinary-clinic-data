@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "51b0d0d6-a6d2-48b0-902d-5b286be4e75f",
-  "classifications": {
-    "originPlaceIds": [
-      "be"
-    ],
-    "bodyMetrics": {
-      "size": "giant"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "be"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "giant"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Bloodhound",
+      "pt-PT": "Bloodhound",
+      "gn-PY": "Bloodhound",
+      "en-US": "Bloodhound",
+      "es-ES": "Bloodhound",
+      "fr-FR": "Chien de Saint-Hubert"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.bloodhound"
+  }
 }

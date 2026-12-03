@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "15b014be-eae7-4143-a8d1-4ddb77ad9e8b",
-  "classifications": {
-    "originPlaceIds": [
-      "ro"
-    ],
-    "bodyMetrics": {
-      "size": "large"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "ro"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "large"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Pastor Romeno dos Cárpatos",
+      "pt-PT": "Pastor Romeno dos Cárpatos",
+      "gn-PY": "Pastor rumano de los Cárpatos",
+      "en-US": "Romanian Carpathian Shepherd Dog",
+      "es-ES": "Pastor rumano de los Cárpatos",
+      "fr-FR": "Berger roumain des Carpates"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.romanianCarpathianShepherdDog"
+  }
 }

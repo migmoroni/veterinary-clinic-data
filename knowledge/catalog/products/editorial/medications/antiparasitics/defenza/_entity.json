@@ -1,22 +1,61 @@
 {
-  "schemaVersion": 1,
-  "entityType": "product",
   "id": "edd8883b-d135-4128-814a-117a23a22adc",
-  "typeTermKey": "medication.antiparasitic.ectoparasiticide",
-  "classificationTermKeys": [
-    "origin.allopathic",
-    "therapeuticAction.control"
-  ],
-  "regions": [
-    "BRA"
-  ],
-  "manufacturerId": "db13c7b3-7263-49a5-91c3-4cdc45ddb6b0",
-  "activeIngredientIds": [],
-  "regulatoryIdentifiers": {
-    "brazilMapa": null,
-    "unitedStatesNada": null,
-    "unitedStatesAnada": null,
-    "gtinEan": null
+  "profile": "catalog.product",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "medicinal",
+    "categories": {
+      "vocabularyId": "product-types",
+      "conceptIds": [
+        "medication.antiparasitic.ectoparasiticide"
+      ]
+    },
+    "organizations": [
+      {
+        "organizationId": "db13c7b3-7263-49a5-91c3-4cdc45ddb6b0",
+        "role": "manufacturer",
+        "sourceId": "editorial"
+      }
+    ],
+    "marketAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "editorial"
+      }
+    ],
+    "applicableTaxa": [
+      {
+        "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+        "sourceId": "editorial"
+      }
+    ],
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "product-classifications",
+          "conceptIds": [
+            "origin.allopathic",
+            "therapeuticAction.control"
+          ]
+        },
+        "sourceId": "editorial",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "targets": [
+      {
+        "target": {
+          "vocabularyId": "product-targets",
+          "conceptIds": [
+            "parasite.flea",
+            "parasite.tick"
+          ]
+        },
+        "sourceId": "editorial"
+      }
+    ]
   },
   "localizedContent": {
     "name": {
@@ -36,11 +75,10 @@
       "fr-FR": []
     }
   },
-  "targetTermKeys": [
-    "parasite.flea",
-    "parasite.tick"
-  ],
-  "applicableTaxonTermKeys": [
-    "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris"
+  "sources": [
+    {
+      "id": "editorial",
+      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
+    }
   ]
 }

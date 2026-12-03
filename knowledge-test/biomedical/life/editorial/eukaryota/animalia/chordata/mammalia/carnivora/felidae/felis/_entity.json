@@ -1,0 +1,36 @@
+{
+  "id": "afb96b28-05ae-4da1-9b8c-1e2f266389ac",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "parentNameUsageID": "126e4e7f-6f84-47d2-8306-9570a28bee59",
+    "scientificName": "Felis",
+    "taxonRank": "genus",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "synthetic"
+  },
+  "localizedContent": {
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Felis",
+      "pt-PT": "Felis",
+      "gn-PY": "Felis",
+      "en-US": "Felis",
+      "es-ES": "Felis",
+      "fr-FR": "Felis"
+    }
+  },
+  "sources": [
+    {
+      "id": "synthetic",
+      "title": "Dados sintéticos de demonstração; sem verificação científica, clínica ou regulatória"
+    }
+  ]
+}

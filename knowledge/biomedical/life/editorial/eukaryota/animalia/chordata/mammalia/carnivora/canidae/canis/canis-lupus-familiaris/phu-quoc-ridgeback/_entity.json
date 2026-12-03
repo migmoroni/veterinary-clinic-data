@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "57726c5e-a279-4110-aa2a-5e8ee3707b0f",
-  "classifications": {
-    "originPlaceIds": [
-      "vn"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "vn"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Phu Quoc Ridgeback",
+      "pt-PT": "Phu Quoc Ridgeback",
+      "gn-PY": "Phu Quoc Ridgeback",
+      "en-US": "Phu Quoc Ridgeback",
+      "es-ES": "Phu Quoc Ridgeback",
+      "fr-FR": "Chien à crête dorsale de Phú Quốc"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.phuQuocRidgeback"
+  }
 }

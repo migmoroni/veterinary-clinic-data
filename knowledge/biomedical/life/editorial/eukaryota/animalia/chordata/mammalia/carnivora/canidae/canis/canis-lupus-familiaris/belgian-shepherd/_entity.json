@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "df82b577-89c5-4382-94c8-23dff2056464",
-  "classifications": {
-    "originPlaceIds": [
-      "be"
-    ],
-    "bodyMetrics": {
-      "size": "large"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "be"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "large"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Pastor Belga",
+      "pt-PT": "Pastor belga",
+      "gn-PY": "Pastor belga",
+      "en-US": "Belgian Shepherd",
+      "es-ES": "Pastor belga",
+      "fr-FR": "Berger belge"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.belgianShepherd"
+  }
 }

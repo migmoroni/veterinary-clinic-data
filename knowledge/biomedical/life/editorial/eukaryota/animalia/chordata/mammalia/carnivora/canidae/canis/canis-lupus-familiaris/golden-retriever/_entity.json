@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "e81cc05c-82f8-4a25-92b3-01236f828982",
-  "classifications": {
-    "originPlaceIds": [
-      "scotland"
-    ],
-    "bodyMetrics": {
-      "size": "large"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "scotland"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "large"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Golden Retriever",
+      "pt-PT": "Golden Retriever",
+      "gn-PY": "Golden Retriever",
+      "en-US": "Golden Retriever",
+      "es-ES": "Golden Retriever",
+      "fr-FR": "Golden Retriever"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.goldenRetriever"
+  }
 }

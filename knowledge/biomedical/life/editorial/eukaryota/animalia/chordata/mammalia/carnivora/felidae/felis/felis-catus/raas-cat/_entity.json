@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "6aab3fd1-6731-4733-845e-e8f2a8b363b2",
-  "classifications": {
-    "originPlaceIds": [
-      "id"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "id"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Raas",
+      "pt-PT": "Raas",
+      "gn-PY": "Raas",
+      "en-US": "Raas",
+      "es-ES": "Raas",
+      "fr-FR": "Raas"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus.raasCat"
+  }
 }

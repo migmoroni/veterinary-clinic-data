@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "98240f19-03d9-4c5c-b91b-21f9d8c44842",
-  "classifications": {
-    "originPlaceIds": [
-      "cn"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "cn"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Dragon Li",
+      "pt-PT": "Dragon Li",
+      "gn-PY": "Dragon Li",
+      "en-US": "Dragon Li",
+      "es-ES": "Dragon Li",
+      "fr-FR": "Dragon Li"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus.dragonLi"
+  }
 }

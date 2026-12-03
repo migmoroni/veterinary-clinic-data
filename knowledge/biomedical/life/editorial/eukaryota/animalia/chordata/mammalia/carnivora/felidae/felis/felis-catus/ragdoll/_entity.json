@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "4cbc0298-cae3-45d8-b0a6-01e3a1c7075d",
-  "classifications": {
-    "originPlaceIds": [
-      "us"
-    ],
-    "bodyMetrics": {
-      "size": "giant"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "us"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "giant"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Ragdoll",
+      "pt-PT": "Ragdoll",
+      "gn-PY": "Ragdoll",
+      "en-US": "Ragdoll",
+      "es-ES": "Ragdoll",
+      "fr-FR": "Ragdoll"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus.ragdoll"
+  }
 }

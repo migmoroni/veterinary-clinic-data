@@ -1,0 +1,36 @@
+{
+  "id": "cz",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 49.8,
+      "longitude": 15.5
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Tchéquia",
+      "pt-PT": "Chéquia",
+      "gn-PY": "Czechia",
+      "en-US": "Czechia",
+      "es-ES": "Chequia",
+      "fr-FR": "Tchéquie"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "CZ"
+    }
+  ]
+}

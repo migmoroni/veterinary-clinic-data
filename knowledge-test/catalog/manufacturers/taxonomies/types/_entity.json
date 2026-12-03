@@ -1,0 +1,188 @@
+{
+  "id": "manufacturer-types",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "catalog.organization"
+    ],
+    "purpose": "type",
+    "structure": "tree",
+    "selection": {
+      "min": 0,
+      "max": 1
+    },
+    "concepts": [
+      {
+        "id": "humanIndustrial",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Indústria humana",
+            "pt-PT": "Indústria humana",
+            "gn-PY": "Indústria humana",
+            "en-US": "Human industry",
+            "es-ES": "Industria humana",
+            "fr-FR": "Industrie humaine"
+          }
+        },
+        "children": [
+          {
+            "id": "humanIndustrial.humanCompoundingPharmacy",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Farmácia de manipulação humana",
+                "pt-PT": "Farmácia de manipulação humana",
+                "gn-PY": "Farmácia de manipulação humana",
+                "en-US": "Human compounding pharmacy",
+                "es-ES": "Farmacia de formulación humana",
+                "fr-FR": "Pharmacie de préparation humaine"
+              }
+            }
+          },
+          {
+            "id": "humanIndustrial.humanIndustrialLaboratory",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Laboratório humano industrial",
+                "pt-PT": "Laboratório humano industrial",
+                "gn-PY": "Laboratório humano industrial",
+                "en-US": "Human industrial laboratory",
+                "es-ES": "Laboratorio humano industrial",
+                "fr-FR": "Laboratoire humain industriel"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "simplifiedRegister",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Registro simplificado",
+            "pt-PT": "Registo simplificado",
+            "gn-PY": "Registro simplificado",
+            "en-US": "Simplified register",
+            "es-ES": "Registro simplificado",
+            "fr-FR": "Enregistrement simplifié"
+          }
+        },
+        "children": [
+          {
+            "id": "simplifiedRegister.hygieneIndustry",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Indústria de higiene",
+                "pt-PT": "Indústria de higiene",
+                "gn-PY": "Indústria de higiene",
+                "en-US": "Hygiene industry",
+                "es-ES": "Industria de higiene",
+                "fr-FR": "Industrie de l'hygiène"
+              }
+            }
+          },
+          {
+            "id": "simplifiedRegister.medicalDevicesIndustry",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Indústria de dispositivos médicos",
+                "pt-PT": "Indústria de dispositivos médicos",
+                "gn-PY": "Indústria de dispositivos médicos",
+                "en-US": "Medical devices industry",
+                "es-ES": "Industria de dispositivos médicos",
+                "fr-FR": "Industrie des dispositifs médicaux"
+              }
+            }
+          },
+          {
+            "id": "simplifiedRegister.nutritionIndustry",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Indústria de nutrição",
+                "pt-PT": "Indústria de nutrição",
+                "gn-PY": "Indústria de nutrição",
+                "en-US": "Nutrition industry",
+                "es-ES": "Industria de nutrición",
+                "fr-FR": "Industrie de la nutrition"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "veterinaryIndustrial",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Indústria veterinária",
+            "pt-PT": "Indústria veterinária",
+            "gn-PY": "Indústria veterinária",
+            "en-US": "Veterinary industry",
+            "es-ES": "Industria veterinaria",
+            "fr-FR": "Industrie vétérinaire"
+          }
+        },
+        "children": [
+          {
+            "id": "veterinaryIndustrial.veterinaryCompoundingPharmacy",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Farmácia de manipulação veterinária",
+                "pt-PT": "Farmácia de manipulação veterinária",
+                "gn-PY": "Farmácia de manipulação veterinária",
+                "en-US": "Veterinary compounding pharmacy",
+                "es-ES": "Farmacia de formulación veterinaria",
+                "fr-FR": "Pharmacie de préparation vétérinaire"
+              }
+            }
+          },
+          {
+            "id": "veterinaryIndustrial.veterinaryIndustrialLaboratory",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Laboratório veterinário industrial",
+                "pt-PT": "Laboratório veterinário industrial",
+                "gn-PY": "Laboratório veterinário industrial",
+                "en-US": "Veterinary industrial laboratory",
+                "es-ES": "Laboratorio veterinario industrial",
+                "fr-FR": "Laboratoire vétérinaire industriel"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "organization-example",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Synthetic pt-BR",
+            "pt-PT": "Synthetic pt-PT",
+            "gn-PY": "Synthetic gn-PY",
+            "en-US": "Synthetic en-US",
+            "es-ES": "Synthetic es-ES",
+            "fr-FR": "Synthetic fr-FR"
+          }
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "manufacturer types",
+      "pt-PT": "manufacturer types",
+      "gn-PY": "manufacturer types",
+      "en-US": "manufacturer types",
+      "es-ES": "manufacturer types",
+      "fr-FR": "manufacturer types"
+    }
+  }
+}

@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "b8af59fd-ada8-4c0f-aa7f-d65e427c050d",
-  "classifications": {
-    "originPlaceIds": [
-      "us"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "us"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Pastor Americano Miniatura",
+      "pt-PT": "Pastor Americano Miniatura",
+      "gn-PY": "Pastor americano miniatura",
+      "en-US": "Miniature American Shepherd",
+      "es-ES": "Pastor americano miniatura",
+      "fr-FR": "Berger américain miniature"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.miniatureAmericanShepherd"
+  }
 }

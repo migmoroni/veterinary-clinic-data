@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "80b8c11f-831a-4c29-b81e-7bcffaa361c0",
-  "classifications": {
-    "originPlaceIds": [
-      "ru"
-    ],
-    "bodyMetrics": {
-      "size": "small"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "ru"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Toybob",
+      "pt-PT": "Toybob",
+      "gn-PY": "Toybob",
+      "en-US": "Toybob",
+      "es-ES": "Toybob",
+      "fr-FR": "Toybob"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus.toybob"
+  }
 }

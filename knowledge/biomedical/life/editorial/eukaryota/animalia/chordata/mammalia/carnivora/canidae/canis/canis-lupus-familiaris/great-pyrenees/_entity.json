@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "c76be721-cc65-4d97-97c3-b1fddf214d8b",
-  "classifications": {
-    "originPlaceIds": [
-      "fr"
-    ],
-    "bodyMetrics": {
-      "size": "giant"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "fr"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "giant"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Grande Pirineu",
+      "pt-PT": "Grande Pirineu",
+      "gn-PY": "Gran Pirineo",
+      "en-US": "Great Pyrenees",
+      "es-ES": "Gran Pirineo",
+      "fr-FR": "Montagne des Pyrénées"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.greatPyrenees"
+  }
 }

@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "63db74d8-a72b-436b-833f-919bcd094b3b",
-  "classifications": {
-    "originPlaceIds": [
-      "cl"
-    ],
-    "bodyMetrics": {
-      "size": "small"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "cl"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Terrier Chileno",
+      "pt-PT": "Terrier Chileno",
+      "gn-PY": "Terrier chileno",
+      "en-US": "Chilean Terrier",
+      "es-ES": "Terrier chileno",
+      "fr-FR": "Terrier chilien"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.chileanTerrier"
+  }
 }

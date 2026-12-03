@@ -1,0 +1,36 @@
+{
+  "id": "ve",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 6.4,
+      "longitude": -66.6
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Venezuela",
+      "pt-PT": "Venezuela",
+      "gn-PY": "Venezuela",
+      "en-US": "Venezuela",
+      "es-ES": "Venezuela",
+      "fr-FR": "Venezuela"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "VE"
+    }
+  ]
+}

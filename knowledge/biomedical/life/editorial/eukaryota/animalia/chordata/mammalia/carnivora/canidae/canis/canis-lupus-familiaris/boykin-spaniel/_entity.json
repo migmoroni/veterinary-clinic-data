@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "f484e8ee-df4a-4106-998c-e63a91997c08",
-  "classifications": {
-    "originPlaceIds": [
-      "us"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "us"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Boykin Spaniel",
+      "pt-PT": "Boykin Spaniel",
+      "gn-PY": "Boykin Spaniel",
+      "en-US": "Boykin Spaniel",
+      "es-ES": "Boykin Spaniel",
+      "fr-FR": "Boykin Spaniel"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.boykinSpaniel"
+  }
 }

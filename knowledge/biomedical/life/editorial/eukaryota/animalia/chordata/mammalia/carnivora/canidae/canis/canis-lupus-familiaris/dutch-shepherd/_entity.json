@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "a24b44c4-f4a1-4040-91cc-8b9e64c80572",
-  "classifications": {
-    "originPlaceIds": [
-      "nl"
-    ],
-    "bodyMetrics": {
-      "size": "large"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "nl"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "large"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Pastor Holandês",
+      "pt-PT": "Pastor Holandês",
+      "gn-PY": "Pastor holandés",
+      "en-US": "Dutch Shepherd",
+      "es-ES": "Pastor holandés",
+      "fr-FR": "Berger hollandais"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.dutchShepherd"
+  }
 }

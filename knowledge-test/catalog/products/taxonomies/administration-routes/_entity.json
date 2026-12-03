@@ -1,0 +1,210 @@
+{
+  "id": "administration-routes",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "catalog.product",
+      "clinical.protocol"
+    ],
+    "purpose": "administration-routes",
+    "structure": "list",
+    "selection": {
+      "min": 0
+    },
+    "concepts": [
+      {
+        "id": "administrationRoute.epidural",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Epidural",
+            "pt-PT": "Epidural",
+            "gn-PY": "Epidural",
+            "en-US": "Epidural",
+            "es-ES": "Epidural",
+            "fr-FR": "Épidurale"
+          }
+        }
+      },
+      {
+        "id": "administrationRoute.inhaled",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Inalatória",
+            "pt-PT": "Inalatória",
+            "gn-PY": "Inalatória",
+            "en-US": "Inhaled",
+            "es-ES": "Inhalatoria",
+            "fr-FR": "Inhalée"
+          }
+        }
+      },
+      {
+        "id": "administrationRoute.intraarticular",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Intra-articular",
+            "pt-PT": "Intra-articular",
+            "gn-PY": "Intra-articular",
+            "en-US": "Intra-articular",
+            "es-ES": "Intraarticular",
+            "fr-FR": "Intra-articulaire"
+          }
+        }
+      },
+      {
+        "id": "administrationRoute.intramuscular",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Intramuscular",
+            "pt-PT": "Intramuscular",
+            "gn-PY": "Intramuscular",
+            "en-US": "Intramuscular",
+            "es-ES": "Intramuscular",
+            "fr-FR": "Intramusculaire"
+          }
+        }
+      },
+      {
+        "id": "administrationRoute.intranasal",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Intranasal",
+            "pt-PT": "Intranasal",
+            "gn-PY": "Intranasal",
+            "en-US": "Intranasal",
+            "es-ES": "Intranasal",
+            "fr-FR": "Intranasale"
+          }
+        }
+      },
+      {
+        "id": "administrationRoute.intravenous",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Intravenosa",
+            "pt-PT": "Intravenosa",
+            "gn-PY": "Intravenosa",
+            "en-US": "Intravenous",
+            "es-ES": "Intravenosa",
+            "fr-FR": "Intraveineuse"
+          }
+        }
+      },
+      {
+        "id": "administrationRoute.ophthalmic",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Oftálmica",
+            "pt-PT": "Oftálmica",
+            "gn-PY": "Oftálmica",
+            "en-US": "Ophthalmic",
+            "es-ES": "Oftálmica",
+            "fr-FR": "Ophtalmique"
+          }
+        }
+      },
+      {
+        "id": "administrationRoute.oral",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Oral",
+            "pt-PT": "Oral",
+            "gn-PY": "Oral",
+            "en-US": "Oral",
+            "es-ES": "Oral",
+            "fr-FR": "Orale"
+          }
+        }
+      },
+      {
+        "id": "administrationRoute.otic",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Otológica",
+            "pt-PT": "Otológica",
+            "gn-PY": "Otológica",
+            "en-US": "Otic",
+            "es-ES": "Ótica",
+            "fr-FR": "Auriculaire"
+          }
+        }
+      },
+      {
+        "id": "administrationRoute.rectal",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Retal",
+            "pt-PT": "Retal",
+            "gn-PY": "Retal",
+            "en-US": "Rectal",
+            "es-ES": "Rectal",
+            "fr-FR": "Rectale"
+          }
+        }
+      },
+      {
+        "id": "administrationRoute.subcutaneous",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Subcutânea",
+            "pt-PT": "Subcutânea",
+            "gn-PY": "Subcutânea",
+            "en-US": "Subcutaneous",
+            "es-ES": "Subcutánea",
+            "fr-FR": "Sous-cutanée"
+          }
+        }
+      },
+      {
+        "id": "administrationRoute.topical",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Tópica",
+            "pt-PT": "Tópica",
+            "gn-PY": "Tópica",
+            "en-US": "Topical",
+            "es-ES": "Tópica",
+            "fr-FR": "Topique"
+          }
+        }
+      },
+      {
+        "id": "route-example",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Synthetic pt-BR",
+            "pt-PT": "Synthetic pt-PT",
+            "gn-PY": "Synthetic gn-PY",
+            "en-US": "Synthetic en-US",
+            "es-ES": "Synthetic es-ES",
+            "fr-FR": "Synthetic fr-FR"
+          }
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Vias de administração",
+      "pt-PT": "Vias de administração",
+      "gn-PY": "Vias de administração",
+      "en-US": "Vias de administração",
+      "es-ES": "Vias de administração",
+      "fr-FR": "Vias de administração"
+    }
+  }
+}

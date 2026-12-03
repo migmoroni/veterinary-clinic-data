@@ -1,0 +1,31 @@
+{
+  "id": "e552d865-eb96-40f6-835c-5ced63404da3",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "data": {
+    "categories": {
+      "vocabularyId": "active-ingredient-types",
+      "conceptIds": [
+        "antiInfective.antiparasitic.benzimidazoles"
+      ]
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Fenbendazol",
+      "pt-PT": "Fenbendazol",
+      "gn-PY": "Fenbendazol",
+      "en-US": "Fenbendazole",
+      "es-ES": "Fenbendazol",
+      "fr-FR": "Fenbendazole"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  }
+}

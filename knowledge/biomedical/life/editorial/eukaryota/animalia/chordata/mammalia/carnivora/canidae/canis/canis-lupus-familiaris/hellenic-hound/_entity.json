@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "e849361a-cda7-46ff-9f7c-7c1569b0f744",
-  "classifications": {
-    "originPlaceIds": [
-      "gr"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "gr"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Sabujo Helênico",
+      "pt-PT": "Sabujo Helênico",
+      "gn-PY": "Sabueso helénico",
+      "en-US": "Hellenic Hound",
+      "es-ES": "Sabueso helénico",
+      "fr-FR": "Chien courant hellénique"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.hellenicHound"
+  }
 }

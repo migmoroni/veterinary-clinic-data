@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "8ad9bc40-d1de-4874-a4aa-d52c701157e0",
-  "classifications": {
-    "originPlaceIds": [
-      "in"
-    ],
-    "bodyMetrics": {
-      "size": "large"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "in"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "large"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Rampur Greyhound",
+      "pt-PT": "Rampur Greyhound",
+      "gn-PY": "Rampur Greyhound",
+      "en-US": "Rampur Greyhound",
+      "es-ES": "Rampur Greyhound",
+      "fr-FR": "Lévrier de Rampur"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.rampurGreyhound"
+  }
 }

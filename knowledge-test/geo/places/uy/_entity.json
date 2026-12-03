@@ -1,0 +1,36 @@
+{
+  "id": "uy",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": -32.5,
+      "longitude": -55.8
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Uruguai",
+      "pt-PT": "Uruguai",
+      "gn-PY": "Uruguay",
+      "en-US": "Uruguay",
+      "es-ES": "Uruguay",
+      "fr-FR": "Uruguay"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "UY"
+    }
+  ]
+}

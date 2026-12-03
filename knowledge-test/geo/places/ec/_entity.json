@@ -1,0 +1,36 @@
+{
+  "id": "ec",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": -1.8,
+      "longitude": -78.2
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Equador",
+      "pt-PT": "Equador",
+      "gn-PY": "Ecuador",
+      "en-US": "Ecuador",
+      "es-ES": "Ecuador",
+      "fr-FR": "Équateur"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "EC"
+    }
+  ]
+}

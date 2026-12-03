@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "9b9c994f-d404-45f7-9bdb-a778180bcd92",
-  "classifications": {
-    "originPlaceIds": [
-      "de"
-    ],
-    "bodyMetrics": {
-      "size": "small"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "de"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Biewer Terrier",
+      "pt-PT": "Biewer Terrier",
+      "gn-PY": "Biewer Terrier",
+      "en-US": "Biewer Terrier",
+      "es-ES": "Biewer Terrier",
+      "fr-FR": "Biewer Terrier"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.biewerTerrier"
+  }
 }

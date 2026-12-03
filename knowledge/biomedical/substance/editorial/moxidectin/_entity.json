@@ -1,0 +1,31 @@
+{
+  "id": "9aba4d14-23bb-4f25-bae1-6f0a6f3e37c5",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "data": {
+    "categories": {
+      "vocabularyId": "active-ingredient-types",
+      "conceptIds": [
+        "antiInfective.antiparasitic.macrocyclicLactones"
+      ]
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Moxidectina",
+      "pt-PT": "Moxidectina",
+      "gn-PY": "Moxidectina",
+      "en-US": "Moxidectin",
+      "es-ES": "Moxidectina",
+      "fr-FR": "Moxidectine"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  }
+}

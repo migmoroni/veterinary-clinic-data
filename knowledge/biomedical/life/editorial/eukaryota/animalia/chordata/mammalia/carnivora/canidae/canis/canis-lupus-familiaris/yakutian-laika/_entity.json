@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "1eefe1d9-9cb6-433d-b4cd-0a392b18a5aa",
-  "classifications": {
-    "originPlaceIds": [
-      "ru"
-    ],
-    "bodyMetrics": {
-      "size": "large"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "ru"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "large"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Laika da Yakútia",
+      "pt-PT": "Laika da Yakútia",
+      "gn-PY": "Laika de Yakutia",
+      "en-US": "Yakutian Laika",
+      "es-ES": "Laika de Yakutia",
+      "fr-FR": "Laïka de Iakoutie"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.yakutianLaika"
+  }
 }

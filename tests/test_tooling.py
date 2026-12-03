@@ -85,6 +85,9 @@ class ToolingTests(unittest.TestCase):
         parser = MarkdownIt("commonmark", {"html": False})
         documents = [
             REPO / "README.md",
+            REPO / "knowledge/README.md",
+            REPO / "knowledge-test/README.md",
+            REPO / "knowledge-authoring.md",
             REPO / "docs/common-contract.md",
             REPO / "docs/shared-contract.md",
             REPO / "docs/life-contract.md",

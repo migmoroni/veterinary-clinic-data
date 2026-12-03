@@ -1,24 +1,63 @@
 {
-  "schemaVersion": 1,
-  "entityType": "product",
   "id": "4aaf41c6-144b-4f0d-a7dc-c20a5cbfa719",
-  "typeTermKey": "medication.antiparasitic.endectocide",
-  "classificationTermKeys": [
-    "origin.allopathic",
-    "therapeuticAction.control"
-  ],
-  "regions": [
-    "BRA"
-  ],
-  "manufacturerId": "93249ad0-f3b1-4d3b-b482-8bff9a419603",
-  "activeIngredientIds": [
-    "5a36d7e3-34c8-4bb4-9a0c-111391ccf6fc"
-  ],
-  "regulatoryIdentifiers": {
-    "brazilMapa": null,
-    "unitedStatesNada": null,
-    "unitedStatesAnada": null,
-    "gtinEan": null
+  "profile": "catalog.product",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "medicinal",
+    "categories": {
+      "vocabularyId": "product-types",
+      "conceptIds": [
+        "medication.antiparasitic.endectocide"
+      ]
+    },
+    "organizations": [
+      {
+        "organizationId": "93249ad0-f3b1-4d3b-b482-8bff9a419603",
+        "role": "manufacturer",
+        "sourceId": "editorial"
+      }
+    ],
+    "marketAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "editorial"
+      }
+    ],
+    "applicableTaxa": [
+      {
+        "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+        "sourceId": "editorial"
+      },
+      {
+        "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+        "sourceId": "editorial"
+      }
+    ],
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "product-classifications",
+          "conceptIds": [
+            "origin.allopathic",
+            "therapeuticAction.control"
+          ]
+        },
+        "sourceId": "editorial",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "formulation": {
+      "components": [
+        {
+          "id": "5a36d7e3-34c8-4bb4-9a0c-111391ccf6fc",
+          "substanceId": "5a36d7e3-34c8-4bb4-9a0c-111391ccf6fc",
+          "role": "active",
+          "sourceId": "editorial"
+        }
+      ]
+    }
   },
   "localizedContent": {
     "name": {
@@ -38,8 +77,10 @@
       "fr-FR": []
     }
   },
-  "applicableTaxonTermKeys": [
-    "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris",
-    "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus"
+  "sources": [
+    {
+      "id": "editorial",
+      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
+    }
   ]
 }

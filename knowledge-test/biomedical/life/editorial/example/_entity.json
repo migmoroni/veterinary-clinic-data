@@ -1,0 +1,28 @@
+{
+  "id": "example-taxon",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "scientificName": "Exemplus",
+    "taxonRank": "genus",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "classification"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Exemplus",
+      "en-US": "Exemplus",
+      "pt-PT": "Exemplus (pt-PT)",
+      "gn-PY": "Exemplus (gn-PY)",
+      "es-ES": "Exemplus (es-ES)",
+      "fr-FR": "Exemplus (fr-FR)"
+    }
+  },
+  "sources": [
+    {
+      "id": "classification",
+      "title": "Classificação sintética para testes",
+      "url": "https://example.org/checklist"
+    }
+  ]
+}

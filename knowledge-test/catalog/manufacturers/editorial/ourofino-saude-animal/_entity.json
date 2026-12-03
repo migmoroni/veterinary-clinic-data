@@ -1,0 +1,182 @@
+{
+  "id": "db13c7b3-7263-49a5-91c3-4cdc45ddb6b0",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "data": {
+    "categories": {
+      "vocabularyId": "manufacturer-types",
+      "conceptIds": [
+        "veterinaryIndustrial.veterinaryIndustrialLaboratory"
+      ]
+    },
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "manufacturer-classifications",
+          "conceptIds": [
+            "regulatoryStatus.veterinaryIndustrial",
+            "commercialFlow.distributorNetwork",
+            "qualityStandard.gmpCertified"
+          ]
+        },
+        "sourceId": "editorial",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "serviceAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "editorial"
+      }
+    ],
+    "definitionSourceId": "synthetic"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Ourofino Saúde Animal",
+      "pt-PT": "Ourofino Saúde Animal",
+      "gn-PY": "Ourofino Saúde Animal",
+      "en-US": "Ourofino Saúde Animal",
+      "es-ES": "Ourofino Saúde Animal",
+      "fr-FR": "Ourofino Saúde Animal"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "sources": [
+    {
+      "id": "editorial",
+      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
+    },
+    {
+      "id": "synthetic",
+      "title": "Dados sintéticos de demonstração; sem verificação científica, clínica ou regulatória"
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "synthetic"
+          ],
+          "portfolio": [
+            "synthetic"
+          ],
+          "support": [
+            "synthetic"
+          ],
+          "references": [
+            "synthetic"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "synthetic"
+          ],
+          "portfolio": [
+            "synthetic"
+          ],
+          "support": [
+            "synthetic"
+          ],
+          "references": [
+            "synthetic"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "synthetic"
+          ],
+          "portfolio": [
+            "synthetic"
+          ],
+          "support": [
+            "synthetic"
+          ],
+          "references": [
+            "synthetic"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "synthetic"
+          ],
+          "portfolio": [
+            "synthetic"
+          ],
+          "support": [
+            "synthetic"
+          ],
+          "references": [
+            "synthetic"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "synthetic"
+          ],
+          "portfolio": [
+            "synthetic"
+          ],
+          "support": [
+            "synthetic"
+          ],
+          "references": [
+            "synthetic"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "synthetic"
+          ],
+          "portfolio": [
+            "synthetic"
+          ],
+          "support": [
+            "synthetic"
+          ],
+          "references": [
+            "synthetic"
+          ]
+        }
+      }
+    }
+  }
+}

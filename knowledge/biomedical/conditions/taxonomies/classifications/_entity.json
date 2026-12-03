@@ -1,143 +1,171 @@
 {
-	"schemaVersion": 1,
-	"entityType": "taxonomy",
-	"id": "condition-classifications",
-	"domain": "condition",
-	"purpose": "classification",
-	"terms": [
-		{
-			"key": "notificationRequirement",
-			"localizedContent": {
-				"label": {
-					"pt-BR": "Notificação",
-					"pt-PT": "Notificação",
-					"gn-PY": "Notificação",
-					"en-US": "Notification",
-					"es-ES": "Notificação",
-					"fr-FR": "Notification"
-				}
-			},
-			"children": [
-				{
-					"key": "notificationRequirement.compulsory",
-					"localizedContent": {
-						"label": {
-							"pt-BR": "Compulsória",
-							"pt-PT": "Compulsória",
-							"gn-PY": "Compulsória",
-							"en-US": "Compulsory",
-							"es-ES": "Compulsória",
-							"fr-FR": "Compulsory"
-						}
-					}
-				},
-				{
-					"key": "notificationRequirement.immediate",
-					"localizedContent": {
-						"label": {
-							"pt-BR": "Imediata",
-							"pt-PT": "Imediata",
-							"gn-PY": "Imediata",
-							"en-US": "Immediate",
-							"es-ES": "Imediata",
-							"fr-FR": "Immediate"
-						}
-					}
-				},
-				{
-					"key": "notificationRequirement.none",
-					"localizedContent": {
-						"label": {
-							"pt-BR": "Não exige notificação",
-							"pt-PT": "Não exige notificação",
-							"gn-PY": "Não exige notificação",
-							"en-US": "No notification required",
-							"es-ES": "Não exige notificação",
-							"fr-FR": "No notification required"
-						}
-					}
-				},
-				{
-					"key": "notificationRequirement.periodic",
-					"localizedContent": {
-						"label": {
-							"pt-BR": "Periódica",
-							"pt-PT": "Periódica",
-							"gn-PY": "Periódica",
-							"en-US": "Periodic",
-							"es-ES": "Periódica",
-							"fr-FR": "Periodic"
-						}
-					}
-				}
-			]
-		},
-		{
-			"key": "zoonoticRisk",
-			"localizedContent": {
-				"label": {
-					"pt-BR": "Risco zoonótico",
-					"pt-PT": "Risco zoonótico",
-					"gn-PY": "Risco zoonótico",
-					"en-US": "Zoonotic risk",
-					"es-ES": "Risco zoonótico",
-					"fr-FR": "Zoonotic risk"
-				}
-			},
-			"children": [
-				{
-					"key": "zoonoticRisk.high",
-					"localizedContent": {
-						"label": {
-							"pt-BR": "Alto",
-							"pt-PT": "Alto",
-							"gn-PY": "Alto",
-							"en-US": "High",
-							"es-ES": "Alto",
-							"fr-FR": "High"
-						}
-					}
-				},
-				{
-					"key": "zoonoticRisk.low",
-					"localizedContent": {
-						"label": {
-							"pt-BR": "Baixo",
-							"pt-PT": "Baixo",
-							"gn-PY": "Baixo",
-							"en-US": "Low",
-							"es-ES": "Baixo",
-							"fr-FR": "Low"
-						}
-					}
-				},
-				{
-					"key": "zoonoticRisk.moderate",
-					"localizedContent": {
-						"label": {
-							"pt-BR": "Moderado",
-							"pt-PT": "Moderado",
-							"gn-PY": "Moderado",
-							"en-US": "Moderate",
-							"es-ES": "Moderado",
-							"fr-FR": "Moderate"
-						}
-					}
-				},
-				{
-					"key": "zoonoticRisk.none",
-					"localizedContent": {
-						"label": {
-							"pt-BR": "Sem risco conhecido",
-							"pt-PT": "Sem risco conhecido",
-							"gn-PY": "Sem risco conhecido",
-							"en-US": "No known risk",
-							"es-ES": "Sem risco conhecido",
-							"fr-FR": "No known risk"
-						}
-					}
-				}
-			]
-		}
-	]
+  "id": "condition-classifications",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "condition.monograph"
+    ],
+    "purpose": "classification",
+    "structure": "tree",
+    "selection": {
+      "min": 0
+    },
+    "concepts": [
+      {
+        "id": "notificationRequirement",
+        "role": "group",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Notificação",
+            "pt-PT": "Notificação",
+            "gn-PY": "Notificação",
+            "en-US": "Notification",
+            "es-ES": "Notificação",
+            "fr-FR": "Notification"
+          }
+        },
+        "children": [
+          {
+            "id": "notificationRequirement.compulsory",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Compulsória",
+                "pt-PT": "Compulsória",
+                "gn-PY": "Compulsória",
+                "en-US": "Compulsory",
+                "es-ES": "Compulsória",
+                "fr-FR": "Compulsory"
+              }
+            }
+          },
+          {
+            "id": "notificationRequirement.immediate",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Imediata",
+                "pt-PT": "Imediata",
+                "gn-PY": "Imediata",
+                "en-US": "Immediate",
+                "es-ES": "Imediata",
+                "fr-FR": "Immediate"
+              }
+            }
+          },
+          {
+            "id": "notificationRequirement.none",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Não exige notificação",
+                "pt-PT": "Não exige notificação",
+                "gn-PY": "Não exige notificação",
+                "en-US": "No notification required",
+                "es-ES": "Não exige notificação",
+                "fr-FR": "No notification required"
+              }
+            }
+          },
+          {
+            "id": "notificationRequirement.periodic",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Periódica",
+                "pt-PT": "Periódica",
+                "gn-PY": "Periódica",
+                "en-US": "Periodic",
+                "es-ES": "Periódica",
+                "fr-FR": "Periodic"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "zoonoticRisk",
+        "role": "group",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Risco zoonótico",
+            "pt-PT": "Risco zoonótico",
+            "gn-PY": "Risco zoonótico",
+            "en-US": "Zoonotic risk",
+            "es-ES": "Risco zoonótico",
+            "fr-FR": "Zoonotic risk"
+          }
+        },
+        "children": [
+          {
+            "id": "zoonoticRisk.high",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Alto",
+                "pt-PT": "Alto",
+                "gn-PY": "Alto",
+                "en-US": "High",
+                "es-ES": "Alto",
+                "fr-FR": "High"
+              }
+            }
+          },
+          {
+            "id": "zoonoticRisk.low",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Baixo",
+                "pt-PT": "Baixo",
+                "gn-PY": "Baixo",
+                "en-US": "Low",
+                "es-ES": "Baixo",
+                "fr-FR": "Low"
+              }
+            }
+          },
+          {
+            "id": "zoonoticRisk.moderate",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Moderado",
+                "pt-PT": "Moderado",
+                "gn-PY": "Moderado",
+                "en-US": "Moderate",
+                "es-ES": "Moderado",
+                "fr-FR": "Moderate"
+              }
+            }
+          },
+          {
+            "id": "zoonoticRisk.none",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Sem risco conhecido",
+                "pt-PT": "Sem risco conhecido",
+                "gn-PY": "Sem risco conhecido",
+                "en-US": "No known risk",
+                "es-ES": "Sem risco conhecido",
+                "fr-FR": "No known risk"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "condition classifications",
+      "pt-PT": "condition classifications",
+      "gn-PY": "condition classifications",
+      "en-US": "condition classifications",
+      "es-ES": "condition classifications",
+      "fr-FR": "condition classifications"
+    }
+  }
 }

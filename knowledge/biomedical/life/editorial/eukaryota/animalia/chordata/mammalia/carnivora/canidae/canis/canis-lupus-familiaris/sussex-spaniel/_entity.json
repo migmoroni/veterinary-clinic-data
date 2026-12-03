@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "39e43012-f8ac-417f-ab12-db20ac437ced",
-  "classifications": {
-    "originPlaceIds": [
-      "england"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "england"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Sussex Spaniel",
+      "pt-PT": "Sussex Spaniel",
+      "gn-PY": "Sussex Spaniel",
+      "en-US": "Sussex Spaniel",
+      "es-ES": "Sussex Spaniel",
+      "fr-FR": "Sussex Spaniel"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.sussexSpaniel"
+  }
 }

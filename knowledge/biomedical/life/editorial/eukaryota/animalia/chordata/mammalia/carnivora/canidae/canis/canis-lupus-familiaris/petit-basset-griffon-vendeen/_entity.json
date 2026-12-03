@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "09ba4353-ed39-4b0b-bc18-3dba1ac3d8a8",
-  "classifications": {
-    "originPlaceIds": [
-      "fr"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "fr"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Petit Basset Griffon Vendéen",
+      "pt-PT": "Petit Basset Griffon Vendéen",
+      "gn-PY": "Petit Basset Griffon Vendéen",
+      "en-US": "Petit Basset Griffon Vendéen",
+      "es-ES": "Petit Basset Griffon Vendéen",
+      "fr-FR": "Petit Basset Griffon Vendéen"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.petitBassetGriffonVendeen"
+  }
 }

@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "952d00fd-7970-4b79-9299-5d4510efed77",
-  "classifications": {
-    "originPlaceIds": [
-      "br"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "br"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Pelo Curto Brasileiro",
+      "pt-PT": "Pelo curto brasileiro",
+      "gn-PY": "Pelo corto brasileño",
+      "en-US": "Brazilian Shorthair",
+      "es-ES": "Pelo corto brasileño",
+      "fr-FR": "Brazilian Shorthair"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus.brazilianShorthair"
+  }
 }

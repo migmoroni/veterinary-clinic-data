@@ -1,0 +1,36 @@
+{
+  "id": "eg",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 26.8,
+      "longitude": 30.8
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Egito",
+      "pt-PT": "Egito",
+      "gn-PY": "Egypt",
+      "en-US": "Egypt",
+      "es-ES": "Egipto",
+      "fr-FR": "Égypte"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "EG"
+    }
+  ]
+}

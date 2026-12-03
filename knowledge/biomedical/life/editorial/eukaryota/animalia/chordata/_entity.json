@@ -1,8 +1,10 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "3a4e7d47-44c1-4cb0-8a14-85fc1247d78b",
-  "typeTermKey": "eukaryota.animalia.chordata",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "parentNameUsageID": "b4f19af0-1cb9-4c11-b9d8-f09de5024fa0"
+  },
   "localizedContent": {
     "aliases": {
       "pt-BR": [],
@@ -11,6 +13,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Cordados",
+      "pt-PT": "Cordados",
+      "gn-PY": "Chordata",
+      "en-US": "Chordates",
+      "es-ES": "Cordados",
+      "fr-FR": "Chordés"
     }
   }
 }

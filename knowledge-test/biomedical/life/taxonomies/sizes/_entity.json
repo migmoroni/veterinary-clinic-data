@@ -1,0 +1,86 @@
+{
+  "id": "life-sizes",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "life.taxon",
+      "life.breed",
+      "life.group"
+    ],
+    "purpose": "size",
+    "structure": "list",
+    "selection": {
+      "min": 0,
+      "max": 1
+    },
+    "concepts": [
+      {
+        "id": "small",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Pequeno",
+            "pt-PT": "Pequeno",
+            "gn-PY": "Michĩ",
+            "en-US": "Small",
+            "es-ES": "Pequeño",
+            "fr-FR": "Petite"
+          }
+        }
+      },
+      {
+        "id": "medium",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Médio",
+            "pt-PT": "Médio",
+            "gn-PY": "Mbyte",
+            "en-US": "Medium",
+            "es-ES": "Mediano",
+            "fr-FR": "Moyenne"
+          }
+        }
+      },
+      {
+        "id": "large",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Grande",
+            "pt-PT": "Grande",
+            "gn-PY": "Tuicha",
+            "en-US": "Large",
+            "es-ES": "Grande",
+            "fr-FR": "Grande"
+          }
+        }
+      },
+      {
+        "id": "giant",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Gigante",
+            "pt-PT": "Gigante",
+            "gn-PY": "Tuichaiterei",
+            "en-US": "Giant",
+            "es-ES": "Gigante",
+            "fr-FR": "Géante"
+          }
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "life sizes",
+      "pt-PT": "life sizes",
+      "gn-PY": "life sizes",
+      "en-US": "life sizes",
+      "es-ES": "life sizes",
+      "fr-FR": "life sizes"
+    }
+  }
+}

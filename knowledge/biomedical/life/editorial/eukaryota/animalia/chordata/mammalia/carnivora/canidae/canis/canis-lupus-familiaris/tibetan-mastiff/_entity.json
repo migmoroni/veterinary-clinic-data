@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "e151a02d-7b2b-4d6b-b91e-da807d0b8ebe",
-  "classifications": {
-    "originPlaceIds": [
-      "tibet"
-    ],
-    "bodyMetrics": {
-      "size": "giant"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "tibet"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "giant"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Mastim Tibetano",
+      "pt-PT": "Mastim Tibetano",
+      "gn-PY": "Mastín tibetano",
+      "en-US": "Tibetan Mastiff",
+      "es-ES": "Mastín tibetano",
+      "fr-FR": "Dogue du Tibet"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.tibetanMastiff"
+  }
 }

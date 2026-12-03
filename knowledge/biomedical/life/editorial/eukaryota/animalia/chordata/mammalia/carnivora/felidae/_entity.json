@@ -1,8 +1,10 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "126e4e7f-6f84-47d2-8306-9570a28bee59",
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.felidae",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "parentNameUsageID": "b92e0157-576c-4909-aeea-ed65c7b5f3d3"
+  },
   "localizedContent": {
     "aliases": {
       "pt-BR": [],
@@ -11,6 +13,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Felídeos",
+      "pt-PT": "Felídeos",
+      "gn-PY": "Felidae",
+      "en-US": "Felids",
+      "es-ES": "Félidos",
+      "fr-FR": "Félidés"
     }
   }
 }

@@ -13,9 +13,10 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 
 ## Comece Aqui
 
-**Próxima fase: [09 — Reforma do acervo](09-corpus-reform.md).**
-As fases 01–08 estão concluídas, com gates dos dados e do app aprovados na
-[validação 08](validation-08.md). As fases 09–10 estão pendentes.
+**Próxima fase: [10 — Escala e entrega](10-scale-and-handoff.md).**
+A [revisão dos acervos](corpus-review.md) registra a fonte oficial e `knowledge-test/`.
+As fases 01–09 estão concluídas. A [validação 09](validation-09.md) registra os
+gates dos dados e do app aprovados e as pendências editoriais da fonte oficial.
 A [revisão temporal](protocol-time-review.md) registra a semântica confirmada.
 A [ADR 012](adr/012-clinical-templates.md) define `clinical` como moldes que o app
 materializa com estrutura própria; a fase 09 adota `clinical/protocol/`.
@@ -26,7 +27,7 @@ Contratos: [comum](../../common-contract.md), [compartilhados](../../shared-cont
 [condições](../../conditions-contract.md) e [catálogo](../../catalog-contract.md) e
 [editorial](../../editorial-contract.md) e [protocolos](../../protocols-contract.md).
 Evidências: [01](validation-01.md), [02](validation-02.md),
-[03](validation-03.md), [04](validation-04.md), [05](validation-05.md), [06](validation-06.md), [07](validation-07.md) e [08](validation-08.md).
+[03](validation-03.md), [04](validation-04.md), [05](validation-05.md), [06](validation-06.md), [07](validation-07.md) e [08](validation-08.md) e [09](validation-09.md).
 
 Leia este índice, os contratos, o [state](state.md) e somente a fase em execução.
 O [Meta-Harness](../../meta-harness-simple.md) é uma cópia integral do protocolo

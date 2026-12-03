@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "3e3f0514-7c86-461d-aeaa-2b1ad45424e2",
-  "classifications": {
-    "originPlaceIds": [
-      "cz"
-    ],
-    "bodyMetrics": {
-      "size": "large"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "cz"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "large"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Cão-lobo Checoslovaco",
+      "pt-PT": "Cão-lobo Checoslovaco",
+      "gn-PY": "Perro lobo checoslovaco",
+      "en-US": "Czechoslovakian Wolfdog",
+      "es-ES": "Perro lobo checoslovaco",
+      "fr-FR": "Chien-loup tchécoslovaque"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.czechoslovakianWolfdog"
+  }
 }

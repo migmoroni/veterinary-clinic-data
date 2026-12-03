@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "636c82ad-189f-4f96-8c1b-5e51dfa434ac",
-  "classifications": {
-    "originPlaceIds": [
-      "mg"
-    ],
-    "bodyMetrics": {
-      "size": "small"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "mg"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Coton de Tulear",
+      "pt-PT": "Coton de Tulear",
+      "gn-PY": "Coton de Tulear",
+      "en-US": "Coton de Tulear",
+      "es-ES": "Coton de Tulear",
+      "fr-FR": "Coton de Tuléar"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.cotonDeTulear"
+  }
 }

@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "90a368f9-3812-491e-8a15-a392031113e7",
-  "classifications": {
-    "originPlaceIds": [
-      "fr"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "fr"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Griffon de Aponte de Pelo Duro",
+      "pt-PT": "Griffon de Aponte de Pelo Duro",
+      "gn-PY": "Grifón de muestra de pelo duro",
+      "en-US": "Wirehaired Pointing Griffon",
+      "es-ES": "Grifón de muestra de pelo duro",
+      "fr-FR": "Griffon d'arrêt à poil dur Korthals"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.wirehairedPointingGriffon"
+  }
 }

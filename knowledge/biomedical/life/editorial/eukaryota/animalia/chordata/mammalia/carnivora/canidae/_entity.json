@@ -1,8 +1,10 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "c59aedd2-20b0-4895-a79c-7c46063bb8c6",
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "parentNameUsageID": "b92e0157-576c-4909-aeea-ed65c7b5f3d3"
+  },
   "localizedContent": {
     "aliases": {
       "pt-BR": [],
@@ -11,6 +13,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Canídeos",
+      "pt-PT": "Canídeos",
+      "gn-PY": "Canidae",
+      "en-US": "Canids",
+      "es-ES": "Cánidos",
+      "fr-FR": "Canidés"
     }
   }
 }

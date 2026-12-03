@@ -1,56 +1,35 @@
 # Revisão Semântica Do Tempo Nos Protocolos
 
-## Decisão Confirmada Pelo Autor
+## Semântica Confirmada
 
-O autor confirma que protocolos são moldes: informam uma sequência e seus períodos
-são o tempo até o próximo item da sequência informada. No app, a confirmação do
-uso do protocolo materializa essa sequência e seus períodos no banco privado.
-A instância tem identidade e estrutura próprias e pode ser editada conforme o
-fluxo do app. O molde não precisa ser consultado por ID para organizá-la; atualizar
-ou retirar o template não reescreve a instância. A regra vale para todo `clinical`,
-conforme a [ADR 012](adr/012-clinical-templates.md).
+Protocolos são moldes: informam uma sequência e os períodos de espera até o
+próximo item. Ao confirmar o uso, o app materializa a sequência e os parâmetros
+no banco privado, com identidade e relações próprias. O fluxo decide a edição
+permitida ao usuário. Alterar ou retirar o molde não reorganiza instâncias.
 
-A representação usa `steps` ordenado e `intervalToNext` na origem. Não se atribui
-duração de proteção aos prazos e não se presume repetição contínua. Encerramento
-ou retorno é explícito. Um prazo final sem sucessor declarado permanece rascunho
-para revisão na fase 09; não se apaga o número ou inventa o item seguinte.
-Contrato: [protocols-contract.md](../../protocols-contract.md).
-Decisão: [ADR 011](adr/011-protocol-sequence-time.md).
+`steps` ordena as etapas; `intervalToNext` pertence à origem. `ending` declara
+parada ou retorno com repetição explícita. Não se deduz duração de proteção,
+repetição anual ou execução automática. A [ADR 012](adr/012-clinical-templates.md)
+fixa a fronteira de consumo e o [contrato](../../protocols-contract.md) os tipos.
 
-## Evidência Na Fonte Ativa
+## Fonte Oficial
 
-Os três protocolos têm `kind: vaccine`, uma lista de produtos, uma população
-taxonômica e etapas em `doses`. Seus campos temporais são `validityValue` e
-`validityUnit`. Há nove etapas: seis com `21 days` e três finais com `1 year`.
-Os registros não contêm uma definição desses campos ou bibliografia que
-estabeleça intervalo, duração de proteção e política de repetição.
+Os três moldes conservam seus IDs e nove etapas: seis períodos de 21 dias e
+três períodos finais de um ano, com semântica de calendário.
 
-| Protocolo | ID | Valores declarados |
+| Protocolo | ID | Sequência dos períodos |
 | --- | --- | --- |
-| [2 doses](../../../knowledge/clinical/treatment-protocols/4fca71f3-4ac4-4502-a99c-746ef7fe2bbd/_entity.json) | `4fca71f3-4ac4-4502-a99c-746ef7fe2bbd` | `dose-1`: 21 days, `dose-2`: 1 years |
-| [4 doses](../../../knowledge/clinical/treatment-protocols/d190d65a-6219-47dc-b43b-6d99aa84cbe5/_entity.json) | `d190d65a-6219-47dc-b43b-6d99aa84cbe5` | `dose-1`: 21 days, `dose-2`: 21 days, `dose-3`: 21 days, `dose-4`: 1 years |
-| [3 doses](../../../knowledge/clinical/treatment-protocols/ed61d6a3-ff00-49a7-8777-9488421204d7/_entity.json) | `ed61d6a3-ff00-49a7-8777-9488421204d7` | `dose-1`: 21 days, `dose-2`: 21 days, `dose-3`: 1 years |
+| [2 doses](../../../knowledge/clinical/protocol/4fca71f3-4ac4-4502-a99c-746ef7fe2bbd/_entity.json) | `4fca71f3-4ac4-4502-a99c-746ef7fe2bbd` | 21 dias; 1 ano |
+| [4 doses](../../../knowledge/clinical/protocol/d190d65a-6219-47dc-b43b-6d99aa84cbe5/_entity.json) | `d190d65a-6219-47dc-b43b-6d99aa84cbe5` | 21 dias; 21 dias; 21 dias; 1 ano |
+| [3 doses](../../../knowledge/clinical/protocol/ed61d6a3-ff00-49a7-8777-9488421204d7/_entity.json) | `ed61d6a3-ff00-49a7-8777-9488421204d7` | 21 dias; 21 dias; 1 ano |
 
-## Evidência No Consumidor Atual
+O encerramento, o próximo item após o prazo final e a revisão clínica estão
+em elaboração. A autoria permite essa ausência e a publicação a recusa. O valor
+permanece no molde; não se apaga um prazo ou inventa um sucessor para aprová-lo.
 
-No repositório `veterinary-clinic`:
+## Base De Teste
 
-- `apps/vet-app/src/lib/components/treatment/TreatmentPanel.svelte:168`: a seleção
-  da dose copia seus valores para o registro da aplicação.
-- `packages/types/src/domain/treatment/treatment.ts:91`: `computeTreatmentDueAt`
-  calcula uma data a partir de `appliedAt` e do valor/unidade informado.
-- Dias avançam a data civil. Meses/anos usam calendário e limitam o dia ao último
-  dia do mês de destino. Os testes do mesmo domínio exercitam ano bissexto.
-- O cálculo não consulta a etapa seguinte nem cria aplicações futuras. Não há
-  nesse fluxo uma regra que declare repetição anual contínua.
-
-Essas observações estabelecem o uso computacional do prazo, mas não atribuem
-uma interpretação clínica ou intenção editorial aos números da fonte.
-O código do consumidor é somente evidência; não é alterado nesta fase.
-
-## Aplicação No Contrato
-
-A confirmação resolve o papel dos períodos. A implementação não altera o app,
-não calcula datas e não cria engine de prescrição ou execução. A autoria parcial
-é válida; a publicação exige sequência fechada e fontes/revisão explícitas.
-O acervo ativo é reformado na fase 09, após aprovar os contratos e testes.
+`knowledge-test/clinical/protocol/` demonstra moldes completos com parada e
+retorno finito. Eles exercitam o contrato, sem certificar uma conduta clínica.
+O validador não calcula agenda, prescrição ou aplicações de um paciente.
+A integração do app ocorre após a reforma da fonte e o handoff do plano.

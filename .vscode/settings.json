@@ -2,16 +2,25 @@
   "json.schemas": [
     {
       "fileMatch": [
-        "/knowledge/**/_entity.json"
+        "/knowledge/**/_entity.json",
+        "/knowledge-test/**/_entity.json",
+        "/authoring/examples/**/_entity.json"
       ],
       "url": "./contracts/knowledge/common/envelope.schema.json"
     },
     {
       "fileMatch": [
         "/knowledge/_standards/sections.json",
-        "/authoring/sections.json"
+        "/authoring/sections.json",
+        "/knowledge-test/_standards/sections.json"
       ],
       "url": "./contracts/knowledge/sections.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/authoring/field-labels.json"
+      ],
+      "url": "./contracts/knowledge/field-labels.schema.json"
     }
   ],
   "json.schemaDownload.enable": false

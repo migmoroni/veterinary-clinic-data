@@ -1,34 +1,59 @@
 {
-	"schemaVersion": 1,
-	"entityType": "manufacturer",
-	"id": "38b9d4e5-8f21-419d-aeb9-78eaead75e58",
-	"typeTermKey": "veterinaryIndustrial.veterinaryIndustrialLaboratory",
-	"classificationTermKeys": [
-		"regulatoryStatus.veterinaryIndustrial",
-		"commercialFlow.distributorNetwork",
-		"qualityStandard.gmpCertified"
-	],
-	"regions": [
-		"BRA"
-	],
-	"website": null,
-	"localizedContent": {
-		"name": {
-			"pt-BR": "Boehringer Ingelheim Animal Health",
-			"pt-PT": "Boehringer Ingelheim Animal Health",
-			"gn-PY": "Boehringer Ingelheim Animal Health",
-			"en-US": "Boehringer Ingelheim Animal Health",
-			"es-ES": "Boehringer Ingelheim Animal Health",
-			"fr-FR": "Boehringer Ingelheim Animal Health"
-		},
-		"aliases": {
-			"pt-BR": [],
-			"pt-PT": [],
-			"gn-PY": [],
-			"en-US": [],
-			"es-ES": [],
-			"fr-FR": []
-		}
-	},
-	"sectionStandardKey": "catalog.manufacturer.profile"
+  "id": "38b9d4e5-8f21-419d-aeb9-78eaead75e58",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "data": {
+    "categories": {
+      "vocabularyId": "manufacturer-types",
+      "conceptIds": [
+        "veterinaryIndustrial.veterinaryIndustrialLaboratory"
+      ]
+    },
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "manufacturer-classifications",
+          "conceptIds": [
+            "regulatoryStatus.veterinaryIndustrial",
+            "commercialFlow.distributorNetwork",
+            "qualityStandard.gmpCertified"
+          ]
+        },
+        "sourceId": "editorial",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "serviceAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "editorial"
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Boehringer Ingelheim Animal Health",
+      "pt-PT": "Boehringer Ingelheim Animal Health",
+      "gn-PY": "Boehringer Ingelheim Animal Health",
+      "en-US": "Boehringer Ingelheim Animal Health",
+      "es-ES": "Boehringer Ingelheim Animal Health",
+      "fr-FR": "Boehringer Ingelheim Animal Health"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "sources": [
+    {
+      "id": "editorial",
+      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
+    }
+  ]
 }

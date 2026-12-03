@@ -1,0 +1,36 @@
+{
+  "id": "et",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 9.1,
+      "longitude": 40.5
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Etiópia",
+      "pt-PT": "Etiópia",
+      "gn-PY": "Ethiopia",
+      "en-US": "Ethiopia",
+      "es-ES": "Etiopía",
+      "fr-FR": "Éthiopie"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "ET"
+    }
+  ]
+}

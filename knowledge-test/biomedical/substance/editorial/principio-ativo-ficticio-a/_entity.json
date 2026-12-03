@@ -1,0 +1,247 @@
+{
+  "id": "b173a72a-5666-4df0-8ef9-3ed4fc5cae0f",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "data": {
+    "nature": "chemical",
+    "definitionSourceId": "synthetic",
+    "categories": {
+      "vocabularyId": "active-ingredient-types",
+      "conceptIds": [
+        "antiInfective.antiparasitic.macrocyclicLactones"
+      ]
+    },
+    "names": [
+      {
+        "system": "IUPAC",
+        "text": "Substantia ficticia alfa",
+        "language": "la",
+        "sourceId": "synthetic"
+      },
+      {
+        "system": "INN",
+        "text": "Fictioxamina",
+        "language": "pt-BR",
+        "status": "recommended",
+        "sourceId": "synthetic"
+      },
+      {
+        "system": "INN",
+        "text": "Fictioxamina",
+        "language": "pt-PT",
+        "status": "recommended",
+        "sourceId": "synthetic"
+      },
+      {
+        "system": "INN",
+        "text": "Fictioxamina",
+        "language": "gn-PY",
+        "status": "recommended",
+        "sourceId": "synthetic"
+      },
+      {
+        "system": "INN",
+        "text": "Fictioxamine",
+        "language": "en-US",
+        "status": "recommended",
+        "sourceId": "synthetic"
+      },
+      {
+        "system": "INN",
+        "text": "Fictioxamina",
+        "language": "es-ES",
+        "status": "recommended",
+        "sourceId": "synthetic"
+      },
+      {
+        "system": "INN",
+        "text": "Fictioxamine",
+        "language": "fr-FR",
+        "status": "recommended",
+        "sourceId": "synthetic"
+      },
+      {
+        "system": "DCB",
+        "text": "Fictioxamina",
+        "language": "pt-BR",
+        "code": "00017",
+        "sourceId": "synthetic"
+      }
+    ],
+    "classifications": [
+      {
+        "system": "https://atcddd.fhi.no/atcvet",
+        "code": "QP54AA99",
+        "version": "2026",
+        "sourceId": "synthetic"
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Princípio Ativo Fictício A",
+      "pt-PT": "Princípio Ativo Fictício A",
+      "gn-PY": "Princípio Ativo Fictício A",
+      "en-US": "Princípio Ativo Fictício A",
+      "es-ES": "Princípio Ativo Fictício A",
+      "fr-FR": "Princípio Ativo Fictício A"
+    },
+    "aliases": {
+      "pt-BR": [
+        "ativo ficticio a",
+        "lorem active a"
+      ],
+      "pt-PT": [
+        "ativo ficticio a",
+        "lorem active a"
+      ],
+      "gn-PY": [
+        "ativo ficticio a",
+        "lorem active a"
+      ],
+      "en-US": [
+        "ativo ficticio a",
+        "lorem active a"
+      ],
+      "es-ES": [
+        "ativo ficticio a",
+        "lorem active a"
+      ],
+      "fr-FR": [
+        "ativo ficticio a",
+        "lorem active a"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "synthetic",
+      "title": "Dados sintéticos de demonstração; sem verificação científica, clínica ou regulatória"
+    }
+  ],
+  "identifiers": [
+    {
+      "system": "https://www.cas.org/cas-data/cas-registry",
+      "value": "1234-56-6",
+      "sourceId": "synthetic"
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "synthetic"
+          ],
+          "uses": [
+            "synthetic"
+          ],
+          "safety": [
+            "synthetic"
+          ],
+          "references": [
+            "synthetic"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "synthetic"
+          ],
+          "uses": [
+            "synthetic"
+          ],
+          "safety": [
+            "synthetic"
+          ],
+          "references": [
+            "synthetic"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "synthetic"
+          ],
+          "uses": [
+            "synthetic"
+          ],
+          "safety": [
+            "synthetic"
+          ],
+          "references": [
+            "synthetic"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "synthetic"
+          ],
+          "uses": [
+            "synthetic"
+          ],
+          "safety": [
+            "synthetic"
+          ],
+          "references": [
+            "synthetic"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "synthetic"
+          ],
+          "uses": [
+            "synthetic"
+          ],
+          "safety": [
+            "synthetic"
+          ],
+          "references": [
+            "synthetic"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "synthetic"
+          ],
+          "uses": [
+            "synthetic"
+          ],
+          "safety": [
+            "synthetic"
+          ],
+          "references": [
+            "synthetic"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "example-breed",
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "example-species",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "br"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      },
+      "measurements": [
+        {
+          "kind": "bodyMass",
+          "range": {
+            "min": 10,
+            "max": 15,
+            "unit": "kg"
+          },
+          "context": {
+            "sex": "female",
+            "lifeStage": "adult",
+            "age": {
+              "basis": "calendar",
+              "min": 2,
+              "max": 8,
+              "unit": "year"
+            }
+          },
+          "sourceId": "synthetic"
+        },
+        {
+          "kind": "heightAtWithers",
+          "range": {
+            "min": 35,
+            "max": 45,
+            "unit": "cm"
+          },
+          "context": {
+            "sex": "female",
+            "lifeStage": "adult",
+            "age": {
+              "basis": "calendar",
+              "min": 2,
+              "max": 8,
+              "unit": "year"
+            }
+          },
+          "sourceId": "synthetic"
+        },
+        {
+          "kind": "bodyLength",
+          "range": {
+            "min": 50,
+            "max": 60,
+            "unit": "cm"
+          },
+          "context": {
+            "sex": "female",
+            "lifeStage": "adult",
+            "age": {
+              "basis": "calendar",
+              "min": 2,
+              "max": 8,
+              "unit": "year"
+            }
+          },
+          "sourceId": "synthetic"
+        }
+      ]
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Raça de exemplo",
+      "en-US": "Example breed",
+      "pt-PT": "Example breed (pt-PT)",
+      "gn-PY": "Example breed (gn-PY)",
+      "es-ES": "Example breed (es-ES)",
+      "fr-FR": "Example breed (fr-FR)"
+    }
+  },
+  "sources": [
+    {
+      "id": "synthetic",
+      "title": "Medidas e origem sintéticas para demonstrar o contrato, sem certificação factual"
+    }
+  ]
+}

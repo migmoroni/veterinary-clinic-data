@@ -1,0 +1,36 @@
+{
+  "id": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "parentNameUsageID": "afb96b28-05ae-4da1-9b8c-1e2f266389ac",
+    "scientificName": "Felis catus",
+    "taxonRank": "species",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "synthetic"
+  },
+  "localizedContent": {
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Gato doméstico",
+      "pt-PT": "Gato doméstico",
+      "gn-PY": "Mbarakaja",
+      "en-US": "Domestic cat",
+      "es-ES": "Gato doméstico",
+      "fr-FR": "Chat domestique"
+    }
+  },
+  "sources": [
+    {
+      "id": "synthetic",
+      "title": "Dados sintéticos de demonstração; sem verificação científica, clínica ou regulatória"
+    }
+  ]
+}

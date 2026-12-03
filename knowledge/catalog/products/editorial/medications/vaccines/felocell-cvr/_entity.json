@@ -1,22 +1,62 @@
 {
-  "schemaVersion": 1,
-  "entityType": "product",
   "id": "795f67d0-d4e5-4bcb-af25-2b28742ae99c",
-  "typeTermKey": "medication.biologicalAndImmunological.vaccine",
-  "classificationTermKeys": [
-    "origin.biological",
-    "therapeuticAction.prophylactic"
-  ],
-  "regions": [
-    "BRA"
-  ],
-  "manufacturerId": "93249ad0-f3b1-4d3b-b482-8bff9a419603",
-  "activeIngredientIds": [],
-  "regulatoryIdentifiers": {
-    "brazilMapa": null,
-    "unitedStatesNada": null,
-    "unitedStatesAnada": null,
-    "gtinEan": null
+  "profile": "catalog.product",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "medicinal",
+    "categories": {
+      "vocabularyId": "product-types",
+      "conceptIds": [
+        "medication.biologicalAndImmunological.vaccine"
+      ]
+    },
+    "organizations": [
+      {
+        "organizationId": "93249ad0-f3b1-4d3b-b482-8bff9a419603",
+        "role": "manufacturer",
+        "sourceId": "editorial"
+      }
+    ],
+    "marketAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "editorial"
+      }
+    ],
+    "applicableTaxa": [
+      {
+        "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+        "sourceId": "editorial"
+      }
+    ],
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "product-classifications",
+          "conceptIds": [
+            "origin.biological",
+            "therapeuticAction.prophylactic"
+          ]
+        },
+        "sourceId": "editorial",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "targets": [
+      {
+        "target": {
+          "vocabularyId": "product-targets",
+          "conceptIds": [
+            "disease.felineRhinotracheitis",
+            "disease.felineCalicivirosis",
+            "disease.felinePanleukopenia"
+          ]
+        },
+        "sourceId": "editorial"
+      }
+    ]
   },
   "localizedContent": {
     "name": {
@@ -66,12 +106,10 @@
       ]
     }
   },
-  "targetTermKeys": [
-    "disease.felineRhinotracheitis",
-    "disease.felineCalicivirosis",
-    "disease.felinePanleukopenia"
-  ],
-  "applicableTaxonTermKeys": [
-    "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus"
+  "sources": [
+    {
+      "id": "editorial",
+      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
+    }
   ]
 }

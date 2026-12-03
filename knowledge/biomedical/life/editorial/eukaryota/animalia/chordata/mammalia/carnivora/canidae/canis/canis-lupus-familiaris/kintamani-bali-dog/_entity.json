@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "2bdbd2fd-9d05-4b5a-bb0c-28e335b2fe7f",
-  "classifications": {
-    "originPlaceIds": [
-      "id"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "id"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Kintamani-Bali",
+      "pt-PT": "Kintamani-Bali",
+      "gn-PY": "Kintamani-Bali",
+      "en-US": "Kintamani-Bali Dog",
+      "es-ES": "Kintamani-Bali",
+      "fr-FR": "Chien de Bali Kintamani"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.kintamaniBaliDog"
+  }
 }

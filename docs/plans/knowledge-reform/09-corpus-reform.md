@@ -5,6 +5,12 @@ Dependências: todas as fases 01–08 aprovadas. Esta é a primeira fase que alt
 
 ## Especificação
 
+Reformar `knowledge/` e criar `knowledge-test/`, fonte independente de exemplos
+completos usando os mesmos schemas. Retirar registros e textos demonstrativos da
+fonte oficial, preservando-os no acervo de teste com valores sintéticos válidos.
+Permitir fatos científicos ausentes na autoria, mantendo os requisitos de
+publicação. Decisão: [ADR 013](adr/013-authoring-and-test-corpus.md).
+
 Reformar os arquivos ativos diretamente para os perfis definidos, preservando
 informação e identidades. Fazer leitura prévia e registrar o inventário factual:
 entidades, relações, termos, textos por idioma e recursos existentes, com hashes
@@ -16,14 +22,14 @@ e apresentação; nomenclatura de substâncias; campos temporais; seções edito
 O plano não autoriza apagar informação, unir entidades diferentes ou inventar
 fatos para eliminar uma pendência.
 
-O domínio de substâncias adota `substance`, no singular. Nesta fase, renomear
-`knowledge/biomedical/active-ingredients/` para `knowledge/biomedical/substance/`,
-incluindo `editorial/` e `taxonomies/`. O perfil das entidades é
+O domínio de substâncias usa `substance`, no singular, em
+`knowledge/biomedical/substance/`, incluindo `editorial/` e `taxonomies/`.
+O perfil das entidades é
 `substance.definition`; princípio ativo e excipiente são papéis na composição
 do produto.
 
-Em `clinical`, renomear `knowledge/clinical/treatment-protocols/` para
-`knowledge/clinical/protocol/`, no singular, preservando IDs, sequência, períodos,
+Em `clinical`, usar `knowledge/clinical/protocol/`, no singular, preservando IDs,
+sequência, períodos,
 textos e mídias. O perfil permanece `clinical.protocol`. Todo `clinical` fornece
 moldes; a estrutura aplicada passa a pertencer ao banco privado do app, conforme
 a [ADR 012](adr/012-clinical-templates.md).

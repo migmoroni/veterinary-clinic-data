@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "389e8683-e8fe-44ad-b2aa-6dd675b1ad7f",
-  "classifications": {
-    "originPlaceIds": [
-      "pe"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "pe"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Pelado Peruano",
+      "pt-PT": "Pelado Peruano",
+      "gn-PY": "Perro sin pelo del Perú",
+      "en-US": "Peruvian Inca Orchid",
+      "es-ES": "Perro sin pelo del Perú",
+      "fr-FR": "Chien nu du Pérou"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.peruvianIncaOrchid"
+  }
 }

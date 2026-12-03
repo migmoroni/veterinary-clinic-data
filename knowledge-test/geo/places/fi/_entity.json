@@ -1,0 +1,36 @@
+{
+  "id": "fi",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 61.9,
+      "longitude": 25.7
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Finlândia",
+      "pt-PT": "Finlândia",
+      "gn-PY": "Finland",
+      "en-US": "Finland",
+      "es-ES": "Finlandia",
+      "fr-FR": "Finlande"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "FI"
+    }
+  ]
+}

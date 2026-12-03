@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "labels": [
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "atcVetCode",
+      "titles": {
+        "pt-BR": "Código ATCvet",
+        "pt-PT": "Código ATCvet",
+        "gn-PY": "Código ATCvet",
+        "en-US": "ATCvet code",
+        "es-ES": "Código ATCvet",
+        "fr-FR": "Code ATCvet"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "atcVetSystem",
+      "titles": {
+        "pt-BR": "Sistema ATCvet",
+        "pt-PT": "Sistema ATCvet",
+        "gn-PY": "Sistema ATCvet",
+        "en-US": "ATCvet system",
+        "es-ES": "Sistema ATCvet",
+        "fr-FR": "Système ATCvet"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "casNumber",
+      "titles": {
+        "pt-BR": "Número CAS",
+        "pt-PT": "Número CAS",
+        "gn-PY": "Número CAS",
+        "en-US": "CAS number",
+        "es-ES": "Número CAS",
+        "fr-FR": "Numéro CAS"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "dcb",
+      "titles": {
+        "pt-BR": "DCB",
+        "pt-PT": "DCB",
+        "gn-PY": "DCB",
+        "en-US": "DCB",
+        "es-ES": "DCB",
+        "fr-FR": "DCB"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "dcbDescription",
+      "titles": {
+        "pt-BR": "Denominação Comum Brasileira",
+        "pt-PT": "Denominação Comum Brasileira",
+        "gn-PY": "Denominação Comum Brasileira",
+        "en-US": "Brazilian Common Denomination",
+        "es-ES": "Denominación Común Brasileña",
+        "fr-FR": "Dénomination commune brésilienne"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "identification",
+      "titles": {
+        "pt-BR": "Identificação",
+        "pt-PT": "Identificação",
+        "gn-PY": "Identificação",
+        "en-US": "Identification",
+        "es-ES": "Identificación",
+        "fr-FR": "Identification"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "inn",
+      "titles": {
+        "pt-BR": "INN",
+        "pt-PT": "INN",
+        "gn-PY": "INN",
+        "en-US": "INN",
+        "es-ES": "INN",
+        "fr-FR": "INN"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "innDescription",
+      "titles": {
+        "pt-BR": "International Nonproprietary Name",
+        "pt-PT": "International Nonproprietary Name",
+        "gn-PY": "International Nonproprietary Name",
+        "en-US": "International Nonproprietary Name",
+        "es-ES": "International Nonproprietary Name",
+        "fr-FR": "International Nonproprietary Name"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "nomenclature",
+      "titles": {
+        "pt-BR": "Nomenclatura",
+        "pt-PT": "Nomenclatura",
+        "gn-PY": "Nomenclatura",
+        "en-US": "Nomenclature",
+        "es-ES": "Nomenclatura",
+        "fr-FR": "Nomenclature"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "regulationAndRestriction",
+      "titles": {
+        "pt-BR": "Regulação e restrição",
+        "pt-PT": "Regulação e restrição",
+        "gn-PY": "Regulação e restrição",
+        "en-US": "Regulation and restriction",
+        "es-ES": "Regulación y restricción",
+        "fr-FR": "Réglementation et restriction"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "regulatory.notInformed",
+      "titles": {
+        "pt-BR": "Não informado",
+        "pt-PT": "Não informado",
+        "gn-PY": "Não informado",
+        "en-US": "Not informed",
+        "es-ES": "No informado",
+        "fr-FR": "Non renseigné"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "regulatoryBrazil",
+      "titles": {
+        "pt-BR": "Regulação (Brasil)",
+        "pt-PT": "Regulação (Brasil)",
+        "gn-PY": "Regulação (Brasil)",
+        "en-US": "Regulation (Brazil)",
+        "es-ES": "Regulación (Brasil)",
+        "fr-FR": "Réglementation (Brésil)"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "regulatoryEurope",
+      "titles": {
+        "pt-BR": "Regulação (Europa)",
+        "pt-PT": "Regulação (Europa)",
+        "gn-PY": "Regulação (Europa)",
+        "en-US": "Regulation (Europe)",
+        "es-ES": "Regulación (Europa)",
+        "fr-FR": "Réglementation (Europe)"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "regulatoryUnitedStates",
+      "titles": {
+        "pt-BR": "Regulação (EUA)",
+        "pt-PT": "Regulação (EUA)",
+        "gn-PY": "Regulação (EUA)",
+        "en-US": "Regulation (US)",
+        "es-ES": "Regulación (EE. UU.)",
+        "fr-FR": "Réglementation (États-Unis)"
+      }
+    },
+    {
+      "vocabularyId": "active-ingredient-classifications",
+      "id": "scientificName",
+      "titles": {
+        "pt-BR": "Nome científico",
+        "pt-PT": "Nome científico",
+        "gn-PY": "Nome científico",
+        "en-US": "Scientific name",
+        "es-ES": "Nombre científico",
+        "fr-FR": "Nom scientifique"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "administrationRoute.nonApplicable",
+      "titles": {
+        "pt-BR": "Não aplicável",
+        "pt-PT": "Não aplicável",
+        "gn-PY": "Não aplicável",
+        "en-US": "Not applicable",
+        "es-ES": "No aplicable",
+        "fr-FR": "Non applicable"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "administrationRoutes",
+      "titles": {
+        "pt-BR": "Vias de administração",
+        "pt-PT": "Vias de administração",
+        "gn-PY": "Vias de administração",
+        "en-US": "Administration routes",
+        "es-ES": "Vías de administración",
+        "fr-FR": "Voies d’administration"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "baseGroup",
+      "titles": {
+        "pt-BR": "Classificação comercial e terapêutica",
+        "pt-PT": "Classificação comercial e terapêutica",
+        "gn-PY": "Classificação comercial e terapêutica",
+        "en-US": "Commercial and therapeutic classification",
+        "es-ES": "Clasificación comercial y terapéutica",
+        "fr-FR": "Classification commerciale et thérapeutique"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "brazilMapa",
+      "titles": {
+        "pt-BR": "Registro MAPA",
+        "pt-PT": "Registo MAPA",
+        "gn-PY": "Registro MAPA",
+        "en-US": "MAPA registration",
+        "es-ES": "Registro MAPA",
+        "fr-FR": "Enregistrement MAPA"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "commercial.nonApplicable",
+      "titles": {
+        "pt-BR": "Não aplicável",
+        "pt-PT": "Não aplicável",
+        "gn-PY": "Não aplicável",
+        "en-US": "Not applicable",
+        "es-ES": "No aplicable",
+        "fr-FR": "Non applicable"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "formAndAdministration",
+      "titles": {
+        "pt-BR": "Forma e administração",
+        "pt-PT": "Forma e administração",
+        "gn-PY": "Forma e administração",
+        "en-US": "Form and administration",
+        "es-ES": "Forma y administración",
+        "fr-FR": "Forme et administration"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "gtinEan",
+      "titles": {
+        "pt-BR": "GTIN/EAN",
+        "pt-PT": "GTIN/EAN",
+        "gn-PY": "GTIN/EAN",
+        "en-US": "GTIN/EAN",
+        "es-ES": "GTIN/EAN",
+        "fr-FR": "GTIN/EAN"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "pharmaceuticalForm",
+      "titles": {
+        "pt-BR": "Forma farmacêutica",
+        "pt-PT": "Forma farmacêutica",
+        "gn-PY": "Forma farmacêutica",
+        "en-US": "Pharmaceutical form",
+        "es-ES": "Forma farmacéutica",
+        "fr-FR": "Forme pharmaceutique"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "pharmaceuticalForm.nonApplicable",
+      "titles": {
+        "pt-BR": "Não aplicável",
+        "pt-PT": "Não aplicável",
+        "gn-PY": "Não aplicável",
+        "en-US": "Not applicable",
+        "es-ES": "No aplicable",
+        "fr-FR": "Non applicable"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "presentationDosage",
+      "titles": {
+        "pt-BR": "Apresentação/Dosagem",
+        "pt-PT": "Apresentação/Dosagem",
+        "gn-PY": "Apresentação/Dosagem",
+        "en-US": "Presentation/Dosage",
+        "es-ES": "Presentación/Dosificación",
+        "fr-FR": "Présentation/Dosage"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "regulatoryIdentifiers",
+      "titles": {
+        "pt-BR": "Identificadores regulatórios",
+        "pt-PT": "Identificadores regulamentares",
+        "gn-PY": "Identificadores regulatórios",
+        "en-US": "Regulatory identifiers",
+        "es-ES": "Identificadores regulatorios",
+        "fr-FR": "Identifiants réglementaires"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "targetSpecies",
+      "titles": {
+        "pt-BR": "Espécie-alvo",
+        "pt-PT": "Espécie-alvo",
+        "gn-PY": "Espécie-alvo",
+        "en-US": "Target species",
+        "es-ES": "Especie objetivo",
+        "fr-FR": "Espèce cible"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "targetSpeciesWarnings",
+      "titles": {
+        "pt-BR": "Alertas por espécie",
+        "pt-PT": "Alertas por espécie",
+        "gn-PY": "Alertas por espécie",
+        "en-US": "Species warnings",
+        "es-ES": "Alertas por especie",
+        "fr-FR": "Alertes par espèce"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "unitedStatesAnada",
+      "titles": {
+        "pt-BR": "ANADA (FDA)",
+        "pt-PT": "ANADA (FDA)",
+        "gn-PY": "ANADA (FDA)",
+        "en-US": "ANADA (FDA)",
+        "es-ES": "ANADA (FDA)",
+        "fr-FR": "ANADA (FDA)"
+      }
+    },
+    {
+      "vocabularyId": "product-classifications",
+      "id": "unitedStatesNada",
+      "titles": {
+        "pt-BR": "NADA (FDA)",
+        "pt-PT": "NADA (FDA)",
+        "gn-PY": "NADA (FDA)",
+        "en-US": "NADA (FDA)",
+        "es-ES": "NADA (FDA)",
+        "fr-FR": "NADA (FDA)"
+      }
+    }
+  ]
+}

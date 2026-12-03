@@ -1,0 +1,34 @@
+{
+  "id": "substance-biological",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "data": {
+    "nature": "biological",
+    "definitionSourceId": "definition"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Material biológico fictício",
+      "en-US": "Material biológico fictício",
+      "pt-PT": "Material biológico fictício (pt-PT)",
+      "gn-PY": "Material biológico fictício (gn-PY)",
+      "es-ES": "Material biológico fictício (es-ES)",
+      "fr-FR": "Material biológico fictício (fr-FR)"
+    }
+  },
+  "sources": [
+    {
+      "id": "definition",
+      "title": "Definição sintética; não é informação científica",
+      "url": "https://example.org/substances"
+    },
+    {
+      "id": "nomenclature",
+      "title": "Nomenclatura sintética para testes"
+    },
+    {
+      "id": "coding",
+      "title": "Códigos sintéticos; testa formato, sem atribuição real"
+    }
+  ]
+}

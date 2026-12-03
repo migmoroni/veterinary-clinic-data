@@ -1,0 +1,141 @@
+{
+  "id": "d190d65a-6219-47dc-b43b-6d99aa84cbe5",
+  "profile": "clinical.protocol",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "vaccine",
+    "productOptions": [
+      {
+        "productId": "a25157b1-925c-4f61-aa2f-c3c3db3213de",
+        "sourceId": "editorial"
+      },
+      {
+        "productId": "e63d3560-a77e-41ed-9f40-632ebcecc7f4",
+        "sourceId": "editorial"
+      },
+      {
+        "productId": "7e01becd-732d-43b2-bf2d-e3334fb252da",
+        "sourceId": "editorial"
+      },
+      {
+        "productId": "38ed9a17-eea6-43f0-a26c-9bdd34f3446e",
+        "sourceId": "editorial"
+      },
+      {
+        "productId": "19e28b02-007a-4c09-82a3-4a33f1c54d1d",
+        "sourceId": "editorial"
+      },
+      {
+        "productId": "38402bf9-fd60-438e-a726-b49375e5abbf",
+        "sourceId": "editorial"
+      },
+      {
+        "productId": "3313a2c6-a578-4c32-bc65-932fcc87777a",
+        "sourceId": "editorial"
+      },
+      {
+        "productId": "a70da13c-524b-4a06-b4a4-630b9fd34edc",
+        "sourceId": "editorial"
+      }
+    ],
+    "applicability": [
+      {
+        "subject": {
+          "profile": "life.taxon",
+          "id": "872001ce-fd37-4d7f-ad1f-3f588d9639fb"
+        },
+        "sourceId": "editorial"
+      }
+    ],
+    "steps": [
+      {
+        "id": "dose-1",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "1ª",
+            "pt-PT": "1ª",
+            "gn-PY": "1ª",
+            "en-US": "1ª",
+            "es-ES": "1ª",
+            "fr-FR": "1ª"
+          }
+        },
+        "intervalToNext": {
+          "basis": "calendar",
+          "value": 21,
+          "unit": "day"
+        }
+      },
+      {
+        "id": "dose-2",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "2ª",
+            "pt-PT": "2ª",
+            "gn-PY": "2ª",
+            "en-US": "2ª",
+            "es-ES": "2ª",
+            "fr-FR": "2ª"
+          }
+        },
+        "intervalToNext": {
+          "basis": "calendar",
+          "value": 21,
+          "unit": "day"
+        }
+      },
+      {
+        "id": "dose-3",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "3ª",
+            "pt-PT": "3ª",
+            "gn-PY": "3ª",
+            "en-US": "3ª",
+            "es-ES": "3ª",
+            "fr-FR": "3ª"
+          }
+        },
+        "intervalToNext": {
+          "basis": "calendar",
+          "value": 21,
+          "unit": "day"
+        }
+      },
+      {
+        "id": "dose-4",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "4ª",
+            "pt-PT": "4ª",
+            "gn-PY": "4ª",
+            "en-US": "4ª",
+            "es-ES": "4ª",
+            "fr-FR": "4ª"
+          }
+        },
+        "intervalToNext": {
+          "basis": "calendar",
+          "value": 1,
+          "unit": "year"
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "4 doses",
+      "pt-PT": "4 doses",
+      "gn-PY": "4 doses",
+      "en-US": "4 doses",
+      "es-ES": "4 doses",
+      "fr-FR": "4 doses"
+    }
+  },
+  "sources": [
+    {
+      "id": "editorial",
+      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
+    }
+  ]
+}

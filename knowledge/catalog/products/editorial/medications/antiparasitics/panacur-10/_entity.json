@@ -1,24 +1,72 @@
 {
-  "schemaVersion": 1,
-  "entityType": "product",
   "id": "10ebef6d-019c-49f2-b045-5ca347e89741",
-  "typeTermKey": "medication.antiparasitic.endoparasiticide",
-  "classificationTermKeys": [
-    "origin.allopathic",
-    "therapeuticAction.control"
-  ],
-  "regions": [
-    "BRA"
-  ],
-  "manufacturerId": "453bf23c-08cf-4b91-a370-483b1ef6646d",
-  "activeIngredientIds": [
-    "e552d865-eb96-40f6-835c-5ced63404da3"
-  ],
-  "regulatoryIdentifiers": {
-    "brazilMapa": null,
-    "unitedStatesNada": null,
-    "unitedStatesAnada": null,
-    "gtinEan": null
+  "profile": "catalog.product",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "medicinal",
+    "categories": {
+      "vocabularyId": "product-types",
+      "conceptIds": [
+        "medication.antiparasitic.endoparasiticide"
+      ]
+    },
+    "organizations": [
+      {
+        "organizationId": "453bf23c-08cf-4b91-a370-483b1ef6646d",
+        "role": "manufacturer",
+        "sourceId": "editorial"
+      }
+    ],
+    "marketAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "editorial"
+      }
+    ],
+    "applicableTaxa": [
+      {
+        "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+        "sourceId": "editorial"
+      }
+    ],
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "product-classifications",
+          "conceptIds": [
+            "origin.allopathic",
+            "therapeuticAction.control"
+          ]
+        },
+        "sourceId": "editorial",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "formulation": {
+      "components": [
+        {
+          "id": "e552d865-eb96-40f6-835c-5ced63404da3",
+          "substanceId": "e552d865-eb96-40f6-835c-5ced63404da3",
+          "role": "active",
+          "sourceId": "editorial"
+        }
+      ]
+    },
+    "targets": [
+      {
+        "target": {
+          "vocabularyId": "product-targets",
+          "conceptIds": [
+            "parasite.endoparasite",
+            "parasite.giardia",
+            "parasite.nematode"
+          ]
+        },
+        "sourceId": "editorial"
+      }
+    ]
   },
   "localizedContent": {
     "name": {
@@ -38,12 +86,10 @@
       "fr-FR": []
     }
   },
-  "targetTermKeys": [
-    "parasite.endoparasite",
-    "parasite.giardia",
-    "parasite.nematode"
-  ],
-  "applicableTaxonTermKeys": [
-    "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris"
+  "sources": [
+    {
+      "id": "editorial",
+      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
+    }
   ]
 }

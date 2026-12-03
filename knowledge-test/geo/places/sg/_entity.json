@@ -1,0 +1,36 @@
+{
+  "id": "sg",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 1.35,
+      "longitude": 103.8
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Singapura",
+      "pt-PT": "Singapura",
+      "gn-PY": "Singapore",
+      "en-US": "Singapore",
+      "es-ES": "Singapur",
+      "fr-FR": "Singapour"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "SG"
+    }
+  ]
+}

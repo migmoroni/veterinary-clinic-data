@@ -1,42 +1,46 @@
 # Autoria De Conhecimento
 
-`knowledge/` contém somente `source.json` e seus JSONs tabulares, documentos e
-mídias inventariados. Esta pasta inteira é sincronizada e materializada na
-máquina que opera o Rails. Cada registro declara IDs e relações; pastas e nomes
-de arquivos organizam a edição e não definem identidades.
+Edite `knowledge/` para conteúdo oficial e `knowledge-test/` para exemplos de
+integração. Cada raiz é autocontida e usa o mesmo contrato. JSON, Markdown e
+mídia são sincronizados integralmente com a máquina que executará o pipeline.
 
-Os contratos técnicos ficam em `../veterinary-clinic/apps/hub-server/contracts/`.
-JSON contém arrays de um único tipo, selecionado pelo inventário. Há seis
-traduções explícitas por entidade; `life.name` é nulo e o nome está no termo
-apontado por `taxonId`. Espécies e raças usam os IDs canônicos do app. Os demais
-termos têm IDs autorais persistentes; editar o texto ou mover um termo conserva
-seu ID. Cada seção declara proprietário, chave, ordem, títulos e seis caminhos
-Markdown. Cada mídia declara `assetKey`, proprietário, caminho, tipo, legendas e
-alternativas. Bytes ficam fora do SQLite e são compartilhados por SHA-256.
+1. Copie o modelo do perfil em `authoring/examples/` para uma pasta legível.
+2. Crie um ID estável e preencha os nomes e fatos conhecidos no `_entity.json`.
+3. Declare relações por ID nos campos próprios. Em life, mantenha a hierarquia
+   de pastas coerente com os pais e contextos declarados.
+4. Omita fatos desconhecidos. Nome científico, rank, status taxonômico, natureza
+   da substância e fontes podem estar em elaboração, conforme o perfil. Relações,
+   unidades e identificadores presentes continuam sujeitos à integridade.
+5. Adicione textos em `_content/<locale>.md`, com headings como
+   `## [Descrição](#description)`, e registre os documentos em `editorial.documents`.
+6. Coloque mídia em `_media/` e declare recursos, variantes, direitos, autores e
+   textos alternativos/legendas. Não faça inventário manual de bytes ou hashes.
+7. Valide a raiz editada. Para publicar, informe explicitamente os IDs da seleção
+   e suas dependências, além do locale.
 
-`authoring/section-templates.json` é uma referência editorial de seções; não é
-entrada do build nem outro validador. Os registros de seção e os contratos do
-Rails definem o conteúdo efetivamente construído.
-
-Depois de editar os dados, declarar novos caminhos/tipos em `source.json`, e
-executar em `../veterinary-clinic/apps/hub-server`, com o ambiente do operador:
-
-```sh
-mise exec -- bin/rails hub:source:seal
-mise exec -- bin/rails hub:source:audit
+```bash
+mise run knowledge:check -- --root knowledge --mode authoring
+mise run knowledge:check -- --root knowledge-test --mode authoring
+mise run knowledge:check -- --root knowledge --mode publication --id br --locale pt-BR
 ```
 
-O primeiro comando atualiza tamanhos/hashes dos caminhos declarados. Não gera
-catálogos. O segundo confere bytes, campos, IDs, relações e cobertura; imprime o
-relatório sem gravá-lo na fonte. Também é possível auditar a partir do monorepo:
+Todos os mapas usam locales explícitos: `pt-BR`, `pt-PT`, `gn-PY`, `en-US`,
+`es-ES` e `fr-FR`. Não há fallback. Nomes científicos, códigos e fatos neutros
+não precisam ser repetidos como traduções. Publicação exige os textos necessários
+no idioma selecionado e revisão editorial quando o perfil a exige.
 
-```sh
-pnpm knowledge:audit -- --source ../veterinary-clinic-data/knowledge
-```
+Rótulos de campos ficam em `authoring/field-labels.json`; não são conceitos
+selecionáveis do catálogo. Os vocabulários de domínio ficam em `taxonomies/`.
+Via e forma farmacêutica usam eixos distintos. Origem variável usa o estado de
+`origin`; não é uma localidade. O registro de seções fica em `_standards/sections.json`.
 
-Captura e build são solicitados pela API Rails (`/admin/source-revisions` e
-`/admin/builds`). A raiz operacional é disjunta da autoria. O worker usa a revisão
-fechada, gera um SQLite por idioma e objetos de mídia; o app recebe os artefatos.
-O perfil e os limites de autoria/escala estão em `contracts/corpus.md` no hub.
-Textos demonstrativos e traduções existentes requerem revisão editorial antes
-de uma publicação clínica; a validação técnica não certifica seu conteúdo.
+`clinical/protocol/` fornece moldes de sequência e períodos. Seus IDs organizam
+a autoria; o uso no app materializa estrutura e relações próprias no banco privado.
+
+A preservação da reforma tem evidência específica no plano. Ela não é inventário
+manual de autoria nem entrada do build. DuckDB lerá os `_entity.json` diretamente;
+a adaptação do pipeline Rails e do app ocorre após concluir o contrato da fonte.
+
+Referências: [padrões](docs/knowledge-standards.md), [contrato comum](docs/common-contract.md),
+[editorial](docs/editorial-contract.md), [protocolos](docs/protocols-contract.md)
+e [plano](docs/plans/knowledge-reform/README.md).

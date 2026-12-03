@@ -1,26 +1,71 @@
 {
-  "schemaVersion": 1,
-  "entityType": "product",
   "id": "5ac62e14-f4b9-465a-8451-2b98bca77269",
-  "typeTermKey": "medication.antiparasitic.endectocide",
-  "classificationTermKeys": [
-    "origin.allopathic",
-    "therapeuticAction.control"
-  ],
-  "regions": [
-    "BRA"
-  ],
-  "manufacturerId": "93249ad0-f3b1-4d3b-b482-8bff9a419603",
-  "activeIngredientIds": [
-    "7cce2524-d9ac-4d6e-97e2-18f7e488ee16",
-    "9aba4d14-23bb-4f25-bae1-6f0a6f3e37c5",
-    "1abdddb0-c611-4ef5-aabd-1c5026a286c6"
-  ],
-  "regulatoryIdentifiers": {
-    "brazilMapa": null,
-    "unitedStatesNada": null,
-    "unitedStatesAnada": null,
-    "gtinEan": null
+  "profile": "catalog.product",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "medicinal",
+    "categories": {
+      "vocabularyId": "product-types",
+      "conceptIds": [
+        "medication.antiparasitic.endectocide"
+      ]
+    },
+    "organizations": [
+      {
+        "organizationId": "93249ad0-f3b1-4d3b-b482-8bff9a419603",
+        "role": "manufacturer",
+        "sourceId": "editorial"
+      }
+    ],
+    "marketAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "editorial"
+      }
+    ],
+    "applicableTaxa": [
+      {
+        "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+        "sourceId": "editorial"
+      }
+    ],
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "product-classifications",
+          "conceptIds": [
+            "origin.allopathic",
+            "therapeuticAction.control"
+          ]
+        },
+        "sourceId": "editorial",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "formulation": {
+      "components": [
+        {
+          "id": "7cce2524-d9ac-4d6e-97e2-18f7e488ee16",
+          "substanceId": "7cce2524-d9ac-4d6e-97e2-18f7e488ee16",
+          "role": "active",
+          "sourceId": "editorial"
+        },
+        {
+          "id": "9aba4d14-23bb-4f25-bae1-6f0a6f3e37c5",
+          "substanceId": "9aba4d14-23bb-4f25-bae1-6f0a6f3e37c5",
+          "role": "active",
+          "sourceId": "editorial"
+        },
+        {
+          "id": "1abdddb0-c611-4ef5-aabd-1c5026a286c6",
+          "substanceId": "1abdddb0-c611-4ef5-aabd-1c5026a286c6",
+          "role": "active",
+          "sourceId": "editorial"
+        }
+      ]
+    }
   },
   "localizedContent": {
     "name": {
@@ -40,7 +85,10 @@
       "fr-FR": []
     }
   },
-  "applicableTaxonTermKeys": [
-    "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris"
+  "sources": [
+    {
+      "id": "editorial",
+      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
+    }
   ]
 }

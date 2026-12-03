@@ -1,0 +1,29 @@
+{
+  "id": "example-species",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "scientificName": "Exemplus fictus",
+    "taxonRank": "species",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "classification",
+    "parentNameUsageID": "example-taxon"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Espécie de exemplo",
+      "en-US": "Example species",
+      "pt-PT": "Example species (pt-PT)",
+      "gn-PY": "Example species (gn-PY)",
+      "es-ES": "Example species (es-ES)",
+      "fr-FR": "Example species (fr-FR)"
+    }
+  },
+  "sources": [
+    {
+      "id": "classification",
+      "title": "Classificação sintética para testes",
+      "url": "https://example.org/checklist"
+    }
+  ]
+}

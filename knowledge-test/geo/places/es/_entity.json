@@ -1,0 +1,36 @@
+{
+  "id": "es",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 40.5,
+      "longitude": -3.7
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Espanha",
+      "pt-PT": "Espanha",
+      "gn-PY": "Spain",
+      "en-US": "Spain",
+      "es-ES": "España",
+      "fr-FR": "Espagne"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "ES"
+    }
+  ]
+}

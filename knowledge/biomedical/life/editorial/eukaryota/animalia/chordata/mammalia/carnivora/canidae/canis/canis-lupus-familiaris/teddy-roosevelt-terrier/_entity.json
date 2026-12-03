@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "4cef007d-7c26-4e56-ba1d-672ff8405aed",
-  "classifications": {
-    "originPlaceIds": [
-      "us"
-    ],
-    "bodyMetrics": {
-      "size": "small"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "us"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Teddy Roosevelt Terrier",
+      "pt-PT": "Teddy Roosevelt Terrier",
+      "gn-PY": "Teddy Roosevelt Terrier",
+      "en-US": "Teddy Roosevelt Terrier",
+      "es-ES": "Teddy Roosevelt Terrier",
+      "fr-FR": "Teddy Roosevelt Terrier"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.teddyRooseveltTerrier"
+  }
 }

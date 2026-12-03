@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "6c61f95a-0f87-4fe2-a653-c0b6fb8f6de6",
-  "classifications": {
-    "originPlaceIds": [
-      "ru"
-    ],
-    "bodyMetrics": {
-      "size": "small"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "ru"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Tsvetnaya Bolonka Russo",
+      "pt-PT": "Tsvetnaya Bolonka Russo",
+      "gn-PY": "Tsvetnaya Bolonka ruso",
+      "en-US": "Russian Tsvetnaya Bolonka",
+      "es-ES": "Tsvetnaya Bolonka ruso",
+      "fr-FR": "Bolonka Zwetna russe"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.russianTsvetnayaBolonka"
+  }
 }

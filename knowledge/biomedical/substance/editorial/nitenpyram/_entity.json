@@ -1,0 +1,31 @@
+{
+  "id": "0a86ea8d-df19-4b1f-884e-2439685db3a8",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "data": {
+    "categories": {
+      "vocabularyId": "active-ingredient-types",
+      "conceptIds": [
+        "antiInfective.antiparasitic.neonicotinoids"
+      ]
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Nitenpiram",
+      "pt-PT": "Nitenpiram",
+      "gn-PY": "Nitenpiram",
+      "en-US": "Nitenpyram",
+      "es-ES": "Nitenpiram",
+      "fr-FR": "Nitenpyram"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  }
+}

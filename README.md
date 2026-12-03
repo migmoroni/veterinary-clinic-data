@@ -1,12 +1,13 @@
 # Veterinary Clinic Data
 
-O acervo de autoria fica em `knowledge/`, com JSON, Markdown e mídias locais,
+O acervo oficial fica em `knowledge/`; `knowledge-test/` contém exemplos completos
+para testes com os mesmos contratos. JSON, Markdown e mídias locais são
 sincronizados com a nuvem. Seus arquivos permanecem fora do Git do aplicativo.
 
 A validação local cobre contratos comuns, vocabulários, localidades, life,
 substâncias, condições, organizações, produtos e o componente editorial de
 Markdown, idiomas, mídias e protocolos clínicos reutilizáveis. A reforma
-do acervo seguem as próximas fases:
+do acervo segue o plano:
 
 - [Comece pelo plano de reforma](docs/plans/knowledge-reform/README.md).
 - [Padrões e escolhas dos dados](docs/knowledge-standards.md).
@@ -16,7 +17,8 @@ Este trabalho define e reforma a fonte de conhecimento. Depois de sua conclusão
 os planos de `docs/plans/knowledge-server`, no repositório `veterinary-clinic`,
 serão ajustados para que o Rails opere DuckDB, gere SQLite e distribua os pacotes.
 
-O acervo ativo é reformado na fase 09. O plano segue o
+Os acervos seguem o contrato da reforma; a prova de leitura e escala é a fase 10.
+O plano segue o
 [protocolo Meta-Harness](docs/meta-harness-simple.md).
 
 Prepare o ambiente e consulte os comandos em [toolchain.md](docs/toolchain.md).
@@ -27,4 +29,5 @@ Resultados: [fase 01](docs/plans/knowledge-reform/validation-01.md) e
 [fase 05](docs/plans/knowledge-reform/validation-05.md) e
 [fase 06](docs/plans/knowledge-reform/validation-06.md) e
 [fase 07](docs/plans/knowledge-reform/validation-07.md) e
-[fase 08](docs/plans/knowledge-reform/validation-08.md).
+[fase 08](docs/plans/knowledge-reform/validation-08.md) e
+[fase 09](docs/plans/knowledge-reform/validation-09.md).

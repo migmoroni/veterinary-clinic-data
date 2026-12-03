@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "48eb2a02-a347-48af-ac4d-d6fc31cdf615",
-  "classifications": {
-    "originPlaceIds": [
-      "ro"
-    ],
-    "bodyMetrics": {
-      "size": "giant"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "ro"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "giant"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Pastor Romeno Miorítico",
+      "pt-PT": "Pastor Romeno Miorítico",
+      "gn-PY": "Pastor rumano miorítico",
+      "en-US": "Romanian Mioritic Shepherd Dog",
+      "es-ES": "Pastor rumano miorítico",
+      "fr-FR": "Berger roumain de Mioritza"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.romanianMioriticShepherdDog"
+  }
 }

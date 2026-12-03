@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "b5f34cfc-84b2-4be2-8e6a-8da57a81d06c",
-  "classifications": {
-    "originPlaceIds": [
-      "dk"
-    ],
-    "bodyMetrics": {
-      "size": "small"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "dk"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Farmdog Dinamarquês-Sueco",
+      "pt-PT": "Farmdog Dinamarquês-Sueco",
+      "gn-PY": "Perro de granja danés-sueco",
+      "en-US": "Danish-Swedish Farmdog",
+      "es-ES": "Perro de granja danés-sueco",
+      "fr-FR": "Chien de ferme dano-suédois"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.danishSwedishFarmdog"
+  }
 }

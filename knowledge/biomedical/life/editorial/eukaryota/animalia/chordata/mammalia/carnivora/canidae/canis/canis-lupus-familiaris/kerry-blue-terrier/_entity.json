@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "fc97149f-6f59-46a7-ab57-99baecc8f64e",
-  "classifications": {
-    "originPlaceIds": [
-      "ie"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "ie"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Kerry Blue Terrier",
+      "pt-PT": "Kerry Blue Terrier",
+      "gn-PY": "Kerry Blue Terrier",
+      "en-US": "Kerry Blue Terrier",
+      "es-ES": "Kerry Blue Terrier",
+      "fr-FR": "Kerry Blue Terrier"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.kerryBlueTerrier"
+  }
 }

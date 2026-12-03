@@ -1,0 +1,36 @@
+{
+  "id": "d508a1be-2ed3-4f20-a1ab-e9494e6b9355",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "parentNameUsageID": "3a4e7d47-44c1-4cb0-8a14-85fc1247d78b",
+    "scientificName": "Mammalia",
+    "taxonRank": "class",
+    "taxonomicStatus": "accepted",
+    "nameAccordingToSourceId": "synthetic"
+  },
+  "localizedContent": {
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Mamíferos",
+      "pt-PT": "Mamíferos",
+      "gn-PY": "Mammalia",
+      "en-US": "Mammals",
+      "es-ES": "Mamíferos",
+      "fr-FR": "Mammifères"
+    }
+  },
+  "sources": [
+    {
+      "id": "synthetic",
+      "title": "Dados sintéticos de demonstração; sem verificação científica, clínica ou regulatória"
+    }
+  ]
+}

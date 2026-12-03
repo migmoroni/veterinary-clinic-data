@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "c0aab201-5161-4b79-9817-ae1a6b03f743",
-  "classifications": {
-    "originPlaceIds": [
-      "mm"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "mm"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Sagrado da Birmânia",
+      "pt-PT": "Sagrado da Birmânia",
+      "gn-PY": "Sagrado de Birmania",
+      "en-US": "Sacred Birman",
+      "es-ES": "Sagrado de Birmania",
+      "fr-FR": "Sacré de Birmanie"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus.sacredBirman"
+  }
 }

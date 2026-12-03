@@ -1,0 +1,36 @@
+{
+  "id": "jp",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 36.2,
+      "longitude": 138.3
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Japão",
+      "pt-PT": "Japão",
+      "gn-PY": "Japan",
+      "en-US": "Japan",
+      "es-ES": "Japón",
+      "fr-FR": "Japon"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "JP"
+    }
+  ]
+}

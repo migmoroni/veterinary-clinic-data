@@ -1,0 +1,36 @@
+{
+  "id": "dk",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 56.3,
+      "longitude": 9.5
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Dinamarca",
+      "pt-PT": "Dinamarca",
+      "gn-PY": "Denmark",
+      "en-US": "Denmark",
+      "es-ES": "Dinamarca",
+      "fr-FR": "Danemark"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "DK"
+    }
+  ]
+}

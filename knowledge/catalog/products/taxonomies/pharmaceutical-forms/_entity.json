@@ -1,0 +1,238 @@
+{
+  "id": "pharmaceutical-forms",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "catalog.product"
+    ],
+    "purpose": "pharmaceutical-forms",
+    "structure": "list",
+    "selection": {
+      "min": 0,
+      "max": 1
+    },
+    "concepts": [
+      {
+        "id": "pharmaceuticalForm.capsule",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Cápsula",
+            "pt-PT": "Cápsula",
+            "gn-PY": "Cápsula",
+            "en-US": "Capsule",
+            "es-ES": "Cápsula",
+            "fr-FR": "Gélule"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.collar",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Coleira",
+            "pt-PT": "Coleira",
+            "gn-PY": "Coleira",
+            "en-US": "Collar",
+            "es-ES": "Collar",
+            "fr-FR": "Collier"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.deviceOrConsumable",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Dispositivo ou consumível",
+            "pt-PT": "Dispositivo ou consumível",
+            "gn-PY": "Dispositivo ou consumível",
+            "en-US": "Device or consumable",
+            "es-ES": "Dispositivo o consumible",
+            "fr-FR": "Dispositif ou consommable"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.feedOrKibble",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Alimento ou ração",
+            "pt-PT": "Alimento ou ração",
+            "gn-PY": "Alimento ou ração",
+            "en-US": "Feed or kibble",
+            "es-ES": "Alimento o pienso",
+            "fr-FR": "Aliment ou croquettes"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.injectableSolution",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Solução injetável",
+            "pt-PT": "Solução injetável",
+            "gn-PY": "Solução injetável",
+            "en-US": "Injectable solution",
+            "es-ES": "Solución inyectable",
+            "fr-FR": "Solution injectable"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.ointmentOrCream",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Pomada, creme, pasta ou gel",
+            "pt-PT": "Pomada, creme, pasta ou gel",
+            "gn-PY": "Pomada, creme, pasta ou gel",
+            "en-US": "Ointment, cream, paste or gel",
+            "es-ES": "Pomada, crema, pasta o gel",
+            "fr-FR": "Pommade, crème, pâte ou gel"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.oralSuspension",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Suspensão oral",
+            "pt-PT": "Suspensão oral",
+            "gn-PY": "Suspensão oral",
+            "en-US": "Oral suspension",
+            "es-ES": "Suspensión oral",
+            "fr-FR": "Suspension orale"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.palatableTablet",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Comprimido palatável",
+            "pt-PT": "Comprimido palatável",
+            "gn-PY": "Comprimido palatável",
+            "en-US": "Palatable tablet",
+            "es-ES": "Comprimido palatable",
+            "fr-FR": "Comprimé appétent"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.pourOn",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Pour-on",
+            "pt-PT": "Pour-on",
+            "gn-PY": "Pour-on",
+            "en-US": "Pour-on",
+            "es-ES": "Pour-on",
+            "fr-FR": "Pour-on"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.powder",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Pó, grânulos ou sachês",
+            "pt-PT": "Pó, grânulos ou saquetas",
+            "gn-PY": "Pó, grânulos ou sachês",
+            "en-US": "Powder, granules or sachets",
+            "es-ES": "Polvo, gránulos o sobres",
+            "fr-FR": "Poudre, granulés ou sachets"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.shampoo",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Shampoo",
+            "pt-PT": "Champô",
+            "gn-PY": "Shampoo",
+            "en-US": "Shampoo",
+            "es-ES": "Champú",
+            "fr-FR": "Shampooing"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.soapOrBar",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Sabonete ou barra",
+            "pt-PT": "Sabonete ou barra",
+            "gn-PY": "Sabonete ou barra",
+            "en-US": "Soap or bar",
+            "es-ES": "Jabón o barra",
+            "fr-FR": "Savon ou pain"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.solution",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Solução de uso geral",
+            "pt-PT": "Solução de uso geral",
+            "gn-PY": "Solução de uso geral",
+            "en-US": "General-use solution",
+            "es-ES": "Solución de uso general",
+            "fr-FR": "Solution à usage général"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.spotOn",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Spot-on",
+            "pt-PT": "Spot-on",
+            "gn-PY": "Spot-on",
+            "en-US": "Spot-on",
+            "es-ES": "Spot-on",
+            "fr-FR": "Spot-on"
+          }
+        }
+      },
+      {
+        "id": "pharmaceuticalForm.tablet",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Comprimido",
+            "pt-PT": "Comprimido",
+            "gn-PY": "Comprimido",
+            "en-US": "Tablet",
+            "es-ES": "Comprimido",
+            "fr-FR": "Comprimé"
+          }
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Formas farmacêuticas",
+      "pt-PT": "Formas farmacêuticas",
+      "gn-PY": "Formas farmacêuticas",
+      "en-US": "Formas farmacêuticas",
+      "es-ES": "Formas farmacêuticas",
+      "fr-FR": "Formas farmacêuticas"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "ca",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 56.1,
+      "longitude": -106.3
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Canadá",
+      "pt-PT": "Canadá",
+      "gn-PY": "Canada",
+      "en-US": "Canada",
+      "es-ES": "Canadá",
+      "fr-FR": "Canada"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "CA"
+    }
+  ]
+}

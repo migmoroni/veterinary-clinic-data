@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "f4d755f8-4f61-4187-9d27-8b02dd4702c4",
-  "classifications": {
-    "originPlaceIds": [
-      "wales"
-    ],
-    "bodyMetrics": {
-      "size": "small"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "wales"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Welsh Terrier",
+      "pt-PT": "Welsh Terrier",
+      "gn-PY": "Welsh Terrier",
+      "en-US": "Welsh Terrier",
+      "es-ES": "Welsh Terrier",
+      "fr-FR": "Welsh Terrier"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.welshTerrier"
+  }
 }

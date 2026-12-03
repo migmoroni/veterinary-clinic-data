@@ -1,0 +1,36 @@
+{
+  "id": "si",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 46.1,
+      "longitude": 14.9
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Eslovênia",
+      "pt-PT": "Eslovénia",
+      "gn-PY": "Slovenia",
+      "en-US": "Slovenia",
+      "es-ES": "Eslovenia",
+      "fr-FR": "Slovénie"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "SI"
+    }
+  ]
+}

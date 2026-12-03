@@ -1,0 +1,257 @@
+{
+  "id": "product-classifications",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "data": {
+    "scope": [
+      "catalog.product"
+    ],
+    "purpose": "classification",
+    "structure": "tree",
+    "selection": {
+      "min": 0
+    },
+    "concepts": [
+      {
+        "id": "commercial",
+        "role": "group",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Comercial",
+            "pt-PT": "Comercial",
+            "gn-PY": "Comercial",
+            "en-US": "Commercial",
+            "es-ES": "Comercial",
+            "fr-FR": "Commerciale"
+          }
+        },
+        "children": [
+          {
+            "id": "commercial.compounded",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Manipulado",
+                "pt-PT": "Manipulado",
+                "gn-PY": "Manipulado",
+                "en-US": "Compounded",
+                "es-ES": "Formulado",
+                "fr-FR": "Préparé"
+              }
+            }
+          },
+          {
+            "id": "commercial.generic",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Genérico",
+                "pt-PT": "Genérico",
+                "gn-PY": "Genérico",
+                "en-US": "Generic",
+                "es-ES": "Genérico",
+                "fr-FR": "Générique"
+              }
+            }
+          },
+          {
+            "id": "commercial.reference",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Referência",
+                "pt-PT": "Referência",
+                "gn-PY": "Referência",
+                "en-US": "Reference",
+                "es-ES": "Referencia",
+                "fr-FR": "Référence"
+              }
+            }
+          },
+          {
+            "id": "commercial.similar",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Similar",
+                "pt-PT": "Similar",
+                "gn-PY": "Similar",
+                "en-US": "Similar",
+                "es-ES": "Similar",
+                "fr-FR": "Similaire"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "origin",
+        "role": "group",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Origem",
+            "pt-PT": "Origem",
+            "gn-PY": "Origem",
+            "en-US": "Origin",
+            "es-ES": "Origen",
+            "fr-FR": "Origine"
+          }
+        },
+        "children": [
+          {
+            "id": "origin.allopathic",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Alopático",
+                "pt-PT": "Alopático",
+                "gn-PY": "Alopático",
+                "en-US": "Allopathic",
+                "es-ES": "Alopático",
+                "fr-FR": "Allopathique"
+              }
+            }
+          },
+          {
+            "id": "origin.biological",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Biológico",
+                "pt-PT": "Biológico",
+                "gn-PY": "Biológico",
+                "en-US": "Biological",
+                "es-ES": "Biológico",
+                "fr-FR": "Biologique"
+              }
+            }
+          },
+          {
+            "id": "origin.homeopathic",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Homeopático",
+                "pt-PT": "Homeopático",
+                "gn-PY": "Homeopático",
+                "en-US": "Homeopathic",
+                "es-ES": "Homeopático",
+                "fr-FR": "Homéopathique"
+              }
+            }
+          },
+          {
+            "id": "origin.phytotherapeutic",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Fitoterápico",
+                "pt-PT": "Fitoterápico",
+                "gn-PY": "Fitoterápico",
+                "en-US": "Phytotherapeutic",
+                "es-ES": "Fitoterápico",
+                "fr-FR": "Phytothérapeutique"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "therapeuticAction",
+        "role": "group",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Ação terapêutica",
+            "pt-PT": "Ação terapêutica",
+            "gn-PY": "Ação terapêutica",
+            "en-US": "Therapeutic action",
+            "es-ES": "Acción terapéutica",
+            "fr-FR": "Action thérapeutique"
+          }
+        },
+        "children": [
+          {
+            "id": "therapeuticAction.control",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Controle",
+                "pt-PT": "Controlo",
+                "gn-PY": "Controle",
+                "en-US": "Control",
+                "es-ES": "Control",
+                "fr-FR": "Contrôle"
+              }
+            }
+          },
+          {
+            "id": "therapeuticAction.curative",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Curativa",
+                "pt-PT": "Curativa",
+                "gn-PY": "Curativa",
+                "en-US": "Curative",
+                "es-ES": "Curativa",
+                "fr-FR": "Curative"
+              }
+            }
+          },
+          {
+            "id": "therapeuticAction.palliative",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Paliativa",
+                "pt-PT": "Paliativa",
+                "gn-PY": "Paliativa",
+                "en-US": "Palliative",
+                "es-ES": "Paliativa",
+                "fr-FR": "Palliative"
+              }
+            }
+          },
+          {
+            "id": "therapeuticAction.prophylactic",
+            "role": "concept",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "Profilática",
+                "pt-PT": "Profilática",
+                "gn-PY": "Profilática",
+                "en-US": "Prophylactic",
+                "es-ES": "Profiláctica",
+                "fr-FR": "Prophylactique"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "product-class",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "pt-BR": "Synthetic pt-BR",
+            "pt-PT": "Synthetic pt-PT",
+            "gn-PY": "Synthetic gn-PY",
+            "en-US": "Synthetic en-US",
+            "es-ES": "Synthetic es-ES",
+            "fr-FR": "Synthetic fr-FR"
+          }
+        }
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "product classifications",
+      "pt-PT": "product classifications",
+      "gn-PY": "product classifications",
+      "en-US": "product classifications",
+      "es-ES": "product classifications",
+      "fr-FR": "product classifications"
+    }
+  }
+}

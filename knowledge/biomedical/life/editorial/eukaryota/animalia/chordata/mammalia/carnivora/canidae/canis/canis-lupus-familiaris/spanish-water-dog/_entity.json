@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "6ff38299-32cd-4cf6-aabb-ddf6d5fc42a7",
-  "classifications": {
-    "originPlaceIds": [
-      "es"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "es"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Cão de Água Espanhol",
+      "pt-PT": "Cão de Água Espanhol",
+      "gn-PY": "Perro de agua español",
+      "en-US": "Spanish Water Dog",
+      "es-ES": "Perro de agua español",
+      "fr-FR": "Chien d'eau espagnol"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.spanishWaterDog"
+  }
 }

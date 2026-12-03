@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "knowledge": {
+      "type": "array",
+      "items": {
+        "$ref": "../../contracts/knowledge/common/id.schema.json"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "knowledge-test": {
+      "const": "all"
+    }
+  },
+  "required": [
+    "knowledge",
+    "knowledge-test"
+  ],
+  "additionalProperties": false
+}

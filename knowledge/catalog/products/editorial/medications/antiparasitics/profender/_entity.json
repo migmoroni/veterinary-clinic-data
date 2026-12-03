@@ -1,26 +1,82 @@
 {
-  "schemaVersion": 1,
-  "entityType": "product",
   "id": "661d17b4-632a-4a7d-be9a-92c25758bdd4",
-  "typeTermKey": "medication.antiparasitic.endoparasiticide",
-  "classificationTermKeys": [
-    "origin.allopathic",
-    "therapeuticAction.control",
-    "administrationRoute.topical"
-  ],
-  "regions": [
-    "BRA"
-  ],
-  "manufacturerId": "f12a7466-ea74-4d71-b923-5e714c671f8a",
-  "activeIngredientIds": [
-    "af5091cf-1fb6-4104-83fb-e65fd5c4d72f",
-    "43e22778-1801-4c2a-ad8d-434de9654eaa"
-  ],
-  "regulatoryIdentifiers": {
-    "brazilMapa": null,
-    "unitedStatesNada": null,
-    "unitedStatesAnada": null,
-    "gtinEan": null
+  "profile": "catalog.product",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "medicinal",
+    "categories": {
+      "vocabularyId": "product-types",
+      "conceptIds": [
+        "medication.antiparasitic.endoparasiticide"
+      ]
+    },
+    "organizations": [
+      {
+        "organizationId": "f12a7466-ea74-4d71-b923-5e714c671f8a",
+        "role": "manufacturer",
+        "sourceId": "editorial"
+      }
+    ],
+    "marketAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "editorial"
+      }
+    ],
+    "applicableTaxa": [
+      {
+        "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+        "sourceId": "editorial"
+      }
+    ],
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "product-classifications",
+          "conceptIds": [
+            "origin.allopathic",
+            "therapeuticAction.control"
+          ]
+        },
+        "sourceId": "editorial",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "formulation": {
+      "components": [
+        {
+          "id": "af5091cf-1fb6-4104-83fb-e65fd5c4d72f",
+          "substanceId": "af5091cf-1fb6-4104-83fb-e65fd5c4d72f",
+          "role": "active",
+          "sourceId": "editorial"
+        },
+        {
+          "id": "43e22778-1801-4c2a-ad8d-434de9654eaa",
+          "substanceId": "43e22778-1801-4c2a-ad8d-434de9654eaa",
+          "role": "active",
+          "sourceId": "editorial"
+        }
+      ],
+      "routes": {
+        "vocabularyId": "administration-routes",
+        "conceptIds": [
+          "administrationRoute.topical"
+        ]
+      }
+    },
+    "targets": [
+      {
+        "target": {
+          "vocabularyId": "product-targets",
+          "conceptIds": [
+            "parasite.endoparasite"
+          ]
+        },
+        "sourceId": "editorial"
+      }
+    ]
   },
   "localizedContent": {
     "name": {
@@ -40,10 +96,10 @@
       "fr-FR": []
     }
   },
-  "targetTermKeys": [
-    "parasite.endoparasite"
-  ],
-  "applicableTaxonTermKeys": [
-    "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus"
+  "sources": [
+    {
+      "id": "editorial",
+      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
+    }
   ]
 }

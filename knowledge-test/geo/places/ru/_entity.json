@@ -1,0 +1,36 @@
+{
+  "id": "ru",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country",
+    "centroid": {
+      "latitude": 61.5,
+      "longitude": 105.3
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Rússia",
+      "pt-PT": "Rússia",
+      "gn-PY": "Russia",
+      "en-US": "Russia",
+      "es-ES": "Rusia",
+      "fr-FR": "Russie"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "RU"
+    }
+  ]
+}

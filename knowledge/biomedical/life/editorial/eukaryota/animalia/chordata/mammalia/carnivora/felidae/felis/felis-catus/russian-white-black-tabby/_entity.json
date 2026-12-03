@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "871ac490-82ba-4673-a380-fc3727d67c5b",
-  "classifications": {
-    "originPlaceIds": [
-      "au"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "au"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Russian White, Black e Tabby",
+      "pt-PT": "Russian White, Black e Tabby",
+      "gn-PY": "Russian White, Black y Tabby",
+      "en-US": "Russian White, Black, and Tabby",
+      "es-ES": "Russian White, Black y Tabby",
+      "fr-FR": "Russe blanc, noir et tabby"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus.russianWhiteBlackTabby"
+  }
 }

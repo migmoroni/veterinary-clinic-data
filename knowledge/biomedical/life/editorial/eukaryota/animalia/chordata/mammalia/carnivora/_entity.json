@@ -1,8 +1,10 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "b92e0157-576c-4909-aeea-ed65c7b5f3d3",
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora",
+  "profile": "life.taxon",
+  "schemaVersion": 1,
+  "data": {
+    "parentNameUsageID": "d508a1be-2ed3-4f20-a1ab-e9494e6b9355"
+  },
   "localizedContent": {
     "aliases": {
       "pt-BR": [],
@@ -11,6 +13,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Carnívoros",
+      "pt-PT": "Carnívoros",
+      "gn-PY": "Carnivora",
+      "en-US": "Carnivorans",
+      "es-ES": "Carnívoros",
+      "fr-FR": "Carnivores"
     }
   }
 }

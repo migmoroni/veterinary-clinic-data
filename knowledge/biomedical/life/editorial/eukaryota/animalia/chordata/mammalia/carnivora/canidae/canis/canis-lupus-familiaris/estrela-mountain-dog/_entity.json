@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "1b3c206e-ea8b-46fd-bdc3-48e11400b746",
-  "classifications": {
-    "originPlaceIds": [
-      "pt"
-    ],
-    "bodyMetrics": {
-      "size": "giant"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "pt"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "giant"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Cão da Serra da Estrela",
+      "pt-PT": "Cão da Serra da Estrela",
+      "gn-PY": "Perro de la Sierra de la Estrella",
+      "en-US": "Estrela Mountain Dog",
+      "es-ES": "Perro de la Sierra de la Estrella",
+      "fr-FR": "Chien de montagne de l'Estrela"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.estrelaMountainDog"
+  }
 }

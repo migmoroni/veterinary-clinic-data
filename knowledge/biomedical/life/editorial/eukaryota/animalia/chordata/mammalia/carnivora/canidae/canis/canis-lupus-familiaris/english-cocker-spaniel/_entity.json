@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "cdcb0d4f-4f43-4282-a9aa-551d4496c1bf",
-  "classifications": {
-    "originPlaceIds": [
-      "england"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "england"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Cocker Spaniel Inglês",
+      "pt-PT": "Cocker Spaniel inglês",
+      "gn-PY": "Cocker Spaniel inglés",
+      "en-US": "English Cocker Spaniel",
+      "es-ES": "Cocker Spaniel inglés",
+      "fr-FR": "Cocker Spaniel anglais"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.englishCockerSpaniel"
+  }
 }

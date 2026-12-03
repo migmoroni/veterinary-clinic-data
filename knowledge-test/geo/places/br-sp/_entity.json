@@ -1,0 +1,25 @@
+{
+  "id": "br-sp",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166:-2",
+      "value": "BR-SP"
+    }
+  ],
+  "data": {
+    "kind": "subdivision",
+    "parentId": "br"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "São Paulo",
+      "pt-PT": "São Paulo",
+      "gn-PY": "São Paulo",
+      "en-US": "São Paulo",
+      "es-ES": "São Paulo",
+      "fr-FR": "São Paulo"
+    }
+  }
+}

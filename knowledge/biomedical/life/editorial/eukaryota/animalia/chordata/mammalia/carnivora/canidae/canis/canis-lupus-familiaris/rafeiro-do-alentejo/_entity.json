@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "bfec3d68-47ee-4122-993b-932aa3277f54",
-  "classifications": {
-    "originPlaceIds": [
-      "pt"
-    ],
-    "bodyMetrics": {
-      "size": "giant"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "pt"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "giant"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Rafeiro do Alentejo",
+      "pt-PT": "Rafeiro do Alentejo",
+      "gn-PY": "Rafeiro do Alentejo",
+      "en-US": "Rafeiro do Alentejo",
+      "es-ES": "Rafeiro do Alentejo",
+      "fr-FR": "Rafeiro de l'Alentejo"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.rafeiroDoAlentejo"
+  }
 }

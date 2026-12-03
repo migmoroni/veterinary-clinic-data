@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "17151873-b226-4293-a042-c0b9a8d852fb",
-  "classifications": {
-    "originPlaceIds": [
-      "th"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "th"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Thai Bangkaew",
+      "pt-PT": "Thai Bangkaew",
+      "gn-PY": "Thai Bangkaew",
+      "en-US": "Thai Bangkaew Dog",
+      "es-ES": "Thai Bangkaew",
+      "fr-FR": "Chien Bangkaew thaïlandais"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.thaiBangkaewDog"
+  }
 }

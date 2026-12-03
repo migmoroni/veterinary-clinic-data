@@ -47,3 +47,9 @@ run = ".venv/bin/python -m tools.testing --pattern test_editorial.py"
 
 [tasks."check:protocols"]
 run = ".venv/bin/python -m tools.testing --pattern test_protocols.py"
+
+[tasks."check:corpus"]
+run = ".venv/bin/python -m tools.corpus corpus"
+
+[tasks."check:publication"]
+run = ".venv/bin/python -m tools.corpus publication"

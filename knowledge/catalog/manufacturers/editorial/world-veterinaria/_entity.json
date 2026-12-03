@@ -1,34 +1,59 @@
 {
-	"schemaVersion": 1,
-	"entityType": "manufacturer",
-	"id": "33e5bfd1-2843-46c9-9afd-a30f78f4b087",
-	"typeTermKey": "veterinaryIndustrial.veterinaryIndustrialLaboratory",
-	"classificationTermKeys": [
-		"regulatoryStatus.veterinaryIndustrial",
-		"commercialFlow.distributorNetwork",
-		"qualityStandard.gmpCertified"
-	],
-	"regions": [
-		"BRA"
-	],
-	"website": null,
-	"localizedContent": {
-		"name": {
-			"pt-BR": "World Veterinária",
-			"pt-PT": "World Veterinária",
-			"gn-PY": "World Veterinária",
-			"en-US": "World Veterinária",
-			"es-ES": "World Veterinária",
-			"fr-FR": "World Veterinária"
-		},
-		"aliases": {
-			"pt-BR": [],
-			"pt-PT": [],
-			"gn-PY": [],
-			"en-US": [],
-			"es-ES": [],
-			"fr-FR": []
-		}
-	},
-	"sectionStandardKey": "catalog.manufacturer.profile"
+  "id": "33e5bfd1-2843-46c9-9afd-a30f78f4b087",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "data": {
+    "categories": {
+      "vocabularyId": "manufacturer-types",
+      "conceptIds": [
+        "veterinaryIndustrial.veterinaryIndustrialLaboratory"
+      ]
+    },
+    "classifications": [
+      {
+        "selection": {
+          "vocabularyId": "manufacturer-classifications",
+          "conceptIds": [
+            "regulatoryStatus.veterinaryIndustrial",
+            "commercialFlow.distributorNetwork",
+            "qualityStandard.gmpCertified"
+          ]
+        },
+        "sourceId": "editorial",
+        "context": {
+          "scope": "general"
+        }
+      }
+    ],
+    "serviceAreas": [
+      {
+        "placeId": "br",
+        "sourceId": "editorial"
+      }
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "World Veterinária",
+      "pt-PT": "World Veterinária",
+      "gn-PY": "World Veterinária",
+      "en-US": "World Veterinária",
+      "es-ES": "World Veterinária",
+      "fr-FR": "World Veterinária"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  },
+  "sources": [
+    {
+      "id": "editorial",
+      "title": "Cadastro editorial Veterinary Clinic; procedência do registro, sem certificação científica"
+    }
+  ]
 }

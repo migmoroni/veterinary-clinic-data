@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "b4453495-433a-49f9-ac3f-ee2921f321e5",
-  "classifications": {
-    "originPlaceIds": [
-      "ua"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "ua"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Levkoy Ucraniano",
+      "pt-PT": "Levkoy Ucraniano",
+      "gn-PY": "Levkoy ucraniano",
+      "en-US": "Ukrainian Levkoy",
+      "es-ES": "Levkoy ucraniano",
+      "fr-FR": "Levkoy ukrainien"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.felidae.felis.felisCatus.ukrainianLevkoy"
+  }
 }

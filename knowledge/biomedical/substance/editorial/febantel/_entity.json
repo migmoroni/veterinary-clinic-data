@@ -1,0 +1,31 @@
+{
+  "id": "dfc38256-ecf1-4f1e-8571-6647b678c3be",
+  "profile": "substance.definition",
+  "schemaVersion": 1,
+  "data": {
+    "categories": {
+      "vocabularyId": "active-ingredient-types",
+      "conceptIds": [
+        "antiInfective.antiparasitic.benzimidazoles"
+      ]
+    }
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Febantel",
+      "pt-PT": "Febantel",
+      "gn-PY": "Febantel",
+      "en-US": "Febantel",
+      "es-ES": "Febantel",
+      "fr-FR": "Fébantel"
+    },
+    "aliases": {
+      "pt-BR": [],
+      "pt-PT": [],
+      "gn-PY": [],
+      "en-US": [],
+      "es-ES": [],
+      "fr-FR": []
+    }
+  }
+}

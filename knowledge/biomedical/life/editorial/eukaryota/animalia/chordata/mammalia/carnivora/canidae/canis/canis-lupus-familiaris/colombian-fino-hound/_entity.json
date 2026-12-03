@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "26455a3d-2308-4447-bf48-7ac8a81464d0",
-  "classifications": {
-    "originPlaceIds": [
-      "co"
-    ],
-    "bodyMetrics": {
-      "size": "medium"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "co"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "medium"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Sabueso Fino Colombiano",
+      "pt-PT": "Sabueso Fino Colombiano",
+      "gn-PY": "Sabueso fino colombiano",
+      "en-US": "Colombian Fino Hound",
+      "es-ES": "Sabueso fino colombiano",
+      "fr-FR": "Fino colombien"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.colombianFinoHound"
+  }
 }

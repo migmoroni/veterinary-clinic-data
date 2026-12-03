@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "89305aa1-ba6a-41ac-96b1-f381b3ea50fe",
-  "classifications": {
-    "originPlaceIds": [
-      "it"
-    ],
-    "bodyMetrics": {
-      "size": "small"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "it"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Galgo Italiano",
+      "pt-PT": "Galgo italiano",
+      "gn-PY": "Galgo italiano",
+      "en-US": "Italian Greyhound",
+      "es-ES": "Galgo italiano",
+      "fr-FR": "Petit lévrier italien"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.italianGreyhound"
+  }
 }

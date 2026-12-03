@@ -2,8 +2,10 @@
 
 ## Escopo
 
-Este plano pertence a `veterinary-clinic-data`. A fonte ativa é exclusivamente
-`knowledge/`. Documentação, contratos, exemplos e verificações também ficam
+Este plano pertence a `veterinary-clinic-data`. As fontes são `knowledge/`, oficial,
+e `knowledge-test/`, de testes. Cada operação escolhe uma raiz autocontida e usa
+os mesmos schemas, sem resolver referências ou completar fatos com a outra.
+Documentação, contratos, exemplos e verificações também ficam
 neste workspace; não se copiam conteúdos reais ou mídias para o Git do app.
 
 A entrega é o formato de autoria e o acervo reformado. Rails continua sendo o
@@ -72,6 +74,7 @@ veterinary-clinic-data/
 │   │   └── products/editorial/<grupo>/<produto>/
 │   ├── clinical/protocol/<nome-legível>/
 │   └── geo/places/<localidade>/
+├── knowledge-test/                    # mesmo formato, dados para integração
 ├── contracts/knowledge/
 │   ├── common/                        # envelope e tipos reutilizáveis
 │   ├── profiles/                      # schemas e regras por domínio

@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "entityType": "life",
   "id": "33f8b6be-3ca1-4b10-8812-f15c20242bf6",
-  "classifications": {
-    "originPlaceIds": [
-      "tibet"
-    ],
-    "bodyMetrics": {
-      "size": "small"
+  "profile": "life.breed",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "breed",
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "features": {
+      "origin": {
+        "status": "known",
+        "placeIds": [
+          "tibet"
+        ]
+      },
+      "size": {
+        "vocabularyId": "life-sizes",
+        "conceptIds": [
+          "small"
+        ]
+      }
     }
   },
   "localizedContent": {
@@ -18,7 +28,14 @@
       "en-US": [],
       "es-ES": [],
       "fr-FR": []
+    },
+    "name": {
+      "pt-BR": "Spaniel Tibetano",
+      "pt-PT": "Spaniel Tibetano",
+      "gn-PY": "Spaniel tibetano",
+      "en-US": "Tibetan Spaniel",
+      "es-ES": "Spaniel tibetano",
+      "fr-FR": "Épagneul tibétain"
     }
-  },
-  "typeTermKey": "eukaryota.animalia.chordata.mammalia.carnivora.canidae.canis.canisLupusFamiliaris.tibetanSpaniel"
+  }
 }

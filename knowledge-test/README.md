@@ -10,12 +10,17 @@ Os mesmos schemas de `knowledge/` validam esta raiz. Cada referência resolve aq
 Todos os objetos ficam em `editorial/` do domínio; as classificações ficam
 em `taxonomies/`. A organização interna é livre, com relações explícitas por ID.
 
-Em life, `taxonomies/biological/` define a classificação científica.
+Em life, `taxonomies/biological/` contém 18 táxons científicos e dois níveis
+terminais `breeds`, de cães e gatos. São entidades descritivas: cada uma tem manifesto, resumo e página em
+`_content/` nos seis idiomas. O conteúdo pertence ao próprio táxon, incluindo
+os níveis superiores, que podem ter página sem objeto editorial.
 `editorial/eukaryota/animalia/` organiza cães, gatos, lobo, Toxocara canis e
 raças como convenção de navegação. Os níveis intermediários são apenas pastas;
 seus dados taxonômicos pertencem às definições em taxonomies.
-Cada objeto declara seu `taxonId`. Raças e variedades concretas mantêm relações
-próprias. Sinônimos científicos pertencem à classificação.
+Animais declaram `taxonId`. Raças e variedades declaram `classificationId` para
+o nível geral `breeds`, que referencia a espécie/subespécie por `taxonId`.
+Raças individuais existem somente em editorial. `Canis familiaris` consta nos
+aliases do táxon do cão doméstico.
 
 `taxonomies/skull-conformations/` define braquicefalia, selecionada pelo objeto
 Pug. `taxonomies/breed-status/` define condição racial; “sem raça definida”

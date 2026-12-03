@@ -31,6 +31,15 @@ Todos os mapas usam locales explícitos: `pt-BR`, `pt-PT`, `gn-PY`, `en-US`,
 não precisam ser repetidos como traduções. Publicação exige os textos necessários
 no idioma selecionado e revisão editorial quando o perfil a exige.
 
+Em `life/taxonomies/biological/`, cada nível tem seu manifesto e `_content/`.
+Escreva o resumo curto em `localizedContent.summary` e a página no Markdown.
+Não é preciso criar objeto em `editorial/` para dar uma página à classificação.
+Pais e nomes aceitos permanecem referências explícitas. O
+[modelo de táxon](authoring/models/life-taxon.md) detalha o procedimento.
+O [modelo de breeds](authoring/models/life-breed-classification.md) define o nível
+terminal geral de raças. Objetos de raças usam `classificationId` para esse nível;
+ele aponta ao táxon científico por `taxonId`. Raças individuais ficam em editorial.
+
 Rótulos de campos ficam em `authoring/field-labels.json`; não são conceitos
 selecionáveis do catálogo. Os vocabulários de domínio ficam em `taxonomies/`.
 Via e forma farmacêutica usam eixos distintos. Origem variável usa o estado de

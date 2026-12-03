@@ -94,8 +94,11 @@ veterinary-clinic-data/
 ```
 
 Classificações ficam em `taxonomies/` do domínio. Definições biológicas usam
-`life/taxonomies/biological/`; os objetos de life usam `taxonId` e seleções de
-vocabulários. Cada definição existe uma única vez. A estrutura de diretórios
+`life/taxonomies/biological/`; animais usam `taxonId`, raças usam `classificationId`
+do nível terminal `breeds`, e ambos podem usar seleções de
+vocabulários. Cada definição existe uma única vez. A taxonomia biológica é
+descritiva: cada nível representado tem `_entity.json` e `_content/`, com resumo
+e página pelo ID do táxon, sem duplicação em `editorial/`. A estrutura de diretórios
 é uma convenção de organização, sem impor relações entre os registros.
 
 `backups/` e `nao-usar/` não participam de buscas, validação ou leitura DuckDB;

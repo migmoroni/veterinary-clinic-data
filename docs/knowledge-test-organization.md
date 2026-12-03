@@ -8,9 +8,15 @@ Seus fatos, traduções e períodos não recebem conferência científica nesta 
 
 A classificação biológica fica em `life/taxonomies/biological/`. As raízes deste
 recorte representam domínios biológicos, com pais e nomes aceitos explícitos.
-Animais, raças e variedades concretas ficam em `life/editorial/` e indicam
-`taxonId`. A organização editorial é livre; este acervo usa a hierarquia como
-convenção. Pastas de níveis classificatórios não têm manifesto editorial.
+Animais, raças e variedades concretas ficam em `life/editorial/`. Animais usam
+`taxonId`; raças usam `classificationId` para o nível terminal `breeds` da espécie
+ou subespécie. `breeds` define a classificação geral de raças, sem rank científico
+ou raças individuais na árvore taxonômica. A organização editorial é livre; este acervo usa a hierarquia como
+convenção. Dentro de `editorial/`, as pastas usadas apenas para organizar
+níveis classificatórios não têm manifesto. Em `taxonomies/biological/`, cada
+nível possui `_entity.json`, resumo e seis documentos em `_content/`, com página
+própria e referências locais. O contrato está em
+[taxonomias descritivas](descriptive-taxonomies.md).
 
 Conformação craniana e condição racial são eixos em `taxonomies/`. A raça Pug
 exemplifica a seleção de braquicefalia. “Sem raça definida” não cria uma raça

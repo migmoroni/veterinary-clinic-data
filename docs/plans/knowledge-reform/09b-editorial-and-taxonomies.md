@@ -15,7 +15,7 @@ classificações aplicáveis por ID. Nenhum pai ou rank é inferido do caminho.
   com os termos Darwin Core e IDs estáveis.
 - `life.animal` representa o objeto de catálogo de um animal em `life/editorial/`,
   com `taxonId` obrigatório. Não é o registro de um paciente individual.
-- `life.breed` representa raças e variedades concretas, com `taxonId` e, quando
+- `life.breed` representa raças e variedades concretas, com `classificationId` do nível `breeds` e, quando
   pertinente, `parentBreedId`; a posição da pasta não define esses vínculos.
 - Características classificatórias são seleções de `knowledge.vocabulary`.
   Braquicefalia e condição racial pertencem a eixos em `taxonomies/`.

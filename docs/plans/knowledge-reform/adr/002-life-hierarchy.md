@@ -10,7 +10,8 @@ organização de autoria; não determinam relações, identidade ou significado.
 
 Life usa a hierarquia biológica como convenção para localizar animais e raças.
 Os níveis classificatórios são definidos em `taxonomies/biological/`. Objetos
-apontam a esses táxons por `taxonId`. Não existe manifesto editorial para
+de animais apontam a esses táxons por `taxonId`; raças usam `classificationId`
+para o nível terminal descritivo `breeds`. Não existe manifesto editorial para
 representar apenas um nível classificatório.
 
 ## Consequências

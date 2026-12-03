@@ -21,14 +21,16 @@ critérios do acervo de teste.
 | `knowledge.vocabulary` | 14 | 14 |
 | `life.animal` | 2 | 4 |
 | `life.breed` | 406 | 5 |
-| `life.taxon` | 11 | 19 |
+| `life.breed-classification` | 2 | 2 |
+| `life.taxon` | 11 | 18 |
 | `substance.definition` | 15 | 13 |
 
-A fonte oficial contém 606 entidades em 608 arquivos. O acervo de teste reúne
-159 entidades, 252 documentos localizados e quatro mídias em 417 arquivos.
+A fonte oficial contém 608 entidades e 13 documentos em rascunho, em 623 arquivos.
+O acervo de teste reúne 160 entidades, 372 documentos localizados e quatro mídias
+em 538 arquivos. Os 18 táxons científicos e os dois níveis `breeds` de teste têm
+resumo e página nos seis idiomas.
 
-As definições biológicas mantêm seus IDs e dados: 11 na fonte oficial e 19
-na fonte de teste. As 406 raças oficiais e as quatro raças/variedades já
+As definições biológicas somam 11 na fonte oficial e 18 na fonte de teste. As 406 raças oficiais e as quatro raças/variedades já
 representadas no teste mantêm seus arquivos. O teste inclui também o Pug.
 As localidades e os protocolos mantêm seus conteúdos em pastas editoriais.
 
@@ -36,10 +38,10 @@ As localidades e os protocolos mantêm seus conteúdos em pastas editoriais.
 
 | Parte | Organização |
 | --- | --- |
-| Life | Definições científicas em taxonomies; objetos de animais e raças em editorial, com taxonId |
+| Life | Táxons científicos e nível terminal breeds em taxonomies; animais por taxonId e raças por classificationId em editorial |
 | Cães | Classificação biológica por ID; conformação craniana e condição racial em eixos próprios |
 | Raças | Labrador Retriever, Poodle, variedade anã, Siamês e Pug, com vínculos explícitos |
-| Sinônimo | Canis familiaris é uma definição taxonômica que aponta ao nome aceito do cão |
+| Nomes alternativos | Canis familiaris está nos aliases de Canis lupus familiaris |
 | Substâncias | Identidades de bases, sais, hidrato, antígeno e cal sodada; relações químicas explícitas |
 | Condições | Toxocaríase, raiva e piodermite; hospedeiros separados de agentes etiológicos |
 | Produtos | Drontal Plus, Drontal Puppy, Defensor e Synulox 50 mg; cada um é um produto individual |
@@ -71,4 +73,6 @@ integra o gate corrente; a validação do estado atual é independente dessa evi
 A revisão de objetos e taxonomias mantém evidências em
 `.work/evidence/editorial-taxonomies/`. Seu contrato está na
 [fase 09b](09b-editorial-and-taxonomies.md); os resultados estão na
-[validação 09b](validation-09b.md).
+[validação 09b](validation-09b.md). O conteúdo próprio dos táxons está
+formalizado na [fase 09c](09c-descriptive-taxonomy.md), com
+[gates registrados](validation-09c.md).

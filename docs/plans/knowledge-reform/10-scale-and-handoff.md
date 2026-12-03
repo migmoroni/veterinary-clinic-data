@@ -1,6 +1,6 @@
 # Fase 10 — Leitura Direta, Escala E Entrega Ao Servidor
 
-Dependência: [09b](09b-editorial-and-taxonomies.md). Esta fase prova que o contrato de autoria
+Dependência: [09c](09c-descriptive-taxonomy.md). Esta fase prova que o contrato de autoria
 é consumível; não implementa o pipeline Rails ou o banco SQLite de produção.
 Os ensaios selecionam uma raiz por vez: oficial `knowledge/` ou de integração
 `knowledge-test/`, sem combinação ou fallback. Autoria incompleta não se torna
@@ -42,7 +42,11 @@ incremental e integração do app.
 Ensaios obrigatórios:
 
 1. Leitura do acervo reformado e fixtures de todos os perfis, incluindo estruturas
-   aninhadas, composições, referências, idiomas e metadados de mídia.
+   aninhadas, composições, referências, idiomas e metadados de mídia. Incluir
+   resumos e documentos próprios dos táxons em `taxonomies/biological/`, com
+   relações taxonômicas e dos objetos, sem restringir páginas à pasta `editorial/`.
+   Verificar a cadeia raça/variedade → `classificationId` → nível `breeds` →
+   `taxonId` → ancestral científico; não duplicar objetos de raças na taxonomia.
 2. Metadados em escala: JSON de tamanhos variados, muitos arquivos, vocabulários
    e relações densas. Medir tempo, RSS, bytes lidos e temporários.
 3. Mídias em escala: arquivos grandes e pequenos; leitura/hash em fluxo, sem

@@ -5,6 +5,11 @@ entidade da pasta imediata. `_standards/sections.json` registra seções e regra
 por perfil; o modelo fica em [authoring/sections.json](../authoring/sections.json).
 Os acervos oficial e de teste seguem as mesmas regras; exemplos são sintéticos.
 
+O campo `editorial` também pertence às entidades em `taxonomies/`. Ele declara
+conteúdo da entidade, independentemente de sua pasta. A taxonomia biológica
+descritiva usa esse contrato para páginas, resumos e mídia de cada táxon;
+consulte [taxonomias descritivas](descriptive-taxonomies.md).
+
 ## Documentos E Seções
 
 `editorial.documents` associa locale a `{id, path, status, sectionSources?}`.
@@ -39,8 +44,10 @@ seção repetida/desconhecida ou não permitida pelo perfil são erros.
 O registro é fechado e verifica perfis registrados, chaves únicas e referências.
 Cada perfil tem seções permitidas e obrigatórias quando apresenta documento.
 `condition.monograph` exige documento publicado com `description` e `references`;
-a configuração não pode remover esse mínimo. Outros perfis permitem autoria sem
-monografia. Se uma entidade declara documentos, a publicação exige o documento
+`life.taxon` e `life.breed-classification` exigem documento publicado com
+`description`. A configuração não pode
+remover esses mínimos. A autoria admite documentos ainda não escritos.
+Se uma entidade declara documentos, a publicação exige o documento
 no locale solicitado. Documentos publicados precisam estar `reviewed`, conter
 texto nas seções obrigatórias e títulos registrados no locale. Subtítulos,
 separadores e blocos de código vazios não preenchem uma seção obrigatória. Seções opcionais

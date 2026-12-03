@@ -79,10 +79,18 @@ arquivos, ciclos ou validade das classificações selecionadas.
 A classificação biológica usa `life.taxon`, com os termos escolhidos do
 [Darwin Core](https://dwc.tdwg.org/terms/#taxon). Definições de nome científico,
 rank, pai, nome aceito e fonte ficam em `life/taxonomies/biological/`.
-O ID interno corresponde a `taxonID`, escrito uma única vez.
+O ID interno corresponde a `taxonID`, escrito uma única vez. Biological é uma
+[taxonomia descritiva](descriptive-taxonomies.md): cada nível tem seu manifesto,
+resumo localizado e conteúdo próprio em `_content/`, permitindo página pelo ID
+do táxon. Dados científicos usam Darwin Core; o conteúdo usa o envelope comum.
+As taxonomias principais de conditions e substance serão formalizadas em tarefas
+próprias, seguindo esse padrão de entidades descritivas e seus termos de domínio.
 
 Os objetos de animais e raças ficam em `life/editorial/`, nos perfis
-`life.animal` e `life.breed`, com `taxonId` explícito. Um animal editorial é
+`life.animal` e `life.breed`. Animais usam `taxonId`; raças usam `classificationId`
+para `life.breed-classification`, o nível terminal `breeds` do táxon. Essa extensão
+do catálogo tem definição, resumo e página, sem rank científico ou cópias das
+raças individuais. Seu `taxonId` identifica a espécie/subespécie. Um animal editorial é
 um objeto do catálogo, não um paciente individual. Definições classificatórias
 como reino, família e gênero não criam objetos editoriais.
 

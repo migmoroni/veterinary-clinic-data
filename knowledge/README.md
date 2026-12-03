@@ -4,8 +4,9 @@
 `_entity.json`; textos por idioma ficam em `_content/` e mídias em `_media/`.
 Objetos ficam em `editorial/`, classificações em `taxonomies/` de cada domínio.
 As pastas são livres. Em life, usamos a hierarquia biológica como convenção;
-as definições científicas ficam em `taxonomies/biological/` e cada objeto
-de animal ou raça declara seu `taxonId`. IDs não dependem de nomes ou caminhos.
+as definições científicas ficam em `taxonomies/biological/`. Animais declaram
+`taxonId`; raças declaram `classificationId` do nível geral `breeds`, que aponta
+ao táxon científico. IDs não dependem de nomes ou caminhos.
 
 ```text
 knowledge/
@@ -20,6 +21,11 @@ knowledge/
 ├── clinical/protocol/editorial/<molde>/
 └── geo/places/editorial/<lugar>/
 ```
+
+Cada nível de `life/taxonomies/biological/` tem `_entity.json` e `_content/`.
+As páginas oficiais ainda não escritas são rascunhos em português; resumos e
+traduções podem ser acrescentados quando disponíveis. A página pertence à
+classificação, com identidade própria, mesmo sem objeto editorial correspondente.
 
 Dados científicos desconhecidos podem ficar omitidos na autoria. Valores e
 relações presentes sempre precisam ser válidos. Publicação exige completude

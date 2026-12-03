@@ -14,12 +14,13 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 
 ## Comece Aqui
 
-**Próxima fase: [10 — Escala e entrega](10-scale-and-handoff.md).**
+**Próxima fase: [10 — Leitura direta, escala e entrega](10-scale-and-handoff.md).**
 A [revisão dos acervos](corpus-review.md) registra a fonte oficial e `knowledge-test/`.
-As fases 01–09 e a revisão 09b estão concluídas. A
-[validação de objetos e taxonomias](validation-09b.md) registra o contrato atual,
-os 414 testes dos dados e as 14 verificações gerais aprovadas.
-A fonte oficial mantém suas pendências editoriais.
+As fases 01–09 e as revisões 09b–09c estão concluídas. O [state](state.md) registra
+a classificação descritiva, o nível terminal `breeds` e as referências dos objetos.
+A [validação 09c](validation-09c.md) registra 449 testes dos dados e 14 verificações
+gerais em PASS. A base de teste publica em seis idiomas; a fonte oficial mantém
+suas pendências editoriais.
 A [revisão temporal](protocol-time-review.md) registra a semântica confirmada.
 A [ADR 012](adr/012-clinical-templates.md) define `clinical` como moldes que o app
 materializa com estrutura própria; a fase 09 adota `clinical/protocol/editorial/`.
@@ -50,7 +51,8 @@ indicado pelo usuário, mantida aqui para que o plano seja autocontido.
 | [08](08-treatment-protocols.md) | Protocolos clínicos reutilizáveis | 03–07 |
 | [09](09-corpus-reform.md) | Acervo ativo reformado, revisado e validado | 01–08 |
 | [09b](09b-editorial-and-taxonomies.md) | Objetos, classificações e organização livre em todos os domínios | 09 |
-| [10](10-scale-and-handoff.md) | Prova de leitura direta, escala e entrega ao servidor | 09b |
+| [09c](09c-descriptive-taxonomy.md) | Táxons com resumo, documentos e página próprios | 09b |
+| [10](10-scale-and-handoff.md) | Prova de leitura direta, escala e entrega ao servidor | 09c |
 
 Nas fases 01–08, schemas e exemplos sintéticos estabelecem o contrato; o acervo
 ativo é reformado na fase 09. Essa ordem evita alterar centenas de registros

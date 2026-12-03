@@ -20,6 +20,7 @@ ROOT = BASE + "/root"
 GENUS = ROOT + "/organizational/genus"
 SPECIES = GENUS + "/species"
 DOMESTIC = SPECIES + "/domestic"
+CLASSIFICATION = DOMESTIC + "/breeds"
 BREED = "biomedical/life/editorial/root/organizational/genus/species/domestic/breed"
 VARIETY = BREED + "/variety"
 ANIMAL = "biomedical/life/editorial/animals/domestic"
@@ -86,7 +87,8 @@ class LifeTests(unittest.TestCase):
         self.assertEqual(counts["life.taxon"], 5)
         self.assertEqual(counts["life.breed"], 2)
         self.assertEqual(counts["life.animal"], 1)
-        self.assertEqual(report.entities, 13)
+        self.assertEqual(counts["life.breed-classification"], 1)
+        self.assertEqual(report.entities, 14)
         report = validate(
             self.root,
             self.catalog,
@@ -194,9 +196,15 @@ class LifeTests(unittest.TestCase):
         self.update(SYNONYM, value)
         self.check_error("id.duplicate", "/id")
 
-    def test_variety_requires_parent_and_matching_taxon(self) -> None:
-        self.change(VARIETY, "taxonId", "taxon-species")
-        self.check_error("life.taxon_context", "/data/parentBreedId")
+    def test_variety_requires_parent_and_matching_classification(self) -> None:
+        folder = SPECIES + "/breeds"
+        shutil.copytree(self.root / CLASSIFICATION, self.root / folder)
+        classification = self.value(folder)
+        classification["id"] = "species-breeds"
+        classification["data"] = {"taxonId": "taxon-species"}
+        self.update(folder, classification)
+        self.change(VARIETY, "classificationId", "species-breeds")
+        self.check_error("life.classification_context", "/data/parentBreedId")
         value = self.value(VARIETY)
         data = value["data"]
         assert isinstance(data, dict)
@@ -214,10 +222,10 @@ class LifeTests(unittest.TestCase):
         self.update(ANIMAL, value)
         self.check_error("schema.required", "/data")
 
-    def test_breed_and_animal_need_accepted_species_or_subspecies(self) -> None:
-        self.change(BREED, "taxonId", "taxon-genus")
+    def test_animal_needs_accepted_species_or_subspecies(self) -> None:
+        self.change(ANIMAL, "taxonId", "taxon-genus")
         self.check_error("life.taxon_rank", "/data/taxonId")
-        self.change(BREED, "taxonId", "taxon-synonym")
+        self.change(ANIMAL, "taxonId", "taxon-synonym")
         self.check_error("life.accepted", "/data/taxonId")
 
     def test_animals_reference_science_instead_of_redeclaring_it(self) -> None:

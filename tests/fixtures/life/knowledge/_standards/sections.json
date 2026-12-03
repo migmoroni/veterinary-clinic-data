@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "sections": [
+    {
+      "key": "description",
+      "titles": {
+        "pt-BR": "Sobre",
+        "en-US": "About",
+        "pt-PT": "Sobre",
+        "gn-PY": "Rehegua",
+        "es-ES": "Sobre",
+        "fr-FR": "À propos"
+      }
+    },
+    {
+      "key": "references",
+      "titles": {
+        "pt-BR": "Referências",
+        "en-US": "References",
+        "pt-PT": "Referências",
+        "gn-PY": "Referencias",
+        "es-ES": "Referencias",
+        "fr-FR": "Références"
+      }
+    },
+    {
+      "key": "characteristics",
+      "titles": {
+        "pt-BR": "Características",
+        "en-US": "Characteristics",
+        "pt-PT": "Características",
+        "gn-PY": "Tekoha",
+        "es-ES": "Características",
+        "fr-FR": "Caractéristiques"
+      }
+    },
+    {
+      "key": "morphology",
+      "titles": {
+        "pt-BR": "Morfologia",
+        "en-US": "Morphology",
+        "pt-PT": "Morfologia",
+        "gn-PY": "Morfología",
+        "es-ES": "Morfología",
+        "fr-FR": "Morphologie"
+      }
+    },
+    {
+      "key": "behavior",
+      "titles": {
+        "pt-BR": "Comportamento",
+        "en-US": "Behavior",
+        "pt-PT": "Comportamento",
+        "gn-PY": "Tekove",
+        "es-ES": "Comportamiento",
+        "fr-FR": "Comportement"
+      }
+    },
+    {
+      "key": "clinicalSigns",
+      "titles": {
+        "pt-BR": "Sinais clínicos",
+        "en-US": "Clinical signs",
+        "pt-PT": "Sinais clínicos",
+        "gn-PY": "Señal clínica",
+        "es-ES": "Signos clínicos",
+        "fr-FR": "Signes cliniques"
+      }
+    },
+    {
+      "key": "diagnosis",
+      "titles": {
+        "pt-BR": "Diagnóstico",
+        "en-US": "Diagnosis",
+        "pt-PT": "Diagnóstico",
+        "gn-PY": "Diagnóstico",
+        "es-ES": "Diagnóstico",
+        "fr-FR": "Diagnostic"
+      }
+    },
+    {
+      "key": "management",
+      "titles": {
+        "pt-BR": "Conduta",
+        "en-US": "Management",
+        "pt-PT": "Conduta",
+        "gn-PY": "Ñangareko",
+        "es-ES": "Manejo",
+        "fr-FR": "Prise en charge"
+      }
+    },
+    {
+      "key": "prevention",
+      "titles": {
+        "pt-BR": "Prevenção",
+        "en-US": "Prevention",
+        "pt-PT": "Prevenção",
+        "gn-PY": "Jejoko",
+        "es-ES": "Prevención",
+        "fr-FR": "Prévention"
+      }
+    },
+    {
+      "key": "uses",
+      "titles": {
+        "pt-BR": "Usos",
+        "en-US": "Uses",
+        "pt-PT": "Usos",
+        "gn-PY": "Jeporu",
+        "es-ES": "Usos",
+        "fr-FR": "Usages"
+      }
+    },
+    {
+      "key": "safety",
+      "titles": {
+        "pt-BR": "Segurança",
+        "en-US": "Safety",
+        "pt-PT": "Segurança",
+        "gn-PY": "Tekorosã",
+        "es-ES": "Seguridad",
+        "fr-FR": "Sécurité"
+      }
+    },
+    {
+      "key": "presentations",
+      "titles": {
+        "pt-BR": "Apresentações e concentrações",
+        "en-US": "Presentations and strengths",
+        "pt-PT": "Apresentações e concentrações",
+        "gn-PY": "Jehechauka ha concentración",
+        "es-ES": "Presentaciones y concentraciones",
+        "fr-FR": "Présentations et dosages"
+      }
+    },
+    {
+      "key": "indications",
+      "titles": {
+        "pt-BR": "Indicações e contraindicações",
+        "en-US": "Indications and contraindications",
+        "pt-PT": "Indicações e contraindicações",
+        "gn-PY": "Jeiporu ha ndojeiporúiva",
+        "es-ES": "Indicaciones y contraindicaciones",
+        "fr-FR": "Indications et contre-indications"
+      }
+    },
+    {
+      "key": "administration",
+      "titles": {
+        "pt-BR": "Administração e doses",
+        "en-US": "Administration and doses",
+        "pt-PT": "Administração e doses",
+        "gn-PY": "Ñeme’ẽ ha dosis",
+        "es-ES": "Administración y dosis",
+        "fr-FR": "Administration et doses"
+      }
+    },
+    {
+      "key": "interactions",
+      "titles": {
+        "pt-BR": "Interações medicamentosas",
+        "en-US": "Drug interactions",
+        "pt-PT": "Interações medicamentosas",
+        "gn-PY": "Pohã ñombojehe’a",
+        "es-ES": "Interacciones medicamentosas",
+        "fr-FR": "Interactions médicamenteuses"
+      }
+    },
+    {
+      "key": "pharmacology",
+      "titles": {
+        "pt-BR": "Farmacologia",
+        "en-US": "Pharmacology",
+        "pt-PT": "Farmacologia",
+        "gn-PY": "Farmacología",
+        "es-ES": "Farmacología",
+        "fr-FR": "Pharmacologie"
+      }
+    },
+    {
+      "key": "studies",
+      "titles": {
+        "pt-BR": "Estudos",
+        "en-US": "Studies",
+        "pt-PT": "Estudos",
+        "gn-PY": "Ñemoarandu",
+        "es-ES": "Estudios",
+        "fr-FR": "Études"
+      }
+    },
+    {
+      "key": "support",
+      "titles": {
+        "pt-BR": "Suporte",
+        "en-US": "Support",
+        "pt-PT": "Suporte",
+        "gn-PY": "Pytyvõ",
+        "es-ES": "Soporte",
+        "fr-FR": "Support"
+      }
+    },
+    {
+      "key": "portfolio",
+      "titles": {
+        "pt-BR": "Portfólio",
+        "pt-PT": "Portefólio",
+        "gn-PY": "Portfólio",
+        "en-US": "Portfolio",
+        "es-ES": "Portafolio",
+        "fr-FR": "Portefeuille"
+      }
+    },
+    {
+      "key": "videos",
+      "titles": {
+        "pt-BR": "Vídeos",
+        "pt-PT": "Vídeos",
+        "gn-PY": "Ta’angamýi",
+        "en-US": "Videos",
+        "es-ES": "Vídeos",
+        "fr-FR": "Vidéos"
+      }
+    },
+    {
+      "key": "distributors",
+      "titles": {
+        "pt-BR": "Distribuidores",
+        "pt-PT": "Distribuidores",
+        "gn-PY": "Mbohasahára",
+        "en-US": "Distributors",
+        "es-ES": "Distribuidores",
+        "fr-FR": "Distributeurs"
+      }
+    },
+    {
+      "key": "diseases",
+      "titles": {
+        "pt-BR": "Doenças",
+        "pt-PT": "Doenças",
+        "gn-PY": "Mba’asy",
+        "en-US": "Diseases",
+        "es-ES": "Enfermedades",
+        "fr-FR": "Maladies"
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "knowledge.vocabulary",
+      "allowedSections": [
+        "description",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "geo.place",
+      "allowedSections": [
+        "description",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "life.taxon",
+      "allowedSections": [
+        "description",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "life.breed-classification",
+      "allowedSections": [
+        "description",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "life.breed",
+      "allowedSections": [
+        "description",
+        "characteristics",
+        "morphology",
+        "behavior",
+        "references",
+        "diseases"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "life.animal",
+      "allowedSections": [
+        "description",
+        "characteristics",
+        "morphology",
+        "behavior",
+        "references",
+        "diseases"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "substance.definition",
+      "allowedSections": [
+        "description",
+        "uses",
+        "safety",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "condition.monograph",
+      "allowedSections": [
+        "description",
+        "clinicalSigns",
+        "diagnosis",
+        "management",
+        "prevention",
+        "references"
+      ],
+      "requiredSections": [
+        "description",
+        "references"
+      ]
+    },
+    {
+      "profile": "catalog.organization",
+      "allowedSections": [
+        "description",
+        "support",
+        "references",
+        "portfolio"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "catalog.product",
+      "allowedSections": [
+        "description",
+        "presentations",
+        "indications",
+        "administration",
+        "interactions",
+        "pharmacology",
+        "studies",
+        "references",
+        "videos",
+        "distributors"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "clinical.protocol",
+      "allowedSections": [
+        "description",
+        "administration",
+        "safety",
+        "references"
+      ],
+      "requiredSections": [
+        "description",
+        "references"
+      ]
+    }
+  ]
+}

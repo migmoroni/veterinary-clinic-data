@@ -22,5 +22,14 @@
       "es-ES": "Canis",
       "fr-FR": "Canis"
     }
+  },
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "page-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "draft"
+      }
+    }
   }
 }

@@ -17,6 +17,11 @@ from tools.schemas import LOCALES, Catalog, valid_uri
 
 MAX_MARKDOWN_BYTES = 4 * 1024**2
 REGISTRY = "_standards/sections.json"
+DOCUMENT_MINIMUMS = {
+    "condition.monograph": frozenset({"description", "references"}),
+    "life.taxon": frozenset({"description"}),
+    "life.breed-classification": frozenset({"description"}),
+}
 
 
 def obj(value: JSONValue) -> dict[str, JSONValue]:
@@ -147,13 +152,13 @@ class EditorialIndex:
                         "Seções obrigatórias/permitidas precisam resolver no registro",
                     )
                 )
-            if profile == "condition.monograph" and not {"description", "references"} <= required:
+            if not DOCUMENT_MINIMUMS.get(profile, frozenset()) <= required:
                 self.errors.append(
                     Diagnostic(
                         "editorial.registry_minimum",
                         REGISTRY,
                         pointer,
-                        "Condição exige description e references",
+                        "Perfil exige seções: " + ", ".join(sorted(DOCUMENT_MINIMUMS[profile])),
                     )
                 )
             self.rules[profile] = SectionRule(allowed, required)
@@ -168,13 +173,13 @@ class EditorialIndex:
         if (
             publishing
             and self.locale not in documents
-            and (documents or profile == "condition.monograph")
+            and (documents or profile in DOCUMENT_MINIMUMS)
         ):
-            code = (
-                "condition.publication_editorial"
-                if profile == "condition.monograph"
-                else "editorial.translation"
-            )
+            code = {
+                "condition.monograph": "condition.publication_editorial",
+                "life.taxon": "life.publication_editorial",
+                "life.breed-classification": "life.publication_editorial",
+            }.get(profile, "editorial.translation")
             self.errors.append(
                 Diagnostic(
                     code,

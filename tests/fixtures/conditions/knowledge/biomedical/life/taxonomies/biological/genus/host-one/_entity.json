@@ -13,6 +13,10 @@
     "name": {
       "pt-BR": "Exemplus primus",
       "en-US": "Exemplus primus"
+    },
+    "summary": {
+      "pt-BR": "Táxon ilustrativo para autoria.",
+      "en-US": "Illustrative taxon for authoring."
     }
   },
   "sources": [
@@ -26,5 +30,29 @@
       "title": "Terminologia fictícia; sem atribuição clínica",
       "url": "https://example.org/codes"
     }
-  ]
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "page-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "evidence"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "page-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "evidence"
+          ]
+        }
+      }
+    }
+  }
 }

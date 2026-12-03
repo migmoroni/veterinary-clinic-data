@@ -1,0 +1,60 @@
+{
+  "id": "1f19beba-e9b2-540a-a339-3393b987bb4d",
+  "profile": "life.breed-classification",
+  "schemaVersion": 1,
+  "data": {
+    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Raças de cães domésticos",
+      "pt-PT": "Raças de cães domésticos",
+      "en-US": "Domestic dog breeds",
+      "es-ES": "Razas de perros domésticos",
+      "fr-FR": "Races de chiens domestiques",
+      "gn-PY": "Jagua ñemoñare aty"
+    },
+    "summary": {
+      "pt-BR": "Raças e suas características dentro desta espécie ou subespécie.",
+      "pt-PT": "Raças e as suas características dentro desta espécie ou subespécie.",
+      "en-US": "Breeds and their characteristics within this species or subspecies.",
+      "es-ES": "Razas y sus características dentro de esta especie o subespecie.",
+      "fr-FR": "Races et leurs caractéristiques au sein de cette espèce ou sous-espèce.",
+      "gn-PY": "Ñemoñare aty ha heko peteĩ especie térã subespecie ryepýpe."
+    }
+  },
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "page-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed"
+      },
+      "pt-PT": {
+        "id": "page-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed"
+      },
+      "en-US": {
+        "id": "page-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed"
+      },
+      "es-ES": {
+        "id": "page-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed"
+      },
+      "fr-FR": {
+        "id": "page-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed"
+      },
+      "gn-PY": {
+        "id": "page-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed"
+      }
+    }
+  }
+}

@@ -186,5 +186,6 @@
         }
       }
     }
-  ]
+  ],
+  "description": "Entidade de taxonomia biológica descritiva: fatos Darwin Core, resumo localizado e documentos próprios pelo envelope comum. Autoria admite incompletude; publicação exige documento no locale selecionado."
 }

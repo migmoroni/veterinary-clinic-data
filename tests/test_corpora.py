@@ -62,6 +62,51 @@ class CorporaTests(unittest.TestCase):
                 self.assertEqual(data.get("taxonRank"), "domain", path)
         self.assertTrue(roots)
 
+    def test_breed_classifications_are_terminal_and_objects_reference_them(self) -> None:
+        for name in ("knowledge", "knowledge-test"):
+            root = REPO / name
+            paths = manifest_paths(root)
+            values = {identifier: obj(read_json(root, path)) for identifier, path in paths.items()}
+            classifications = {
+                identifier: value
+                for identifier, value in values.items()
+                if value["profile"] == "life.breed-classification"
+            }
+            self.assertTrue(classifications)
+            for identifier, value in classifications.items():
+                folder = Path(paths[identifier]).parent
+                taxon_id = str(obj(value["data"])["taxonId"])
+                self.assertEqual(folder, Path(paths[taxon_id]).parent / "breeds")
+                self.assertEqual(values[taxon_id]["profile"], "life.taxon")
+                children = {child.name for child in (root / folder).iterdir() if child.is_dir()}
+                self.assertIn("_content", children)
+                self.assertLessEqual(children, {"_content", "_media"})
+            for identifier, value in values.items():
+                if value["profile"] != "life.breed":
+                    continue
+                data = obj(value["data"])
+                self.assertIn(data["classificationId"], classifications)
+                self.assertNotIn("taxonId", data)
+                self.assertIn("editorial", Path(paths[identifier]).parts)
+
+    def test_domestic_dog_alternative_name_is_an_alias_of_the_same_taxon(self) -> None:
+        for name in ("knowledge", "knowledge-test"):
+            root = REPO / name
+            paths = manifest_paths(root)
+            value = obj(read_json(root, paths["872001ce-fd37-4d7f-ad1f-3f588d9639fb"]))
+            aliases = obj(obj(value["localizedContent"])["aliases"])
+            for locale in LOCALES:
+                names = aliases[locale]
+                assert isinstance(names, list)
+                self.assertIn("Canis familiaris", names)
+            for path in paths.values():
+                entity = obj(read_json(root, path))
+                if entity["profile"] == "life.taxon":
+                    self.assertNotEqual(
+                        obj(entity["data"]).get("scientificName"), "Canis familiaris"
+                    )
+                self.assertNotIn("canis-familiaris", Path(path).parts)
+
     def test_test_products_distinguish_patient_taxa_from_therapeutic_targets(self) -> None:
         for path in manifest_paths(REPO / "knowledge-test").values():
             value = obj(read_json(REPO / "knowledge-test", path))

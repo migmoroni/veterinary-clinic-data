@@ -1,0 +1,25 @@
+{
+  "id": "696635e8-ef73-5d9f-8f6b-f2c533a827ba",
+  "profile": "life.breed-classification",
+  "schemaVersion": 1,
+  "data": {
+    "taxonId": "a96bf9bf-3e83-4aa5-8175-7f24dc7f7a9a"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Raças de gatos domésticos"
+    },
+    "summary": {
+      "pt-BR": "Raças e suas características dentro desta espécie ou subespécie."
+    }
+  },
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "page-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "draft"
+      }
+    }
+  }
+}

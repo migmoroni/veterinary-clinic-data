@@ -10,6 +10,34 @@
       "en-US": "Domestic dog",
       "es-ES": "Perro doméstico",
       "fr-FR": "Chien domestique"
+    },
+    "summary": {
+      "pt-BR": "Táxon do cão doméstico neste recorte.",
+      "pt-PT": "Táxon do cão doméstico neste recorte.",
+      "gn-PY": "Jagua ñemohenda.",
+      "en-US": "Domestic dog taxon in this classification.",
+      "es-ES": "Taxón del perro doméstico en esta clasificación.",
+      "fr-FR": "Taxon du chien domestique dans cette classification."
+    },
+    "aliases": {
+      "pt-BR": [
+        "Canis familiaris"
+      ],
+      "pt-PT": [
+        "Canis familiaris"
+      ],
+      "gn-PY": [
+        "Canis familiaris"
+      ],
+      "en-US": [
+        "Canis familiaris"
+      ],
+      "es-ES": [
+        "Canis familiaris"
+      ],
+      "fr-FR": [
+        "Canis familiaris"
+      ]
     }
   },
   "data": {
@@ -24,5 +52,69 @@
       "id": "test-editorial",
       "title": "Acervo de teste: Cão doméstico. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
     }
-  ]
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "page-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "page-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "page-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "page-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "page-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "page-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
 }

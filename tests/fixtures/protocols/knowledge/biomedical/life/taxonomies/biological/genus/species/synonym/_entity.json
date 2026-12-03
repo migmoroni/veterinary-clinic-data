@@ -17,6 +17,14 @@
       "en-US": "Synthetic en-US",
       "es-ES": "Synthetic es-ES",
       "fr-FR": "Synthetic fr-FR"
+    },
+    "summary": {
+      "pt-BR": "Táxon ilustrativo para autoria.",
+      "pt-PT": "Táxon ilustrativo para autoria.",
+      "gn-PY": "Ñemohenda techapyrã.",
+      "en-US": "Illustrative taxon for authoring.",
+      "es-ES": "Taxón ilustrativo para la autoría.",
+      "fr-FR": "Taxon illustratif pour la rédaction."
     }
   },
   "sources": [
@@ -29,5 +37,69 @@
       "id": "other",
       "title": "Outra fonte sintética"
     }
-  ]
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "page-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "evidence"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "page-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "evidence"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "page-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "evidence"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "page-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "evidence"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "page-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "evidence"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "page-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "evidence"
+          ]
+        }
+      }
+    }
+  }
 }

@@ -1,0 +1,32 @@
+{
+  "id": "example-species-breeds",
+  "profile": "life.breed-classification",
+  "schemaVersion": 1,
+  "data": {
+    "taxonId": "example-species"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Raças da espécie de exemplo",
+      "en-US": "Example species breeds"
+    },
+    "summary": {
+      "pt-BR": "Classificação geral de raças deste táxon no catálogo.",
+      "en-US": "General breed classification for this taxon in the catalog."
+    }
+  },
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "page-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed"
+      },
+      "en-US": {
+        "id": "page-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed"
+      }
+    }
+  }
+}

@@ -13,6 +13,10 @@
     "name": {
       "pt-BR": "Exemplus",
       "en-US": "Exemplus"
+    },
+    "summary": {
+      "pt-BR": "Táxon ilustrativo para autoria.",
+      "en-US": "Illustrative taxon for authoring."
     }
   },
   "sources": [
@@ -21,5 +25,29 @@
       "title": "Classificação sintética para testes",
       "url": "https://example.org/checklist"
     }
-  ]
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "page-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "classification"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "page-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "classification"
+          ]
+        }
+      }
+    }
+  }
 }

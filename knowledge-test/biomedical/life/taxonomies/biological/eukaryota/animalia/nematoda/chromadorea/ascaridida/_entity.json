@@ -10,6 +10,14 @@
       "en-US": "Ascaridida",
       "es-ES": "Ascaridida",
       "fr-FR": "Ascaridida"
+    },
+    "summary": {
+      "pt-BR": "Ordem de nematódeos neste recorte.",
+      "pt-PT": "Ordem de nematódeos neste recorte.",
+      "gn-PY": "Ascaridida aty.",
+      "en-US": "Nematode order in this classification.",
+      "es-ES": "Orden de nematodos en esta clasificación.",
+      "fr-FR": "Ordre de nématodes dans cette classification."
     }
   },
   "data": {
@@ -24,5 +32,69 @@
       "id": "test-editorial",
       "title": "Acervo de teste: Ascaridida. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
     }
-  ]
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "page-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "page-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "page-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "page-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "page-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "page-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
 }

@@ -276,6 +276,16 @@
       ]
     },
     {
+      "profile": "life.breed-classification",
+      "allowedSections": [
+        "description",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
       "profile": "life.breed",
       "allowedSections": [
         "description",

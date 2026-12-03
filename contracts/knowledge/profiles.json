@@ -17,6 +17,11 @@
       "schema": "contracts/knowledge/profiles/life-taxon.schema.json"
     },
     {
+      "profile": "life.breed-classification",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/life-breed-classification.schema.json"
+    },
+    {
       "profile": "life.breed",
       "schemaVersion": 1,
       "schema": "contracts/knowledge/profiles/life-breed.schema.json"

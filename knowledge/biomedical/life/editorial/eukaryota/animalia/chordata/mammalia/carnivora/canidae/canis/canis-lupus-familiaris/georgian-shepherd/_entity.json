@@ -4,7 +4,7 @@
   "schemaVersion": 1,
   "data": {
     "kind": "breed",
-    "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
+    "classificationId": "1f19beba-e9b2-540a-a339-3393b987bb4d",
     "features": {
       "origin": {
         "status": "known",

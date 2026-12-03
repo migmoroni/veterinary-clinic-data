@@ -7,12 +7,24 @@
   },
   "localizedContent": {
     "aliases": {
-      "pt-BR": [],
-      "pt-PT": [],
-      "gn-PY": [],
-      "en-US": [],
-      "es-ES": [],
-      "fr-FR": []
+      "pt-BR": [
+        "Canis familiaris"
+      ],
+      "pt-PT": [
+        "Canis familiaris"
+      ],
+      "gn-PY": [
+        "Canis familiaris"
+      ],
+      "en-US": [
+        "Canis familiaris"
+      ],
+      "es-ES": [
+        "Canis familiaris"
+      ],
+      "fr-FR": [
+        "Canis familiaris"
+      ]
     },
     "name": {
       "pt-BR": "Cão doméstico",
@@ -21,6 +33,15 @@
       "en-US": "Domestic dog",
       "es-ES": "Perro doméstico",
       "fr-FR": "Chien domestique"
+    }
+  },
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "page-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "draft"
+      }
     }
   }
 }

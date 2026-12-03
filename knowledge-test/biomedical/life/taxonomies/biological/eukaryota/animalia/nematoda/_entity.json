@@ -10,6 +10,14 @@
       "en-US": "Nematodes",
       "es-ES": "Nematodos",
       "fr-FR": "Nématodes"
+    },
+    "summary": {
+      "pt-BR": "Filo dos nematódeos.",
+      "pt-PT": "Filo dos nematódeos.",
+      "gn-PY": "Nematoda aty.",
+      "en-US": "Nematode phylum.",
+      "es-ES": "Filo de los nematodos.",
+      "fr-FR": "Embranchement des nématodes."
     }
   },
   "data": {
@@ -24,5 +32,69 @@
       "id": "test-editorial",
       "title": "Acervo de teste: Nematódeos. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
     }
-  ]
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "page-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "page-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "page-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "page-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "page-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "page-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
 }

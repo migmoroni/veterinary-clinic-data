@@ -33,6 +33,12 @@ run = ".venv/bin/python -m tools.testing --pattern test_shared.py"
 [tasks."check:life"]
 run = ".venv/bin/python -m tools.testing --pattern test_life.py"
 
+[tasks."check:breed-classifications"]
+run = ".venv/bin/python -m tools.testing --pattern test_breed_classifications.py"
+
+[tasks."check:descriptive-taxonomies"]
+run = ".venv/bin/python -m tools.testing --pattern test_descriptive_taxonomies.py"
+
 [tasks."check:substances"]
 run = ".venv/bin/python -m tools.testing --pattern test_substances.py"
 

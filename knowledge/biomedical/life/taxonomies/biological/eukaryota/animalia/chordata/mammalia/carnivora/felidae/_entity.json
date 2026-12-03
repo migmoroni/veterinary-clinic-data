@@ -22,5 +22,14 @@
       "es-ES": "Félidos",
       "fr-FR": "Félidés"
     }
+  },
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "page-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "draft"
+      }
+    }
   }
 }

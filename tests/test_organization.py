@@ -33,7 +33,7 @@ class OrganizationTests(unittest.TestCase):
             parts = path.relative_to(self.root).parts
             section = "taxonomies" if "taxonomies" in parts else "editorial"
             prefix = Path(*parts[: parts.index(section) + 1])
-            if value["profile"] == "life.taxon":
+            if value["profile"] in ("life.taxon", "life.breed-classification"):
                 prefix /= "biological"
             destination = self.root / prefix / "reorganized" / value["id"]
             destination.mkdir(parents=True)

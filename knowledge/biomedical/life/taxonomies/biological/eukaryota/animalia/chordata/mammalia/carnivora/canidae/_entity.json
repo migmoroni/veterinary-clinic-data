@@ -22,5 +22,14 @@
       "es-ES": "Cánidos",
       "fr-FR": "Canidés"
     }
+  },
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "page-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "draft"
+      }
+    }
   }
 }

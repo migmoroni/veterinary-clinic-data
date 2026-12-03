@@ -21,7 +21,7 @@
                 "variety"
               ]
             },
-            "taxonId": {
+            "classificationId": {
               "$ref": "../common/id.schema.json"
             },
             "parentBreedId": {
@@ -36,7 +36,7 @@
           },
           "required": [
             "kind",
-            "taxonId"
+            "classificationId"
           ],
           "additionalProperties": false,
           "allOf": [

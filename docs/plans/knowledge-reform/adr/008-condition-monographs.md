@@ -11,8 +11,8 @@ com fontes locais e destinos tipados. Agentes biológicos são táxons aceitos,
 sem criar outro perfil que duplique a identidade de life. Não há relação de
 tratamento implícita a partir de causalidade.
 
-Natureza editorial usa o vocabulário condition-types; classificações usam
-condition-classifications com fonte e contexto. Contexto jurisdiction exige
+A organização principal usa conceitos MeSH descritivos, conforme ADR 018.
+Classificações contextualizadas usam condition-classifications com fonte e contexto. Contexto jurisdiction exige
 lugares e data, enquanto general é uma afirmação geral explícita e revisável.
 A adequação do contexto é responsabilidade editorial; não inferir obrigações
 legais do idioma nem declarar revisão de legislação por teste estrutural.

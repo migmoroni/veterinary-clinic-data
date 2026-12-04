@@ -2,14 +2,18 @@
 
 ## Situação
 
-**Fases 01–09 e revisões 09b–09f concluídas; fase 10 pendente.**
+**Fases 01–09 e revisões 09b–09g concluídas; fase 10 pendente.**
 
-A base `knowledge-taxonomies/` contém 863 classificações compartilhadas e
-5.106 documentos. `knowledge/` contém 588 objetos oficiais; `knowledge-test/`
-contém 133 objetos, 252 documentos e quatro mídias. Cada validação combina a
-base compartilhada com apenas um editorial: 1.451 entidades no catálogo oficial,
-996 no catálogo de teste. Os 6.947 arquivos de conteúdo escolhidos ou preservados
-mantêm seus bytes; README e caminhos de fonte expressam a organização atual.
+A base `knowledge-taxonomies/` contém 3.010 classificações compartilhadas e
+17.994 documentos. `knowledge/` contém 588 objetos oficiais; `knowledge-test/`
+contém 138 objetos, 282 documentos e quatro mídias. Cada composição combina a
+base compartilhada com um editorial: 3.598 entidades oficiais ou 3.148 de teste.
+
+Conditions usa 2.149 descritores MeSH 2026, dos quais um já pertence ao recorte
+de substance. O perfil `knowledge.mesh-concept` é compartilhado entre domínios,
+com 2.737 descritores únicos no total. `meshClassifications` permite múltiplos
+vínculos com fonte; `externalMatches` distingue correspondência de classificação.
+Os nomes e definições oficiais em inglês têm sua origem explicitada nas páginas.
 
 Objetos ficam em editorial e classificações em taxonomies, com organização física
 livre e relações explícitas. Life usa biological, com life.taxon e o nível terminal
@@ -30,13 +34,13 @@ pelo usuário preserva proveniência e status; sua promoção não é nova revis
 ## Próxima Ação
 
 Executar a [fase 10](10-scale-and-handoff.md): leitura direta DuckDB da base
-compartilhada com um editorial, escala e entrega do contrato ao servidor.
-A [09f](09f-shared-taxonomies.md) está concluída. A
-[validação 09f](validation-09f.md) registra 536 testes dos dados, 20 provas de
-composição e 14 verificações gerais em PASS. O catálogo de teste completo e a
-seleção oficial de 93 entidades publicam nos seis locales; a publicação integral
-do oficial mantém suas pendências explícitas. Rails/app serão ajustados após
-concluir a prova de leitura e o handoff desta reforma.
+compartilhada com um editorial, escala e entrega ao servidor. Rails/app serão
+ajustados após a prova de leitura e o handoff desta reforma.
+
+A [validação 09g](validation-09g.md) registra 560 testes dos dados, publicação
+da composição de teste e da seleção oficial nos seis locales, auditoria de
+2.149 descritores NLM e 14 verificações gerais em PASS. Evidências em
+`.work/evidence/conditions-mesh/`.
 
 O usuário autoriza corrigir normalmente falhas fora do escopo durante este
 plano. Não pedir novamente autorização para essas correções. Dependências novas,
@@ -60,6 +64,7 @@ conflitos e ambiguidades estruturais/clínicas continuam sujeitos a Stop & Ask.
 | 09d — Taxonomias de substâncias | Concluída | [Validação 09d](validation-09d.md) |
 | 09e — Regulação de produtos | Concluída | [Validação 09e](validation-09e.md) |
 | 09f — Taxonomias compartilhadas | Concluída | [Validação 09f](validation-09f.md) |
+| 09g — MeSH de condições | Concluída | [Validação 09g](validation-09g.md) |
 | 10 — Escala/entrega | Pendente | — |
 
 ## Decisões
@@ -87,6 +92,7 @@ exemplos demonstrativos pertencem a `knowledge-test/`.
 - [ADR 015](adr/015-substance-taxonomies.md): conceitos MeSH/ChEBI e vínculos de substâncias.
 - [ADR 016](adr/016-product-regulatory.md): conceitos regulatórios e contexto de produtos.
 - [ADR 017](adr/017-shared-taxonomies.md): taxonomias compartilhadas e catálogo composto.
+- [ADR 018](adr/018-conditions-mesh.md): conceitos MeSH únicos e classificações de condições.
 
 Produto medicinal tem formulação única; composição/forma/concentração diferente
 exige outro produto. Embalagens compartilham a preparação e têm IDs locais;
@@ -95,8 +101,7 @@ subitem, sem posição ou concatenação. GTIN pertence à apresentação e GLN 
 é opcional da organização. Fontes, papéis e jurisdição são explícitos.
 Contrato e matriz: [catalog-contract.md](../../catalog-contract.md).
 
-Pontos a fechar: orçamentos, leitura direta, escala e handoff (10). Taxonomias
-principais descritivas de conditions têm tarefa própria. A prontidão
+Pontos a fechar: orçamentos, leitura direta, escala e handoff (10). A prontidão
 editorial oficial permanece registrada, sem exigir enriquecimento factual para
 concluir a prova técnica. Ampliar ISO além dos 70 países e BR-SP revisados somente
 com conferência da fonte. Unidades além do subconjunto UCUM também exigem revisão;

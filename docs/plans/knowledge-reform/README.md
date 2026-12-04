@@ -17,9 +17,9 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 ## Comece Aqui
 
 **Próxima fase: [10 — Escala e entrega](10-scale-and-handoff.md).**
-As fases 01–09 e revisões 09b–09f estão concluídas. O [state](state.md) registra
+As fases 01–09 e revisões 09b–09g estão concluídas. O [state](state.md) registra
 a base compartilhada de taxonomias e os dois editoriais independentes.
-A [validação 09f](validation-09f.md) registra 536 testes dos dados e 14
+A [validação 09g](validation-09g.md) registra 560 testes dos dados e 14
 verificações gerais em PASS. A composição de teste publica integralmente nos
 seis locales; a oficial mantém suas pendências editoriais e seleção publicável.
 O [contrato de composição](../../source-composition.md) define a leitura direta
@@ -59,7 +59,8 @@ indicado pelo usuário, mantida aqui para que o plano seja autocontido.
 | [09d](09d-substance-taxonomies.md) | MeSH e ChEBI descritivos, vínculos e publicação | 09c |
 | [09e](09e-product-regulatory.md) | Conceitos regulatórios e aplicações por produto/apresentação | 09d |
 | [09f](09f-shared-taxonomies.md) | Taxonomias compartilhadas e composição com um editorial | 09e |
-| [10](10-scale-and-handoff.md) | Prova de leitura direta, escala e entrega ao servidor | 09f |
+| [09g](09g-conditions-mesh.md) | MeSH descritivo de condições, identidade compartilhada e múltiplos vínculos | 09f |
+| [10](10-scale-and-handoff.md) | Prova de leitura direta, escala e entrega ao servidor | 09g |
 
 Nas fases 01–08, schemas e exemplos sintéticos estabelecem o contrato; o acervo
 ativo é reformado na fase 09. Essa ordem evita alterar centenas de registros

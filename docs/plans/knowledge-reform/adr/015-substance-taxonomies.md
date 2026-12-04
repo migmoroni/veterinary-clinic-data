@@ -3,7 +3,7 @@
 ## Decisão
 
 MeSH e ChEBI são referências independentes em substance/taxonomies. Os perfis
-substance.mesh-class e substance.chebi-class usam o envelope descritivo comum,
+knowledge.mesh-concept e substance.chebi-class usam o envelope descritivo comum,
 código oficial, edição, fonte e relações próprias. Objetos substance.definition
 permanecem em editorial e referenciam conceitos locais em classifications.
 

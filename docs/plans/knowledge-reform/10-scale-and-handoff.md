@@ -1,6 +1,6 @@
 # Fase 10 — Leitura Direta, Escala E Entrega Ao Servidor
 
-Dependência: [09f](09f-shared-taxonomies.md). Esta fase prova que o contrato de
+Dependência: [09g](09g-conditions-mesh.md). Esta fase prova que o contrato de
 autoria é consumível; não implementa o pipeline Rails ou o banco SQLite de produção.
 Cada ensaio lê diretamente `knowledge-taxonomies/` e um editorial escolhido:
 `knowledge/` ou `knowledge-test/`. A composição forma um único catálogo e o
@@ -122,9 +122,9 @@ no repositório `veterinary-clinic` para este contrato, incluindo consumidor do
 app, identidade pública e atualização incremental. Não iniciar essa revisão
 nem afirmar compatibilidade operacional do servidor durante esta fase.
 
-## Taxonomias Descritivas De Substâncias
+## Taxonomias Descritivas E Regulação
 
-A prova de leitura direta inclui substance.mesh-class e substance.chebi-class,
+A prova de leitura direta inclui knowledge.mesh-concept e substance.chebi-class,
 com classificação múltipla, pais adicionais, isA/hasRole e documentos por conceito.
 Preservar código, edição, fonte e atribuição/licença no contrato de saída. A
 redistribuição precisa carregar a indicação de recorte versionado MeSH, o crédito
@@ -137,3 +137,8 @@ sistema/código, edição, fonte, jurisdição, autoridade, escopo, datas, notas
 locais de autorizações. O modo presentationSummary não é um status de embalagem.
 Ausências não geram permissões; vínculos nunca são derivados da composição.
 Contrato: [regulação de produtos](../../product-regulatory.md), fase 09e.
+
+A projeção MeSH usa knowledge.mesh-concept compartilhado entre substance e
+conditions, incluindo arestas entre domínios. Monografias usam meshClassifications
+para classificação e externalMatches para correspondência; não deduzir
+equivalência, causalidade ou relação a partir da pasta.

@@ -4,9 +4,9 @@ Atualizado em: 2026-12-04.
 
 ## Próxima Ação
 
-Executar [01 — Contrato do pacote](01-package-contract.md). Ler este state,
-[índice](README.md), [contratos](contracts.md) e a fase 01.
-O trabalho atual é planejamento; nenhuma fase deste plano está implementada.
+Executar [02 — Extração e autoria](02-extract-validator.md). Ler este state,
+[índice](README.md), [contratos](contracts.md), especificação e inventário.
+A fase 01 está aprovada; o backend está preparado. O pacote instalável ainda não existe.
 
 ## Base Verificada
 
@@ -20,8 +20,8 @@ gates existentes; não comprova distribuição ou integração deste motor no hu
 
 | Fase | Estado | Aceite |
 | --- | --- | --- |
-| 01 — Contrato | Pendente; próxima | Interfaces, identidades, limites e build definidos |
-| 02 — Extração | Pendente | Única implementação e instalação isolada, consumidores adaptados |
+| 01 — Contrato | Concluída | [28 testes contratuais, 607 dos dados e 14 gates gerais PASS](validation-01.md) |
+| 02 — Extração | Pendente; próxima | Única implementação e instalação isolada, consumidores adaptados |
 | 03 — Entrega | Pendente | Wheel reproduzível, dependências, conformidade e escala |
 
 Depois: fase 02 de `knowledge-server` fixa/testa a dependência e o SQLite; fase 03
@@ -35,7 +35,10 @@ aponta para este pré-requisito enquanto a entrega estiver pendente.
   autoria e Rails executam o mesmo pacote, com responsabilidades operacionais distintas.
 - Distribuição `vet-knowledge`, módulo `vet_knowledge`, código em `src/`.
 - Formato do acervo e identidades das entidades permanecem os atuais.
-- Fase 01 fecha backend/versões, API/protocolo, limites e digest normativo.
+- Fase 01: API/protocolo, limites e digests especificados em
+  [validator-package.md](../../validator-package.md), com inventário de extração.
+- Backend flit_core 4.2.0 fixado em requirements-build.txt, autorizado pelo usuário
+  e instalado somente em `.work/validator-build/`; runtime/gates `.venv` preservados.
 - Instalar ferramentas ou dependências passa pelo checkpoint aplicável.
 - Não criar migrations, módulos de compatibilidade ou importação de código da fonte.
 
@@ -43,4 +46,6 @@ aponta para este pré-requisito enquanto a entrega estiver pendente.
 
 Registrar por fase comandos, resultados, contagens, artefatos e limites da prova.
 O gate geral de implementações é a skill validate-workspace da aplicação, após
-os gates dos dados. [Validação documental](validation-plan.md).
+os testes específicos. [Validação 01](validation-01.md): 607 testes dos dados,
+211 Vitest, 40 Rust, 112 Rails e 14 comandos gerais PASS.
+[Validação documental](validation-plan.md).

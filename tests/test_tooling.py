@@ -113,9 +113,12 @@ class ToolingTests(unittest.TestCase):
             REPO / "authoring/models/condition-monograph.md",
             REPO / "authoring/examples/conditions/README.md",
             REPO / "docs/toolchain.md",
+            REPO / "docs/validator-package.md",
+            REPO / "docs/validator-inventory.md",
             REPO / "docs/dependency-review.md",
             REPO / "docs/knowledge-standards.md",
             *sorted((REPO / "docs/plans/knowledge-reform").rglob("*.md")),
+            *sorted((REPO / "docs/plans/knowledge-validator").rglob("*.md")),
         ]
         checked = 0
         for document in documents:

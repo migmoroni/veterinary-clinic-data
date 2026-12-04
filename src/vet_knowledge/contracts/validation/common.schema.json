@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "not": {
+        "pattern": "[\\x00-\\x1f\\x7f]"
+      }
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$",
+      "not": {
+        "pattern": "[\\x00-\\x1f\\x7f]"
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$",
+      "not": {
+        "pattern": "[\\x00-\\x1f\\x7f]"
+      }
+    },
+    "profile": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)+$",
+      "maxLength": 128,
+      "not": {
+        "pattern": "[\\x00-\\x1f\\x7f]"
+      }
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "not": {
+        "pattern": "^/|\\\\|(?:^|/)\\.{1,2}(?:/|$)|//|/$|[\\x00-\\x1f\\x7f]"
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-z]+(?:[._][a-z]+)+$",
+          "not": {
+            "pattern": "[\\x00-\\x1f\\x7f]"
+          }
+        },
+        "file": {
+          "anyOf": [
+            {
+              "const": "."
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "not": {
+                "pattern": "^/|\\\\|(?:^|/)\\.{1,2}(?:/|$)|//|/$|[\\x00-\\x1f\\x7f]"
+              }
+            }
+          ]
+        },
+        "pointer": {
+          "type": "string",
+          "maxLength": 4096,
+          "pattern": "^(?:/(?:[^~]|~[01])*)*$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "\\S"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "relatedId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$",
+          "not": {
+            "pattern": "[\\x00-\\x1f\\x7f]"
+          }
+        }
+      },
+      "required": [
+        "code",
+        "file",
+        "pointer",
+        "message"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "column": [
+          "line"
+        ]
+      }
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$",
+      "not": {
+        "pattern": "[\\x00-\\x1f\\x7f]"
+      }
+    },
+    "root": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^/(?:[^/]+/)*(?:knowledge|knowledge-test)$",
+      "not": {
+        "pattern": "\\\\|(?:^|/)\\.{1,2}(?:/|$)|//|[\\x00-\\x1f\\x7f]"
+      }
+    },
+    "locale": {
+      "enum": [
+        "pt-BR",
+        "pt-PT",
+        "gn-PY",
+        "en-US",
+        "es-ES",
+        "fr-FR"
+      ]
+    },
+    "selection": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100000,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$",
+        "not": {
+          "pattern": "[\\x00-\\x1f\\x7f]"
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "not": {
+            "pattern": "^/|\\\\|(?:^|/)\\.{1,2}(?:/|$)|//|/$|[\\x00-\\x1f\\x7f]"
+          }
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "not": {
+            "pattern": "[\\x00-\\x1f\\x7f]"
+          }
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "dependency": {
+      "type": "object",
+      "properties": {
+        "distribution": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "not": {
+            "pattern": "[\\x00-\\x1f\\x7f]"
+          }
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "pattern": "[\\x00-\\x1f\\x7f]"
+          },
+          "maxLength": 128,
+          "pattern": "^[0-9]+(?:\\.[0-9]+)*$"
+        },
+        "wheel": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/artifact"
+            },
+            {
+              "properties": {
+                "bytes": {
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "distribution",
+        "version",
+        "wheel"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

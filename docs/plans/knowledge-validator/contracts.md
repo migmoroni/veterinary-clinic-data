@@ -62,7 +62,7 @@ documentos editoriais, mídias, `.git`, segredos ou dependências de desenvolvim
 
 ## Interfaces E Diagnósticos
 
-A fase 01 fecha a API Python tipada e a CLI `python -m vet_knowledge`, com uma
+A [especificação](../../validator-package.md) define a API Python tipada e a CLI `python -m vet_knowledge`, com uma
 única função de validação subjacente e tipagem distribuída (`py.typed`).
 A CLI oferece validação por argumentos
 para autoria, requisição JSON por stdin para o processo supervisionado e consulta
@@ -75,7 +75,7 @@ Não permite substituir schemas/regras por caminhos vindos da fonte ou do pedido
 
 O resultado separa identidade do motor, validade da fonte e diagnósticos. Preserva
 `code`, arquivo relativo à composição, JSON Pointer, mensagem e, quando aplicável,
-linha, coluna e ID relacionado. A fase 01 fixa schemas, exit codes e limites para
+linha, coluna e ID relacionado. O contrato fixa schemas, exit codes e limites para
 pedido/stdout/stderr; fonte inválida, chamada inválida e falha interna são distintos.
 O limite de mil diagnósticos e seu marcador explícito permanecem sem falso sucesso.
 
@@ -110,7 +110,7 @@ gera versão do motor. Uma mudança normativa exige pacote atualizado explicitam
 
 O fingerprint atual de entrega dos dados inclui provas SQL, orçamento, rótulos e
 o registro concreto de seções; ele não serve como identidade isolada do validador.
-A fase 01 fecha a composição exata do novo digest. Handoff da fonte e identidade
+A especificação define a composição exata do digest normativo. Handoff da fonte e identidade
 do pacote têm finalidades distintas e não são comparados como se fossem iguais.
 
 `knowledge-taxonomies/_standards/sections.json` continua dado da revisão capturada.
@@ -121,9 +121,8 @@ testes não entram no registro de produção nem ficam selecionáveis pela CLI.
 ## Distribuição Local E Dependências
 
 Gerar um wheel a partir de código revisado e disponibilizá-lo como artefato local,
-com metadados, hash, inventário e dependências fixadas. A fase 01 escolhe um backend
-mantido, declara versão/lock/comando e identifica a origem das dependências antes
-do checkpoint de instalação. Usar o empacotamento Python padrão, sem empacotador
+com metadados, hash, inventário e dependências fixadas. O backend flit_core 4.2.0 está fixado no lock
+de build e preparado em ambiente separado, após revisão e autorização explícita. Usar o empacotamento Python padrão, sem empacotador
 próprio. Um registry público, serviço HTTP novo ou CI não é requisito desta entrega.
 
 As dependências de execução partem do `requirements.txt` vigente dos dados.

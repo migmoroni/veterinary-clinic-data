@@ -16,8 +16,8 @@ passos obrigatórios. Sequência e estados estão coerentes nos dois repositóri
 
 ## Alcance
 
-O [state](state.md) aponta para a fase 01. Nenhuma fase deste plano está aprovada;
-as ferramentas, testes e artefatos novos são entregas a implementar. A extração
+O [state](state.md) registra o aceite da [fase 01](validation-01.md) e aponta
+para a extração na fase 02. O artefato de runtime permanece uma entrega pendente. A extração
 preserva o contrato da fonte; sua validação existente não comprova o wheel.
 
 Gates específicos e validate-workspace pertencem às fases implementadas. A

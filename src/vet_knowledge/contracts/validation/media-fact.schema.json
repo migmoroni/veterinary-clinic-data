@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "entityId": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "resourceId": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "path": {
+      "$ref": "common.schema.json#/$defs/relativePath"
+    },
+    "mimeType": {
+      "enum": [
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "audio/wav",
+        "audio/mpeg",
+        "video/mp4",
+        "application/pdf"
+      ]
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8589934592
+    },
+    "sha256": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    }
+  },
+  "required": [
+    "entityId",
+    "resourceId",
+    "path",
+    "mimeType",
+    "bytes",
+    "sha256"
+  ],
+  "additionalProperties": false
+}

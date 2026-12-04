@@ -13,6 +13,7 @@ empacotar seu motor único para uso pela autoria e pelo hub Rails.
 
 - [Comece pelo plano do validador](docs/plans/knowledge-validator/README.md).
 - [Estado e próxima ação](docs/plans/knowledge-validator/state.md).
+- [Contrato do pacote e do processo](docs/validator-package.md).
 - [Padrões e escolhas dos dados](docs/knowledge-standards.md).
 - [Reforma da fonte concluída](docs/plans/knowledge-reform/README.md).
 

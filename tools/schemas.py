@@ -50,7 +50,10 @@ class SchemaStore:
         self.root = root.absolute()
         self.documents: dict[str, dict[str, JSONValue]] = {}
         self.paths: dict[str, str] = {}
-        folders = [self.root / "contracts/knowledge"]
+        folders = [
+            self.root / "contracts/knowledge",
+            self.root / "src/vet_knowledge/contracts/validation",
+        ]
         if include_tests:
             folders.append(self.root / "tests/contracts")
         for folder in folders:

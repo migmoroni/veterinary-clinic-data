@@ -43,7 +43,7 @@ A [validação 10](validation-10.md) documenta o ensaio com 53.148 entidades,
 573 MiB de JSON e cenário separado de mais de 1 GiB de mídia.
 
 Próxima tarefa: [motor único de validação](../knowledge-validator/README.md),
-começando pela fase 01 no repositório de dados. O plano do servidor exige essa
+com contrato aprovado e próxima execução na fase 02, no repositório de dados. O plano do servidor exige essa
 entrega antes de suas fases 02/03. Rails captura as duas fontes e gera SQLite;
 o app obtém o catálogo por idioma após instalar. O contrato inclui retiradas,
 referências privadas e instâncias independentes dos templates clinical.

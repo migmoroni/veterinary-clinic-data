@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "protocolVersion": {
+      "const": 1
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "stdinBytes": {
+          "const": 33554432
+        },
+        "stdoutBytes": {
+          "const": 67108864
+        },
+        "stderrBytes": {
+          "const": 65536
+        },
+        "stdinDepth": {
+          "const": 16
+        },
+        "selectedIds": {
+          "const": 100000
+        },
+        "idCharacters": {
+          "const": 200
+        },
+        "diagnostics": {
+          "const": 1000
+        },
+        "inventoryBytes": {
+          "const": 536870912
+        },
+        "inventoryLineBytes": {
+          "const": 131072
+        },
+        "inventoryRows": {
+          "const": 500000
+        },
+        "processTimeoutSeconds": {
+          "const": 1800
+        },
+        "terminationGraceSeconds": {
+          "const": 5
+        },
+        "processMaxRssMiB": {
+          "const": 1536
+        }
+      },
+      "required": [
+        "stdinBytes",
+        "stdoutBytes",
+        "stderrBytes",
+        "stdinDepth",
+        "selectedIds",
+        "idCharacters",
+        "diagnostics",
+        "inventoryBytes",
+        "inventoryLineBytes",
+        "inventoryRows",
+        "processTimeoutSeconds",
+        "terminationGraceSeconds",
+        "processMaxRssMiB"
+      ],
+      "additionalProperties": false
+    },
+    "exitCodes": {
+      "type": "object",
+      "properties": {
+        "valid": {
+          "const": 0
+        },
+        "described": {
+          "const": 0
+        },
+        "invalid": {
+          "const": 1
+        },
+        "invocation_error": {
+          "const": 2
+        },
+        "internal_error": {
+          "const": 3
+        },
+        "identity_mismatch": {
+          "const": 4
+        }
+      },
+      "required": [
+        "valid",
+        "described",
+        "invalid",
+        "invocation_error",
+        "internal_error",
+        "identity_mismatch"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "protocolVersion",
+    "limits",
+    "exitCodes"
+  ],
+  "additionalProperties": false
+}

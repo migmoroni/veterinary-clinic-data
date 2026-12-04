@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "identity": {
+      "$ref": "identity.schema.json"
+    },
+    "sourceDateEpoch": {
+      "type": "integer",
+      "minimum": 315532800
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "implementation": {
+          "const": "cpython"
+        },
+        "python": {
+          "const": "3.14.10"
+        },
+        "platform": {
+          "const": "linux_x86_64"
+        },
+        "backend": {
+          "const": "flit_core==4.2.0"
+        },
+        "pip": {
+          "const": "26.3"
+        }
+      },
+      "required": [
+        "implementation",
+        "python",
+        "platform",
+        "backend",
+        "pip"
+      ],
+      "additionalProperties": false
+    },
+    "wheel": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/artifact"
+        },
+        {
+          "properties": {
+            "bytes": {
+              "minimum": 1
+            }
+          }
+        }
+      ]
+    },
+    "wheelFiles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1024,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/artifact"
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/dependency"
+      }
+    },
+    "runtimeLock": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/artifact"
+        },
+        {
+          "properties": {
+            "bytes": {
+              "minimum": 1
+            }
+          }
+        }
+      ]
+    },
+    "conformance": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/artifact"
+        },
+        {
+          "properties": {
+            "bytes": {
+              "minimum": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "identity",
+    "sourceDateEpoch",
+    "environment",
+    "wheel",
+    "wheelFiles",
+    "dependencies",
+    "runtimeLock",
+    "conformance"
+  ],
+  "additionalProperties": false
+}

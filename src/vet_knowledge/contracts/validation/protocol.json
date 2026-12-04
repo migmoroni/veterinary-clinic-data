@@ -1,0 +1,26 @@
+{
+  "protocolVersion": 1,
+  "limits": {
+    "stdinBytes": 33554432,
+    "stdoutBytes": 67108864,
+    "stderrBytes": 65536,
+    "stdinDepth": 16,
+    "selectedIds": 100000,
+    "idCharacters": 200,
+    "diagnostics": 1000,
+    "inventoryBytes": 536870912,
+    "inventoryLineBytes": 131072,
+    "inventoryRows": 500000,
+    "processTimeoutSeconds": 1800,
+    "terminationGraceSeconds": 5,
+    "processMaxRssMiB": 1536
+  },
+  "exitCodes": {
+    "valid": 0,
+    "described": 0,
+    "invalid": 1,
+    "invocation_error": 2,
+    "internal_error": 3,
+    "identity_mismatch": 4
+  }
+}

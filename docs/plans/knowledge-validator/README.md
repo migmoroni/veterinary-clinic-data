@@ -15,7 +15,9 @@ Este plano segue o [Meta-Harness](../../meta-harness-simple.md).
 
 ## Comece Aqui
 
-**Próxima fase: [01 — Contrato do pacote](01-package-contract.md).**
+**Próxima fase: [02 — Extração e autoria](02-extract-validator.md).**
+O [contrato do pacote](../../validator-package.md) e seu
+[inventário](../../validator-inventory.md) estão aprovados na [validação 01](validation-01.md).
 O validador está implementado em `tools/`; o pacote instalável e o protocolo
 para o hub ainda são entregas deste plano. O [state](state.md) registra o aceite.
 

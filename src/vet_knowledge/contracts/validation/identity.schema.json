@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "distribution": {
+      "const": "vet-knowledge"
+    },
+    "packageVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "protocolVersion": {
+      "const": 1
+    },
+    "validationContractDigest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "sourceTreeDigest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "sourceState": {
+      "enum": [
+        "clean",
+        "modified"
+      ]
+    },
+    "sourceCommit": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/commit"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "distribution",
+    "packageVersion",
+    "protocolVersion",
+    "validationContractDigest",
+    "sourceTreeDigest",
+    "sourceState",
+    "sourceCommit"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "sourceState": {
+            "const": "clean"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sourceCommit": {
+            "$ref": "common.schema.json#/$defs/commit"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "sourceCommit": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

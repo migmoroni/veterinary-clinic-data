@@ -1,0 +1,112 @@
+{
+  "id": "chebi-35605",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:35605",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-24833",
+      "chebi-36963"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "carbon oxoacid",
+      "pt-PT": "carbon oxoacid",
+      "gn-PY": "carbon oxoacid",
+      "en-US": "carbon oxoacid",
+      "es-ES": "carbon oxoacid",
+      "fr-FR": "carbon oxoacid"
+    },
+    "summary": {
+      "pt-BR": "carbon oxoacid — CHEBI:35605 (ChEBI).",
+      "pt-PT": "carbon oxoacid — CHEBI:35605 (ChEBI).",
+      "gn-PY": "carbon oxoacid — CHEBI:35605 (ChEBI).",
+      "en-US": "carbon oxoacid — CHEBI:35605 (ChEBI).",
+      "es-ES": "carbon oxoacid — CHEBI:35605 (ChEBI).",
+      "fr-FR": "carbon oxoacid — CHEBI:35605 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:35605",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:35605",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

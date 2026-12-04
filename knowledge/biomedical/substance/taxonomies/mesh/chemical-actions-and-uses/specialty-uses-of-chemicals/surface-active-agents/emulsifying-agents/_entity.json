@@ -1,0 +1,50 @@
+{
+  "id": "mesh-d045703",
+  "profile": "substance.mesh-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D045703",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "D27.720.877.383"
+    ],
+    "broaderIds": [
+      "mesh-d013501"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "en-US": "Emulsifying Agents"
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D045703. Courtesy of the U.S. National Library of Medicine. Recorte da edição 2026; não representa necessariamente os dados mais recentes da NLM.",
+      "url": "https://meshb.nlm.nih.gov/record/ui?ui=D045703",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "draft",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

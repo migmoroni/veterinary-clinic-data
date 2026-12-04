@@ -1,0 +1,112 @@
+{
+  "id": "chebi-25865",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:25865",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-33575",
+      "chebi-35992"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "penicillanic acids",
+      "pt-PT": "penicillanic acids",
+      "gn-PY": "penicillanic acids",
+      "en-US": "penicillanic acids",
+      "es-ES": "penicillanic acids",
+      "fr-FR": "penicillanic acids"
+    },
+    "summary": {
+      "pt-BR": "penicillanic acids — CHEBI:25865 (ChEBI).",
+      "pt-PT": "penicillanic acids — CHEBI:25865 (ChEBI).",
+      "gn-PY": "penicillanic acids — CHEBI:25865 (ChEBI).",
+      "en-US": "penicillanic acids — CHEBI:25865 (ChEBI).",
+      "es-ES": "penicillanic acids — CHEBI:25865 (ChEBI).",
+      "fr-FR": "penicillanic acids — CHEBI:25865 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:25865",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:25865",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

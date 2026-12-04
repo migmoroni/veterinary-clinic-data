@@ -1,0 +1,111 @@
+{
+  "id": "chebi-76759",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:76759",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "role",
+    "parentIds": [
+      "chebi-23924"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "EC 3.* (hydrolase) inhibitor",
+      "pt-PT": "EC 3.* (hydrolase) inhibitor",
+      "gn-PY": "EC 3.* (hydrolase) inhibitor",
+      "en-US": "EC 3.* (hydrolase) inhibitor",
+      "es-ES": "EC 3.* (hydrolase) inhibitor",
+      "fr-FR": "EC 3.* (hydrolase) inhibitor"
+    },
+    "summary": {
+      "pt-BR": "EC 3.* (hydrolase) inhibitor — CHEBI:76759 (ChEBI).",
+      "pt-PT": "EC 3.* (hydrolase) inhibitor — CHEBI:76759 (ChEBI).",
+      "gn-PY": "EC 3.* (hydrolase) inhibitor — CHEBI:76759 (ChEBI).",
+      "en-US": "EC 3.* (hydrolase) inhibitor — CHEBI:76759 (ChEBI).",
+      "es-ES": "EC 3.* (hydrolase) inhibitor — CHEBI:76759 (ChEBI).",
+      "fr-FR": "EC 3.* (hydrolase) inhibitor — CHEBI:76759 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:76759",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:76759",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

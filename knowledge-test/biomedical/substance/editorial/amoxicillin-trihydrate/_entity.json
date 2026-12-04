@@ -15,17 +15,28 @@
   "data": {
     "nature": "chemical",
     "definitionSourceId": "test-editorial",
-    "categories": {
-      "vocabularyId": "active-ingredient-types",
-      "conceptIds": [
-        "antiInfective.antibacterial.betaLactams"
-      ]
-    },
     "relationships": [
       {
         "type": "hydrateOf",
         "substanceId": "f149c54e-ffc5-48ba-9399-0cc3120c2276",
         "sourceId": "test-editorial"
+      }
+    ],
+    "classifications": [
+      {
+        "conceptId": "chebi-35505",
+        "relation": "isA",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-33281",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-36047",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
       }
     ]
   },
@@ -33,6 +44,16 @@
     {
       "id": "test-editorial",
       "title": "Acervo de teste: Amoxicilina tri-hidratada. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    },
+    {
+      "id": "chebi-classification",
+      "title": "ChEBI 257: CHEBI:51254 (amoxicillin trihydrate). EMBL-EBI.",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:51254",
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
     }
   ],
   "editorial": {

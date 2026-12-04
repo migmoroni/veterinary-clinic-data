@@ -1,0 +1,115 @@
+{
+  "id": "mesh-d019653",
+  "profile": "substance.mesh-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D019653",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "D27.505.696.477.656.750",
+      "D27.505.954.248.589"
+    ],
+    "broaderIds": [
+      "mesh-d000970",
+      "mesh-d007166"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Myeloablative Agonists",
+      "pt-PT": "Myeloablative Agonists",
+      "gn-PY": "Myeloablative Agonists",
+      "en-US": "Myeloablative Agonists",
+      "es-ES": "Myeloablative Agonists",
+      "fr-FR": "Myeloablative Agonists"
+    },
+    "summary": {
+      "pt-BR": "Myeloablative Agonists — D019653 (MeSH).",
+      "pt-PT": "Myeloablative Agonists — D019653 (MeSH).",
+      "gn-PY": "Myeloablative Agonists — D019653 (MeSH).",
+      "en-US": "Myeloablative Agonists — D019653 (MeSH).",
+      "es-ES": "Myeloablative Agonists — D019653 (MeSH).",
+      "fr-FR": "Myeloablative Agonists — D019653 (MeSH)."
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D019653. Courtesy of the U.S. National Library of Medicine. Recorte da edição 2026; não representa necessariamente os dados mais recentes da NLM.",
+      "url": "https://meshb.nlm.nih.gov/record/ui?ui=D019653",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "mesh-d018680",
+  "profile": "substance.mesh-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D018680",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "D27.505.519.625.120.200",
+      "D27.505.696.577.120.200"
+    ],
+    "broaderIds": [
+      "mesh-d018678"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Cholinergic Antagonists",
+      "pt-PT": "Cholinergic Antagonists",
+      "gn-PY": "Cholinergic Antagonists",
+      "en-US": "Cholinergic Antagonists",
+      "es-ES": "Cholinergic Antagonists",
+      "fr-FR": "Cholinergic Antagonists"
+    },
+    "summary": {
+      "pt-BR": "Cholinergic Antagonists — D018680 (MeSH).",
+      "pt-PT": "Cholinergic Antagonists — D018680 (MeSH).",
+      "gn-PY": "Cholinergic Antagonists — D018680 (MeSH).",
+      "en-US": "Cholinergic Antagonists — D018680 (MeSH).",
+      "es-ES": "Cholinergic Antagonists — D018680 (MeSH).",
+      "fr-FR": "Cholinergic Antagonists — D018680 (MeSH)."
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D018680. Courtesy of the U.S. National Library of Medicine. Recorte da edição 2026; não representa necessariamente os dados mais recentes da NLM.",
+      "url": "https://meshb.nlm.nih.gov/record/ui?ui=D018680",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

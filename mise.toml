@@ -59,3 +59,6 @@ run = ".venv/bin/python -m tools.corpus corpus"
 
 [tasks."check:publication"]
 run = ".venv/bin/python -m tools.corpus publication"
+
+[tasks."check:substance-taxonomies"]
+run = ".venv/bin/python -m tools.testing --pattern test_substance_taxonomies.py"

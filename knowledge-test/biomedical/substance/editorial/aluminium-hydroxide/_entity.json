@@ -14,12 +14,39 @@
   },
   "data": {
     "nature": "chemical",
-    "definitionSourceId": "test-editorial"
+    "definitionSourceId": "test-editorial",
+    "classifications": [
+      {
+        "conceptId": "chebi-33626",
+        "relation": "isA",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-65265",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-79314",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      }
+    ]
   },
   "sources": [
     {
       "id": "test-editorial",
       "title": "Acervo de teste: Hidróxido de alumínio. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    },
+    {
+      "id": "chebi-classification",
+      "title": "ChEBI 257: CHEBI:33130 (aluminium hydroxide). EMBL-EBI.",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:33130",
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
     }
   ],
   "editorial": {

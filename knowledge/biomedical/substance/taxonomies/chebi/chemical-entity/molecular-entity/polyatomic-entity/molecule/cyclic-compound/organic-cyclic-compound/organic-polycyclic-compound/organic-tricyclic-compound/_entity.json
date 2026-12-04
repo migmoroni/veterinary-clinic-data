@@ -1,0 +1,48 @@
+{
+  "id": "chebi-51959",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:51959",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-51958"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "en-US": "organic tricyclic compound"
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:51959",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:51959",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "draft",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

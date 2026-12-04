@@ -1,0 +1,112 @@
+{
+  "id": "chebi-38106",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:38106",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-24532",
+      "chebi-33261"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "organosulfur heterocyclic compound",
+      "pt-PT": "organosulfur heterocyclic compound",
+      "gn-PY": "organosulfur heterocyclic compound",
+      "en-US": "organosulfur heterocyclic compound",
+      "es-ES": "organosulfur heterocyclic compound",
+      "fr-FR": "organosulfur heterocyclic compound"
+    },
+    "summary": {
+      "pt-BR": "organosulfur heterocyclic compound — CHEBI:38106 (ChEBI).",
+      "pt-PT": "organosulfur heterocyclic compound — CHEBI:38106 (ChEBI).",
+      "gn-PY": "organosulfur heterocyclic compound — CHEBI:38106 (ChEBI).",
+      "en-US": "organosulfur heterocyclic compound — CHEBI:38106 (ChEBI).",
+      "es-ES": "organosulfur heterocyclic compound — CHEBI:38106 (ChEBI).",
+      "fr-FR": "organosulfur heterocyclic compound — CHEBI:38106 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:38106",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:38106",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -15,12 +15,11 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 ## Comece Aqui
 
 **Próxima fase: [10 — Leitura direta, escala e entrega](10-scale-and-handoff.md).**
-A [revisão dos acervos](corpus-review.md) registra a fonte oficial e `knowledge-test/`.
-As fases 01–09 e as revisões 09b–09c estão concluídas. O [state](state.md) registra
-a classificação descritiva, o nível terminal `breeds` e as referências dos objetos.
-A [validação 09c](validation-09c.md) registra 449 testes dos dados e 14 verificações
-gerais em PASS. A base de teste publica em seis idiomas; a fonte oficial mantém
-suas pendências editoriais.
+As fases 01–09 e revisões 09b–09d estão concluídas. O [state](state.md) registra
+as classificações descritivas de life e substance e as referências dos objetos.
+A [validação 09d](validation-09d.md) registra 477 testes dos dados e 14
+verificações gerais em PASS. A base de teste publica nos seis locales; a fonte
+oficial mantém suas pendências editoriais e a seleção publicável explícita.
 A [revisão temporal](protocol-time-review.md) registra a semântica confirmada.
 A [ADR 012](adr/012-clinical-templates.md) define `clinical` como moldes que o app
 materializa com estrutura própria; a fase 09 adota `clinical/protocol/editorial/`.
@@ -28,8 +27,9 @@ Os [gates do ajuste de clinical](validation-clinical-templates.md) estão aprova
 
 Contratos: [comum](../../common-contract.md), [compartilhados](../../shared-contract.md),
 [life](../../life-contract.md), [substâncias](../../substances-contract.md) e
-[condições](../../conditions-contract.md) e [catálogo](../../catalog-contract.md) e
-[editorial](../../editorial-contract.md) e [protocolos](../../protocols-contract.md).
+[condições](../../conditions-contract.md), [catálogo](../../catalog-contract.md),
+[editorial](../../editorial-contract.md)
+e [protocolos](../../protocols-contract.md).
 Evidências: [01](validation-01.md), [02](validation-02.md),
 [03](validation-03.md), [04](validation-04.md), [05](validation-05.md), [06](validation-06.md), [07](validation-07.md) e [08](validation-08.md) e [09](validation-09.md).
 
@@ -52,7 +52,8 @@ indicado pelo usuário, mantida aqui para que o plano seja autocontido.
 | [09](09-corpus-reform.md) | Acervo ativo reformado, revisado e validado | 01–08 |
 | [09b](09b-editorial-and-taxonomies.md) | Objetos, classificações e organização livre em todos os domínios | 09 |
 | [09c](09c-descriptive-taxonomy.md) | Táxons com resumo, documentos e página próprios | 09b |
-| [10](10-scale-and-handoff.md) | Prova de leitura direta, escala e entrega ao servidor | 09c |
+| [09d](09d-substance-taxonomies.md) | MeSH e ChEBI descritivos, vínculos e publicação | 09c |
+| [10](10-scale-and-handoff.md) | Prova de leitura direta, escala e entrega ao servidor | 09d |
 
 Nas fases 01–08, schemas e exemplos sintéticos estabelecem o contrato; o acervo
 ativo é reformado na fase 09. Essa ordem evita alterar centenas de registros

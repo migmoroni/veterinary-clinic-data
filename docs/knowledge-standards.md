@@ -41,7 +41,7 @@ schemas, nem obrigação de preencher informação que não se conhece.
 | Envelope e estrutura | JSON Schema Draft 2020-12 | Contratos locais completos e verificáveis |
 | `life` | Darwin Core, classe Taxon | Termos taxonômicos e relações; extensões próprias para raças e conhecimento veterinário |
 | Vocabulários | SKOS | Conceitos, rótulos, hierarquia e correspondências; serialização JSON própria |
-| `substance` | FHIR R5 SubstanceDefinition; ChEBI quando aplicável | Semântica selecionada e identificação externa opcional |
+| `substance` | FHIR R5 SubstanceDefinition, MeSH e ChEBI | Objetos de substâncias e conceitos descritivos por referência |
 | `conditions` | Monografia própria; VetSCT/SNOMED CT quando aplicável | Estrutura editorial própria e codificação externa opcional |
 | Fabricantes | Schema.org Organization | Organização identificável e seus papéis |
 | Produtos em geral | Schema.org Product e GS1 Web Vocabulary | Identidade comercial, fabricante, apresentações e identificadores |
@@ -83,8 +83,8 @@ O ID interno corresponde a `taxonID`, escrito uma única vez. Biological é uma
 [taxonomia descritiva](descriptive-taxonomies.md): cada nível tem seu manifesto,
 resumo localizado e conteúdo próprio em `_content/`, permitindo página pelo ID
 do táxon. Dados científicos usam Darwin Core; o conteúdo usa o envelope comum.
-As taxonomias principais de conditions e substance serão formalizadas em tarefas
-próprias, seguindo esse padrão de entidades descritivas e seus termos de domínio.
+Substance usa taxonomias descritivas MeSH e ChEBI, com relações próprias de cada
+referência. A taxonomia principal de conditions será formalizada em tarefa própria.
 
 Os objetos de animais e raças ficam em `life/editorial/`, nos perfis
 `life.animal` e `life.breed`. Animais usam `taxonId`; raças usam `classificationId`
@@ -161,8 +161,13 @@ CAS, INN/DCI, DCB e classificações como ATCvet precisam de papéis próprios:
 identificador, denominação ou classificação, com sistema, escopo e fonte. Não
 tratamos uma denominação regulatória como mera tradução livre do nome químico.
 
-O contrato implementado, com mapeamento FHIR e matriz dos campos, está em
-[substances-contract.md](substances-contract.md).
+MeSH fornece grupos para navegação farmacológica; ChEBI distingue classes químicas
+e papéis. As duas taxonomias contêm entidades descritivas independentes, com códigos
+e edições explícitos. Os objetos referenciam conceitos locais por ID. Múltiplos pais
+são preservados sem duplicar entidades; caminhos não definem relações.
+
+Contratos: [substâncias](substances-contract.md) e
+[taxonomias MeSH/ChEBI](substance-taxonomies.md).
 
 **Efeito na autoria:** um arquivo por substância, reutilizado por vários produtos,
 com nomenclatura organizada e informações opcionais conforme sua natureza.

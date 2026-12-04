@@ -1,0 +1,114 @@
+{
+  "id": "chebi-167164",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:167164",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-46662"
+    ],
+    "roleIds": [
+      "chebi-33284"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "mineral nutrient",
+      "pt-PT": "mineral nutrient",
+      "gn-PY": "mineral nutrient",
+      "en-US": "mineral nutrient",
+      "es-ES": "mineral nutrient",
+      "fr-FR": "mineral nutrient"
+    },
+    "summary": {
+      "pt-BR": "mineral nutrient — CHEBI:167164 (ChEBI).",
+      "pt-PT": "mineral nutrient — CHEBI:167164 (ChEBI).",
+      "gn-PY": "mineral nutrient — CHEBI:167164 (ChEBI).",
+      "en-US": "mineral nutrient — CHEBI:167164 (ChEBI).",
+      "es-ES": "mineral nutrient — CHEBI:167164 (ChEBI).",
+      "fr-FR": "mineral nutrient — CHEBI:167164 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:167164",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:167164",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

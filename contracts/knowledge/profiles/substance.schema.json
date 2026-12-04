@@ -135,20 +135,6 @@
               "minItems": 1,
               "uniqueItems": true
             },
-            "categories": {
-              "allOf": [
-                {
-                  "$ref": "../common/concept-selection.schema.json"
-                },
-                {
-                  "properties": {
-                    "vocabularyId": {
-                      "const": "active-ingredient-types"
-                    }
-                  }
-                }
-              ]
-            },
             "classifications": {
               "type": "array",
               "items": {
@@ -182,31 +168,23 @@
                   {
                     "type": "object",
                     "properties": {
-                      "system": {
-                        "const": "https://www.ebi.ac.uk/chebi"
-                      },
-                      "code": {
-                        "type": "string",
-                        "pattern": "^CHEBI:[1-9][0-9]*$"
+                      "conceptId": {
+                        "$ref": "../common/id.schema.json"
                       },
                       "relation": {
                         "enum": [
+                          "classifiedAs",
                           "isA",
                           "hasRole"
                         ]
-                      },
-                      "version": {
-                        "$ref": "../common/text.schema.json"
                       },
                       "sourceId": {
                         "$ref": "../common/id.schema.json"
                       }
                     },
                     "required": [
-                      "system",
-                      "code",
+                      "conceptId",
                       "relation",
-                      "version",
                       "sourceId"
                     ],
                     "additionalProperties": false

@@ -14,12 +14,115 @@
   },
   "data": {
     "nature": "chemical",
-    "definitionSourceId": "test-editorial"
+    "definitionSourceId": "test-editorial",
+    "classifications": [
+      {
+        "conceptId": "mesh-d065093",
+        "relation": "classifiedAs",
+        "sourceId": "mesh-classification"
+      },
+      {
+        "conceptId": "chebi-64509",
+        "relation": "isA",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-22587",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-33231",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-33281",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-33282",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-35441",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-35469",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-35474",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-35610",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-35620",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-35625",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-36047",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-49201",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-65023",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-74518",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-76969",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      }
+    ]
   },
   "sources": [
     {
       "id": "test-editorial",
       "title": "Acervo de teste: Ácido clavulânico. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    },
+    {
+      "id": "mesh-classification",
+      "title": "MeSH 2026, Pharmacological Actions: D019818 (clavulanic acid). Courtesy of the U.S. National Library of Medicine. Recorte da edição 2026; não representa necessariamente a edição mais recente.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/pa2026.xml",
+      "accessed": "2026-12-03"
+    },
+    {
+      "id": "chebi-classification",
+      "title": "ChEBI 257: CHEBI:48947 (clavulanic acid). EMBL-EBI.",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:48947",
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
     }
   ],
   "editorial": {

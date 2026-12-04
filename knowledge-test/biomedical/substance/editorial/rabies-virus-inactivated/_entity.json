@@ -15,12 +15,13 @@
   "data": {
     "nature": "biological",
     "definitionSourceId": "test-editorial",
-    "categories": {
-      "vocabularyId": "active-ingredient-types",
-      "conceptIds": [
-        "immunobiological.activeImmunogen.inactivatedVaccine"
-      ]
-    }
+    "classifications": [
+      {
+        "conceptId": "mesh-d015164",
+        "relation": "classifiedAs",
+        "sourceId": "test-editorial"
+      }
+    ]
   },
   "sources": [
     {

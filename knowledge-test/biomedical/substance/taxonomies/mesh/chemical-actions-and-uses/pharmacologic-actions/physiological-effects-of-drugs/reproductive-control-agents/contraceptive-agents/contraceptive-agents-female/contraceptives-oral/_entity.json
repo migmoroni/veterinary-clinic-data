@@ -1,0 +1,114 @@
+{
+  "id": "mesh-d003276",
+  "profile": "substance.mesh-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D003276",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "D27.505.696.875.360.276.210",
+      "D27.505.954.705.360.276.210"
+    ],
+    "broaderIds": [
+      "mesh-d003271"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Contraceptives, Oral",
+      "pt-PT": "Contraceptives, Oral",
+      "gn-PY": "Contraceptives, Oral",
+      "en-US": "Contraceptives, Oral",
+      "es-ES": "Contraceptives, Oral",
+      "fr-FR": "Contraceptives, Oral"
+    },
+    "summary": {
+      "pt-BR": "Contraceptives, Oral — D003276 (MeSH).",
+      "pt-PT": "Contraceptives, Oral — D003276 (MeSH).",
+      "gn-PY": "Contraceptives, Oral — D003276 (MeSH).",
+      "en-US": "Contraceptives, Oral — D003276 (MeSH).",
+      "es-ES": "Contraceptives, Oral — D003276 (MeSH).",
+      "fr-FR": "Contraceptives, Oral — D003276 (MeSH)."
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D003276. Courtesy of the U.S. National Library of Medicine. Recorte da edição 2026; não representa necessariamente os dados mais recentes da NLM.",
+      "url": "https://meshb.nlm.nih.gov/record/ui?ui=D003276",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

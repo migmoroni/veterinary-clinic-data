@@ -1,0 +1,112 @@
+{
+  "id": "chebi-35359",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:35359",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-2634",
+      "chebi-35352"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "carboxamidine",
+      "pt-PT": "carboxamidine",
+      "gn-PY": "carboxamidine",
+      "en-US": "carboxamidine",
+      "es-ES": "carboxamidine",
+      "fr-FR": "carboxamidine"
+    },
+    "summary": {
+      "pt-BR": "carboxamidine — CHEBI:35359 (ChEBI).",
+      "pt-PT": "carboxamidine — CHEBI:35359 (ChEBI).",
+      "gn-PY": "carboxamidine — CHEBI:35359 (ChEBI).",
+      "en-US": "carboxamidine — CHEBI:35359 (ChEBI).",
+      "es-ES": "carboxamidine — CHEBI:35359 (ChEBI).",
+      "fr-FR": "carboxamidine — CHEBI:35359 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:35359",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:35359",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

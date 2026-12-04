@@ -14,12 +14,39 @@
   },
   "data": {
     "nature": "chemical",
-    "definitionSourceId": "test-editorial"
+    "definitionSourceId": "test-editorial",
+    "classifications": [
+      {
+        "conceptId": "chebi-190295",
+        "relation": "isA",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-22985",
+        "relation": "isA",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-33989",
+        "relation": "isA",
+        "sourceId": "chebi-classification"
+      }
+    ]
   },
   "sources": [
     {
       "id": "test-editorial",
       "title": "Acervo de teste: Hidróxido de cálcio. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    },
+    {
+      "id": "chebi-classification",
+      "title": "ChEBI 257: CHEBI:35150 (calcium hydroxide). EMBL-EBI.",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:35150",
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
     }
   ],
   "identifiers": [

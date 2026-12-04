@@ -1,0 +1,112 @@
+{
+  "id": "chebi-59779",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:59779",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-38104",
+      "chebi-59777"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "cyclic ketal",
+      "pt-PT": "cyclic ketal",
+      "gn-PY": "cyclic ketal",
+      "en-US": "cyclic ketal",
+      "es-ES": "cyclic ketal",
+      "fr-FR": "cyclic ketal"
+    },
+    "summary": {
+      "pt-BR": "cyclic ketal — CHEBI:59779 (ChEBI).",
+      "pt-PT": "cyclic ketal — CHEBI:59779 (ChEBI).",
+      "gn-PY": "cyclic ketal — CHEBI:59779 (ChEBI).",
+      "en-US": "cyclic ketal — CHEBI:59779 (ChEBI).",
+      "es-ES": "cyclic ketal — CHEBI:59779 (ChEBI).",
+      "fr-FR": "cyclic ketal — CHEBI:59779 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:59779",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:59779",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

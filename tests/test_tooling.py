@@ -94,6 +94,8 @@ class ToolingTests(unittest.TestCase):
             REPO / "docs/life-contract.md",
             REPO / "docs/descriptive-taxonomies.md",
             REPO / "docs/substances-contract.md",
+            REPO / "docs/substance-taxonomies.md",
+            REPO / "authoring/models/substance-classification.md",
             REPO / "docs/conditions-contract.md",
             REPO / "docs/catalog-contract.md",
             REPO / "docs/editorial-contract.md",

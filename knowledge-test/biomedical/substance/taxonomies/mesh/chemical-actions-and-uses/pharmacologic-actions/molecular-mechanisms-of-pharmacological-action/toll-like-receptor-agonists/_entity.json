@@ -1,0 +1,115 @@
+{
+  "id": "mesh-d000097912",
+  "profile": "substance.mesh-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D000097912",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "D27.505.519.952",
+      "D27.505.696.477.396.500"
+    ],
+    "broaderIds": [
+      "mesh-d000091369",
+      "mesh-d045504"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Toll-Like Receptor Agonists",
+      "pt-PT": "Toll-Like Receptor Agonists",
+      "gn-PY": "Toll-Like Receptor Agonists",
+      "en-US": "Toll-Like Receptor Agonists",
+      "es-ES": "Toll-Like Receptor Agonists",
+      "fr-FR": "Toll-Like Receptor Agonists"
+    },
+    "summary": {
+      "pt-BR": "Toll-Like Receptor Agonists — D000097912 (MeSH).",
+      "pt-PT": "Toll-Like Receptor Agonists — D000097912 (MeSH).",
+      "gn-PY": "Toll-Like Receptor Agonists — D000097912 (MeSH).",
+      "en-US": "Toll-Like Receptor Agonists — D000097912 (MeSH).",
+      "es-ES": "Toll-Like Receptor Agonists — D000097912 (MeSH).",
+      "fr-FR": "Toll-Like Receptor Agonists — D000097912 (MeSH)."
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D000097912. Courtesy of the U.S. National Library of Medicine. Recorte da edição 2026; não representa necessariamente os dados mais recentes da NLM.",
+      "url": "https://meshb.nlm.nih.gov/record/ui?ui=D000097912",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

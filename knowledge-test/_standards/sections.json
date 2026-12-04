@@ -382,6 +382,26 @@
         "description",
         "references"
       ]
+    },
+    {
+      "profile": "substance.mesh-class",
+      "allowedSections": [
+        "description",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
+    },
+    {
+      "profile": "substance.chebi-class",
+      "allowedSections": [
+        "description",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
     }
   ]
 }

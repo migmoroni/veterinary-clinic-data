@@ -55,6 +55,16 @@
       "profile": "clinical.protocol",
       "schemaVersion": 1,
       "schema": "contracts/knowledge/profiles/protocol.schema.json"
+    },
+    {
+      "profile": "substance.mesh-class",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/substance-mesh-class.schema.json"
+    },
+    {
+      "profile": "substance.chebi-class",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/substance-chebi-class.schema.json"
     }
   ]
 }

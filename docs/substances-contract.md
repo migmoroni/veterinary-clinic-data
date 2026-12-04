@@ -20,7 +20,7 @@ de produção não são exigidos de substâncias às quais não se aplicam.
 | nature e compositionKind | classification e caracterização da entidade |
 | definitionSourceId | source da definição |
 | names | name, type, language, official e source |
-| categories e classifications | classification |
+| classifications | classification |
 | relationships | relationship/type, substanceDefinitionReference e source |
 | externalMatches | Correspondência explícita própria; não é substituição de ID |
 
@@ -96,7 +96,7 @@ O algoritmo CAS e o formato de três blocos seguem a
 [documentação da CAS](https://www.cas.org/training/documentation/chemical-substances/checkdig).
 Verificar sintaxe/checksum não confirma que o número foi atribuído nem que
 identifica a substância descrita. A mesma limitação vale para códigos externos:
-não há consulta à rede, cache obrigatório ou importação de ontologia.
+não há consulta à rede nem cache obrigatório durante a validação.
 
 [ChEBI](https://www.ebi.ac.uk/chebi/about) inclui entidades, classes e papéis,
 com cobertura concentrada em pequenas moléculas; não cobre automaticamente
@@ -105,22 +105,28 @@ correspondência e classificação.
 
 ## Classificação
 
-`data.categories` seleciona zero ou mais conceitos do eixo editorial
-active-ingredient-types. O eixo precisa permitir substance.definition. Não se
-infere natureza química, composição ou equivalência a partir dessa categoria.
-Rótulos de campos como atcVetCode não são conceitos selecionáveis.
+As taxonomias descritivas ficam em `taxonomies/mesh/` e `taxonomies/chebi/`,
+com conceitos, fontes, edições, resumos e páginas próprios. `data.classifications`
+referencia esses conceitos com `conceptId`, `relation` e `sourceId` local:
 
-`data.classifications` contém entradas com system, code, version e sourceId:
+- `classifiedAs`: conceito MeSH (`substance.mesh-class`).
+- `isA`: classe química ChEBI (`substance.chebi-class`, kind chemicalClass).
+- `hasRole`: papel ChEBI (`substance.chebi-class`, kind role).
 
-- ATCvet: código em um dos cinco níveis, incluindo o prefixo Q; não aceita
-  relation, pois a atribuição é classificação. A edição é um ano de quatro dígitos.
-- ChEBI: exige relation isA ou hasRole, com versão/edição declarada da fonte.
+A classificação é múltipla e opcional na autoria. Referências presentes precisam
+resolver; publicar o objeto exige selecionar seus conceitos, pais e papéis.
+Código e edição pertencem ao conceito; a fonte da atribuição pertence ao objeto.
+Conceitos e relações de MeSH/ChEBI não criam equivalência entre substâncias.
 
-A estrutura dos níveis ATCvet segue o
+O mesmo campo aceita classificação externa ATCvet com `system`, `code`, `version`
+e `sourceId`. O código tem prefixo Q, aceita os cinco níveis e a edição é um ano.
+Essa entrada não aceita relation e não cria taxonomia local. A estrutura segue o
 [WHO Collaborating Centre](https://atcddd.fhi.no/atcvet/atcvet/).
-O código pode ser amplo e um mesmo material pode ter mais de uma classificação
-documentada. Isso não determina uma dose, indicação para paciente ou disponibilidade
-regulatória. O validador não tenta verificar atribuição pela lista mundial.
+
+Contrato completo, recorte adotado e direitos:
+[taxonomias de substâncias](substance-taxonomies.md). Classificação não determina
+dose, indicação para paciente ou disponibilidade regulatória. O validador verifica
+a integridade do acervo offline, sem certificar atribuição científica.
 
 ## Relações Entre Substâncias
 
@@ -148,7 +154,7 @@ de substância pode ser usado por vários produtos, sem copiar seu conteúdo.
 | --- | --- | --- |
 | definitionSourceId | sources/id local | Opcional em autoria; obrigatório para publicar |
 | names/sourceId e identificadores/sourceId | sources/id local | Obrigatório quando o registro existe |
-| categories | knowledge.vocabulary + conceito local | Opcional; valida eixo, escopo e seleção |
+| classifications/conceptId | Conceito MeSH ou ChEBI global | Opcional; presente resolve e entra na seleção |
 | relationships/substanceId | substance.definition global | Opcional; presente resolve e entra na seleção |
 | relationships/sourceId | sources/id local | Obrigatório por relação |
 | classifications/sourceId | sources/id local | Obrigatório por atribuição |
@@ -158,8 +164,9 @@ IDs duplicados e relações inválidas. Publicação exige a fonte da definiçã
 no locale escolhido e todas as dependências explicitamente selecionadas.
 Não há fallback de idioma, deduplicação por nome ou inferência de equivalência.
 
-Schemas não importam aplicação. `tools/substances.py` valida regras específicas
-e retém somente metadados compactos para relações, identidade e prontidão.
+Schemas não importam aplicação. `tools/substances.py` e
+`tools/substance_taxonomies.py` validam regras específicas e retêm somente
+metadados compactos para relações, identidade e prontidão.
 Os JSON são lidos diretamente; não há corpus intermediário antes do DuckDB.
 
 Modelos mínimos e enriquecidos: `authoring/examples/substances/`.

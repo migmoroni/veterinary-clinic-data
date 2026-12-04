@@ -1,0 +1,55 @@
+{
+  "id": "mesh-d058805",
+  "profile": "substance.mesh-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D058805",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "D27.505.519.562.437.535",
+      "D27.505.519.625.240.750",
+      "D27.505.519.625.600.535",
+      "D27.505.696.577.240.750",
+      "D27.505.696.577.600.535"
+    ],
+    "broaderIds": [
+      "mesh-d014179",
+      "mesh-d018682"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "en-US": "GABA Uptake Inhibitors"
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D058805. Courtesy of the U.S. National Library of Medicine. Recorte da edição 2026; não representa necessariamente os dados mais recentes da NLM.",
+      "url": "https://meshb.nlm.nih.gov/record/ui?ui=D058805",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "draft",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

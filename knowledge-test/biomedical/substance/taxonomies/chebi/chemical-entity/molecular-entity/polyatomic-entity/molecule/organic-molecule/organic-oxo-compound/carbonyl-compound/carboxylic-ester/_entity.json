@@ -1,0 +1,112 @@
+{
+  "id": "chebi-33308",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:33308",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-35701",
+      "chebi-36586"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "carboxylic ester",
+      "pt-PT": "carboxylic ester",
+      "gn-PY": "carboxylic ester",
+      "en-US": "carboxylic ester",
+      "es-ES": "carboxylic ester",
+      "fr-FR": "carboxylic ester"
+    },
+    "summary": {
+      "pt-BR": "carboxylic ester — CHEBI:33308 (ChEBI).",
+      "pt-PT": "carboxylic ester — CHEBI:33308 (ChEBI).",
+      "gn-PY": "carboxylic ester — CHEBI:33308 (ChEBI).",
+      "en-US": "carboxylic ester — CHEBI:33308 (ChEBI).",
+      "es-ES": "carboxylic ester — CHEBI:33308 (ChEBI).",
+      "fr-FR": "carboxylic ester — CHEBI:33308 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:33308",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:33308",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

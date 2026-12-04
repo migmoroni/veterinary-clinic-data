@@ -19,6 +19,8 @@ from tools.protocols import ProtocolIndex
 from tools.schemas import LOCALES, Catalog
 from tools.shared import INSPECTORS as SHARED_INSPECTORS
 from tools.shared import SharedIndex
+from tools.substance_taxonomies import INSPECTORS as SUBSTANCE_TAXONOMY_INSPECTORS
+from tools.substance_taxonomies import SubstanceTaxonomyIndex
 from tools.substances import INSPECTORS as SUBSTANCE_INSPECTORS
 from tools.substances import SubstanceIndex
 
@@ -26,6 +28,7 @@ INSPECTORS: Mapping[str, Inspector] = {
     **SHARED_INSPECTORS,
     **LIFE_INSPECTORS,
     **SUBSTANCE_INSPECTORS,
+    **SUBSTANCE_TAXONOMY_INSPECTORS,
     **CONDITION_INSPECTORS,
     **CATALOG_INSPECTORS,
     **PROTOCOL_INSPECTORS,
@@ -197,6 +200,7 @@ def validate(
     shared = SharedIndex()
     life = LifeIndex()
     substances = SubstanceIndex()
+    substance_taxonomies = SubstanceTaxonomyIndex()
     conditions = ConditionIndex()
     products = CatalogIndex()
     protocols = ProtocolIndex()
@@ -324,6 +328,7 @@ def validate(
         shared.collect(value, filename)
         life.collect(value, filename)
         substances.collect(value, filename)
+        substance_taxonomies.collect(value, filename)
         conditions.collect(value, filename)
         products.collect(value, filename)
         protocols.collect(value, filename)
@@ -406,6 +411,7 @@ def validate(
     )
     errors.extend(life.errors(mode=mode, selected=selected))
     errors.extend(substances.errors(mode=mode, selected=selected))
+    errors.extend(substance_taxonomies.errors())
     errors.extend(conditions.errors(life.nodes, mode=mode, selected=selected))
     errors.extend(
         products.errors(entities, life.nodes, mode=mode, selected=selected, locale=locale)

@@ -1,0 +1,37 @@
+{
+  "id": "chebi-class",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:999999992",
+    "version": "257",
+    "kind": "chemicalClass",
+    "sourceId": "coding"
+  },
+  "sources": [
+    {
+      "id": "coding",
+      "title": "Fixture de contrato; não é atribuição científica."
+    }
+  ],
+  "localizedContent": {
+    "name": {
+      "pt-BR": "chebi-class",
+      "en-US": "chebi-class"
+    }
+  },
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed"
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed"
+      }
+    }
+  }
+}

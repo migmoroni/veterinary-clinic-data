@@ -1,0 +1,111 @@
+{
+  "id": "chebi-33655",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:33655",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-33595"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "aromatic compound",
+      "pt-PT": "aromatic compound",
+      "gn-PY": "aromatic compound",
+      "en-US": "aromatic compound",
+      "es-ES": "aromatic compound",
+      "fr-FR": "aromatic compound"
+    },
+    "summary": {
+      "pt-BR": "aromatic compound — CHEBI:33655 (ChEBI).",
+      "pt-PT": "aromatic compound — CHEBI:33655 (ChEBI).",
+      "gn-PY": "aromatic compound — CHEBI:33655 (ChEBI).",
+      "en-US": "aromatic compound — CHEBI:33655 (ChEBI).",
+      "es-ES": "aromatic compound — CHEBI:33655 (ChEBI).",
+      "fr-FR": "aromatic compound — CHEBI:33655 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:33655",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:33655",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

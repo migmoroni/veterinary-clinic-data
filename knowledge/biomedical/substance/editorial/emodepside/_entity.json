@@ -3,12 +3,33 @@
   "profile": "substance.definition",
   "schemaVersion": 1,
   "data": {
-    "categories": {
-      "vocabularyId": "active-ingredient-types",
-      "conceptIds": [
-        "antiInfective.antiparasitic.cyclooctadepsipeptides"
-      ]
-    }
+    "classifications": [
+      {
+        "conceptId": "mesh-d000977",
+        "relation": "classifiedAs",
+        "sourceId": "mesh-classification"
+      },
+      {
+        "conceptId": "chebi-72588",
+        "relation": "isA",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-78740",
+        "relation": "isA",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-35443",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-35444",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      }
+    ]
   },
   "localizedContent": {
     "name": {
@@ -27,5 +48,23 @@
       "es-ES": [],
       "fr-FR": []
     }
-  }
+  },
+  "sources": [
+    {
+      "id": "mesh-classification",
+      "title": "MeSH 2026, Pharmacological Actions: C468987 (emodepside). Courtesy of the U.S. National Library of Medicine. Recorte da edição 2026; não representa necessariamente a edição mais recente.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/pa2026.xml",
+      "accessed": "2026-12-03"
+    },
+    {
+      "id": "chebi-classification",
+      "title": "ChEBI 257: CHEBI:78739 (emodepside). EMBL-EBI.",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:78739",
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
 }

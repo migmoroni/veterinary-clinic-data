@@ -18,6 +18,8 @@ from tools.schemas import LOCALES, Catalog, valid_uri
 MAX_MARKDOWN_BYTES = 4 * 1024**2
 REGISTRY = "_standards/sections.json"
 DOCUMENT_MINIMUMS = {
+    "substance.mesh-class": frozenset({"description"}),
+    "substance.chebi-class": frozenset({"description"}),
     "condition.monograph": frozenset({"description", "references"}),
     "life.taxon": frozenset({"description"}),
     "life.breed-classification": frozenset({"description"}),
@@ -176,6 +178,8 @@ class EditorialIndex:
             and (documents or profile in DOCUMENT_MINIMUMS)
         ):
             code = {
+                "substance.mesh-class": "substance.taxonomy_publication_editorial",
+                "substance.chebi-class": "substance.taxonomy_publication_editorial",
                 "condition.monograph": "condition.publication_editorial",
                 "life.taxon": "life.publication_editorial",
                 "life.breed-classification": "life.publication_editorial",

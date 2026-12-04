@@ -1,0 +1,111 @@
+{
+  "id": "chebi-26822",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:26822",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-26835"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "sulfide",
+      "pt-PT": "sulfide",
+      "gn-PY": "sulfide",
+      "en-US": "sulfide",
+      "es-ES": "sulfide",
+      "fr-FR": "sulfide"
+    },
+    "summary": {
+      "pt-BR": "sulfide — CHEBI:26822 (ChEBI).",
+      "pt-PT": "sulfide — CHEBI:26822 (ChEBI).",
+      "gn-PY": "sulfide — CHEBI:26822 (ChEBI).",
+      "en-US": "sulfide — CHEBI:26822 (ChEBI).",
+      "es-ES": "sulfide — CHEBI:26822 (ChEBI).",
+      "fr-FR": "sulfide — CHEBI:26822 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:26822",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:26822",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

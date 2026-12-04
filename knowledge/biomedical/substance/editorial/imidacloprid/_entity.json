@@ -3,12 +3,53 @@
   "profile": "substance.definition",
   "schemaVersion": 1,
   "data": {
-    "categories": {
-      "vocabularyId": "active-ingredient-types",
-      "conceptIds": [
-        "antiInfective.antiparasitic.neonicotinoids"
-      ]
-    }
+    "classifications": [
+      {
+        "conceptId": "mesh-d010575",
+        "relation": "classifiedAs",
+        "sourceId": "mesh-classification"
+      },
+      {
+        "conceptId": "mesh-d018678",
+        "relation": "classifiedAs",
+        "sourceId": "mesh-classification"
+      },
+      {
+        "conceptId": "chebi-38261",
+        "relation": "isA",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-39172",
+        "relation": "isA",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-25540",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-35703",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-47958",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-50902",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-78298",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      }
+    ]
   },
   "localizedContent": {
     "name": {
@@ -27,5 +68,23 @@
       "es-ES": [],
       "fr-FR": []
     }
-  }
+  },
+  "sources": [
+    {
+      "id": "mesh-classification",
+      "title": "MeSH 2026, Pharmacological Actions: C082359 (imidacloprid). Courtesy of the U.S. National Library of Medicine. Recorte da edição 2026; não representa necessariamente a edição mais recente.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/pa2026.xml",
+      "accessed": "2026-12-03"
+    },
+    {
+      "id": "chebi-classification",
+      "title": "ChEBI 257: CHEBI:5870 (imidacloprid). EMBL-EBI.",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:5870",
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
 }

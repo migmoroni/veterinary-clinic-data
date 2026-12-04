@@ -1,0 +1,13 @@
+## [Description](#description)
+
+**Demulcents** (D065106) ha’e peteĩ ñemohenda MESH rehegua.
+
+### Ñemyesakã inglés-pe
+
+Compounds that form soothing films on the surface of MUCOUS MEMBRANES. They are generally used as agents to protect the integrity of internal EPITHELIUM.
+
+[MESH D065106](source:mesh)
+
+## [References](#references)
+
+[MESH D065106](source:mesh)

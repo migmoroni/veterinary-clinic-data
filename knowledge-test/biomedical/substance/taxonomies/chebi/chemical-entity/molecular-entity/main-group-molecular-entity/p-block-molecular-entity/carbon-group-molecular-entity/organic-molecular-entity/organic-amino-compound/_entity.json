@@ -1,0 +1,115 @@
+{
+  "id": "chebi-50047",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:50047",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-35352",
+      "chebi-50860"
+    ],
+    "roleIds": [
+      "chebi-39142"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "organic amino compound",
+      "pt-PT": "organic amino compound",
+      "gn-PY": "organic amino compound",
+      "en-US": "organic amino compound",
+      "es-ES": "organic amino compound",
+      "fr-FR": "organic amino compound"
+    },
+    "summary": {
+      "pt-BR": "organic amino compound — CHEBI:50047 (ChEBI).",
+      "pt-PT": "organic amino compound — CHEBI:50047 (ChEBI).",
+      "gn-PY": "organic amino compound — CHEBI:50047 (ChEBI).",
+      "en-US": "organic amino compound — CHEBI:50047 (ChEBI).",
+      "es-ES": "organic amino compound — CHEBI:50047 (ChEBI).",
+      "fr-FR": "organic amino compound — CHEBI:50047 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:50047",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:50047",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

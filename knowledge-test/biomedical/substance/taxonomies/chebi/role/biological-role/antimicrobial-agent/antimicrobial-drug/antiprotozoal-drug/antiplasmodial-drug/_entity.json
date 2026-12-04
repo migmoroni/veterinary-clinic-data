@@ -1,0 +1,112 @@
+{
+  "id": "chebi-64915",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:64915",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "role",
+    "parentIds": [
+      "chebi-35442",
+      "chebi-35820"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "antiplasmodial drug",
+      "pt-PT": "antiplasmodial drug",
+      "gn-PY": "antiplasmodial drug",
+      "en-US": "antiplasmodial drug",
+      "es-ES": "antiplasmodial drug",
+      "fr-FR": "antiplasmodial drug"
+    },
+    "summary": {
+      "pt-BR": "antiplasmodial drug — CHEBI:64915 (ChEBI).",
+      "pt-PT": "antiplasmodial drug — CHEBI:64915 (ChEBI).",
+      "gn-PY": "antiplasmodial drug — CHEBI:64915 (ChEBI).",
+      "en-US": "antiplasmodial drug — CHEBI:64915 (ChEBI).",
+      "es-ES": "antiplasmodial drug — CHEBI:64915 (ChEBI).",
+      "fr-FR": "antiplasmodial drug — CHEBI:64915 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:64915",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:64915",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

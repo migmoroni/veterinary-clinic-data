@@ -1,0 +1,111 @@
+{
+  "id": "chebi-35488",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:35488",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "role",
+    "parentIds": [
+      "chebi-35470"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "central nervous system depressant",
+      "pt-PT": "central nervous system depressant",
+      "gn-PY": "central nervous system depressant",
+      "en-US": "central nervous system depressant",
+      "es-ES": "central nervous system depressant",
+      "fr-FR": "central nervous system depressant"
+    },
+    "summary": {
+      "pt-BR": "central nervous system depressant — CHEBI:35488 (ChEBI).",
+      "pt-PT": "central nervous system depressant — CHEBI:35488 (ChEBI).",
+      "gn-PY": "central nervous system depressant — CHEBI:35488 (ChEBI).",
+      "en-US": "central nervous system depressant — CHEBI:35488 (ChEBI).",
+      "es-ES": "central nervous system depressant — CHEBI:35488 (ChEBI).",
+      "fr-FR": "central nervous system depressant — CHEBI:35488 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:35488",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:35488",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

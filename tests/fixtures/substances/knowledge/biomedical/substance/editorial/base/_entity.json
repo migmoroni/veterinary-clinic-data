@@ -27,12 +27,6 @@
         "sourceId": "nomenclature"
       }
     ],
-    "categories": {
-      "vocabularyId": "active-ingredient-types",
-      "conceptIds": [
-        "example-class"
-      ]
-    },
     "classifications": [
       {
         "system": "https://atcddd.fhi.no/atcvet",
@@ -41,9 +35,17 @@
         "sourceId": "coding"
       },
       {
-        "system": "https://www.ebi.ac.uk/chebi",
-        "code": "CHEBI:999999991",
-        "version": "synthetic-2026",
+        "conceptId": "mesh-class",
+        "relation": "classifiedAs",
+        "sourceId": "coding"
+      },
+      {
+        "conceptId": "chebi-class",
+        "relation": "isA",
+        "sourceId": "coding"
+      },
+      {
+        "conceptId": "chebi-role",
         "relation": "hasRole",
         "sourceId": "coding"
       }

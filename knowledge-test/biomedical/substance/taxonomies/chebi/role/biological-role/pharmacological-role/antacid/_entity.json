@@ -1,0 +1,112 @@
+{
+  "id": "chebi-65265",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:65265",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "role",
+    "parentIds": [
+      "chebi-23888",
+      "chebi-52210"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "antacid",
+      "pt-PT": "antacid",
+      "gn-PY": "antacid",
+      "en-US": "antacid",
+      "es-ES": "antacid",
+      "fr-FR": "antacid"
+    },
+    "summary": {
+      "pt-BR": "antacid — CHEBI:65265 (ChEBI).",
+      "pt-PT": "antacid — CHEBI:65265 (ChEBI).",
+      "gn-PY": "antacid — CHEBI:65265 (ChEBI).",
+      "en-US": "antacid — CHEBI:65265 (ChEBI).",
+      "es-ES": "antacid — CHEBI:65265 (ChEBI).",
+      "fr-FR": "antacid — CHEBI:65265 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:65265",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:65265",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

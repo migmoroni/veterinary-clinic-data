@@ -1,0 +1,112 @@
+{
+  "id": "chebi-39173",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:39173",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-26421",
+      "chebi-36683"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "chloropyridine",
+      "pt-PT": "chloropyridine",
+      "gn-PY": "chloropyridine",
+      "en-US": "chloropyridine",
+      "es-ES": "chloropyridine",
+      "fr-FR": "chloropyridine"
+    },
+    "summary": {
+      "pt-BR": "chloropyridine — CHEBI:39173 (ChEBI).",
+      "pt-PT": "chloropyridine — CHEBI:39173 (ChEBI).",
+      "gn-PY": "chloropyridine — CHEBI:39173 (ChEBI).",
+      "en-US": "chloropyridine — CHEBI:39173 (ChEBI).",
+      "es-ES": "chloropyridine — CHEBI:39173 (ChEBI).",
+      "fr-FR": "chloropyridine — CHEBI:39173 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:39173",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:39173",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

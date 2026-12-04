@@ -1,0 +1,113 @@
+{
+  "id": "chebi-24995",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:24995",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-23443",
+      "chebi-37622",
+      "chebi-38101"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "lactam",
+      "pt-PT": "lactam",
+      "gn-PY": "lactam",
+      "en-US": "lactam",
+      "es-ES": "lactam",
+      "fr-FR": "lactam"
+    },
+    "summary": {
+      "pt-BR": "lactam — CHEBI:24995 (ChEBI).",
+      "pt-PT": "lactam — CHEBI:24995 (ChEBI).",
+      "gn-PY": "lactam — CHEBI:24995 (ChEBI).",
+      "en-US": "lactam — CHEBI:24995 (ChEBI).",
+      "es-ES": "lactam — CHEBI:24995 (ChEBI).",
+      "fr-FR": "lactam — CHEBI:24995 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:24995",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:24995",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

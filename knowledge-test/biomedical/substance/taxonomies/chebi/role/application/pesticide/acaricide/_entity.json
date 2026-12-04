@@ -1,0 +1,111 @@
+{
+  "id": "chebi-22153",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:22153",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "role",
+    "parentIds": [
+      "chebi-25944"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "acaricide",
+      "pt-PT": "acaricide",
+      "gn-PY": "acaricide",
+      "en-US": "acaricide",
+      "es-ES": "acaricide",
+      "fr-FR": "acaricide"
+    },
+    "summary": {
+      "pt-BR": "acaricide — CHEBI:22153 (ChEBI).",
+      "pt-PT": "acaricide — CHEBI:22153 (ChEBI).",
+      "gn-PY": "acaricide — CHEBI:22153 (ChEBI).",
+      "en-US": "acaricide — CHEBI:22153 (ChEBI).",
+      "es-ES": "acaricide — CHEBI:22153 (ChEBI).",
+      "fr-FR": "acaricide — CHEBI:22153 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:22153",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:22153",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

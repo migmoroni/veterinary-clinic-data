@@ -1,0 +1,111 @@
+{
+  "id": "chebi-23677",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:23677",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-68452"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "diazole",
+      "pt-PT": "diazole",
+      "gn-PY": "diazole",
+      "en-US": "diazole",
+      "es-ES": "diazole",
+      "fr-FR": "diazole"
+    },
+    "summary": {
+      "pt-BR": "diazole — CHEBI:23677 (ChEBI).",
+      "pt-PT": "diazole — CHEBI:23677 (ChEBI).",
+      "gn-PY": "diazole — CHEBI:23677 (ChEBI).",
+      "en-US": "diazole — CHEBI:23677 (ChEBI).",
+      "es-ES": "diazole — CHEBI:23677 (ChEBI).",
+      "fr-FR": "diazole — CHEBI:23677 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:23677",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:23677",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

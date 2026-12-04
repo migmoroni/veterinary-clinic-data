@@ -40,6 +40,12 @@ O [modelo de breeds](authoring/models/life-breed-classification.md) define o ní
 terminal geral de raças. Objetos de raças usam `classificationId` para esse nível;
 ele aponta ao táxon científico por `taxonId`. Raças individuais ficam em editorial.
 
+Em substance, os conceitos ficam em `taxonomies/mesh/` e `taxonomies/chebi/`.
+Cada um tem manifesto e página; objetos em `editorial/` usam `classifications`.
+Informe conceptId, relation e a fonte da atribuição. Uma classe pode ter múltiplos
+pais; organize a pasta por um deles e declare todos no manifesto. Consulte o
+[modelo de classificação](authoring/models/substance-classification.md).
+
 Rótulos de campos ficam em `authoring/field-labels.json`; não são conceitos
 selecionáveis do catálogo. Os vocabulários de domínio ficam em `taxonomies/`.
 Via e forma farmacêutica usam eixos distintos. Origem variável usa o estado de

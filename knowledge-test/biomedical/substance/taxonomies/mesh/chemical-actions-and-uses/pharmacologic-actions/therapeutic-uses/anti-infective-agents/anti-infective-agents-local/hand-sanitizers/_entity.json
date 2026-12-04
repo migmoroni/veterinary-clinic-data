@@ -1,0 +1,116 @@
+{
+  "id": "mesh-d064548",
+  "profile": "substance.mesh-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D064548",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "D27.505.954.122.187.500",
+      "D27.505.954.122.425.650",
+      "D27.720.274.650"
+    ],
+    "broaderIds": [
+      "mesh-d000891",
+      "mesh-d004202"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Hand Sanitizers",
+      "pt-PT": "Hand Sanitizers",
+      "gn-PY": "Hand Sanitizers",
+      "en-US": "Hand Sanitizers",
+      "es-ES": "Hand Sanitizers",
+      "fr-FR": "Hand Sanitizers"
+    },
+    "summary": {
+      "pt-BR": "Hand Sanitizers — D064548 (MeSH).",
+      "pt-PT": "Hand Sanitizers — D064548 (MeSH).",
+      "gn-PY": "Hand Sanitizers — D064548 (MeSH).",
+      "en-US": "Hand Sanitizers — D064548 (MeSH).",
+      "es-ES": "Hand Sanitizers — D064548 (MeSH).",
+      "fr-FR": "Hand Sanitizers — D064548 (MeSH)."
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D064548. Courtesy of the U.S. National Library of Medicine. Recorte da edição 2026; não representa necessariamente os dados mais recentes da NLM.",
+      "url": "https://meshb.nlm.nih.gov/record/ui?ui=D064548",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

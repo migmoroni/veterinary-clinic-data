@@ -1,0 +1,37 @@
+{
+  "id": "chebi-role",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:999999991",
+    "version": "257",
+    "kind": "role",
+    "sourceId": "coding"
+  },
+  "sources": [
+    {
+      "id": "coding",
+      "title": "Fixture de contrato; não é atribuição científica."
+    }
+  ],
+  "localizedContent": {
+    "name": {
+      "pt-BR": "chebi-role",
+      "en-US": "chebi-role"
+    }
+  },
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed"
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed"
+      }
+    }
+  }
+}

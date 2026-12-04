@@ -1,0 +1,111 @@
+{
+  "id": "chebi-33620",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:33620",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-33581"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "aluminium molecular entity",
+      "pt-PT": "aluminium molecular entity",
+      "gn-PY": "aluminium molecular entity",
+      "en-US": "aluminium molecular entity",
+      "es-ES": "aluminium molecular entity",
+      "fr-FR": "aluminium molecular entity"
+    },
+    "summary": {
+      "pt-BR": "aluminium molecular entity — CHEBI:33620 (ChEBI).",
+      "pt-PT": "aluminium molecular entity — CHEBI:33620 (ChEBI).",
+      "gn-PY": "aluminium molecular entity — CHEBI:33620 (ChEBI).",
+      "en-US": "aluminium molecular entity — CHEBI:33620 (ChEBI).",
+      "es-ES": "aluminium molecular entity — CHEBI:33620 (ChEBI).",
+      "fr-FR": "aluminium molecular entity — CHEBI:33620 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:33620",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:33620",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

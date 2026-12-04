@@ -112,7 +112,8 @@ campo genérico de atributos ou um corpus intermediário.
 
 Vocabulários compactos continuam adequados para eixos de seleção, como porte.
 Sua árvore de conceitos embutida não fornece uma página independente por conceito.
-Taxonomias principais descritivas de conditions e substance usarão entidades por
-nó e relações próprias dos seus padrões de domínio. Seus perfis e as referências
-dos objetos serão definidos na tarefa desses domínios; não se aplicam termos
-Darwin Core fora de life. Esta etapa formaliza e comprova o padrão em biological.
+Substance aplica esse padrão em `taxonomies/mesh/` e `taxonomies/chebi/`, com
+perfis distintos, múltiplos pais e referências explícitas nos objetos. O
+[contrato de taxonomias de substâncias](substance-taxonomies.md) define a
+abrangência MeSH e as relações químicas/funcionais ChEBI. A taxonomia principal
+de conditions tem tarefa própria. Termos Darwin Core pertencem a life.

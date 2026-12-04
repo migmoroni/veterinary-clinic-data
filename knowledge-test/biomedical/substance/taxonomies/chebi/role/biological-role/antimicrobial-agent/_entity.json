@@ -1,0 +1,111 @@
+{
+  "id": "chebi-33281",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:33281",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "role",
+    "parentIds": [
+      "chebi-24432"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "antimicrobial agent",
+      "pt-PT": "antimicrobial agent",
+      "gn-PY": "antimicrobial agent",
+      "en-US": "antimicrobial agent",
+      "es-ES": "antimicrobial agent",
+      "fr-FR": "antimicrobial agent"
+    },
+    "summary": {
+      "pt-BR": "antimicrobial agent — CHEBI:33281 (ChEBI).",
+      "pt-PT": "antimicrobial agent — CHEBI:33281 (ChEBI).",
+      "gn-PY": "antimicrobial agent — CHEBI:33281 (ChEBI).",
+      "en-US": "antimicrobial agent — CHEBI:33281 (ChEBI).",
+      "es-ES": "antimicrobial agent — CHEBI:33281 (ChEBI).",
+      "fr-FR": "antimicrobial agent — CHEBI:33281 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:33281",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:33281",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

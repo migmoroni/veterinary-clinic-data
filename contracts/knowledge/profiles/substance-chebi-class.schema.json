@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Conceito descritivo de chebi: identidade oficial, edição e relações explícitas. Documentos e resumos usam o envelope comum.",
+  "allOf": [
+    {
+      "$ref": "../common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "substance.chebi-class"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "pattern": "^CHEBI:[1-9][0-9]*$",
+              "not": {
+                "pattern": "[\\r\\n]"
+              }
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$",
+              "not": {
+                "pattern": "[\\r\\n]"
+              }
+            },
+            "sourceId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "kind": {
+              "enum": [
+                "chemicalClass",
+                "role"
+              ]
+            },
+            "parentIds": {
+              "type": "array",
+              "items": {
+                "$ref": "../common/id.schema.json"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "roleIds": {
+              "type": "array",
+              "items": {
+                "$ref": "../common/id.schema.json"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "code",
+            "version",
+            "sourceId",
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        "identifiers": {
+          "maxItems": 0
+        }
+      }
+    }
+  ]
+}

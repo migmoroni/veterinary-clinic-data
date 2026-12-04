@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-02",
+  "reviewedOn": "2026-12-03",
   "standards": [
     {
       "id": "json-schema",
@@ -151,12 +151,15 @@
     },
     {
       "id": "chebi",
-      "source": "https://www.ebi.ac.uk/chebi/about/",
+      "source": "https://www.ebi.ac.uk/ols4/ontologies/chebi",
       "terms": [
-        "CHEBI identifiers",
+        "chemical entity",
+        "role",
         "is_a",
-        "has_role"
-      ]
+        "has_role",
+        "edition-pinned local descriptive concepts"
+      ],
+      "version": "257"
     },
     {
       "id": "vetsct",
@@ -217,6 +220,18 @@
       "terms": [
         "http://snomed.info/sct",
         "edition version URI"
+      ]
+    },
+    {
+      "id": "mesh",
+      "version": "2026",
+      "source": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+      "terms": [
+        "DescriptorUI",
+        "TreeNumber",
+        "broader descriptor",
+        "PharmacologicalAction",
+        "edition-pinned local descriptive concepts"
       ]
     }
   ]

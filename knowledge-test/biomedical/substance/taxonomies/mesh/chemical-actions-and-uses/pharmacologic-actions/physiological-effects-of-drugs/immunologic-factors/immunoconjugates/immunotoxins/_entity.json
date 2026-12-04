@@ -1,0 +1,117 @@
+{
+  "id": "mesh-d000922",
+  "profile": "substance.mesh-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D000922",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "D12.776.124.790.651.114.580.450",
+      "D12.776.377.715.548.114.580.450",
+      "D27.505.696.477.266.500",
+      "D27.888.569.279"
+    ],
+    "broaderIds": [
+      "mesh-d009676",
+      "mesh-d018796"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Immunotoxins",
+      "pt-PT": "Immunotoxins",
+      "gn-PY": "Immunotoxins",
+      "en-US": "Immunotoxins",
+      "es-ES": "Immunotoxins",
+      "fr-FR": "Immunotoxins"
+    },
+    "summary": {
+      "pt-BR": "Immunotoxins — D000922 (MeSH).",
+      "pt-PT": "Immunotoxins — D000922 (MeSH).",
+      "gn-PY": "Immunotoxins — D000922 (MeSH).",
+      "en-US": "Immunotoxins — D000922 (MeSH).",
+      "es-ES": "Immunotoxins — D000922 (MeSH).",
+      "fr-FR": "Immunotoxins — D000922 (MeSH)."
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D000922. Courtesy of the U.S. National Library of Medicine. Recorte da edição 2026; não representa necessariamente os dados mais recentes da NLM.",
+      "url": "https://meshb.nlm.nih.gov/record/ui?ui=D000922",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -21,12 +21,59 @@
         "substanceId": "23d3c050-b298-4365-a022-372c405ac10a",
         "sourceId": "test-editorial"
       }
+    ],
+    "classifications": [
+      {
+        "conceptId": "chebi-26218",
+        "relation": "isA",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-33231",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-33281",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-33282",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-35441",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-35625",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-36047",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      }
     ]
   },
   "sources": [
     {
       "id": "test-editorial",
       "title": "Acervo de teste: Clavulanato de potássio. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    },
+    {
+      "id": "chebi-classification",
+      "title": "ChEBI 257: CHEBI:85264 (potassium clavulanate). EMBL-EBI.",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:85264",
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
     }
   ],
   "editorial": {

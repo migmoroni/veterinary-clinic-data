@@ -90,7 +90,7 @@ class SubstanceTests(unittest.TestCase):
     def test_chemical_salt_biological_mixture_and_closed_publication(self) -> None:
         report = validate(self.root, self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
-        self.assertEqual(report.entities, 8)
+        self.assertEqual(report.entities, 10)
         report = validate(
             self.root,
             self.catalog,
@@ -100,7 +100,7 @@ class SubstanceTests(unittest.TestCase):
             inspectors=self.rules,
         )
         self.assertTrue(report.valid, report.to_dict())
-        self.assertEqual(report.selected, 8)
+        self.assertEqual(report.selected, 10)
 
     def test_biological_substance_requires_no_chemical_identifier(self) -> None:
         self.assertNotIn("identifiers", self.value("biological"))
@@ -364,12 +364,8 @@ class SubstanceTests(unittest.TestCase):
         )
         self.check_error("schema.one_of", "/data/classifications/0")
 
-    def test_chebi_class_and_role_are_not_untyped_equivalence(self) -> None:
-        self.change(
-            "base",
-            "classifications",
-            [{"system": CHEBI, "code": "CHEBI:999999991", "version": "2026", "sourceId": "coding"}],
-        )
+    def test_classification_requires_an_explicit_relation(self) -> None:
+        self.change("base", "classifications", [{"conceptId": "chebi-class", "sourceId": "coding"}])
         self.check_error("schema.one_of", "/data/classifications/0")
 
     def test_duplicate_name_and_classification_are_rejected(self) -> None:
@@ -417,7 +413,7 @@ class SubstanceTests(unittest.TestCase):
             [
                 {
                     "type": "saltOf",
-                    "substanceId": "active-ingredient-types",
+                    "substanceId": "mesh-class",
                     "sourceId": "definition",
                 }
             ],
@@ -481,17 +477,13 @@ class SubstanceTests(unittest.TestCase):
                 self.change("base", field, "out-of-context")
                 self.check_error("schema.additional_properties", "/data")
 
-    def test_category_axis_and_concept_are_resolved(self) -> None:
-        self.change(
-            "base", "categories", {"vocabularyId": "wrong-axis", "conceptIds": ["example-class"]}
-        )
-        self.check_error("schema.const")
+    def test_classification_resolves_local_concepts(self) -> None:
         self.change(
             "base",
-            "categories",
-            {"vocabularyId": "active-ingredient-types", "conceptIds": ["missing"]},
+            "classifications",
+            [{"conceptId": "missing", "relation": "isA", "sourceId": "coding"}],
         )
-        self.check_error("concept.missing")
+        self.check_error("reference.missing", "/data/classifications/0/conceptId")
 
     def test_path_moves_preserve_identity_and_relationships(self) -> None:
         before = self.value("base")

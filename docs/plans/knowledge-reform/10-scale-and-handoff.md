@@ -117,3 +117,13 @@ passarem. A próxima tarefa é revisar os planos de `docs/plans/knowledge-server
 no repositório `veterinary-clinic` para este contrato, incluindo consumidor do
 app, identidade pública e atualização incremental. Não iniciar essa revisão
 nem afirmar compatibilidade operacional do servidor durante esta fase.
+
+## Taxonomias Descritivas De Substâncias
+
+A prova de leitura direta inclui substance.mesh-class e substance.chebi-class,
+com classificação múltipla, pais adicionais, isA/hasRole e documentos por conceito.
+Preservar código, edição, fonte e atribuição/licença no contrato de saída. A
+redistribuição precisa carregar a indicação de recorte versionado MeSH, o crédito
+à NLM e as condições CC BY 4.0 de ChEBI. Não interpretar posições de árvore como
+identidade nem abrangência MeSH como equivalência científica.
+Contrato: [taxonomias de substâncias](../../substance-taxonomies.md).

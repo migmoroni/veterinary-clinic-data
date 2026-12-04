@@ -3,12 +3,23 @@
   "profile": "substance.definition",
   "schemaVersion": 1,
   "data": {
-    "categories": {
-      "vocabularyId": "active-ingredient-types",
-      "conceptIds": [
-        "antiInfective.antiparasitic.isoxazolines"
-      ]
-    }
+    "classifications": [
+      {
+        "conceptId": "chebi-50860",
+        "relation": "isA",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-24852",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      },
+      {
+        "conceptId": "chebi-38999",
+        "relation": "hasRole",
+        "sourceId": "chebi-classification"
+      }
+    ]
   },
   "localizedContent": {
     "name": {
@@ -27,5 +38,17 @@
       "es-ES": [],
       "fr-FR": []
     }
-  }
+  },
+  "sources": [
+    {
+      "id": "chebi-classification",
+      "title": "ChEBI 257: CHEBI:233405 (fluralaner). EMBL-EBI.",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:233405",
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
 }

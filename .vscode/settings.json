@@ -21,6 +21,30 @@
         "/authoring/field-labels.json"
       ],
       "url": "./contracts/knowledge/field-labels.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/knowledge/**/substance/taxonomies/mesh/**/_entity.json",
+        "/knowledge-test/**/substance/taxonomies/mesh/**/_entity.json",
+        "/authoring/examples/**/substance/taxonomies/mesh/**/_entity.json"
+      ],
+      "url": "./contracts/knowledge/profiles/substance-mesh-class.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/knowledge/**/substance/taxonomies/chebi/**/_entity.json",
+        "/knowledge-test/**/substance/taxonomies/chebi/**/_entity.json",
+        "/authoring/examples/**/substance/taxonomies/chebi/**/_entity.json"
+      ],
+      "url": "./contracts/knowledge/profiles/substance-chebi-class.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/knowledge/**/substance/editorial/**/_entity.json",
+        "/knowledge-test/**/substance/editorial/**/_entity.json",
+        "/authoring/examples/**/substance/editorial/**/_entity.json"
+      ],
+      "url": "./contracts/knowledge/profiles/substance.schema.json"
     }
   ],
   "json.schemaDownload.enable": false

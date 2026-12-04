@@ -1,0 +1,111 @@
+{
+  "id": "chebi-65023",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:65023",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "role",
+    "parentIds": [
+      "chebi-33232"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "anti-asthmatic agent",
+      "pt-PT": "anti-asthmatic agent",
+      "gn-PY": "anti-asthmatic agent",
+      "en-US": "anti-asthmatic agent",
+      "es-ES": "anti-asthmatic agent",
+      "fr-FR": "anti-asthmatic agent"
+    },
+    "summary": {
+      "pt-BR": "anti-asthmatic agent — CHEBI:65023 (ChEBI).",
+      "pt-PT": "anti-asthmatic agent — CHEBI:65023 (ChEBI).",
+      "gn-PY": "anti-asthmatic agent — CHEBI:65023 (ChEBI).",
+      "en-US": "anti-asthmatic agent — CHEBI:65023 (ChEBI).",
+      "es-ES": "anti-asthmatic agent — CHEBI:65023 (ChEBI).",
+      "fr-FR": "anti-asthmatic agent — CHEBI:65023 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:65023",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:65023",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

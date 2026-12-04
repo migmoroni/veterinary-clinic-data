@@ -1,0 +1,111 @@
+{
+  "id": "chebi-38324",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:38324",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "role",
+    "parentIds": [
+      "chebi-38323"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "cholinergic agonist",
+      "pt-PT": "cholinergic agonist",
+      "gn-PY": "cholinergic agonist",
+      "en-US": "cholinergic agonist",
+      "es-ES": "cholinergic agonist",
+      "fr-FR": "cholinergic agonist"
+    },
+    "summary": {
+      "pt-BR": "cholinergic agonist — CHEBI:38324 (ChEBI).",
+      "pt-PT": "cholinergic agonist — CHEBI:38324 (ChEBI).",
+      "gn-PY": "cholinergic agonist — CHEBI:38324 (ChEBI).",
+      "en-US": "cholinergic agonist — CHEBI:38324 (ChEBI).",
+      "es-ES": "cholinergic agonist — CHEBI:38324 (ChEBI).",
+      "fr-FR": "cholinergic agonist — CHEBI:38324 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:38324",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:38324",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

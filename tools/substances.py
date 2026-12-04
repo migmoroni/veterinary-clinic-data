@@ -5,8 +5,9 @@ from dataclasses import dataclass
 from pathlib import PurePosixPath
 
 from tools.io import Diagnostic, JSONValue
-from tools.model import Facts, Inspector, Reference, Selection
-from tools.shared import selection_facts
+from tools.model import Facts, Inspector, Reference
+from tools.substance_taxonomies import CHEBI as CHEBI_CLASS
+from tools.substance_taxonomies import MESH as MESH_CLASS
 
 CAS = "https://www.cas.org/cas-data/cas-registry"
 CHEBI = "https://www.ebi.ac.uk/chebi"
@@ -38,7 +39,6 @@ def inspect_substance(value: dict[str, JSONValue]) -> Facts:
     identifier = _text(value["id"])
     errors: list[tuple[str, str, str]] = []
     references: list[Reference] = []
-    selections: list[Selection] = []
     source_ids = {_text(source["id"]) for source in _items(value.get("sources", []))}
 
     def source(item: dict[str, JSONValue], field: str, pointer: str) -> None:
@@ -97,18 +97,30 @@ def inspect_substance(value: dict[str, JSONValue]) -> Facts:
         if match_key in seen_matches:
             errors.append(("substance.match_duplicate", pointer, "Alvo externo repetido"))
         seen_matches.add(match_key)
-    seen_classes: set[tuple[str, str, str, str | None]] = set()
+    seen_classes: set[tuple[str, ...]] = set()
     for index, item in enumerate(_items(data.get("classifications", []))):
         pointer = f"/data/classifications/{index}"
         source(item, "sourceId", pointer)
-        relation = _text(item["relation"]) if "relation" in item else None
-        class_key = (_text(item["system"]), _text(item["code"]), _text(item["version"]), relation)
+        class_key: tuple[str, ...]
+        if "conceptId" in item:
+            relation = _text(item["relation"])
+            target = _text(item["conceptId"])
+            references.append(
+                Reference(
+                    pointer + "/conceptId",
+                    target,
+                    MESH_CLASS if relation == "classifiedAs" else CHEBI_CLASS,
+                )
+            )
+            class_key = (target, relation)
+        else:
+            class_key = (_text(item["system"]), _text(item["code"]), _text(item["version"]))
         if class_key in seen_classes:
             errors.append(
                 (
                     "substance.classification_duplicate",
                     pointer,
-                    "Classificação repetida na mesma edição e relação",
+                    "Classificação repetida para o mesmo conceito e relação",
                 )
             )
         seen_classes.add(class_key)
@@ -151,11 +163,7 @@ def inspect_substance(value: dict[str, JSONValue]) -> Facts:
                     "Relação sal/hidrato requer origem chemical",
                 )
             )
-    if "categories" in data:
-        facts = selection_facts(data["categories"], "/data/categories")
-        references.extend(facts.references)
-        selections.extend(facts.selections)
-    return Facts(tuple(references), tuple(errors), tuple(selections))
+    return Facts(tuple(references), tuple(errors))
 
 
 INSPECTORS: Mapping[str, Inspector] = {PROFILE: inspect_substance}

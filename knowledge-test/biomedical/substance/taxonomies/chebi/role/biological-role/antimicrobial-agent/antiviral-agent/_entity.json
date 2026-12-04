@@ -1,0 +1,111 @@
+{
+  "id": "chebi-22587",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:22587",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "role",
+    "parentIds": [
+      "chebi-33281"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "antiviral agent",
+      "pt-PT": "antiviral agent",
+      "gn-PY": "antiviral agent",
+      "en-US": "antiviral agent",
+      "es-ES": "antiviral agent",
+      "fr-FR": "antiviral agent"
+    },
+    "summary": {
+      "pt-BR": "antiviral agent — CHEBI:22587 (ChEBI).",
+      "pt-PT": "antiviral agent — CHEBI:22587 (ChEBI).",
+      "gn-PY": "antiviral agent — CHEBI:22587 (ChEBI).",
+      "en-US": "antiviral agent — CHEBI:22587 (ChEBI).",
+      "es-ES": "antiviral agent — CHEBI:22587 (ChEBI).",
+      "fr-FR": "antiviral agent — CHEBI:22587 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:22587",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:22587",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

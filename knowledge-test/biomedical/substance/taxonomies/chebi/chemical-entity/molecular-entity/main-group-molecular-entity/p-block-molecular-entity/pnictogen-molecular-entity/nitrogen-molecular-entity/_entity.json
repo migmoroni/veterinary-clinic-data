@@ -1,0 +1,111 @@
+{
+  "id": "chebi-51143",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:51143",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-33302"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "nitrogen molecular entity",
+      "pt-PT": "nitrogen molecular entity",
+      "gn-PY": "nitrogen molecular entity",
+      "en-US": "nitrogen molecular entity",
+      "es-ES": "nitrogen molecular entity",
+      "fr-FR": "nitrogen molecular entity"
+    },
+    "summary": {
+      "pt-BR": "nitrogen molecular entity — CHEBI:51143 (ChEBI).",
+      "pt-PT": "nitrogen molecular entity — CHEBI:51143 (ChEBI).",
+      "gn-PY": "nitrogen molecular entity — CHEBI:51143 (ChEBI).",
+      "en-US": "nitrogen molecular entity — CHEBI:51143 (ChEBI).",
+      "es-ES": "nitrogen molecular entity — CHEBI:51143 (ChEBI).",
+      "fr-FR": "nitrogen molecular entity — CHEBI:51143 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:51143",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:51143",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

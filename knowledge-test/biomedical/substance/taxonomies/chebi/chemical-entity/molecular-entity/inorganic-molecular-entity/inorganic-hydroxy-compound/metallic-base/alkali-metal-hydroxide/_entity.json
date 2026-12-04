@@ -1,0 +1,112 @@
+{
+  "id": "chebi-33978",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:33978",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-33296",
+      "chebi-33977"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "alkali metal hydroxide",
+      "pt-PT": "alkali metal hydroxide",
+      "gn-PY": "alkali metal hydroxide",
+      "en-US": "alkali metal hydroxide",
+      "es-ES": "alkali metal hydroxide",
+      "fr-FR": "alkali metal hydroxide"
+    },
+    "summary": {
+      "pt-BR": "alkali metal hydroxide — CHEBI:33978 (ChEBI).",
+      "pt-PT": "alkali metal hydroxide — CHEBI:33978 (ChEBI).",
+      "gn-PY": "alkali metal hydroxide — CHEBI:33978 (ChEBI).",
+      "en-US": "alkali metal hydroxide — CHEBI:33978 (ChEBI).",
+      "es-ES": "alkali metal hydroxide — CHEBI:33978 (ChEBI).",
+      "fr-FR": "alkali metal hydroxide — CHEBI:33978 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:33978",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:33978",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

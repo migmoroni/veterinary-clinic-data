@@ -1,0 +1,114 @@
+{
+  "id": "mesh-d007329",
+  "profile": "substance.mesh-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D007329",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "D06.347.420",
+      "D27.505.696.399.450.420"
+    ],
+    "broaderIds": [
+      "mesh-d006727"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Insulin Antagonists",
+      "pt-PT": "Insulin Antagonists",
+      "gn-PY": "Insulin Antagonists",
+      "en-US": "Insulin Antagonists",
+      "es-ES": "Insulin Antagonists",
+      "fr-FR": "Insulin Antagonists"
+    },
+    "summary": {
+      "pt-BR": "Insulin Antagonists — D007329 (MeSH).",
+      "pt-PT": "Insulin Antagonists — D007329 (MeSH).",
+      "gn-PY": "Insulin Antagonists — D007329 (MeSH).",
+      "en-US": "Insulin Antagonists — D007329 (MeSH).",
+      "es-ES": "Insulin Antagonists — D007329 (MeSH).",
+      "fr-FR": "Insulin Antagonists — D007329 (MeSH)."
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D007329. Courtesy of the U.S. National Library of Medicine. Recorte da edição 2026; não representa necessariamente os dados mais recentes da NLM.",
+      "url": "https://meshb.nlm.nih.gov/record/ui?ui=D007329",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

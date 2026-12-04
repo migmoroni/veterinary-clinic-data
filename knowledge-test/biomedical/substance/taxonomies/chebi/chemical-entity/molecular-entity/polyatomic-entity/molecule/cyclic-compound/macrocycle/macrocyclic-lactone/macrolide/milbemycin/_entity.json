@@ -1,0 +1,116 @@
+{
+  "id": "chebi-50345",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:50345",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "chemicalClass",
+    "parentIds": [
+      "chebi-25106",
+      "chebi-72600",
+      "chebi-82599"
+    ],
+    "roleIds": [
+      "chebi-76969"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "milbemycin",
+      "pt-PT": "milbemycin",
+      "gn-PY": "milbemycin",
+      "en-US": "milbemycin",
+      "es-ES": "milbemycin",
+      "fr-FR": "milbemycin"
+    },
+    "summary": {
+      "pt-BR": "milbemycin — CHEBI:50345 (ChEBI).",
+      "pt-PT": "milbemycin — CHEBI:50345 (ChEBI).",
+      "gn-PY": "milbemycin — CHEBI:50345 (ChEBI).",
+      "en-US": "milbemycin — CHEBI:50345 (ChEBI).",
+      "es-ES": "milbemycin — CHEBI:50345 (ChEBI).",
+      "fr-FR": "milbemycin — CHEBI:50345 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:50345",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:50345",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

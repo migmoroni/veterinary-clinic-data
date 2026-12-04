@@ -1,0 +1,36 @@
+{
+  "id": "mesh-class",
+  "profile": "substance.mesh-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D000871",
+    "version": "2026",
+    "sourceId": "coding"
+  },
+  "sources": [
+    {
+      "id": "coding",
+      "title": "Fixture de contrato; não é atribuição científica."
+    }
+  ],
+  "localizedContent": {
+    "name": {
+      "pt-BR": "mesh-class",
+      "en-US": "mesh-class"
+    }
+  },
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed"
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed"
+      }
+    }
+  }
+}

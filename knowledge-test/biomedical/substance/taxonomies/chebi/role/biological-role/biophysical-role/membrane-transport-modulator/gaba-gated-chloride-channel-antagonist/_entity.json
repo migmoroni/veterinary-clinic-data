@@ -1,0 +1,112 @@
+{
+  "id": "chebi-38999",
+  "profile": "substance.chebi-class",
+  "schemaVersion": 1,
+  "data": {
+    "code": "CHEBI:38999",
+    "version": "257",
+    "sourceId": "chebi",
+    "kind": "role",
+    "parentIds": [
+      "chebi-38632",
+      "chebi-48706"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "GABA-gated chloride channel antagonist",
+      "pt-PT": "GABA-gated chloride channel antagonist",
+      "gn-PY": "GABA-gated chloride channel antagonist",
+      "en-US": "GABA-gated chloride channel antagonist",
+      "es-ES": "GABA-gated chloride channel antagonist",
+      "fr-FR": "GABA-gated chloride channel antagonist"
+    },
+    "summary": {
+      "pt-BR": "GABA-gated chloride channel antagonist — CHEBI:38999 (ChEBI).",
+      "pt-PT": "GABA-gated chloride channel antagonist — CHEBI:38999 (ChEBI).",
+      "gn-PY": "GABA-gated chloride channel antagonist — CHEBI:38999 (ChEBI).",
+      "en-US": "GABA-gated chloride channel antagonist — CHEBI:38999 (ChEBI).",
+      "es-ES": "GABA-gated chloride channel antagonist — CHEBI:38999 (ChEBI).",
+      "fr-FR": "GABA-gated chloride channel antagonist — CHEBI:38999 (ChEBI)."
+    }
+  },
+  "sources": [
+    {
+      "id": "chebi",
+      "title": "ChEBI 257: CHEBI:38999",
+      "url": "https://www.ebi.ac.uk/chebi/CHEBI:38999",
+      "authors": [
+        "EMBL-EBI"
+      ],
+      "accessed": "2026-12-03",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "chebi"
+          ]
+        }
+      }
+    }
+  }
+}

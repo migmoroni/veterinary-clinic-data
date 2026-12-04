@@ -1,0 +1,113 @@
+{
+  "id": "reg-eu-ema-prescription",
+  "profile": "catalog.regulatory-concept",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Veterinary medicinal product subject to veterinary prescription",
+      "pt-PT": "Veterinary medicinal product subject to veterinary prescription",
+      "gn-PY": "Veterinary medicinal product subject to veterinary prescription",
+      "en-US": "Veterinary medicinal product subject to veterinary prescription",
+      "es-ES": "Veterinary medicinal product subject to veterinary prescription",
+      "fr-FR": "Veterinary medicinal product subject to veterinary prescription"
+    },
+    "summary": {
+      "pt-BR": "EMA RMS supply term for a veterinary medicinal product requiring a veterinary prescription in the declared jurisdiction.",
+      "pt-PT": "EMA RMS supply term for a veterinary medicinal product requiring a veterinary prescription in the declared jurisdiction.",
+      "gn-PY": "EMA RMS supply term for a veterinary medicinal product requiring a veterinary prescription in the declared jurisdiction.",
+      "en-US": "EMA RMS supply term for a veterinary medicinal product requiring a veterinary prescription in the declared jurisdiction.",
+      "es-ES": "EMA RMS supply term for a veterinary medicinal product requiring a veterinary prescription in the declared jurisdiction.",
+      "fr-FR": "EMA RMS supply term for a veterinary medicinal product requiring a veterinary prescription in the declared jurisdiction."
+    }
+  },
+  "data": {
+    "system": "urn:vet:regulatory:eu-ema",
+    "code": "200000017698",
+    "codeOrigin": "official",
+    "version": "1.13-2026-11-27",
+    "kind": "supplyStatus",
+    "authorityId": "authority-ema",
+    "jurisdictionIds": [
+      "pt",
+      "es",
+      "fr"
+    ],
+    "sourceId": "standard",
+    "assignmentMode": "direct"
+  },
+  "sources": [
+    {
+      "id": "standard",
+      "title": "EMA — Vet EU IG chapter 2, version 1.13; RMS list 100000072051",
+      "url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/eu-implementation-guide-ig-veterinary-medicines-product-data-union-product-database-chapter-2-format-electronic-submission-veterinary-medicinal-product-information_en.pdf",
+      "authors": [
+        "EMA"
+      ],
+      "accessed": "2026-12-03"
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "authority-dea",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "en-US": "U.S. Drug Enforcement Administration"
+    }
+  },
+  "data": {
+    "definitionSourceId": "institution",
+    "website": "https://www.deadiversion.usdoj.gov/"
+  },
+  "sources": [
+    {
+      "id": "institution",
+      "title": "U.S. Drug Enforcement Administration",
+      "url": "https://www.deadiversion.usdoj.gov/",
+      "accessed": "2026-12-03"
+    }
+  ]
+}

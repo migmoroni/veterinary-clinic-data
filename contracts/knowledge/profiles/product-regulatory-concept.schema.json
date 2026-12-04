@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "catalog.regulatory-concept"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "system": {
+              "$ref": "../common/uri.schema.json"
+            },
+            "code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "not": {
+                "pattern": "[\\r\\n]"
+              }
+            },
+            "codeOrigin": {
+              "enum": [
+                "official",
+                "local"
+              ]
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "not": {
+                "pattern": "[\\r\\n]"
+              }
+            },
+            "kind": {
+              "enum": [
+                "supplyStatus",
+                "controlSchedule",
+                "prescriptionRequirement",
+                "useRestriction"
+              ]
+            },
+            "authorityId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "jurisdictionIds": {
+              "type": "array",
+              "items": {
+                "$ref": "../common/id.schema.json"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "sourceId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "broaderIds": {
+              "type": "array",
+              "items": {
+                "$ref": "../common/id.schema.json"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "assignmentMode": {
+              "enum": [
+                "direct",
+                "presentationSummary"
+              ]
+            }
+          },
+          "required": [
+            "system",
+            "code",
+            "codeOrigin",
+            "version",
+            "kind",
+            "authorityId",
+            "jurisdictionIds",
+            "sourceId",
+            "assignmentMode"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "assignmentMode": {
+                    "const": "presentationSummary"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "kind": {
+                    "const": "supplyStatus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "identifiers": {
+          "maxItems": 0
+        }
+      }
+    }
+  ]
+}

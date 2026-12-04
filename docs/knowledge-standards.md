@@ -374,3 +374,11 @@ exige necessidade concreta, contrato, exemplos e testes. A primeira entrega
 mantém um único formato autoral; não cria infraestrutura de compatibilidade com
 versões substituídas. Exportação FHIR, RDF/JSON-LD ou Darwin Core Archive só
 entra em escopo quando houver um consumidor que a exija.
+
+## Condições Regulatórias Dos Produtos
+
+O [contrato regulatório](product-regulatory.md) adota referências Anvisa, MAPA,
+FDA, DEA, EMA/RMS e Regulamento europeu 37/2010. Os 19 conceitos distinguem
+códigos oficiais de chaves editoriais e preservam fonte, edição e cobertura.
+FHIR R5 orienta a separação produto/apresentação/autorização; o JSON autoral é
+próprio. Conteúdo científico de substance não carrega estado regulatório comercial.

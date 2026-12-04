@@ -1,0 +1,22 @@
+{
+  "id": "authority-ema",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "en-US": "European Medicines Agency"
+    }
+  },
+  "data": {
+    "definitionSourceId": "institution",
+    "website": "https://www.ema.europa.eu/en"
+  },
+  "sources": [
+    {
+      "id": "institution",
+      "title": "European Medicines Agency",
+      "url": "https://www.ema.europa.eu/en",
+      "accessed": "2026-12-03"
+    }
+  ]
+}

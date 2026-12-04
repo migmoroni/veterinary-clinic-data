@@ -171,3 +171,11 @@ Os JSON são lidos diretamente; não há corpus intermediário antes do DuckDB.
 
 Modelos mínimos e enriquecidos: `authoring/examples/substances/`.
 Gates: `mise run schemas:check`, `mise run check:substances`, `mise run check`.
+
+## Fronteira Regulatória
+
+As condições regulatórias de prescrição, fornecimento e uso são descritas e
+referenciadas em products, conforme [regulação de produtos](product-regulatory.md).
+Substâncias mantêm seu conteúdo científico, inclusive riscos e toxicologia,
+sem outro estado regulatório comercial. A composição não atribui automaticamente
+condições aos produtos que a utilizam.

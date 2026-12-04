@@ -61,3 +61,7 @@ a adaptação do pipeline Rails e do app ocorre após concluir o contrato da fon
 Referências: [padrões](docs/knowledge-standards.md), [contrato comum](docs/common-contract.md),
 [editorial](docs/editorial-contract.md), [protocolos](docs/protocols-contract.md)
 e [plano](docs/plans/knowledge-reform/README.md).
+
+Condições de prescrição, fornecimento e restrições regulatórias são registradas
+nos produtos, com fonte e contexto explícitos. Consulte o
+[modelo de autoria regulatória](authoring/models/product-regulatory.md).

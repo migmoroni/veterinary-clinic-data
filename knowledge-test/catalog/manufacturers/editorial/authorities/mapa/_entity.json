@@ -1,0 +1,27 @@
+{
+  "id": "authority-mapa",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Ministério da Agricultura e Pecuária",
+      "pt-PT": "Ministério da Agricultura e Pecuária",
+      "gn-PY": "Ministério da Agricultura e Pecuária",
+      "en-US": "Ministério da Agricultura e Pecuária",
+      "es-ES": "Ministério da Agricultura e Pecuária",
+      "fr-FR": "Ministério da Agricultura e Pecuária"
+    }
+  },
+  "data": {
+    "definitionSourceId": "institution",
+    "website": "https://www.gov.br/agricultura/pt-br"
+  },
+  "sources": [
+    {
+      "id": "institution",
+      "title": "Ministério da Agricultura e Pecuária",
+      "url": "https://www.gov.br/agricultura/pt-br",
+      "accessed": "2026-12-03"
+    }
+  ]
+}

@@ -145,7 +145,7 @@ um lugar/data com status conflitante. Idioma não determina mercado.
 
 ## Autorizações E Aplicabilidade
 
-Uma autorização tem `identifier` (system/value/version opcional), `authorityId`,
+Uma autorização tem `id` local estável, único dentro do produto, e `identifier` (system/value/version opcional), `authorityId`,
 `holderId`, `jurisdictionId` e `sourceId`. O identificador não leva outra fonte
 aninhada. `presentationIds`, quando presente, restringe o escopo a apresentações
 existentes do próprio produto; ausente significa escopo do produto. Não repetir
@@ -166,6 +166,23 @@ e fonte; não determina dose, equivalência ou indicação individual.
 é referência explícita a `condition.monograph` ou `life.taxon`, ou seleção de
 conceitos de `product-targets`. Grupo de busca não se transforma em doença ou
 agente. Táxon-alvo não é a espécie que pode receber o produto.
+
+## Regulação De Produtos Medicinais
+
+`data.regulatory` referencia conceitos descritivos de
+`catalog/products/taxonomies/regulatory/`, perfil `catalog.regulatory-concept`.
+Cada vínculo exige conceito, jurisdição, autoridade, fonte própria, data da
+verificação e escopo explícito de produto/apresentações. Vigência, notas e
+`authorizationId` são opcionais; referências presentes precisam resolver.
+Autorizações têm IDs locais; apresentações e jurisdição limitam seu escopo.
+
+Conteúdo regulatório comercial pertence a products. Substâncias não recebem
+esse estado; a composição não gera inferências de venda, prescrição ou permissão.
+Classificações comerciais de product-classifications continuam em seu eixo.
+Conceitos regulatórios têm códigos/edições e páginas próprios. Dados ausentes
+permanecem desconhecidos. Contrato e referências:
+[product-regulatory.md](product-regulatory.md). Guia:
+[autoria regulatória](../authoring/models/product-regulatory.md).
 
 ## Matriz De Referências
 

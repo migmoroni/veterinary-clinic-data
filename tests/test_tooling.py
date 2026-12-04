@@ -98,6 +98,8 @@ class ToolingTests(unittest.TestCase):
             REPO / "authoring/models/substance-classification.md",
             REPO / "docs/conditions-contract.md",
             REPO / "docs/catalog-contract.md",
+            REPO / "docs/product-regulatory.md",
+            REPO / "authoring/models/product-regulatory.md",
             REPO / "docs/editorial-contract.md",
             REPO / "docs/protocols-contract.md",
             REPO / "authoring/examples/protocols/README.md",

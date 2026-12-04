@@ -1,0 +1,27 @@
+{
+  "id": "authority-ema",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "European Medicines Agency",
+      "pt-PT": "European Medicines Agency",
+      "gn-PY": "European Medicines Agency",
+      "en-US": "European Medicines Agency",
+      "es-ES": "European Medicines Agency",
+      "fr-FR": "European Medicines Agency"
+    }
+  },
+  "data": {
+    "definitionSourceId": "institution",
+    "website": "https://www.ema.europa.eu/en"
+  },
+  "sources": [
+    {
+      "id": "institution",
+      "title": "European Medicines Agency",
+      "url": "https://www.ema.europa.eu/en",
+      "accessed": "2026-12-03"
+    }
+  ]
+}

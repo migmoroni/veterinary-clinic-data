@@ -65,6 +65,11 @@
       "profile": "substance.chebi-class",
       "schemaVersion": 1,
       "schema": "contracts/knowledge/profiles/substance-chebi-class.schema.json"
+    },
+    {
+      "profile": "catalog.regulatory-concept",
+      "schemaVersion": 1,
+      "schema": "contracts/knowledge/profiles/product-regulatory-concept.schema.json"
     }
   ]
 }

@@ -233,6 +233,74 @@
         "PharmacologicalAction",
         "edition-pinned local descriptive concepts"
       ]
+    },
+    {
+      "id": "regulatory-eu-ema",
+      "version": "1.13-2026-11-27",
+      "source": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/eu-implementation-guide-ig-veterinary-medicines-product-data-union-product-database-chapter-2-format-electronic-submission-veterinary-medicinal-product-information_en.pdf",
+      "terms": [
+        "200000017695",
+        "200000017699",
+        "200000017698"
+      ]
+    },
+    {
+      "id": "regulatory-us-dea",
+      "version": "2026-12-03",
+      "source": "https://www.deadiversion.usdoj.gov/schedules/schedules.html",
+      "terms": [
+        "II",
+        "IV",
+        "I",
+        "V",
+        "III"
+      ]
+    },
+    {
+      "id": "regulatory-us-fda",
+      "version": "2026-12-03",
+      "source": "https://www.fda.gov/animal-veterinary/resources-you/fda-regulation-animal-drugs",
+      "terms": [
+        "VFD",
+        "OTC",
+        "Rx"
+      ]
+    },
+    {
+      "id": "regulatory-eu-mrl",
+      "version": "2010-01-20",
+      "source": "https://eur-lex.europa.eu/eli/reg/2010/37(1)/oj/eng",
+      "terms": [
+        "table-2",
+        "table-1"
+      ]
+    },
+    {
+      "id": "regulatory-br-anvisa-prescription",
+      "version": "2026-12-03",
+      "source": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/controlados/sncr/modelos-de-receituarios",
+      "terms": [
+        "notification-b",
+        "special-control",
+        "notification-a"
+      ]
+    },
+    {
+      "id": "regulatory-br-anvisa-retention",
+      "version": "2026-12-03",
+      "source": "https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=detalharAto&cod_menu=9882&cod_modulo=310&nomeTitulo=codigos&numeroAto=00000471&orgao=RDC%2FDC%2FANVISA%2FMS&seqAto=000&tipo=RDC&valorAno=2021",
+      "terms": [
+        "prescription-retention"
+      ]
+    },
+    {
+      "id": "regulatory-br-mapa",
+      "version": "2026-12-03",
+      "source": "https://www.gov.br/agricultura/pt-br/assuntos/insumos-agropecuarios/insumos-pecuarios/produtos-veterinarios/cadastro-de-medicos-veterinarios/orientacoes-sobre-cadastro-medico-veterinario-emissao-notificacoes",
+      "terms": [
+        "veterinary-acquisition-notification",
+        "veterinary-prescription-notification"
+      ]
     }
   ]
 }

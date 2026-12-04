@@ -123,12 +123,48 @@
         "purpose": "treats",
         "sourceId": "test-editorial"
       }
+    ],
+    "authorizations": [
+      {
+        "id": "test-pt-authorization",
+        "identifier": {
+          "system": "urn:vet:test:authorization",
+          "value": "SYNULOX-PT-DEMO"
+        },
+        "authorityId": "authority-dgav",
+        "holderId": "93249ad0-f3b1-4d3b-b482-8bff9a419603",
+        "jurisdictionId": "pt",
+        "sourceId": "test-regulatory",
+        "presentationIds": [
+          "box-10-tablets"
+        ]
+      }
+    ],
+    "regulatory": [
+      {
+        "conceptId": "reg-eu-ema-prescription",
+        "jurisdictionId": "pt",
+        "authorityId": "authority-dgav",
+        "asOf": "2026-12-03",
+        "sourceId": "test-regulatory",
+        "scope": {
+          "level": "presentations",
+          "presentationIds": [
+            "box-10-tablets"
+          ]
+        },
+        "authorizationId": "test-pt-authorization"
+      }
     ]
   },
   "sources": [
     {
       "id": "test-editorial",
       "title": "Acervo de teste: Synulox 50 mg. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    },
+    {
+      "id": "test-regulatory",
+      "title": "Cenário regulatório demonstrativo para testar escopo, jurisdição e vínculos. Não afirma a situação jurídica real desta marca ou apresentação."
     }
   ],
   "editorial": {

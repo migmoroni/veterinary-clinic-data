@@ -45,6 +45,22 @@
         "/authoring/examples/**/substance/editorial/**/_entity.json"
       ],
       "url": "./contracts/knowledge/profiles/substance.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/knowledge/**/products/taxonomies/regulatory/**/_entity.json",
+        "/knowledge-test/**/products/taxonomies/regulatory/**/_entity.json",
+        "/authoring/examples/**/products/taxonomies/regulatory/**/_entity.json"
+      ],
+      "url": "./contracts/knowledge/profiles/product-regulatory-concept.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/knowledge/**/products/editorial/**/_entity.json",
+        "/knowledge-test/**/products/editorial/**/_entity.json",
+        "/authoring/examples/**/products/editorial/**/_entity.json"
+      ],
+      "url": "./contracts/knowledge/profiles/product.schema.json"
     }
   ],
   "json.schemaDownload.enable": false

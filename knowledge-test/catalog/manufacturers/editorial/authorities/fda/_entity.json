@@ -1,0 +1,27 @@
+{
+  "id": "authority-fda",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "U.S. Food and Drug Administration",
+      "pt-PT": "U.S. Food and Drug Administration",
+      "gn-PY": "U.S. Food and Drug Administration",
+      "en-US": "U.S. Food and Drug Administration",
+      "es-ES": "U.S. Food and Drug Administration",
+      "fr-FR": "U.S. Food and Drug Administration"
+    }
+  },
+  "data": {
+    "definitionSourceId": "institution",
+    "website": "https://www.fda.gov/animal-veterinary"
+  },
+  "sources": [
+    {
+      "id": "institution",
+      "title": "U.S. Food and Drug Administration",
+      "url": "https://www.fda.gov/animal-veterinary",
+      "accessed": "2026-12-03"
+    }
+  ]
+}

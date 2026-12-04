@@ -18,6 +18,7 @@ from tools.schemas import LOCALES, Catalog, valid_uri
 MAX_MARKDOWN_BYTES = 4 * 1024**2
 REGISTRY = "_standards/sections.json"
 DOCUMENT_MINIMUMS = {
+    "catalog.regulatory-concept": frozenset({"description", "references"}),
     "substance.mesh-class": frozenset({"description"}),
     "substance.chebi-class": frozenset({"description"}),
     "condition.monograph": frozenset({"description", "references"}),
@@ -178,6 +179,7 @@ class EditorialIndex:
             and (documents or profile in DOCUMENT_MINIMUMS)
         ):
             code = {
+                "catalog.regulatory-concept": "regulatory.publication_editorial",
                 "substance.mesh-class": "substance.taxonomy_publication_editorial",
                 "substance.chebi-class": "substance.taxonomy_publication_editorial",
                 "condition.monograph": "condition.publication_editorial",

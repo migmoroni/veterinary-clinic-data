@@ -442,9 +442,13 @@
                     },
                     "minItems": 1,
                     "uniqueItems": true
+                  },
+                  "id": {
+                    "$ref": "../common/id.schema.json"
                   }
                 },
                 "required": [
+                  "id",
                   "identifier",
                   "authorityId",
                   "holderId",
@@ -521,6 +525,14 @@
                 "sourceId"
               ],
               "additionalProperties": false
+            },
+            "regulatory": {
+              "type": "array",
+              "items": {
+                "$ref": "../common/product-regulatory-assignment.schema.json"
+              },
+              "minItems": 1,
+              "uniqueItems": true
             }
           },
           "required": [
@@ -552,6 +564,11 @@
                     {
                       "required": [
                         "therapeuticSpectrum"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "regulatory"
                       ]
                     }
                   ]

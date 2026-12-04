@@ -14,6 +14,8 @@ from tools.io import Diagnostic, InputError, JSONValue, read_json
 from tools.life import INSPECTORS as LIFE_INSPECTORS
 from tools.life import LifeIndex
 from tools.model import Entity, Inspector, Report
+from tools.product_regulatory import INSPECTORS as REGULATORY_INSPECTORS
+from tools.product_regulatory import ProductRegulatoryIndex
 from tools.protocols import INSPECTORS as PROTOCOL_INSPECTORS
 from tools.protocols import ProtocolIndex
 from tools.schemas import LOCALES, Catalog
@@ -31,6 +33,7 @@ INSPECTORS: Mapping[str, Inspector] = {
     **SUBSTANCE_TAXONOMY_INSPECTORS,
     **CONDITION_INSPECTORS,
     **CATALOG_INSPECTORS,
+    **REGULATORY_INSPECTORS,
     **PROTOCOL_INSPECTORS,
 }
 
@@ -203,6 +206,7 @@ def validate(
     substance_taxonomies = SubstanceTaxonomyIndex()
     conditions = ConditionIndex()
     products = CatalogIndex()
+    regulatory = ProductRegulatoryIndex()
     protocols = ProtocolIndex()
     entities: dict[str, Entity] = {}
     if mode not in ("authoring", "publication"):
@@ -331,6 +335,7 @@ def validate(
         substance_taxonomies.collect(value, filename)
         conditions.collect(value, filename)
         products.collect(value, filename)
+        regulatory.collect(value, filename)
         protocols.collect(value, filename)
         editorial.collect(value, filename)
     selected: set[str] = set()
@@ -412,6 +417,7 @@ def validate(
     errors.extend(life.errors(mode=mode, selected=selected))
     errors.extend(substances.errors(mode=mode, selected=selected))
     errors.extend(substance_taxonomies.errors())
+    errors.extend(regulatory.errors(mode=mode, selected=selected, locale=locale))
     errors.extend(conditions.errors(life.nodes, mode=mode, selected=selected))
     errors.extend(
         products.errors(entities, life.nodes, mode=mode, selected=selected, locale=locale)

@@ -1,0 +1,111 @@
+{
+  "id": "reg-us-fda-prescription",
+  "profile": "catalog.regulatory-concept",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Prescription animal drug",
+      "pt-PT": "Prescription animal drug",
+      "gn-PY": "Prescription animal drug",
+      "en-US": "Prescription animal drug",
+      "es-ES": "Prescription animal drug",
+      "fr-FR": "Prescription animal drug"
+    },
+    "summary": {
+      "pt-BR": "FDA supply category requiring a prescription from a licensed veterinarian. The product information establishes the applicable conditions.",
+      "pt-PT": "FDA supply category requiring a prescription from a licensed veterinarian. The product information establishes the applicable conditions.",
+      "gn-PY": "FDA supply category requiring a prescription from a licensed veterinarian. The product information establishes the applicable conditions.",
+      "en-US": "FDA supply category requiring a prescription from a licensed veterinarian. The product information establishes the applicable conditions.",
+      "es-ES": "FDA supply category requiring a prescription from a licensed veterinarian. The product information establishes the applicable conditions.",
+      "fr-FR": "FDA supply category requiring a prescription from a licensed veterinarian. The product information establishes the applicable conditions."
+    }
+  },
+  "data": {
+    "system": "urn:vet:regulatory:us-fda",
+    "code": "Rx",
+    "codeOrigin": "official",
+    "version": "2026-12-03",
+    "kind": "supplyStatus",
+    "authorityId": "authority-fda",
+    "jurisdictionIds": [
+      "us"
+    ],
+    "sourceId": "standard",
+    "assignmentMode": "direct"
+  },
+  "sources": [
+    {
+      "id": "standard",
+      "title": "FDA — animal drug supply categories",
+      "url": "https://www.fda.gov/animal-veterinary/resources-you/fda-regulation-animal-drugs",
+      "authors": [
+        "FDA"
+      ],
+      "accessed": "2026-12-03"
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      }
+    }
+  }
+}

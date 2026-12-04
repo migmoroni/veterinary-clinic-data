@@ -1,0 +1,111 @@
+{
+  "id": "reg-br-anvisa-prescription-notification-a",
+  "profile": "catalog.regulatory-concept",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Notificação de Receita A",
+      "pt-PT": "Notificação de Receita A",
+      "gn-PY": "Notificação de Receita A",
+      "en-US": "Notificação de Receita A",
+      "es-ES": "Notificação de Receita A",
+      "fr-FR": "Notificação de Receita A"
+    },
+    "summary": {
+      "pt-BR": "Modalidade de receituário identificada pela Anvisa. A vinculação ao produto depende do enquadramento e dos adendos aplicáveis. O conceito não define numeração, validade ou quantidade permitida para uma prescrição.",
+      "pt-PT": "Modalidade de receituário identificada pela Anvisa. A vinculação ao produto depende do enquadramento e dos adendos aplicáveis. O conceito não define numeração, validade ou quantidade permitida para uma prescrição.",
+      "gn-PY": "Modalidade de receituário identificada pela Anvisa. A vinculação ao produto depende do enquadramento e dos adendos aplicáveis. O conceito não define numeração, validade ou quantidade permitida para uma prescrição.",
+      "en-US": "Modalidade de receituário identificada pela Anvisa. A vinculação ao produto depende do enquadramento e dos adendos aplicáveis. O conceito não define numeração, validade ou quantidade permitida para uma prescrição.",
+      "es-ES": "Modalidade de receituário identificada pela Anvisa. A vinculação ao produto depende do enquadramento e dos adendos aplicáveis. O conceito não define numeração, validade ou quantidade permitida para uma prescrição.",
+      "fr-FR": "Modalidade de receituário identificada pela Anvisa. A vinculação ao produto depende do enquadramento e dos adendos aplicáveis. O conceito não define numeração, validade ou quantidade permitida para uma prescrição."
+    }
+  },
+  "data": {
+    "system": "urn:vet:regulatory:br-anvisa-prescription",
+    "code": "notification-a",
+    "codeOrigin": "local",
+    "version": "2026-12-03",
+    "kind": "prescriptionRequirement",
+    "authorityId": "authority-anvisa",
+    "jurisdictionIds": [
+      "br"
+    ],
+    "sourceId": "standard",
+    "assignmentMode": "direct"
+  },
+  "sources": [
+    {
+      "id": "standard",
+      "title": "Anvisa — modelos de receituários no SNCR; RDC 1000/2025",
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/controlados/sncr/modelos-de-receituarios",
+      "authors": [
+        "Anvisa"
+      ],
+      "accessed": "2026-12-03"
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      }
+    }
+  }
+}

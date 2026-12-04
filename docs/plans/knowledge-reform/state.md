@@ -2,12 +2,12 @@
 
 ## Situação
 
-**Fases 01–09 e revisões 09b–09d concluídas; fase 10 pendente.**
+**Fases 01–09 e revisões 09b–09e concluídas; fase 10 pendente.**
 
-knowledge/ contém 1.419 entidades e 825 documentos em rascunho, com autoria
-incompleta permitida. knowledge-test/ contém 971 entidades nos treze perfis,
-5.244 documentos e quatro mídias; sua publicação integral passa nos seis locales.
-A seleção oficial de 94 entidades também é publicável nos seis idiomas.
+knowledge/ contém 1.444 entidades e 844 documentos em rascunho, com autoria
+incompleta permitida. knowledge-test/ contém 996 entidades nos quatorze perfis,
+5.358 documentos e quatro mídias; sua publicação integral passa nos seis locales.
+A seleção oficial de 93 entidades também é publicável nos seis idiomas.
 
 Objetos ficam em editorial e classificações em taxonomies, com organização física
 livre e relações explícitas. Life usa biological, com life.taxon e o nível terminal
@@ -20,13 +20,19 @@ de hasRole. As páginas oficiais dessas classificações estão em inglês e dra
 aguardando revisão e tradução editorial. A fonte é lida diretamente, sem corpus
 intermediário ou dependência nova.
 
+Produtos possuem taxonomia regulatória descritiva com 19 conceitos e sete
+organizações de referência. Atribuições declaram jurisdição, autoridade, fonte,
+escopo e datas. Resumos por apresentação não substituem condições diretas;
+ausência de informação não significa liberação. O oficial mantém rascunhos;
+os quatro produtos de teste têm cenários regulatórios demonstrativos.
+
 ## Próxima Ação
 
 Executar a [fase 10](10-scale-and-handoff.md): leitura direta pelo DuckDB, escala
 e entrega do contrato de entrada, incluindo as taxonomias descritivas e suas
-atribuições. A [09d](09d-substance-taxonomies.md) está concluída.
+atribuições científicas e regulatórias. A [09e](09e-product-regulatory.md) está concluída.
 
-A [validação 09d](validation-09d.md) registra 477 testes dos dados e 14
+A [validação 09e](validation-09e.md) registra 516 testes dos dados e 14
 verificações gerais em PASS: 211 testes Vitest, 40 Rust e 112 Rails. Os dois
 acervos são válidos em autoria. A prontidão editorial do oficial permanece
 explícita; a revisão do consumidor Rails/app ocorre após a prova da fase 10.
@@ -51,6 +57,7 @@ conflitos e ambiguidades estruturais/clínicas continuam sujeitos a Stop & Ask.
 | 09b — Objetos e taxonomias | Concluída | [Validação 09b](validation-09b.md) |
 | 09c — Taxonomia descritiva | Concluída; páginas e nível terminal breeds validados | [Validação 09c](validation-09c.md) |
 | 09d — Taxonomias de substâncias | Concluída | [Validação 09d](validation-09d.md) |
+| 09e — Regulação de produtos | Concluída | [Validação 09e](validation-09e.md) |
 | 10 — Escala/entrega | Pendente | — |
 
 ## Decisões
@@ -76,6 +83,7 @@ exemplos demonstrativos pertencem a `knowledge-test/`.
 - [ADR 013](adr/013-authoring-and-test-corpus.md): autoria incompleta e acervos independentes.
 - [ADR 014](adr/014-descriptive-taxonomies.md): entidades classificatórias com conteúdo próprio.
 - [ADR 015](adr/015-substance-taxonomies.md): conceitos MeSH/ChEBI e vínculos de substâncias.
+- [ADR 016](adr/016-product-regulatory.md): conceitos regulatórios e contexto de produtos.
 
 Produto medicinal tem formulação única; composição/forma/concentração diferente
 exige outro produto. Embalagens compartilham a preparação e têm IDs locais;

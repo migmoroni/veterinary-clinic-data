@@ -127,3 +127,9 @@ redistribuição precisa carregar a indicação de recorte versionado MeSH, o cr
 à NLM e as condições CC BY 4.0 de ChEBI. Não interpretar posições de árvore como
 identidade nem abrangência MeSH como equivalência científica.
 Contrato: [taxonomias de substâncias](../../substance-taxonomies.md).
+
+A leitura inclui catalog.regulatory-concept e data.regulatory dos produtos:
+sistema/código, edição, fonte, jurisdição, autoridade, escopo, datas, notas e IDs
+locais de autorizações. O modo presentationSummary não é um status de embalagem.
+Ausências não geram permissões; vínculos nunca são derivados da composição.
+Contrato: [regulação de produtos](../../product-regulatory.md), fase 09e.

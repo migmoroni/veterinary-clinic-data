@@ -132,12 +132,29 @@
         "purpose": "prevents",
         "sourceId": "test-editorial"
       }
+    ],
+    "regulatory": [
+      {
+        "conceptId": "reg-eu-ema-prescription",
+        "jurisdictionId": "pt",
+        "authorityId": "authority-dgav",
+        "asOf": "2026-12-03",
+        "sourceId": "test-regulatory",
+        "scope": {
+          "level": "product"
+        },
+        "validFrom": "2026-01-01"
+      }
     ]
   },
   "sources": [
     {
       "id": "test-editorial",
       "title": "Acervo de teste: Defensor. Dados editoriais ilustrativos, sem conferência científica ou regulatória."
+    },
+    {
+      "id": "test-regulatory",
+      "title": "Cenário regulatório demonstrativo para testar escopo, jurisdição e vínculos. Não afirma a situação jurídica real desta marca ou apresentação."
     }
   ],
   "editorial": {

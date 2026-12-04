@@ -1,0 +1,27 @@
+{
+  "id": "authority-dgav",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Direção-Geral de Alimentação e Veterinária",
+      "pt-PT": "Direção-Geral de Alimentação e Veterinária",
+      "gn-PY": "Direção-Geral de Alimentação e Veterinária",
+      "en-US": "Direção-Geral de Alimentação e Veterinária",
+      "es-ES": "Direção-Geral de Alimentação e Veterinária",
+      "fr-FR": "Direção-Geral de Alimentação e Veterinária"
+    }
+  },
+  "data": {
+    "definitionSourceId": "institution",
+    "website": "https://www.dgav.pt/medicamentos/conteudo/medicamentos-veterinarios/"
+  },
+  "sources": [
+    {
+      "id": "institution",
+      "title": "Direção-Geral de Alimentação e Veterinária",
+      "url": "https://www.dgav.pt/medicamentos/conteudo/medicamentos-veterinarios/",
+      "accessed": "2026-12-03"
+    }
+  ]
+}

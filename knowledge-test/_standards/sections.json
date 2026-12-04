@@ -402,6 +402,17 @@
       "requiredSections": [
         "description"
       ]
+    },
+    {
+      "profile": "catalog.regulatory-concept",
+      "allowedSections": [
+        "description",
+        "references"
+      ],
+      "requiredSections": [
+        "description",
+        "references"
+      ]
     }
   ]
 }

@@ -1,0 +1,111 @@
+{
+  "id": "reg-br-anvisa-retention-prescription-retention",
+  "profile": "catalog.regulatory-concept",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Dispensação mediante retenção de receita — RDC 471/2021",
+      "pt-PT": "Dispensação mediante retenção de receita — RDC 471/2021",
+      "gn-PY": "Dispensação mediante retenção de receita — RDC 471/2021",
+      "en-US": "Dispensação mediante retenção de receita — RDC 471/2021",
+      "es-ES": "Dispensação mediante retenção de receita — RDC 471/2021",
+      "fr-FR": "Dispensação mediante retenção de receita — RDC 471/2021"
+    },
+    "summary": {
+      "pt-BR": "Exigência de retenção de receita no âmbito da RDC 471/2021 e suas alterações. A aplicação depende do produto, da lista específica e do regime de dispensação. Ser antimicrobiano não determina automaticamente este vínculo, e a regra não é transferida para todo produto veterinário.",
+      "pt-PT": "Exigência de retenção de receita no âmbito da RDC 471/2021 e suas alterações. A aplicação depende do produto, da lista específica e do regime de dispensação. Ser antimicrobiano não determina automaticamente este vínculo, e a regra não é transferida para todo produto veterinário.",
+      "gn-PY": "Exigência de retenção de receita no âmbito da RDC 471/2021 e suas alterações. A aplicação depende do produto, da lista específica e do regime de dispensação. Ser antimicrobiano não determina automaticamente este vínculo, e a regra não é transferida para todo produto veterinário.",
+      "en-US": "Exigência de retenção de receita no âmbito da RDC 471/2021 e suas alterações. A aplicação depende do produto, da lista específica e do regime de dispensação. Ser antimicrobiano não determina automaticamente este vínculo, e a regra não é transferida para todo produto veterinário.",
+      "es-ES": "Exigência de retenção de receita no âmbito da RDC 471/2021 e suas alterações. A aplicação depende do produto, da lista específica e do regime de dispensação. Ser antimicrobiano não determina automaticamente este vínculo, e a regra não é transferida para todo produto veterinário.",
+      "fr-FR": "Exigência de retenção de receita no âmbito da RDC 471/2021 e suas alterações. A aplicação depende do produto, da lista específica e do regime de dispensação. Ser antimicrobiano não determina automaticamente este vínculo, e a regra não é transferida para todo produto veterinário."
+    }
+  },
+  "data": {
+    "system": "urn:vet:regulatory:br-anvisa-retention",
+    "code": "prescription-retention",
+    "codeOrigin": "local",
+    "version": "2026-12-03",
+    "kind": "prescriptionRequirement",
+    "authorityId": "authority-anvisa",
+    "jurisdictionIds": [
+      "br"
+    ],
+    "sourceId": "standard",
+    "assignmentMode": "direct"
+  },
+  "sources": [
+    {
+      "id": "standard",
+      "title": "Anvisa — RDC 471/2021, com alterações da RDC 973/2025",
+      "url": "https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=detalharAto&cod_menu=9882&cod_modulo=310&nomeTitulo=codigos&numeroAto=00000471&orgao=RDC%2FDC%2FANVISA%2FMS&seqAto=000&tipo=RDC&valorAno=2021",
+      "authors": [
+        "Anvisa"
+      ],
+      "accessed": "2026-12-03"
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      }
+    }
+  }
+}

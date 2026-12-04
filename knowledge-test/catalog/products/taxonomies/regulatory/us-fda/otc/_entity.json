@@ -1,0 +1,111 @@
+{
+  "id": "reg-us-fda-otc",
+  "profile": "catalog.regulatory-concept",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Over-the-counter animal drug",
+      "pt-PT": "Over-the-counter animal drug",
+      "gn-PY": "Over-the-counter animal drug",
+      "en-US": "Over-the-counter animal drug",
+      "es-ES": "Over-the-counter animal drug",
+      "fr-FR": "Over-the-counter animal drug"
+    },
+    "summary": {
+      "pt-BR": "FDA supply category for an animal drug available without a veterinary prescription. The category is assigned to the product; it does not establish the absence of every other restriction.",
+      "pt-PT": "FDA supply category for an animal drug available without a veterinary prescription. The category is assigned to the product; it does not establish the absence of every other restriction.",
+      "gn-PY": "FDA supply category for an animal drug available without a veterinary prescription. The category is assigned to the product; it does not establish the absence of every other restriction.",
+      "en-US": "FDA supply category for an animal drug available without a veterinary prescription. The category is assigned to the product; it does not establish the absence of every other restriction.",
+      "es-ES": "FDA supply category for an animal drug available without a veterinary prescription. The category is assigned to the product; it does not establish the absence of every other restriction.",
+      "fr-FR": "FDA supply category for an animal drug available without a veterinary prescription. The category is assigned to the product; it does not establish the absence of every other restriction."
+    }
+  },
+  "data": {
+    "system": "urn:vet:regulatory:us-fda",
+    "code": "OTC",
+    "codeOrigin": "official",
+    "version": "2026-12-03",
+    "kind": "supplyStatus",
+    "authorityId": "authority-fda",
+    "jurisdictionIds": [
+      "us"
+    ],
+    "sourceId": "standard",
+    "assignmentMode": "direct"
+  },
+  "sources": [
+    {
+      "id": "standard",
+      "title": "FDA — animal drug supply categories",
+      "url": "https://www.fda.gov/animal-veterinary/resources-you/fda-regulation-animal-drugs",
+      "authors": [
+        "FDA"
+      ],
+      "accessed": "2026-12-03"
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      }
+    }
+  }
+}

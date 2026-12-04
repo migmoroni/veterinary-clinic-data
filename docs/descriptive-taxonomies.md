@@ -117,3 +117,7 @@ perfis distintos, múltiplos pais e referências explícitas nos objetos. O
 [contrato de taxonomias de substâncias](substance-taxonomies.md) define a
 abrangência MeSH e as relações químicas/funcionais ChEBI. A taxonomia principal
 de conditions tem tarefa própria. Termos Darwin Core pertencem a life.
+
+Os conceitos regulatórios de products também são descritivos, com identidade,
+fontes, edição e páginas próprias. O vínculo ao produto exige jurisdição e
+escopo, conforme [regulação de produtos](product-regulatory.md).

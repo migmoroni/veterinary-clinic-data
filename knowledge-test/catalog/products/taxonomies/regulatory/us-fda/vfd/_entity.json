@@ -1,0 +1,111 @@
+{
+  "id": "reg-us-fda-vfd",
+  "profile": "catalog.regulatory-concept",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Veterinary feed directive animal drug",
+      "pt-PT": "Veterinary feed directive animal drug",
+      "gn-PY": "Veterinary feed directive animal drug",
+      "en-US": "Veterinary feed directive animal drug",
+      "es-ES": "Veterinary feed directive animal drug",
+      "fr-FR": "Veterinary feed directive animal drug"
+    },
+    "summary": {
+      "pt-BR": "FDA category for an animal drug used in or on feed under a veterinary feed directive. This is a separate supply category with its own requirements.",
+      "pt-PT": "FDA category for an animal drug used in or on feed under a veterinary feed directive. This is a separate supply category with its own requirements.",
+      "gn-PY": "FDA category for an animal drug used in or on feed under a veterinary feed directive. This is a separate supply category with its own requirements.",
+      "en-US": "FDA category for an animal drug used in or on feed under a veterinary feed directive. This is a separate supply category with its own requirements.",
+      "es-ES": "FDA category for an animal drug used in or on feed under a veterinary feed directive. This is a separate supply category with its own requirements.",
+      "fr-FR": "FDA category for an animal drug used in or on feed under a veterinary feed directive. This is a separate supply category with its own requirements."
+    }
+  },
+  "data": {
+    "system": "urn:vet:regulatory:us-fda",
+    "code": "VFD",
+    "codeOrigin": "official",
+    "version": "2026-12-03",
+    "kind": "supplyStatus",
+    "authorityId": "authority-fda",
+    "jurisdictionIds": [
+      "us"
+    ],
+    "sourceId": "standard",
+    "assignmentMode": "direct"
+  },
+  "sources": [
+    {
+      "id": "standard",
+      "title": "FDA — animal drug supply categories",
+      "url": "https://www.fda.gov/animal-veterinary/resources-you/fda-regulation-animal-drugs",
+      "authors": [
+        "FDA"
+      ],
+      "accessed": "2026-12-03"
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      }
+    }
+  }
+}

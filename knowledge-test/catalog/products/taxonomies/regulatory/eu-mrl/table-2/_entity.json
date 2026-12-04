@@ -1,0 +1,113 @@
+{
+  "id": "reg-eu-mrl-table-2",
+  "profile": "catalog.regulatory-concept",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "MRL Table 2 — prohibited substances",
+      "pt-PT": "MRL Table 2 — prohibited substances",
+      "gn-PY": "MRL Table 2 — prohibited substances",
+      "en-US": "MRL Table 2 — prohibited substances",
+      "es-ES": "MRL Table 2 — prohibited substances",
+      "fr-FR": "MRL Table 2 — prohibited substances"
+    },
+    "summary": {
+      "pt-BR": "Table 2 of Regulation (EU) 37/2010 identifies substances prohibited in the food-producing-animal context governed by the regulation. A product record must state the applicable context; this is not a global prohibition for all species or uses.",
+      "pt-PT": "Table 2 of Regulation (EU) 37/2010 identifies substances prohibited in the food-producing-animal context governed by the regulation. A product record must state the applicable context; this is not a global prohibition for all species or uses.",
+      "gn-PY": "Table 2 of Regulation (EU) 37/2010 identifies substances prohibited in the food-producing-animal context governed by the regulation. A product record must state the applicable context; this is not a global prohibition for all species or uses.",
+      "en-US": "Table 2 of Regulation (EU) 37/2010 identifies substances prohibited in the food-producing-animal context governed by the regulation. A product record must state the applicable context; this is not a global prohibition for all species or uses.",
+      "es-ES": "Table 2 of Regulation (EU) 37/2010 identifies substances prohibited in the food-producing-animal context governed by the regulation. A product record must state the applicable context; this is not a global prohibition for all species or uses.",
+      "fr-FR": "Table 2 of Regulation (EU) 37/2010 identifies substances prohibited in the food-producing-animal context governed by the regulation. A product record must state the applicable context; this is not a global prohibition for all species or uses."
+    }
+  },
+  "data": {
+    "system": "urn:vet:regulatory:eu-mrl",
+    "code": "table-2",
+    "codeOrigin": "local",
+    "version": "2010-01-20",
+    "kind": "useRestriction",
+    "authorityId": "authority-ec",
+    "jurisdictionIds": [
+      "pt",
+      "es",
+      "fr"
+    ],
+    "sourceId": "standard",
+    "assignmentMode": "direct"
+  },
+  "sources": [
+    {
+      "id": "standard",
+      "title": "European Commission — Regulation (EU) 37/2010, Annex, Tables 1 and 2",
+      "url": "https://eur-lex.europa.eu/eli/reg/2010/37(1)/oj/eng",
+      "authors": [
+        "European Commission"
+      ],
+      "accessed": "2026-12-03"
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      }
+    }
+  }
+}

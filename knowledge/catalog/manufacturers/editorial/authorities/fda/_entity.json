@@ -1,0 +1,22 @@
+{
+  "id": "authority-fda",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "en-US": "U.S. Food and Drug Administration"
+    }
+  },
+  "data": {
+    "definitionSourceId": "institution",
+    "website": "https://www.fda.gov/animal-veterinary"
+  },
+  "sources": [
+    {
+      "id": "institution",
+      "title": "U.S. Food and Drug Administration",
+      "url": "https://www.fda.gov/animal-veterinary",
+      "accessed": "2026-12-03"
+    }
+  ]
+}

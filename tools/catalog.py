@@ -7,6 +7,7 @@ from pathlib import PurePosixPath
 from tools.io import Diagnostic, JSONValue
 from tools.life import LifeNode
 from tools.model import Entity, Facts, Inspector, ProductItemReference, Reference, Selection
+from tools.product_regulatory import inspect_assignments
 from tools.shared import selection_facts
 
 ORGANIZATION = "catalog.organization"
@@ -319,9 +320,20 @@ def inspect_catalog(value: dict[str, JSONValue]) -> Facts:
                 )
             seen_availability.add(availability_key)
     seen_authorizations: set[tuple[str, str, str, str, str]] = set()
+    authorization_ids: set[str] = set()
     for index, authorization in enumerate(_items(data.get("authorizations", []))):
         pointer = f"/data/authorizations/{index}"
         source(authorization, pointer)
+        local_id = _text(authorization["id"])
+        if local_id in authorization_ids:
+            errors.append(
+                (
+                    "catalog.authorization_id_duplicate",
+                    pointer + "/id",
+                    "ID de autorização repetido no produto",
+                )
+            )
+        authorization_ids.add(local_id)
         for field, target_profile in (
             ("authorityId", ORGANIZATION),
             ("holderId", ORGANIZATION),
@@ -356,7 +368,13 @@ def inspect_catalog(value: dict[str, JSONValue]) -> Facts:
                         "Apresentação não existe neste produto: " + presentation_id,
                     )
                 )
-    return Facts(tuple(references), tuple(errors), tuple(selections))
+    regulatory = inspect_assignments(value)
+    return Facts(
+        tuple(references) + regulatory.references,
+        tuple(errors) + regulatory.errors,
+        tuple(selections),
+        regulatory.product_items,
+    )
 
 
 INSPECTORS: Mapping[str, Inspector] = {ORGANIZATION: inspect_catalog, PRODUCT: inspect_catalog}

@@ -1,0 +1,22 @@
+{
+  "id": "authority-anvisa",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Agência Nacional de Vigilância Sanitária"
+    }
+  },
+  "data": {
+    "definitionSourceId": "institution",
+    "website": "https://www.gov.br/anvisa/pt-br"
+  },
+  "sources": [
+    {
+      "id": "institution",
+      "title": "Agência Nacional de Vigilância Sanitária",
+      "url": "https://www.gov.br/anvisa/pt-br",
+      "accessed": "2026-12-03"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "reg-us-dea-schedule-iv",
+  "profile": "catalog.regulatory-concept",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "DEA Schedule IV",
+      "pt-PT": "DEA Schedule IV",
+      "gn-PY": "DEA Schedule IV",
+      "en-US": "DEA Schedule IV",
+      "es-ES": "DEA Schedule IV",
+      "fr-FR": "DEA Schedule IV"
+    },
+    "summary": {
+      "pt-BR": "Schedule IV of the United States Controlled Substances Act. The classification of a product requires evidence for its preparation, including any applicable exemption. No classification is inferred from an ingredient name.",
+      "pt-PT": "Schedule IV of the United States Controlled Substances Act. The classification of a product requires evidence for its preparation, including any applicable exemption. No classification is inferred from an ingredient name.",
+      "gn-PY": "Schedule IV of the United States Controlled Substances Act. The classification of a product requires evidence for its preparation, including any applicable exemption. No classification is inferred from an ingredient name.",
+      "en-US": "Schedule IV of the United States Controlled Substances Act. The classification of a product requires evidence for its preparation, including any applicable exemption. No classification is inferred from an ingredient name.",
+      "es-ES": "Schedule IV of the United States Controlled Substances Act. The classification of a product requires evidence for its preparation, including any applicable exemption. No classification is inferred from an ingredient name.",
+      "fr-FR": "Schedule IV of the United States Controlled Substances Act. The classification of a product requires evidence for its preparation, including any applicable exemption. No classification is inferred from an ingredient name."
+    }
+  },
+  "data": {
+    "system": "urn:vet:regulatory:us-dea",
+    "code": "IV",
+    "codeOrigin": "official",
+    "version": "2026-12-03",
+    "kind": "controlSchedule",
+    "authorityId": "authority-dea",
+    "jurisdictionIds": [
+      "us"
+    ],
+    "sourceId": "standard",
+    "assignmentMode": "direct"
+  },
+  "sources": [
+    {
+      "id": "standard",
+      "title": "DEA — Controlled Substance Schedules",
+      "url": "https://www.deadiversion.usdoj.gov/schedules/schedules.html",
+      "authors": [
+        "DEA"
+      ],
+      "accessed": "2026-12-03"
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "standard"
+          ]
+        }
+      }
+    }
+  }
+}

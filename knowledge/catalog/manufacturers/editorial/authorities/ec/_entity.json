@@ -1,0 +1,22 @@
+{
+  "id": "authority-ec",
+  "profile": "catalog.organization",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "en-US": "European Commission"
+    }
+  },
+  "data": {
+    "definitionSourceId": "institution",
+    "website": "https://commission.europa.eu/index_en"
+  },
+  "sources": [
+    {
+      "id": "institution",
+      "title": "European Commission",
+      "url": "https://commission.europa.eu/index_en",
+      "accessed": "2026-12-03"
+    }
+  ]
+}

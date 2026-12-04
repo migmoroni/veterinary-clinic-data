@@ -194,7 +194,8 @@
           "bottle-20",
           "bottle-50"
         ],
-        "sourceId": "evidence"
+        "sourceId": "evidence",
+        "id": "authorization-1"
       },
       {
         "identifier": {
@@ -205,7 +206,8 @@
         "authorityId": "org-authority-us",
         "holderId": "org-beta",
         "jurisdictionId": "us",
-        "sourceId": "evidence"
+        "sourceId": "evidence",
+        "id": "authorization-2"
       }
     ]
   },

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "conceptId": {
+      "$ref": "id.schema.json"
+    },
+    "jurisdictionId": {
+      "$ref": "id.schema.json"
+    },
+    "authorityId": {
+      "$ref": "id.schema.json"
+    },
+    "asOf": {
+      "type": "string",
+      "format": "date"
+    },
+    "sourceId": {
+      "$ref": "id.schema.json"
+    },
+    "scope": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "level": {
+              "const": "product"
+            }
+          },
+          "required": [
+            "level"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "level": {
+              "const": "presentations"
+            },
+            "presentationIds": {
+              "type": "array",
+              "items": {
+                "$ref": "id.schema.json"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "level",
+            "presentationIds"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "authorizationId": {
+      "$ref": "id.schema.json"
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date"
+    },
+    "validUntil": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "$ref": "localized-text.schema.json"
+    }
+  },
+  "required": [
+    "conceptId",
+    "jurisdictionId",
+    "authorityId",
+    "asOf",
+    "sourceId",
+    "scope"
+  ],
+  "additionalProperties": false
+}

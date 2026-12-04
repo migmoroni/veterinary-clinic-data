@@ -17,6 +17,8 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 ## Comece Aqui
 
 **Reforma concluída. [Validação final](validation-10.md).**
+Próximo trabalho: [motor único de validação](../knowledge-validator/README.md),
+pré-requisito da integração no servidor.
 As fases 01–10 e revisões 09b–09g estão concluídas. O [state](state.md) registra
 a base compartilhada de taxonomias e os dois editoriais independentes.
 Os [gates de life](validation-life-entry.md) registram 579 testes dos dados e

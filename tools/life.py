@@ -13,8 +13,7 @@ from tools.values import interval_errors
 ROOTS = {
     "life.taxon": PurePosixPath("biomedical/life/taxonomies/biological"),
     "life.breed-classification": PurePosixPath("biomedical/life/taxonomies/biological"),
-    "life.animal": PurePosixPath("biomedical/life/editorial"),
-    "life.breed": PurePosixPath("biomedical/life/editorial"),
+    "life.entry": PurePosixPath("biomedical/life/editorial"),
 }
 RANKS = (
     "domain",
@@ -69,16 +68,21 @@ def inspect_life(value: dict[str, JSONValue]) -> Facts:
             ("parentNameUsageID", "life.taxon"),
             ("acceptedNameUsageID", "life.taxon"),
         ),
-        "life.animal": (("taxonId", "life.taxon"),),
         "life.breed-classification": (("taxonId", "life.taxon"),),
-        "life.breed": (
-            ("classificationId", "life.breed-classification"),
-            ("parentBreedId", "life.breed"),
-        ),
+        "life.entry": (("parentEntryId", "life.entry"),),
     }[profile]
     for field, target_profile in fields:
         if field in data:
             references.append(Reference("/data/" + field, _text(data[field]), target_profile))
+    if profile == "life.entry":
+        classification = _object(data["classification"])
+        references.append(
+            Reference(
+                "/data/classification/id",
+                _text(classification["id"]),
+                _text(classification["profile"]),
+            )
+        )
     if profile == "life.taxon":
         if "nameAccordingToSourceId" in data:
             source(data["nameAccordingToSourceId"], "/data/nameAccordingToSourceId")
@@ -144,8 +148,7 @@ def _sources(value: dict[str, JSONValue]) -> list[JSONValue]:
 INSPECTORS: Mapping[str, Inspector] = {
     "life.taxon": inspect_life,
     "life.breed-classification": inspect_life,
-    "life.breed": inspect_life,
-    "life.animal": inspect_life,
+    "life.entry": inspect_life,
 }
 
 
@@ -157,6 +160,7 @@ class LifeNode:
     parent_pointer: str
     taxon_id: str | None
     classification_id: str | None
+    classification_profile: str | None
     status: str | None
     rank: str | None
     fields: frozenset[str]
@@ -171,26 +175,29 @@ class LifeIndex:
         if profile not in INSPECTORS:
             return
         data = _object(value["data"])
+        classification = _object(data["classification"]) if profile == "life.entry" else {}
         if profile == "life.taxon":
             field = (
                 "acceptedNameUsageID"
                 if data.get("taxonomicStatus") == "synonym"
                 else "parentNameUsageID"
             )
-        elif profile == "life.breed":
-            field = "parentBreedId" if "parentBreedId" in data else "classificationId"
+        elif profile == "life.entry":
+            field = "parentEntryId" if "parentEntryId" in data else "classification/id"
         else:
             field = "taxonId"
+        parent_id = classification.get("id") if field == "classification/id" else data.get(field)
         self.nodes[_text(value["id"])] = LifeNode(
-            profile,
-            filename,
-            _optional_text(data.get(field)),
-            "/data/" + field,
-            _optional_text(data.get("taxonId")),
-            _optional_text(data.get("classificationId")),
-            _optional_text(data.get("taxonomicStatus")),
-            _optional_text(data.get("taxonRank")),
-            frozenset(data),
+            profile=profile,
+            file=filename,
+            parent_id=_optional_text(parent_id),
+            parent_pointer="/data/" + field,
+            taxon_id=_optional_text(data.get("taxonId")),
+            classification_id=_optional_text(classification.get("id")),
+            classification_profile=_optional_text(classification.get("profile")),
+            status=_optional_text(data.get("taxonomicStatus")),
+            rank=_optional_text(data.get("taxonRank")),
+            fields=frozenset(data),
         )
 
     def errors(self, *, mode: str, selected: set[str]) -> list[Diagnostic]:
@@ -243,7 +250,7 @@ class LifeIndex:
                                 related_id=node.parent_id,
                             )
                         )
-            elif node.profile in ("life.animal", "life.breed-classification"):
+            elif node.profile == "life.breed-classification":
                 taxon = self.nodes.get(node.taxon_id or "")
                 if taxon is not None and taxon.profile == "life.taxon":
                     if taxon.status is not None and taxon.status != "accepted":
@@ -266,33 +273,51 @@ class LifeIndex:
                                 related_id=node.taxon_id,
                             )
                         )
-                if node.profile == "life.breed-classification":
-                    assert node.taxon_id is not None
-                    previous = classifications.get(node.taxon_id)
-                    if previous is not None:
-                        errors.append(
-                            Diagnostic(
-                                "life.classification_duplicate_taxon",
-                                node.file,
-                                "/data/taxonId",
-                                "Táxon já tem uma classificação geral de raças",
-                                related_id=previous,
-                            )
+                assert node.taxon_id is not None
+                previous = classifications.get(node.taxon_id)
+                if previous is not None:
+                    errors.append(
+                        Diagnostic(
+                            "life.classification_duplicate_taxon",
+                            node.file,
+                            "/data/taxonId",
+                            "Táxon já tem uma classificação geral de raças",
+                            related_id=previous,
                         )
-                    classifications[node.taxon_id] = identifier
-            elif node.profile == "life.breed":
+                    )
+                classifications[node.taxon_id] = identifier
+            elif node.profile == "life.entry":
+                classification = self.nodes.get(node.classification_id or "")
+                if (
+                    classification is not None
+                    and classification.profile == "life.taxon"
+                    and classification.status is not None
+                    and classification.status != "accepted"
+                ):
+                    errors.append(
+                        Diagnostic(
+                            "life.accepted",
+                            node.file,
+                            "/data/classification/id",
+                            "Classificação científica deve ser um táxon aceito",
+                            related_id=node.classification_id,
+                        )
+                    )
                 parent = self.nodes.get(node.parent_id or "")
                 if (
                     parent is not None
-                    and parent.profile == "life.breed"
-                    and parent.classification_id != node.classification_id
+                    and parent.profile == "life.entry"
+                    and (
+                        parent.classification_id != node.classification_id
+                        or parent.classification_profile != node.classification_profile
+                    )
                 ):
                     errors.append(
                         Diagnostic(
                             "life.classification_context",
                             node.file,
                             node.parent_pointer,
-                            "Raça e variedade devem referenciar a mesma classificação de raças",
+                            "Variação editorial e seu pai devem referenciar a mesma classificação",
                             related_id=node.parent_id,
                         )
                     )

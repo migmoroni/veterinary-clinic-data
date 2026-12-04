@@ -717,7 +717,7 @@ class CatalogTests(unittest.TestCase):
         self.change(
             PRODUCT + "combo",
             ("data", "targets", 0, "target"),
-            {"profile": "life.breed", "id": "taxon-species"},
+            {"profile": "life.entry", "id": "taxon-species"},
         )
         self.assert_error(self.report(), "schema.one_of")
 

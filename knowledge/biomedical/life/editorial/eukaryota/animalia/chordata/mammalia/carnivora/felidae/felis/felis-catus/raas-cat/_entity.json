@@ -1,10 +1,12 @@
 {
   "id": "6aab3fd1-6731-4733-845e-e8f2a8b363b2",
-  "profile": "life.breed",
+  "profile": "life.entry",
   "schemaVersion": 1,
   "data": {
-    "kind": "breed",
-    "classificationId": "696635e8-ef73-5d9f-8f6b-f2c533a827ba",
+    "classification": {
+      "id": "696635e8-ef73-5d9f-8f6b-f2c533a827ba",
+      "profile": "life.breed-classification"
+    },
     "features": {
       "origin": {
         "status": "known",

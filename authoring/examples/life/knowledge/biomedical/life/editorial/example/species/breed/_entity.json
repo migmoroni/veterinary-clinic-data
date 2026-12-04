@@ -1,10 +1,12 @@
 {
   "id": "example-breed",
-  "profile": "life.breed",
+  "profile": "life.entry",
   "schemaVersion": 1,
   "data": {
-    "kind": "breed",
-    "classificationId": "example-species-breeds"
+    "classification": {
+      "id": "example-species-breeds",
+      "profile": "life.breed-classification"
+    }
   },
   "localizedContent": {
     "name": {

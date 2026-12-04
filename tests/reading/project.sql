@@ -10,8 +10,8 @@ INSERT INTO references_found
 SELECT owner, fullkey, value ->> '$'
 FROM nodes
 WHERE type = 'VARCHAR' AND (
-  key IN ('taxonId', 'classificationId', 'parentNameUsageID', 'acceptedNameUsageID',
-          'parentBreedId', 'parentId', 'substanceId', 'conditionId', 'organizationId',
+  key IN ('taxonId', 'parentNameUsageID', 'acceptedNameUsageID',
+          'parentEntryId', 'parentId', 'substanceId', 'conditionId', 'organizationId',
           'placeId', 'authorityId', 'holderId', 'jurisdictionId', 'vocabularyId', 'productId')
   OR (key = 'conceptId' AND NOT contains(fullkey, '.matches['))
   OR regexp_matches(fullkey, '\.(broaderIds|parentIds|roleIds|jurisdictionIds|placeIds)\[')

@@ -5,8 +5,9 @@ ocupa uma pasta com `_entity.json`, textos em `_content/` e mídias em `_media/`
 As pastas são livres e os IDs independem de nomes ou caminhos.
 
 As classificações ficam em `../knowledge-taxonomies/`, com seus próprios
-manifestos e páginas. Animais declaram `taxonId`; raças declaram `classificationId`
-do nível geral `breeds`, que aponta ao táxon científico. Objetos de todos os
+manifestos e páginas. Objetos `life.entry` declaram `classification: {id, profile}`
+para um táxon de qualquer rank ou o nível geral `breeds`, que aponta ao táxon
+científico. Variações editoriais podem declarar `parentEntryId`. Objetos de todos os
 domínios referenciam suas classificações pelos campos previstos no perfil.
 
 ```text

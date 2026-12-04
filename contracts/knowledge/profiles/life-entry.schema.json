@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "../common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "life.entry"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "classification": {
+              "allOf": [
+                {
+                  "$ref": "../common/reference.schema.json"
+                },
+                {
+                  "properties": {
+                    "profile": {
+                      "enum": [
+                        "life.taxon",
+                        "life.breed-classification"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "parentEntryId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "features": {
+              "$ref": "../common/life-features.schema.json"
+            },
+            "classifications": {
+              "$ref": "../common/life-classifications.schema.json"
+            }
+          },
+          "required": [
+            "classification"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "description": "Objeto editorial de life, com classificação explícita em um táxon científico de qualquer rank ou no nível descritivo breeds."
+}

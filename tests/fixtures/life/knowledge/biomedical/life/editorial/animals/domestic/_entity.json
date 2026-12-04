@@ -1,6 +1,6 @@
 {
   "id": "animal-example",
-  "profile": "life.animal",
+  "profile": "life.entry",
   "schemaVersion": 1,
   "localizedContent": {
     "name": {
@@ -9,7 +9,10 @@
     }
   },
   "data": {
-    "taxonId": "taxon-domestic",
+    "classification": {
+      "id": "taxon-domestic",
+      "profile": "life.taxon"
+    },
     "features": {
       "origin": {
         "status": "variable"

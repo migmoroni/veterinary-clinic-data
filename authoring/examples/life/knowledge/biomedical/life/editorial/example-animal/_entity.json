@@ -1,9 +1,12 @@
 {
   "id": "animal-example",
-  "profile": "life.animal",
+  "profile": "life.entry",
   "schemaVersion": 1,
   "data": {
-    "taxonId": "example-species",
+    "classification": {
+      "id": "example-species",
+      "profile": "life.taxon"
+    },
     "features": {
       "origin": {
         "status": "unknown"

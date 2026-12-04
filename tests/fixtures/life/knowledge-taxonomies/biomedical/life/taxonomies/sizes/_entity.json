@@ -4,8 +4,7 @@
   "schemaVersion": 1,
   "data": {
     "scope": [
-      "life.animal",
-      "life.breed"
+      "life.entry"
     ],
     "purpose": "Porte declarado em contexto veterinário",
     "structure": "list",

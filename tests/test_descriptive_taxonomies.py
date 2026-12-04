@@ -64,12 +64,13 @@ class DescriptiveTaxonomyTests(unittest.TestCase):
         self.assertIn("summary", obj(species["localizedContent"]))
         for path in (self.root / "knowledge/biomedical/life/editorial").rglob("_entity.json"):
             value = obj(read_json(self.root, path.relative_to(self.root).as_posix()))
-            if value["profile"] == "life.breed":
+            target = obj(obj(value["data"])["classification"])
+            if target["profile"] == "life.breed-classification":
                 classification = self.read(SPECIES / "breeds")
-                self.assertEqual(obj(value["data"])["classificationId"], classification["id"])
+                self.assertEqual(target["id"], classification["id"])
                 self.assertEqual(obj(classification["data"])["taxonId"], species["id"])
             else:
-                self.assertEqual(obj(value["data"])["taxonId"], species["id"])
+                self.assertEqual(target, {"id": species["id"], "profile": "life.taxon"})
             self.assertNotEqual(value["id"], species["id"])
             self.assertNotIn("scientificName", obj(value["data"]))
 

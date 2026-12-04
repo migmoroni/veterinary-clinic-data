@@ -40,9 +40,9 @@ class CompositionTests(unittest.TestCase):
         }
         self.animal: dict[str, JSONValue] = {
             "id": "dog",
-            "profile": "life.animal",
+            "profile": "life.entry",
             "schemaVersion": 1,
-            "data": {"taxonId": "canis"},
+            "data": {"classification": {"id": "canis", "profile": "life.taxon"}},
             "localizedContent": {"name": {"en-US": "Dog"}},
         }
         self.write(self.shared, TAXON, self.taxon)
@@ -77,7 +77,7 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("json.syntax", self.codes(self.testing))
 
     def test_reference_cannot_resolve_from_other_editorial(self) -> None:
-        self.animal["data"] = {"taxonId": "only-in-test"}
+        self.animal["data"] = {"classification": {"id": "only-in-test", "profile": "life.taxon"}}
         self.write(self.official, ANIMAL, self.animal)
         self.taxon["id"] = "only-in-test"
         self.write(self.testing, TAXON, self.taxon)

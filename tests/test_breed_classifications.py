@@ -63,7 +63,10 @@ class BreedClassificationTests(unittest.TestCase):
             self.read(CLASSIFICATION),
             self.read(SPECIES),
         )
-        self.assertEqual(obj(breed["data"])["classificationId"], classification["id"])
+        self.assertEqual(
+            obj(breed["data"])["classification"],
+            {"id": classification["id"], "profile": "life.breed-classification"},
+        )
         self.assertEqual(obj(classification["data"]), {"taxonId": species["id"]})
         self.assertNotIn("taxonId", obj(breed["data"]))
         for locale in ("pt-BR", "en-US"):
@@ -118,13 +121,19 @@ class BreedClassificationTests(unittest.TestCase):
         self.change(SPECIES, "parentNameUsageID", "example-species-breeds")
         self.assert_error("reference.profile", "/data/parentNameUsageID")
 
-    def test_breed_needs_an_explicit_classification(self) -> None:
-        self.change(BREED, "classificationId", "missing")
-        self.assert_error("reference.missing", "/data/classificationId")
-        self.change(BREED, "classificationId", "example-species")
-        self.assert_error("reference.profile", "/data/classificationId")
+    def test_breed_entry_needs_an_explicit_typed_classification(self) -> None:
+        self.change(
+            BREED, "classification", {"id": "missing", "profile": "life.breed-classification"}
+        )
+        self.assert_error("reference.missing", "/data/classification/id")
+        self.change(
+            BREED,
+            "classification",
+            {"id": "example-species", "profile": "life.breed-classification"},
+        )
+        self.assert_error("reference.profile", "/data/classification/id")
         value = self.read(BREED)
-        obj(value["data"]).pop("classificationId")
+        obj(value["data"]).pop("classification")
         self.write(BREED, value)
         self.assert_error("schema.required", "/data")
 
@@ -145,9 +154,13 @@ class BreedClassificationTests(unittest.TestCase):
         shutil.move(self.root / CLASSIFICATION, self.root / BREED / "classification")
         self.assert_error("life.path_root", "/profile")
 
-    def test_classification_is_not_a_scientific_subject_of_an_animal(self) -> None:
-        self.change(Path("knowledge/biomedical/life/editorial/example-animal"), "taxonId", IDS[2])
-        self.assert_error("reference.profile", "/data/taxonId")
+    def test_classification_reference_declares_its_actual_profile(self) -> None:
+        self.change(
+            Path("knowledge/biomedical/life/editorial/example-animal"),
+            "classification",
+            {"id": IDS[2], "profile": "life.taxon"},
+        )
+        self.assert_error("reference.profile", "/data/classification/id")
 
     def test_breed_publication_requires_both_classification_and_scientific_ancestors(self) -> None:
         for missing in IDS[:-1]:

@@ -104,6 +104,7 @@ class ToolingTests(unittest.TestCase):
             REPO / "docs/protocols-contract.md",
             REPO / "authoring/examples/protocols/README.md",
             REPO / "authoring/models/protocol.md",
+            REPO / "authoring/models/life-entry.md",
             REPO / "authoring/models/life-taxon.md",
             REPO / "authoring/models/life-breed-classification.md",
             REPO / "authoring/examples/life/README.md",

@@ -2,7 +2,7 @@ SELECT 'breedClassificationTaxonAncestor' AS witness, count(*) AS count
 FROM entities b JOIN references_found level ON level.owner=b.id
 JOIN references_found taxon ON taxon.owner=level.target
 JOIN references_found ancestor ON ancestor.owner=taxon.target
-WHERE b.profile='life.breed' AND level.pointer='$.data.classificationId'
+WHERE b.profile='life.entry' AND level.pointer='$.data.classification.id'
   AND taxon.pointer='$.data.taxonId' AND ancestor.pointer='$.data.parentNameUsageID'
 UNION ALL
 SELECT 'meshAcrossDomains', count(*)

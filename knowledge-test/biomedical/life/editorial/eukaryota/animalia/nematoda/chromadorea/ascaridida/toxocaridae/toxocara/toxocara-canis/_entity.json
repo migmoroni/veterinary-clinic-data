@@ -1,6 +1,6 @@
 {
   "id": "4db71455-5ff7-5698-b800-10c4f15a0b90",
-  "profile": "life.animal",
+  "profile": "life.entry",
   "schemaVersion": 1,
   "localizedContent": {
     "name": {
@@ -13,7 +13,10 @@
     }
   },
   "data": {
-    "taxonId": "d5da8ac7-1ccd-46c4-8ca7-c26dbfde7fb9"
+    "classification": {
+      "id": "d5da8ac7-1ccd-46c4-8ca7-c26dbfde7fb9",
+      "profile": "life.taxon"
+    }
   },
   "sources": [
     {

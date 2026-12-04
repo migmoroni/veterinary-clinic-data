@@ -194,3 +194,39 @@ class DirectReadingTests(unittest.TestCase):
         manifest.write_text(json.dumps(value))
         with Reader(self.root) as reader:
             reader.prove()
+
+
+class LifeEntryReadingTests(unittest.TestCase):
+    def test_scientific_and_breed_classifications_and_editorial_parent_are_joinable(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            shutil.copytree(REPO / "authoring/examples/life", base, dirs_exist_ok=True)
+            editorial = base / "knowledge/biomedical/life/editorial"
+            entry = editorial / "example-animal/_entity.json"
+            value = obj(json.loads(entry.read_text()))
+            obj(value["data"])["classification"] = {"id": "example-taxon", "profile": "life.taxon"}
+            entry.write_text(json.dumps(value))
+            breed = obj(json.loads((editorial / "example/species/breed/_entity.json").read_text()))
+            variant = editorial / "independent-folder/variant/_entity.json"
+            variant.parent.mkdir(parents=True)
+            breed["id"] = "reading-variant"
+            obj(breed["data"])["parentEntryId"] = "example-breed"
+            variant.write_text(json.dumps(breed))
+            with Reader(base / "knowledge") as reader:
+                proof = reader.prove()
+                self.assertEqual(proof.profiles["life.entry"], 3)
+                self.assertGreater(proof.witnesses["breedClassificationTaxonAncestor"], 0)
+                assert reader.connection is not None
+                references = reader.connection.execute(
+                    "SELECT owner, pointer, target FROM references_found "
+                    "WHERE pointer IN ('$.data.classification.id', '$.data.parentEntryId')"
+                ).fetchall()
+                self.assertEqual(
+                    set(references),
+                    {
+                        ("animal-example", "$.data.classification.id", "example-taxon"),
+                        ("example-breed", "$.data.classification.id", "example-species-breeds"),
+                        ("reading-variant", "$.data.classification.id", "example-species-breeds"),
+                        ("reading-variant", "$.data.parentEntryId", "example-breed"),
+                    },
+                )

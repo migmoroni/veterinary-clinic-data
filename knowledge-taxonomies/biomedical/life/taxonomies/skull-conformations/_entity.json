@@ -14,8 +14,7 @@
   },
   "data": {
     "scope": [
-      "life.animal",
-      "life.breed"
+      "life.entry"
     ],
     "purpose": "skull-conformation",
     "structure": "list",

@@ -276,21 +276,7 @@
       ]
     },
     {
-      "profile": "life.breed",
-      "allowedSections": [
-        "description",
-        "characteristics",
-        "morphology",
-        "behavior",
-        "references",
-        "diseases"
-      ],
-      "requiredSections": [
-        "description"
-      ]
-    },
-    {
-      "profile": "life.animal",
+      "profile": "life.entry",
       "allowedSections": [
         "description",
         "characteristics",

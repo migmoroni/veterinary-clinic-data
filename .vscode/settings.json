@@ -68,6 +68,14 @@
         "/authoring/examples/**/conditions/editorial/**/_entity.json"
       ],
       "url": "./contracts/knowledge/profiles/condition.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/knowledge/**/life/editorial/**/_entity.json",
+        "/knowledge-test/**/life/editorial/**/_entity.json",
+        "/authoring/examples/**/life/editorial/**/_entity.json"
+      ],
+      "url": "./contracts/knowledge/profiles/life-entry.schema.json"
     }
   ],
   "json.schemaDownload.enable": false

@@ -20,8 +20,10 @@ os níveis superiores, que podem ter página sem objeto editorial.
 `editorial/eukaryota/animalia/` organiza cães, gatos, lobo, Toxocara canis e
 raças como convenção de navegação. Os níveis intermediários são apenas pastas;
 seus dados taxonômicos pertencem às definições em taxonomies.
-Animais declaram `taxonId`. Raças e variedades declaram `classificationId` para
-o nível geral `breeds`, que referencia a espécie/subespécie por `taxonId`.
+Todos esses objetos usam `life.entry`, com `classification: {id, profile}`
+para um táxon científico de qualquer rank ou o nível geral `breeds`, que
+referencia a espécie/subespécie por `taxonId`. A variedade de Poodle declara
+seu pai em `parentEntryId`.
 Raças individuais existem somente em editorial. `Canis familiaris` consta nos
 aliases do táxon do cão doméstico.
 

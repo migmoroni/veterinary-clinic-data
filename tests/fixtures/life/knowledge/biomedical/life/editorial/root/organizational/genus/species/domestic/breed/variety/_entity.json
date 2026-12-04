@@ -1,11 +1,13 @@
 {
   "id": "breed-variety",
-  "profile": "life.breed",
+  "profile": "life.entry",
   "schemaVersion": 1,
   "data": {
-    "kind": "variety",
-    "classificationId": "taxon-domestic-breeds",
-    "parentBreedId": "breed-example"
+    "classification": {
+      "id": "taxon-domestic-breeds",
+      "profile": "life.breed-classification"
+    },
+    "parentEntryId": "breed-example"
   },
   "localizedContent": {
     "name": {

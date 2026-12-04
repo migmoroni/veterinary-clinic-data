@@ -22,8 +22,7 @@ from tools.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 PROFILES = {
-    "life.animal": "biomedical/life/editorial",
-    "life.breed": "biomedical/life/editorial",
+    "life.entry": "biomedical/life/editorial",
     "substance.definition": "biomedical/substance/editorial",
     "condition.monograph": "biomedical/conditions/editorial",
     "catalog.organization": "catalog/manufacturers/editorial",
@@ -37,9 +36,10 @@ def prepare(base: Path) -> dict[str, dict[str, JSONValue]]:
     templates: dict[str, dict[str, JSONValue]] = {}
     for name in ("knowledge-taxonomies", "knowledge-test"):
         shutil.copytree(REPO / name, base / name)
-    for path in sorted((base / "knowledge-test").rglob("_entity.json")):
-        value = obj(json.loads(path.read_text()))
-        templates.setdefault(string(value["profile"]), value)
+    for name in ("knowledge-taxonomies", "knowledge-test"):
+        for path in sorted((base / name).rglob("_entity.json")):
+            value = obj(json.loads(path.read_text()))
+            templates.setdefault(string(value["profile"]), value)
     return templates
 
 
@@ -71,7 +71,7 @@ def generate_metadata(base: Path, *, count: int) -> dict[str, JSONValue]:
                 ],
                 "applicableTaxa": [
                     {
-                        "taxonId": obj(templates["life.animal"]["data"])["taxonId"],
+                        "taxonId": obj(templates["life.breed-classification"]["data"])["taxonId"],
                         "sourceId": "scale",
                     }
                 ],

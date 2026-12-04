@@ -20,9 +20,10 @@ pela hierarquia para facilitar a navegação, mantendo as relações explícitas
 7. Fontes e mídias são declaradas no próprio táxon pelo envelope comum. Recursos
    do pai não pertencem ao filho. Valide a raiz antes de publicar a seleção.
 
-Animais em `editorial/` referenciam esse ID em `data.taxonId`. Para raças,
-defina o [nível terminal breeds](life-breed-classification.md); os objetos
-referenciam esse nível por `classificationId`. Um gênero ou família pode ter
+Objetos `life.entry` em `editorial/` referenciam esse ID em
+`data.classification: {id, profile: "life.taxon"}`, em qualquer rank científico.
+Para raças, defina o [nível terminal breeds](life-breed-classification.md);
+os objetos o referenciam com perfil `life.breed-classification`. Um gênero ou família pode ter
 página própria sem criar objeto editorial correspondente.
 Filhos e objetos relacionados podem ser encontrados pelas referências; não
 mantenha listas inversas no manifesto. IDs permanecem quando a pasta é movida.

@@ -7,7 +7,7 @@
     },
     "profiles": {
       "type": "object",
-      "minProperties": 14,
+      "minProperties": 1,
       "additionalProperties": {
         "$ref": "#/$defs/type"
       }

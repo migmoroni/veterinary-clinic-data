@@ -86,10 +86,15 @@ class CorporaTests(unittest.TestCase):
                 self.assertIn("_content", children)
                 self.assertLessEqual(children, {"_content", "_media"})
             for identifier, value in values.items():
-                if value["profile"] != "life.breed":
+                if value["profile"] != "life.entry":
                     continue
                 data = obj(value["data"])
-                self.assertIn(data["classificationId"], classifications)
+                target = obj(data["classification"])
+                if target["profile"] == "life.breed-classification":
+                    self.assertIn(target["id"], classifications)
+                else:
+                    self.assertEqual(target["profile"], "life.taxon")
+                    self.assertEqual(values[str(target["id"])]["profile"], "life.taxon")
                 self.assertNotIn("taxonId", data)
                 self.assertIn("editorial", Path(paths[identifier]).parts)
 

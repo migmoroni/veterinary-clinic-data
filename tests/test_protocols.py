@@ -532,11 +532,11 @@ class ProtocolTests(unittest.TestCase):
     def test_life_age_uses_the_same_canonical_temporal_range(self) -> None:
         value: dict[str, JSONValue] = {
             "id": "animal-measurement",
-            "profile": "life.animal",
+            "profile": "life.entry",
             "schemaVersion": 1,
             "localizedContent": {"name": {"pt-BR": "Animal de teste"}},
             "sources": [{"id": "evidence", "title": "Medição ilustrativa"}],
-            "data": {"taxonId": "taxon-species"},
+            "data": {"classification": {"id": "taxon-species", "profile": "life.taxon"}},
         }
         path = "knowledge/biomedical/life/editorial/animal/_entity.json"
         (self.root / path).parent.mkdir(parents=True)

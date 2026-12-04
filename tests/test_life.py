@@ -76,7 +76,7 @@ class LifeTests(unittest.TestCase):
             report.to_dict()
         )
 
-    def test_taxa_animals_breeds_and_closed_publication(self) -> None:
+    def test_taxa_entries_and_closed_publication(self) -> None:
         report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         values = [
@@ -85,8 +85,7 @@ class LifeTests(unittest.TestCase):
         ]
         counts = Counter(str(value["profile"]) for value in values)
         self.assertEqual(counts["life.taxon"], 5)
-        self.assertEqual(counts["life.breed"], 2)
-        self.assertEqual(counts["life.animal"], 1)
+        self.assertEqual(counts["life.entry"], 3)
         self.assertEqual(counts["life.breed-classification"], 1)
         self.assertEqual(report.entities, 14)
         report = validate(
@@ -198,50 +197,105 @@ class LifeTests(unittest.TestCase):
         self.update(SYNONYM, value)
         self.check_error("id.duplicate", "/id")
 
-    def test_variety_requires_parent_and_matching_classification(self) -> None:
+    def test_editorial_variation_has_an_explicit_parent_and_matching_classification(self) -> None:
         folder = SPECIES + "/breeds"
         shutil.copytree(self.root / CLASSIFICATION, self.root / folder)
         classification = self.value(folder)
         classification["id"] = "species-breeds"
         classification["data"] = {"taxonId": "taxon-species"}
         self.update(folder, classification)
-        self.change(VARIETY, "classificationId", "species-breeds")
-        self.check_error("life.classification_context", "/data/parentBreedId")
+        self.change(
+            VARIETY,
+            "classification",
+            {"id": "species-breeds", "profile": "life.breed-classification"},
+        )
+        self.check_error("life.classification_context", "/data/parentEntryId")
         value = self.value(VARIETY)
         data = value["data"]
         assert isinstance(data, dict)
-        del data["parentBreedId"]
+        del data["parentEntryId"]
         self.update(VARIETY, value)
-        self.check_error("schema.required", "/data")
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
+        self.assertTrue(report.valid, report.to_dict())
 
-    def test_animal_requires_explicit_classification(self) -> None:
-        self.change(ANIMAL, "taxonId", "missing")
-        self.check_error("reference.missing", "/data/taxonId")
-        self.change(ANIMAL, "taxonId", "breed-example")
-        self.check_error("reference.profile", "/data/taxonId")
+    def test_entry_requires_explicit_typed_classification(self) -> None:
+        self.change(ANIMAL, "classification", {"id": "missing", "profile": "life.taxon"})
+        self.check_error("reference.missing", "/data/classification/id")
+        self.change(ANIMAL, "classification", {"id": "breed-example", "profile": "life.taxon"})
+        self.check_error("reference.profile", "/data/classification/id")
+        self.change(ANIMAL, "classification", {"id": "breed-example", "profile": "life.entry"})
+        self.check_error("schema.enum", "/data/classification/profile")
+        self.change(ANIMAL, "classification", {"id": "taxon-domestic"})
+        self.check_error("schema.required", "/data/classification")
         value = self.value(ANIMAL)
         value["data"] = {}
         self.update(ANIMAL, value)
         self.check_error("schema.required", "/data")
 
-    def test_animal_needs_accepted_species_or_subspecies(self) -> None:
-        self.change(ANIMAL, "taxonId", "taxon-genus")
-        self.check_error("life.taxon_rank", "/data/taxonId")
-        self.change(ANIMAL, "taxonId", "taxon-synonym")
-        self.check_error("life.accepted", "/data/taxonId")
+    def test_entry_can_reference_different_ranks_including_taxa_with_descendants(self) -> None:
+        ids = tuple(
+            str(self.value(str(p.parent.relative_to(self.root)))["id"])
+            for p in self.root.rglob("_entity.json")
+        )
+        for taxon in ("taxon-root", "taxon-genus", "taxon-species", "taxon-domestic"):
+            with self.subTest(taxon=taxon):
+                self.change(ANIMAL, "classification", {"id": taxon, "profile": "life.taxon"})
+                report = validate(
+                    self.root / "knowledge",
+                    self.catalog,
+                    mode="publication",
+                    locale="pt-BR",
+                    ids=ids,
+                    inspectors=self.rules,
+                )
+                self.assertTrue(report.valid, report.to_dict())
 
-    def test_animals_reference_science_instead_of_redeclaring_it(self) -> None:
+    def test_non_animal_entry_publishes_with_the_same_profile(self) -> None:
+        root = self.value(ROOT)
+        root["data"] = {
+            "scientificName": "Plantae",
+            "taxonRank": "kingdom",
+            "taxonomicStatus": "accepted",
+            "nameAccordingToSourceId": "classification",
+        }
+        root["localizedContent"] = {"name": {"pt-BR": "Plantas"}}
+        self.update(ROOT, root)
+        entry = self.value(ANIMAL)
+        entry["data"] = {"classification": {"id": "taxon-root", "profile": "life.taxon"}}
+        entry["localizedContent"] = {"name": {"pt-BR": "Objeto editorial de plantas"}}
+        self.update(ANIMAL, entry)
+        report = validate(
+            self.root / "knowledge",
+            self.catalog,
+            mode="publication",
+            ids=(str(entry["id"]), "taxon-root"),
+            locale="pt-BR",
+            inspectors=self.rules,
+        )
+        self.assertTrue(report.valid, report.to_dict())
+        self.assertEqual(entry["profile"], "life.entry")
+
+    def test_entry_classified_by_science_requires_an_accepted_taxon(self) -> None:
+        self.change(ANIMAL, "classification", {"id": "taxon-synonym", "profile": "life.taxon"})
+        self.check_error("life.accepted", "/data/classification/id")
+
+    def test_entries_reference_science_instead_of_redeclaring_it(self) -> None:
         self.change(ANIMAL, "taxonRank", "species")
         self.check_error("schema.additional_properties", "/data")
 
-    def test_animal_object_cannot_live_in_taxonomies(self) -> None:
+    def test_editorial_entry_cannot_live_in_taxonomies(self) -> None:
         shutil.move(self.root / ANIMAL, self.root / BASE / "animal")
         self.check_error("life.path_root")
 
-    def test_breed_cycle(self) -> None:
-        self.change(BREED, "kind", "variety")
-        self.change(BREED, "parentBreedId", "breed-variety")
+    def test_editorial_parent_cycle(self) -> None:
+        self.change(BREED, "parentEntryId", "breed-variety")
         self.check_error("life.cycle")
+
+    def test_editorial_parent_requires_an_existing_entry(self) -> None:
+        self.change(VARIETY, "parentEntryId", "missing")
+        self.check_error("reference.missing", "/data/parentEntryId")
+        self.change(VARIETY, "parentEntryId", "taxon-domestic")
+        self.check_error("reference.profile", "/data/parentEntryId")
 
     def test_source_context_is_required_and_resolved(self) -> None:
         self.change(SPECIES, "nameAccordingToSourceId", "missing")
@@ -466,6 +520,11 @@ class LifeTests(unittest.TestCase):
             with self.subTest(code=code):
                 self.change(BREED, "classifications", [selection])
                 self.check_error(code)
+        self.change(
+            "knowledge-taxonomies/biomedical/life/taxonomies/morphology",
+            "scope",
+            ["catalog.product"],
+        )
         self.change(
             ANIMAL,
             "classifications",

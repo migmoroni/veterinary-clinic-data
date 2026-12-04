@@ -10,7 +10,7 @@
   },
   "data": {
     "scope": [
-      "life.animal"
+      "life.entry"
     ],
     "purpose": "Synthetic contract witness",
     "structure": "list",

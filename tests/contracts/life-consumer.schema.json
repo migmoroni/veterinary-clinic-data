@@ -28,8 +28,7 @@
                     "profile": {
                       "enum": [
                         "life.taxon",
-                        "life.breed",
-                        "life.animal"
+                        "life.entry"
                       ]
                     }
                   }

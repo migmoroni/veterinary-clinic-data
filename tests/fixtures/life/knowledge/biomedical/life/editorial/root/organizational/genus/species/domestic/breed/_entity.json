@@ -1,10 +1,12 @@
 {
   "id": "breed-example",
-  "profile": "life.breed",
+  "profile": "life.entry",
   "schemaVersion": 1,
   "data": {
-    "kind": "breed",
-    "classificationId": "taxon-domestic-breeds",
+    "classification": {
+      "id": "taxon-domestic-breeds",
+      "profile": "life.breed-classification"
+    },
     "features": {
       "origin": {
         "status": "known",

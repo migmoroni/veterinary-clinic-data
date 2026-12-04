@@ -22,14 +22,9 @@
       "schema": "contracts/knowledge/profiles/life-breed-classification.schema.json"
     },
     {
-      "profile": "life.breed",
+      "profile": "life.entry",
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/life-breed.schema.json"
-    },
-    {
-      "profile": "life.animal",
-      "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/life-animal.schema.json"
+      "schema": "contracts/knowledge/profiles/life-entry.schema.json"
     },
     {
       "profile": "substance.definition",

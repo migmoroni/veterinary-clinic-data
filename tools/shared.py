@@ -6,6 +6,7 @@ from pathlib import PurePosixPath
 
 from tools.io import Diagnostic, JSONValue, pointer_part
 from tools.model import Entity, Facts, Inspector, Reference, Selection
+from tools.sources import domain_path
 
 COUNTRY = "urn:iso:std:iso:3166"
 SUBDIVISION = "urn:iso:std:iso:3166:-2"
@@ -270,7 +271,7 @@ class SharedIndex:
     ) -> list[Diagnostic]:
         errors: list[Diagnostic] = []
         for identifier, vocabulary in self.vocabularies.items():
-            folder = PurePosixPath(vocabulary.file).parent
+            folder = domain_path(vocabulary.file).parent
             if not any(folder != root and folder.is_relative_to(root) for root in TAXONOMY_ROOTS):
                 errors.append(
                     Diagnostic(
@@ -397,7 +398,7 @@ class SharedIndex:
         codes: dict[str, str] = {}
         roots: dict[str, str | None] = {}
         for identifier, place in self.places.items():
-            folder = PurePosixPath(place.file).parent
+            folder = domain_path(place.file).parent
             if folder == PLACE_ROOT or not folder.is_relative_to(PLACE_ROOT):
                 errors.append(
                     Diagnostic(

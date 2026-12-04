@@ -4,7 +4,7 @@ Cada nível de `biomedical/life/taxonomies/biological/` tem `_entity.json` e
 `_content/<locale>.md`. A raiz `biological/` é um contêiner. Organize os níveis
 pela hierarquia para facilitar a navegação, mantendo as relações explícitas.
 
-1. Use um dos [táxons de exemplo](../examples/life/knowledge/biomedical/life/taxonomies/biological/example/).
+1. Use um dos [táxons de exemplo](../examples/life/knowledge-taxonomies/biomedical/life/taxonomies/biological/example/).
    Copie o `_entity.json` e o `_content/` do táxon escolhido para a pasta do novo
    nível. Ao iniciar outra raiz, copie também o [registro de seções](../sections.json).
 2. Crie um ID estável; mantenha `profile: life.taxon` e `schemaVersion: 1`.

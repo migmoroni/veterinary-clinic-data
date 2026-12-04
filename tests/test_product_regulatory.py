@@ -14,8 +14,8 @@ from tools.schemas import LOCALES, Catalog, SchemaStore
 from tools.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
-ROOT = "catalog/products/taxonomies/regulatory"
-PRODUCT = "catalog/products/editorial/combo"
+ROOT = "knowledge-taxonomies/catalog/products/taxonomies/regulatory"
+PRODUCT = "knowledge/catalog/products/editorial/combo"
 PROFILE = "catalog.regulatory-concept"
 
 
@@ -33,15 +33,15 @@ class ProductRegulatoryTests(unittest.TestCase):
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name) / "knowledge"
-        shutil.copytree(REPO / "tests/fixtures/catalog/knowledge", self.root)
+        self.root = Path(temporary.name)
+        shutil.copytree(REPO / "tests/fixtures/catalog", self.root, dirs_exist_ok=True)
         shutil.copytree(
             REPO / "tests/fixtures/protocols/knowledge/biomedical/conditions/editorial/example",
-            self.root / "biomedical/conditions/editorial/example",
+            self.root / "knowledge/biomedical/conditions/editorial/example",
             dirs_exist_ok=True,
         )
         self.catalog = Catalog(SchemaStore(REPO))
-        registry = obj(read_json(self.root, "_standards/sections.json"))
+        registry = obj(read_json(self.root, "knowledge-taxonomies/_standards/sections.json"))
         array(registry["profiles"]).append(
             {
                 "profile": PROFILE,
@@ -49,7 +49,9 @@ class ProductRegulatoryTests(unittest.TestCase):
                 "requiredSections": ["description", "references"],
             }
         )
-        (self.root / "_standards/sections.json").write_text(json.dumps(registry))
+        (self.root / "knowledge-taxonomies/_standards/sections.json").write_text(
+            json.dumps(registry)
+        )
         for code in ("rx", "otc"):
             self.save(
                 ROOT + "/supply/" + code,
@@ -133,7 +135,7 @@ class ProductRegulatoryTests(unittest.TestCase):
             for p in self.root.rglob("_entity.json")
         )
         return validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication" if publish else "authoring",
             ids=tuple(i for i in ids if i != exclude) if publish else (),
@@ -293,22 +295,24 @@ class ProductRegulatoryTests(unittest.TestCase):
         self.invalid("catalog.authorization_id_duplicate")
 
     def test_science_is_not_a_regulatory_consumer(self) -> None:
-        path = "biomedical/substance/editorial/a"
+        path = "knowledge/biomedical/substance/editorial/a"
         value = self.read(path)
         obj(value["data"])["regulatory"] = [self.claim()]
         self.save(path, value)
         self.invalid("schema.additional_properties")
 
     def test_shared_ingredients_do_not_inherit_product_rules(self) -> None:
-        strong = self.read("catalog/products/editorial/strong")
+        strong = self.read("knowledge/catalog/products/editorial/strong")
         self.assertNotIn("regulatory", obj(strong["data"]))
         self.valid(True)
-        self.assertNotIn("regulatory", obj(self.read("biomedical/substance/editorial/a")["data"]))
+        self.assertNotIn(
+            "regulatory", obj(self.read("knowledge/biomedical/substance/editorial/a")["data"])
+        )
 
     def test_regulatory_medicinal_concepts_are_not_applied_to_general_products(self) -> None:
-        value = self.read("catalog/products/editorial/general")
+        value = self.read("knowledge/catalog/products/editorial/general")
         obj(value["data"])["regulatory"] = [self.claim()]
-        self.save("catalog/products/editorial/general", value)
+        self.save("knowledge/catalog/products/editorial/general", value)
         self.invalid("schema.not")
 
     def test_code_identity_and_edition_are_checked(self) -> None:
@@ -339,7 +343,10 @@ class ProductRegulatoryTests(unittest.TestCase):
         self.valid(True)
 
     def test_concepts_must_live_under_product_taxonomies(self) -> None:
-        shutil.move(self.root / ROOT / "supply/rx", self.root / "biomedical/substance/editorial/rx")
+        shutil.move(
+            self.root / ROOT / "supply/rx",
+            self.root / "knowledge/biomedical/substance/editorial/rx",
+        )
         self.invalid("regulatory.path")
 
     def test_publication_requires_closed_references_and_reviewed_content(self) -> None:
@@ -391,19 +398,18 @@ class ProductRegulatoryTests(unittest.TestCase):
             self.update_concept(field, "2026" if field == "version" else "rx")
 
     def test_whole_official_and_test_corpora_use_product_regulation_only(self) -> None:
-        for corpus in ("knowledge", "knowledge-test"):
-            self.assertFalse(
-                (REPO / corpus / "biomedical/substance/taxonomies/classifications").exists()
-            )
-            concepts = [
-                obj(read_json(REPO / corpus, p.relative_to(REPO / corpus).as_posix()))
-                for p in (REPO / corpus / ROOT).rglob("_entity.json")
-            ]
-            self.assertGreaterEqual(len(concepts), 15)
-            self.assertTrue(all(c["profile"] == PROFILE for c in concepts))
-            by_id = {str(c["id"]): obj(c["data"]) for c in concepts}
-            self.assertEqual(by_id["reg-us-fda-vfd"]["code"], "VFD")
-            self.assertEqual(by_id["reg-eu-ema-prescription"]["code"], "200000017698")
+        self.assertFalse(
+            (REPO / "knowledge-taxonomies/biomedical/substance/taxonomies/classifications").exists()
+        )
+        concepts = [
+            obj(read_json(REPO, p.relative_to(REPO).as_posix()))
+            for p in (REPO / ROOT).rglob("_entity.json")
+        ]
+        self.assertGreaterEqual(len(concepts), 15)
+        self.assertTrue(all(c["profile"] == PROFILE for c in concepts))
+        by_id = {str(c["id"]): obj(c["data"]) for c in concepts}
+        self.assertEqual(by_id["reg-us-fda-vfd"]["code"], "VFD")
+        self.assertEqual(by_id["reg-eu-ema-prescription"]["code"], "200000017698")
         for path in (REPO / "knowledge/catalog/products/editorial").rglob("_entity.json"):
             value = obj(read_json(REPO, path.relative_to(REPO).as_posix()))
             self.assertNotIn(

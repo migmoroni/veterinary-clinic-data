@@ -1,3 +1,0 @@
-## [Sobre](#description)
-
-## [Referências](#references)

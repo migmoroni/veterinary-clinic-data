@@ -13,10 +13,10 @@ from tools.schemas import Catalog, SchemaStore
 from tools.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
-BIOLOGICAL = Path("biomedical/life/taxonomies/biological")
+BIOLOGICAL = Path("knowledge-taxonomies/biomedical/life/taxonomies/biological")
 SPECIES = BIOLOGICAL / "example/species"
 CLASSIFICATION = SPECIES / "breeds"
-BREED = Path("biomedical/life/editorial/example/species/breed")
+BREED = Path("knowledge/biomedical/life/editorial/example/species/breed")
 IDS = ("example-taxon", "example-species", "example-species-breeds", "example-breed")
 
 
@@ -29,8 +29,8 @@ class BreedClassificationTests(unittest.TestCase):
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name) / "knowledge"
-        shutil.copytree(REPO / "authoring/examples/life/knowledge", self.root)
+        self.root = Path(temporary.name)
+        shutil.copytree(REPO / "authoring/examples/life", self.root, dirs_exist_ok=True)
         self.catalog = Catalog(SchemaStore(REPO))
 
     def read(self, folder: Path) -> dict[str, JSONValue]:
@@ -46,10 +46,12 @@ class BreedClassificationTests(unittest.TestCase):
         self.write(folder, entity)
 
     def publish(self, ids: tuple[str, ...] = IDS, locale: str = "pt-BR") -> Report:
-        return validate(self.root, self.catalog, mode="publication", ids=ids, locale=locale)
+        return validate(
+            self.root / "knowledge", self.catalog, mode="publication", ids=ids, locale=locale
+        )
 
     def assert_error(self, code: str, pointer: str | None = None) -> None:
-        report = validate(self.root, self.catalog)
+        report = validate(self.root / "knowledge", self.catalog)
         errors = [d for d in report.diagnostics if d.code == code]
         self.assertTrue(errors, report.to_dict())
         if pointer is not None:
@@ -69,7 +71,7 @@ class BreedClassificationTests(unittest.TestCase):
             self.assertTrue(report.valid, report.to_dict())
 
     def test_classification_can_publish_without_individual_breed_objects(self) -> None:
-        shutil.rmtree(self.root / "biomedical/life/editorial")
+        shutil.rmtree(self.root / "knowledge/biomedical/life/editorial")
         report = self.publish(ids=IDS[:-1])
         self.assertTrue(report.valid, report.to_dict())
         self.assertEqual(report.selected, 3)
@@ -96,7 +98,7 @@ class BreedClassificationTests(unittest.TestCase):
         value = self.read(SPECIES)
         value["data"] = {"parentNameUsageID": "example-taxon"}
         self.write(SPECIES, value)
-        report = validate(self.root, self.catalog)
+        report = validate(self.root / "knowledge", self.catalog)
         self.assertTrue(report.valid, report.to_dict())
         self.assertIn("life.publication_required", {d.code for d in self.publish().diagnostics})
 
@@ -144,7 +146,7 @@ class BreedClassificationTests(unittest.TestCase):
         self.assert_error("life.path_root", "/profile")
 
     def test_classification_is_not_a_scientific_subject_of_an_animal(self) -> None:
-        self.change(Path("biomedical/life/editorial/example-animal"), "taxonId", IDS[2])
+        self.change(Path("knowledge/biomedical/life/editorial/example-animal"), "taxonId", IDS[2])
         self.assert_error("reference.profile", "/data/taxonId")
 
     def test_breed_publication_requires_both_classification_and_scientific_ancestors(self) -> None:
@@ -161,7 +163,7 @@ class BreedClassificationTests(unittest.TestCase):
         value.pop("editorial")
         self.write(CLASSIFICATION, value)
         shutil.rmtree(self.root / CLASSIFICATION / "_content")
-        self.assertTrue(validate(self.root, self.catalog).valid)
+        self.assertTrue(validate(self.root / "knowledge", self.catalog).valid)
         self.assertIn("life.publication_editorial", {d.code for d in self.publish().diagnostics})
 
     def test_missing_translation_does_not_use_the_parent_page(self) -> None:
@@ -174,13 +176,15 @@ class BreedClassificationTests(unittest.TestCase):
         self.assertIn("life.publication_editorial", {d.code for d in report.diagnostics})
 
     def test_registry_cannot_remove_description_requirement(self) -> None:
-        registry = obj(read_json(self.root, "_standards/sections.json"))
+        registry = obj(read_json(self.root, "knowledge-taxonomies/_standards/sections.json"))
         profiles = registry["profiles"]
         assert isinstance(profiles, list)
         for profile in profiles:
             if obj(profile)["profile"] == "life.breed-classification":
                 obj(profile)["requiredSections"] = []
-        (self.root / "_standards/sections.json").write_text(json.dumps(registry))
+        (self.root / "knowledge-taxonomies/_standards/sections.json").write_text(
+            json.dumps(registry)
+        )
         self.assert_error("editorial.registry_minimum")
 
     def test_definition_requires_its_own_reviewed_nonempty_description(self) -> None:

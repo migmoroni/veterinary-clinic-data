@@ -17,8 +17,8 @@ class OrganizationTests(unittest.TestCase):
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name) / "knowledge"
-        shutil.copytree(REPO / "tests/fixtures/protocols/knowledge", self.root)
+        self.root = Path(temporary.name)
+        shutil.copytree(REPO / "tests/fixtures/protocols", self.root, dirs_exist_ok=True)
         self.catalog = Catalog(SchemaStore(REPO))
 
     def test_reorganize_objects_and_taxonomies_without_changing_relationships(self) -> None:
@@ -40,7 +40,7 @@ class OrganizationTests(unittest.TestCase):
             for child in tuple(path.parent.iterdir()):
                 if child.name in ("_entity.json", "_content", "_media"):
                     shutil.move(child, destination / child.name)
-        report = validate(self.root, self.catalog)
+        report = validate(self.root / "knowledge", self.catalog)
         self.assertTrue(report.valid, report.to_dict())
         after = {}
         for path in self.root.rglob("_entity.json"):
@@ -62,13 +62,13 @@ class OrganizationTests(unittest.TestCase):
         )
 
     def test_vocabulary_cannot_be_an_editorial_object(self) -> None:
-        source = self.root / "catalog/products/taxonomies/product-types"
-        shutil.move(source, self.root / "catalog/products/editorial/product-types")
-        report = validate(self.root, self.catalog)
+        source = self.root / "knowledge-taxonomies/catalog/products/taxonomies/product-types"
+        shutil.move(source, self.root / "knowledge/catalog/products/editorial/product-types")
+        report = validate(self.root / "knowledge", self.catalog)
         self.assertIn("vocabulary.path_root", {e.code for e in report.diagnostics})
 
     def test_product_cannot_be_a_taxonomy_definition(self) -> None:
-        source = self.root / "catalog/products/editorial/combo"
-        shutil.move(source, self.root / "catalog/products/taxonomies/product")
-        report = validate(self.root, self.catalog)
+        source = self.root / "knowledge/catalog/products/editorial/combo"
+        shutil.move(source, self.root / "knowledge-taxonomies/catalog/products/taxonomies/product")
+        report = validate(self.root / "knowledge", self.catalog)
         self.assertIn("catalog.path_root", {e.code for e in report.diagnostics})

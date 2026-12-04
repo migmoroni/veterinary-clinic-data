@@ -7,7 +7,8 @@ from pathlib import Path
 
 from tools.io import Diagnostic, InputError, JSONValue, read_json
 from tools.schemas import LOCALES, Catalog, SchemaStore
-from tools.validation import validate
+from tools.sources import Sources
+from tools.validation import discover, validate
 
 REPO = Path(__file__).resolve().parents[1]
 REVIEW = "docs/plans/knowledge-reform/preservation-review.json"
@@ -36,9 +37,13 @@ def digest(value: JSONValue) -> str:
 
 def manifest_paths(root: Path) -> dict[str, str]:
     paths: dict[str, str] = {}
-    for path in sorted(root.rglob("_entity.json")):
-        relative = path.relative_to(root).as_posix()
-        value = obj(read_json(root, relative))
+    sources = Sources(root)
+    errors: list[Diagnostic] = []
+    filenames = discover(sources, errors, [])
+    if errors:
+        raise InputError(errors[0])
+    for relative in sorted(filenames):
+        value = obj(read_json(sources.base, relative))
         identifier = text(value["id"])
         if identifier in paths:
             raise InputError(
@@ -87,12 +92,12 @@ def audit_preservation(repo: Path, store: SchemaStore) -> list[Diagnostic]:
                 )
             )
             continue
-        value = obj(read_json(repo / name, relative))
+        value = obj(read_json(repo, relative))
         if value["profile"] != witness["profile"]:
             errors.append(
                 Diagnostic(
                     "corpus.profile",
-                    name + "/" + relative,
+                    relative,
                     "/profile",
                     "Perfil diverge da revisão",
                     related_id=identifier,
@@ -103,7 +108,7 @@ def audit_preservation(repo: Path, store: SchemaStore) -> list[Diagnostic]:
             errors.append(
                 Diagnostic(
                     "corpus.names",
-                    name + "/" + relative,
+                    relative,
                     "/localizedContent/name",
                     "Nomes divergem da revisão",
                     related_id=identifier,
@@ -120,7 +125,7 @@ def audit_preservation(repo: Path, store: SchemaStore) -> list[Diagnostic]:
                 errors.append(
                     Diagnostic(
                         "corpus.fact",
-                        name + "/" + relative,
+                        relative,
                         pointer,
                         "Informação diverge da revisão semântica",
                         related_id=identifier,
@@ -169,7 +174,7 @@ def audit_preservation(repo: Path, store: SchemaStore) -> list[Diagnostic]:
             )
             continue
         folder = Path(relative).parent
-        document = repo / "knowledge-test" / folder / "_content" / (locale + ".md")
+        document = repo / folder / "_content" / (locale + ".md")
         if not document.is_file() or document.is_symlink():
             errors.append(
                 Diagnostic(

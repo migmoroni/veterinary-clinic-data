@@ -1,7 +1,7 @@
 # Contrato Editorial
 
 `editorial` é opcional no envelope. `_content/` e `_media/` pertencem somente à
-entidade da pasta imediata. `_standards/sections.json` registra seções e regras
+entidade da pasta imediata. `knowledge-taxonomies/_standards/sections.json` registra seções e regras
 por perfil; o modelo fica em [authoring/sections.json](../authoring/sections.json).
 Os acervos oficial e de teste seguem as mesmas regras; exemplos são sintéticos.
 

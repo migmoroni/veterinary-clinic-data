@@ -23,8 +23,9 @@ class DraftTests(unittest.TestCase):
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name) / "knowledge"
-        self.root.mkdir()
+        self.root = Path(temporary.name)
+        (self.root / "knowledge").mkdir()
+        (self.root / "knowledge-taxonomies").mkdir()
         self.catalog = Catalog(SchemaStore(REPO))
 
     def entity(self, profile: str, data: dict[str, JSONValue]) -> dict[str, JSONValue]:
@@ -43,7 +44,7 @@ class DraftTests(unittest.TestCase):
 
     def report(self, mode: str = "authoring") -> Report:
         return validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode=mode,
             ids=("example",) if mode == "publication" else (),
@@ -52,7 +53,7 @@ class DraftTests(unittest.TestCase):
 
     def test_unknown_taxonomy_is_omitted_in_authoring_and_required_for_publication(self) -> None:
         value = self.entity("life.taxon", {})
-        self.write("biomedical/life/taxonomies/biological/draft", value)
+        self.write("knowledge-taxonomies/biomedical/life/taxonomies/biological/draft", value)
         self.assertTrue(self.report().valid, self.report().to_dict())
         result = self.report("publication")
         self.assertFalse(result.valid)
@@ -66,11 +67,18 @@ class DraftTests(unittest.TestCase):
             },
         )
         self.assertEqual(
-            read_json(self.root, "biomedical/life/taxonomies/biological/draft/_entity.json"), value
+            read_json(
+                self.root,
+                "knowledge-taxonomies/biomedical/life/taxonomies/biological/draft/_entity.json",
+            ),
+            value,
         )
 
     def test_unknown_substance_nature_is_authoring_only(self) -> None:
-        self.write("biomedical/substance/editorial/draft", self.entity("substance.definition", {}))
+        self.write(
+            "knowledge/biomedical/substance/editorial/draft",
+            self.entity("substance.definition", {}),
+        )
         self.assertTrue(self.report().valid, self.report().to_dict())
         result = self.report("publication")
         self.assertIn("substance.publication_nature", {d.code for d in result.diagnostics})
@@ -78,26 +86,26 @@ class DraftTests(unittest.TestCase):
 
     def test_present_unknown_nature_is_not_an_unchecked_sentinel(self) -> None:
         self.write(
-            "biomedical/substance/editorial/draft",
+            "knowledge/biomedical/substance/editorial/draft",
             self.entity("substance.definition", {"nature": "unknown"}),
         )
         self.assertFalse(self.report().valid)
 
     def test_present_scientific_name_and_status_remain_validated(self) -> None:
         self.write(
-            "biomedical/life/taxonomies/biological/draft",
+            "knowledge-taxonomies/biomedical/life/taxonomies/biological/draft",
             self.entity("life.taxon", {"taxonRank": "species", "scientificName": "Cachorro"}),
         )
         self.assertIn("schema.pattern", {d.code for d in self.report().diagnostics})
         self.write(
-            "biomedical/life/taxonomies/biological/draft",
+            "knowledge-taxonomies/biomedical/life/taxonomies/biological/draft",
             self.entity("life.taxon", {"taxonomicStatus": "synonym"}),
         )
         self.assertIn("schema.required", {d.code for d in self.report().diagnostics})
 
     def test_present_source_and_parent_still_resolve(self) -> None:
         self.write(
-            "biomedical/life/taxonomies/biological/draft",
+            "knowledge-taxonomies/biomedical/life/taxonomies/biological/draft",
             self.entity(
                 "life.taxon", {"nameAccordingToSourceId": "missing", "parentNameUsageID": "missing"}
             ),
@@ -108,17 +116,23 @@ class DraftTests(unittest.TestCase):
 
     def test_consumers_can_author_against_taxa_under_review(self) -> None:
         shutil.rmtree(self.root)
-        shutil.copytree(REPO / "tests/fixtures/protocols/knowledge", self.root)
-        relative = "biomedical/life/taxonomies/biological/genus/species/_entity.json"
+        shutil.copytree(REPO / "tests/fixtures/protocols", self.root, dirs_exist_ok=True)
+        relative = (
+            "knowledge-taxonomies/biomedical/life/taxonomies/biological/genus/species/_entity.json"
+        )
         value = obj(read_json(self.root, relative))
         data = obj(value["data"])
         for field in ("scientificName", "taxonRank", "taxonomicStatus", "nameAccordingToSourceId"):
             data.pop(field)
         (self.root / relative).write_text(json.dumps(value))
-        report = validate(self.root, self.catalog)
+        report = validate(self.root / "knowledge", self.catalog)
         self.assertTrue(report.valid, report.to_dict())
         report = validate(
-            self.root, self.catalog, mode="publication", ids=("taxon-species",), locale="pt-BR"
+            self.root / "knowledge",
+            self.catalog,
+            mode="publication",
+            ids=("taxon-species",),
+            locale="pt-BR",
         )
         self.assertIn("life.publication_required", {d.code for d in report.diagnostics})
 
@@ -128,28 +142,31 @@ class DraftTests(unittest.TestCase):
             {"kind": "general", "marketAreas": [{"placeId": "missing", "sourceId": "editorial"}]},
         )
         value["sources"] = [{"id": "editorial", "title": "Cadastro editorial"}]
-        self.write("catalog/products/editorial/draft", value)
+        self.write("knowledge/catalog/products/editorial/draft", value)
         self.assertIn("reference.missing", {d.code for d in self.report().diagnostics})
 
     def test_unknown_target_purpose_is_not_inferred_from_the_product(self) -> None:
         shutil.rmtree(self.root)
-        shutil.copytree(REPO / "tests/fixtures/protocols/knowledge", self.root)
-        relative = "catalog/products/editorial/combo/_entity.json"
+        shutil.copytree(REPO / "tests/fixtures/protocols", self.root, dirs_exist_ok=True)
+        relative = "knowledge/catalog/products/editorial/combo/_entity.json"
         value = obj(read_json(self.root, relative))
         targets = obj(value["data"])["targets"]
         assert isinstance(targets, list)
         obj(targets[0]).pop("purpose")
         (self.root / relative).write_text(json.dumps(value))
-        self.assertTrue(validate(self.root, self.catalog).valid)
+        self.assertTrue(validate(self.root / "knowledge", self.catalog).valid)
         report = validate(
-            self.root, self.catalog, mode="publication", ids=("product-combo",), locale="pt-BR"
+            self.root / "knowledge",
+            self.catalog,
+            mode="publication",
+            ids=("product-combo",),
+            locale="pt-BR",
         )
         self.assertIn("catalog.publication_target_purpose", {d.code for d in report.diagnostics})
 
     def test_checksums_remain_mandatory_in_the_test_corpus(self) -> None:
-        testing = self.root.with_name("knowledge-test")
-        self.root.rename(testing)
-        self.root = testing
+        testing = self.root / "knowledge-test"
+        (self.root / "knowledge").rename(testing)
         value = self.entity("substance.definition", {})
         value["sources"] = [{"id": "synthetic", "title": "Exemplo estrutural"}]
         value["identifiers"] = [
@@ -159,13 +176,17 @@ class DraftTests(unittest.TestCase):
                 "sourceId": "synthetic",
             }
         ]
-        self.write("biomedical/substance/editorial/example", value)
-        self.assertIn("substance.cas_checksum", {d.code for d in self.report().diagnostics})
+        self.write("knowledge-test/biomedical/substance/editorial/example", value)
+        self.assertIn(
+            "substance.cas_checksum", {d.code for d in validate(testing, self.catalog).diagnostics}
+        )
         identifiers = value["identifiers"]
         assert isinstance(identifiers, list)
         obj(identifiers[0])["value"] = "1234-56-6"
-        self.write("biomedical/substance/editorial/example", value)
-        self.assertTrue(self.report().valid, self.report().to_dict())
+        self.write("knowledge-test/biomedical/substance/editorial/example", value)
+        self.assertTrue(
+            validate(testing, self.catalog).valid, validate(testing, self.catalog).to_dict()
+        )
 
     def test_product_stage_and_spectrum_are_typed_and_sourced(self) -> None:
         data: dict[str, JSONValue] = {
@@ -173,16 +194,16 @@ class DraftTests(unittest.TestCase):
             "applicableLifeStages": [{"stage": "young", "sourceId": "missing"}],
         }
         value = self.entity("catalog.product", data)
-        self.write("catalog/products/editorial/example", value)
+        self.write("knowledge/catalog/products/editorial/example", value)
         self.assertFalse(self.report().valid)
         data["applicableLifeStages"] = [{"stage": "juvenile", "sourceId": "missing"}]
-        self.write("catalog/products/editorial/example", value)
+        self.write("knowledge/catalog/products/editorial/example", value)
         self.assertIn("reference.source", {d.code for d in self.report().diagnostics})
         value["sources"] = [{"id": "editorial", "title": "Cadastro editorial"}]
         data["applicableLifeStages"] = [{"stage": "juvenile", "sourceId": "editorial"}]
         data["therapeuticSpectrum"] = {"kind": "broad", "sourceId": "editorial"}
-        self.write("catalog/products/editorial/example", value)
+        self.write("knowledge/catalog/products/editorial/example", value)
         self.assertTrue(self.report().valid, self.report().to_dict())
         data["kind"] = "general"
-        self.write("catalog/products/editorial/example", value)
+        self.write("knowledge/catalog/products/editorial/example", value)
         self.assertFalse(self.report().valid)

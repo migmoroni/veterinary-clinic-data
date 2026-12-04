@@ -4,15 +4,15 @@
       "fileMatch": [
         "/knowledge/**/_entity.json",
         "/knowledge-test/**/_entity.json",
-        "/authoring/examples/**/_entity.json"
+        "/authoring/examples/**/_entity.json",
+        "/knowledge-taxonomies/**/_entity.json"
       ],
       "url": "./contracts/knowledge/common/envelope.schema.json"
     },
     {
       "fileMatch": [
-        "/knowledge/_standards/sections.json",
-        "/authoring/sections.json",
-        "/knowledge-test/_standards/sections.json"
+        "/knowledge-taxonomies/_standards/sections.json",
+        "/authoring/sections.json"
       ],
       "url": "./contracts/knowledge/sections.schema.json"
     },
@@ -24,16 +24,14 @@
     },
     {
       "fileMatch": [
-        "/knowledge/**/substance/taxonomies/mesh/**/_entity.json",
-        "/knowledge-test/**/substance/taxonomies/mesh/**/_entity.json",
+        "/knowledge-taxonomies/**/substance/taxonomies/mesh/**/_entity.json",
         "/authoring/examples/**/substance/taxonomies/mesh/**/_entity.json"
       ],
       "url": "./contracts/knowledge/profiles/substance-mesh-class.schema.json"
     },
     {
       "fileMatch": [
-        "/knowledge/**/substance/taxonomies/chebi/**/_entity.json",
-        "/knowledge-test/**/substance/taxonomies/chebi/**/_entity.json",
+        "/knowledge-taxonomies/**/substance/taxonomies/chebi/**/_entity.json",
         "/authoring/examples/**/substance/taxonomies/chebi/**/_entity.json"
       ],
       "url": "./contracts/knowledge/profiles/substance-chebi-class.schema.json"
@@ -48,8 +46,7 @@
     },
     {
       "fileMatch": [
-        "/knowledge/**/products/taxonomies/regulatory/**/_entity.json",
-        "/knowledge-test/**/products/taxonomies/regulatory/**/_entity.json",
+        "/knowledge-taxonomies/**/products/taxonomies/regulatory/**/_entity.json",
         "/authoring/examples/**/products/taxonomies/regulatory/**/_entity.json"
       ],
       "url": "./contracts/knowledge/profiles/product-regulatory-concept.schema.json"

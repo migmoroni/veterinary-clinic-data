@@ -17,8 +17,8 @@ from tools.schemas import Catalog, SchemaStore
 from tools.validation import INSPECTORS, validate
 
 REPO = Path(__file__).resolve().parents[1]
-PRODUCT = "catalog/products/editorial/"
-ORG = "catalog/manufacturers/editorial/"
+PRODUCT = "knowledge/catalog/products/editorial/"
+ORG = "knowledge/catalog/manufacturers/editorial/"
 
 
 def obj(value: JSONValue) -> dict[str, JSONValue]:
@@ -50,8 +50,8 @@ class CatalogTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name) / "knowledge"
-        shutil.copytree(REPO / "tests/fixtures/catalog/knowledge", self.root)
+        self.root = Path(self.temp.name)
+        shutil.copytree(REPO / "tests/fixtures/catalog", self.root, dirs_exist_ok=True)
         self.catalog = Catalog(
             SchemaStore(REPO, include_tests=True), REPO / "tests/contracts/profiles.json"
         )
@@ -84,7 +84,7 @@ class CatalogTests(unittest.TestCase):
         self.write(path, value)
 
     def report(self) -> Report:
-        return validate(self.root, self.catalog, inspectors=self.rules)
+        return validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
 
     def ids(self) -> tuple[str, ...]:
         return tuple(
@@ -95,7 +95,7 @@ class CatalogTests(unittest.TestCase):
     def publish(self, ids: tuple[str, ...] | None = None, locale: str = "pt-BR") -> Report:
         selected = self.ids() if ids is None else ids
         return validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=selected,
@@ -119,7 +119,7 @@ class CatalogTests(unittest.TestCase):
 
     def consumer(self, item: JSONValue) -> None:
         self.write(
-            "clinical/example",
+            "knowledge/clinical/example",
             {
                 "id": "consumer",
                 "profile": "test.catalog-use",
@@ -444,7 +444,7 @@ class CatalogTests(unittest.TestCase):
         self.change(PRODUCT + "combo", ("data", "presentations"), entries)
         self.assert_valid()
         self.assertEqual(
-            obj(self.read("clinical/example")["data"])["item"],
+            obj(self.read("knowledge/clinical/example")["data"])["item"],
             {"productId": "product-combo", "presentationId": "bottle-20"},
         )
 
@@ -799,7 +799,7 @@ class CatalogTests(unittest.TestCase):
         shutil.move(self.root / PRODUCT / "combo", self.root / PRODUCT / "renamed")
         shutil.move(self.root / ORG / "alpha", self.root / ORG / "renamed")
         self.assert_valid()
-        shutil.move(self.root / PRODUCT / "renamed", self.root / "outside")
+        shutil.move(self.root / PRODUCT / "renamed", self.root / "knowledge/outside")
         self.assert_error(self.report(), "catalog.path_root")
 
     def test_validation_is_offline(self) -> None:

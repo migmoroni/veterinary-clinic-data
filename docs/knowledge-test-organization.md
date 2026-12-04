@@ -1,12 +1,14 @@
 # Organização Do Acervo De Teste
 
 `knowledge-test/` usa os mesmos schemas e as mesmas relações da fonte oficial.
-O acervo apresenta um recorte veterinário coerente, com nomes de entidades reais.
+A composição usa `knowledge-taxonomies/` e os objetos deste editorial. O acervo
+apresenta um recorte veterinário coerente, com nomes de entidades reais.
 Seus fatos, traduções e períodos não recebem conferência científica nesta etapa.
 
 ## Life
 
-A classificação biológica fica em `life/taxonomies/biological/`. As raízes deste
+A classificação biológica fica em
+`knowledge-taxonomies/biomedical/life/taxonomies/biological/`. As raízes deste
 recorte representam domínios biológicos, com pais e nomes aceitos explícitos.
 Animais, raças e variedades concretas ficam em `life/editorial/`. Animais usam
 `taxonId`; raças usam `classificationId` para o nível terminal `breeds` da espécie
@@ -29,7 +31,7 @@ não é reutilizado como alvo a tratar, prevenir ou controlar no mesmo produto.
 ## Regra Comum
 
 Todos os objetos, incluindo localidades e protocolos, vivem em `editorial/`
-de seu domínio. As definições de vocabulários vivem em `taxonomies/`.
+de seu domínio. As definições vivem na fonte compartilhada em `<domínio>/taxonomies/`.
 Mover uma pasta não muda relações ou classificações; os IDs escritos nos
 manifestos são a fonte de verdade.
 

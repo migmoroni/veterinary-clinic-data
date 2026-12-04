@@ -26,3 +26,7 @@ mise run knowledge:check -- --root authoring/examples/protocols/enriched/knowled
 Para publicar uma seleção real, informar todos os IDs e o locale desejado.
 Selecionar um rascunho falha explicitamente; o validador não o omite. Exemplos
 estruturais aprovados não se tornam instruções clínicas para um paciente.
+
+Cada exemplo completo usa um par de pastas irmãs: `knowledge/` para objetos
+e `knowledge-taxonomies/` para classificações e registro de seções. Valide
+com `--root <exemplo>/knowledge`; mantenha o par ao copiar um exemplo.

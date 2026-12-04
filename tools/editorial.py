@@ -14,9 +14,9 @@ from tools.io import Diagnostic, InputError, JSONValue, open_regular, read_json,
 from tools.media import inspect_media
 from tools.model import Entity
 from tools.schemas import LOCALES, Catalog, valid_uri
+from tools.sources import REGISTRY
 
 MAX_MARKDOWN_BYTES = 4 * 1024**2
-REGISTRY = "_standards/sections.json"
 DOCUMENT_MINIMUMS = {
     "catalog.regulatory-concept": frozenset({"description", "references"}),
     "substance.mesh-class": frozenset({"description"}),
@@ -201,7 +201,7 @@ class EditorialIndex:
                     "editorial.registry_missing",
                     filename,
                     "/editorial/documents",
-                    "Documentos exigem _standards/sections.json",
+                    "Documentos exigem knowledge-taxonomies/_standards/sections.json",
                     related_id=identifier,
                 )
             )

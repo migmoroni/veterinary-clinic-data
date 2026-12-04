@@ -7,6 +7,7 @@ from pathlib import PurePosixPath
 from tools.io import Diagnostic, JSONValue
 from tools.model import Facts, Inspector, Reference, Selection
 from tools.shared import origin_references, selection_facts
+from tools.sources import domain_path
 from tools.values import interval_errors
 
 ROOTS = {
@@ -300,7 +301,7 @@ class LifeIndex:
 
     def _path_errors(self, node: LifeNode) -> list[Diagnostic]:
         root = ROOTS[node.profile]
-        folder = PurePosixPath(node.file).parent
+        folder = domain_path(node.file).parent
         if folder == root or not folder.is_relative_to(root):
             return [
                 Diagnostic(

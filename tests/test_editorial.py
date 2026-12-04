@@ -38,7 +38,7 @@ class EditorialTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / "knowledge"
-        shutil.copytree(REPO / "tests/fixtures/editorial/knowledge", self.root)
+        shutil.copytree(REPO / "tests/fixtures/editorial", self.root.parent, dirs_exist_ok=True)
         self.folder = self.root / "example"
         self.catalog = Catalog(
             SchemaStore(REPO, include_tests=True), REPO / "tests/contracts/profiles.json"
@@ -52,10 +52,12 @@ class EditorialTests(unittest.TestCase):
         (self.folder / "_entity.json").write_text(json.dumps(value))
 
     def registry(self) -> dict[str, JSONValue]:
-        return obj(read_json(self.root, "_standards/sections.json"))
+        return obj(read_json(self.root.parent, "knowledge-taxonomies/_standards/sections.json"))
 
     def registry_write(self, value: JSONValue) -> None:
-        (self.root / "_standards/sections.json").write_text(json.dumps(value))
+        (self.root.parent / "knowledge-taxonomies/_standards/sections.json").write_text(
+            json.dumps(value)
+        )
 
     def document(self, content: str, locale: str = "pt-BR") -> None:
         (self.folder / "_content" / (locale + ".md")).write_text(content)
@@ -213,7 +215,7 @@ class EditorialTests(unittest.TestCase):
         self.error("path.unregistered")
 
     def test_registry_missing(self) -> None:
-        (self.root / "_standards/sections.json").unlink()
+        (self.root.parent / "knowledge-taxonomies/_standards/sections.json").unlink()
         self.error("editorial.registry_missing")
 
     def test_registry_duplicate_key(self) -> None:
@@ -465,7 +467,7 @@ class EditorialTests(unittest.TestCase):
     def test_diagnostic_has_document_section_line_and_related_id(self) -> None:
         self.append("[Broken](source:missing)")
         result = next(d for d in self.report().diagnostics if d.code == "reference.source")
-        self.assertEqual(result.file, "example/_content/pt-BR.md")
+        self.assertEqual(result.file, "knowledge/example/_content/pt-BR.md")
         self.assertEqual(result.pointer, "/sections/description")
         self.assertIsInstance(result.line, int)
         self.assertEqual(result.related_id, "missing")
@@ -503,7 +505,10 @@ class EditorialTests(unittest.TestCase):
         destination.parent.mkdir(parents=True)
         self.folder.rename(destination)
         before = {
-            p.relative_to(self.root): p.read_bytes() for p in self.root.rglob("*") if p.is_file()
+            p.relative_to(self.root.parent): p.read_bytes()
+            for source in (self.root, self.root.parent / "knowledge-taxonomies")
+            for p in source.rglob("*")
+            if p.is_file()
         }
         output = Path(self.temp.name) / "inventory.jsonl"
         # The fixture registry also exercises test.record; remove that rule for the production CLI.
@@ -512,8 +517,8 @@ class EditorialTests(unittest.TestCase):
             p for p in items(registry["profiles"]) if obj(p)["profile"] != "test.record"
         ]
         self.registry_write(registry)
-        before[Path("_standards/sections.json")] = (
-            self.root / "_standards/sections.json"
+        before[Path("knowledge-taxonomies/_standards/sections.json")] = (
+            self.root.parent / "knowledge-taxonomies/_standards/sections.json"
         ).read_bytes()
         result = subprocess.run(
             [
@@ -537,7 +542,10 @@ class EditorialTests(unittest.TestCase):
         self.assertEqual(record["bytes"], len(content))
         self.assertEqual(record["resourceId"], "image")
         after = {
-            p.relative_to(self.root): p.read_bytes() for p in self.root.rglob("*") if p.is_file()
+            p.relative_to(self.root.parent): p.read_bytes()
+            for source in (self.root, self.root.parent / "knowledge-taxonomies")
+            for p in source.rglob("*")
+            if p.is_file()
         }
         self.assertEqual(before, after)
 

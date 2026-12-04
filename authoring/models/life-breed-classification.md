@@ -6,7 +6,7 @@ Esse nível explica o conceito de raça, seu contexto e os critérios do catálo
 Ele tem ID, resumo, página e recursos próprios. Raças individuais e variedades
 ficam em `life/editorial/`, cada uma como um objeto `life.breed`.
 
-1. Copie o [exemplo breeds](../examples/life/knowledge/biomedical/life/taxonomies/biological/example/species/breeds/),
+1. Copie o [exemplo breeds](../examples/life/knowledge-taxonomies/biomedical/life/taxonomies/biological/example/species/breeds/),
    incluindo `_entity.json` e `_content/`.
 2. Crie um ID estável. Use `profile: life.breed-classification`, `schemaVersion: 1`
    e `data.taxonId` apontando à espécie/subespécie científica. Consulte antes se

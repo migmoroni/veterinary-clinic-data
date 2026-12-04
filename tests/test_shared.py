@@ -43,8 +43,8 @@ class SharedTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name) / "knowledge"
-        shutil.copytree(REPO / "tests/fixtures/shared/knowledge", self.root)
+        self.root = Path(self.temp.name)
+        shutil.copytree(REPO / "tests/fixtures/shared", self.root, dirs_exist_ok=True)
         self.catalog = Catalog(
             SchemaStore(REPO, include_tests=True), REPO / "tests/contracts/profiles.json"
         )
@@ -52,10 +52,10 @@ class SharedTests(unittest.TestCase):
 
     def path(self, folder: str) -> Path:
         if folder in ("routes", "forms", "renamed-forms", "vocabulary"):
-            return self.root / "catalog/products/taxonomies" / folder
+            return self.root / "knowledge-taxonomies/catalog/products/taxonomies" / folder
         if folder == "consumer":
-            return self.root / folder
-        return self.root / "geo/places/editorial" / folder
+            return self.root / "knowledge" / folder
+        return self.root / "knowledge/geo/places/editorial" / folder
 
     def value(self, folder: str) -> dict[str, JSONValue]:
         value = read_json(
@@ -80,7 +80,7 @@ class SharedTests(unittest.TestCase):
         self.update(folder, entity)
 
     def check_error(self, code: str, pointer: str | None = None) -> None:
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertFalse(report.valid, report.to_dict())
         matches = [e for e in report.diagnostics if e.code == code]
         self.assertTrue(matches, report.to_dict())
@@ -92,7 +92,7 @@ class SharedTests(unittest.TestCase):
         )
 
     def test_valid_reference_fixture_and_closed_publication(self) -> None:
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         self.assertEqual(report.entities, 7)
         ids = tuple(
@@ -101,7 +101,7 @@ class SharedTests(unittest.TestCase):
         )
         assert all(isinstance(x, str) for x in ids)
         report = validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=tuple(str(x) for x in ids),
@@ -162,7 +162,9 @@ class SharedTests(unittest.TestCase):
             "pharmaceuticalForm",
             {"vocabularyId": "pharmaceutical-forms", "conceptIds": ["oral"]},
         )
-        self.assertTrue(validate(self.root, self.catalog, inspectors=self.rules).valid)
+        self.assertTrue(
+            validate(self.root / "knowledge", self.catalog, inspectors=self.rules).valid
+        )
         self.change_data(
             "consumer",
             "administrationRoutes",
@@ -199,7 +201,9 @@ class SharedTests(unittest.TestCase):
         nodes.reverse()
         self.update("forms", value)
         self.path("forms").rename(self.path("renamed-forms"))
-        self.assertTrue(validate(self.root, self.catalog, inspectors=self.rules).valid)
+        self.assertTrue(
+            validate(self.root / "knowledge", self.catalog, inspectors=self.rules).valid
+        )
 
     def test_pref_label_is_distinct_from_aliases(self) -> None:
         value = self.value("forms")
@@ -227,7 +231,9 @@ class SharedTests(unittest.TestCase):
             }
         ]
         self.update("forms", value)
-        self.assertTrue(validate(self.root, self.catalog, inspectors=self.rules).valid)
+        self.assertTrue(
+            validate(self.root / "knowledge", self.catalog, inspectors=self.rules).valid
+        )
         nodes[1]["matches"] = [
             {
                 "relation": "relatedMatch",
@@ -245,9 +251,11 @@ class SharedTests(unittest.TestCase):
         assert isinstance(nodes, list) and isinstance(nodes[0], dict)
         nodes[0]["localizedContent"] = {"name": {"pt-BR": "Nome"}}
         self.update("forms", value)
-        self.assertTrue(validate(self.root, self.catalog, inspectors=self.rules).valid)
+        self.assertTrue(
+            validate(self.root / "knowledge", self.catalog, inspectors=self.rules).valid
+        )
         report = validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=("pharmaceutical-forms",),
@@ -258,7 +266,7 @@ class SharedTests(unittest.TestCase):
             any(e.code == "publication.concept_translation" for e in report.diagnostics)
         )
         report = validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=("sample-consumer",),
@@ -297,9 +305,13 @@ class SharedTests(unittest.TestCase):
         )
         for point in points:
             self.change_data("br", "centroid", point)
-            self.assertFalse(validate(self.root, self.catalog, inspectors=self.rules).valid)
+            self.assertFalse(
+                validate(self.root / "knowledge", self.catalog, inspectors=self.rules).valid
+            )
         self.change_data("br", "centroid", {"latitude": 0, "longitude": 0})
-        self.assertTrue(validate(self.root, self.catalog, inspectors=self.rules).valid)
+        self.assertTrue(
+            validate(self.root / "knowledge", self.catalog, inspectors=self.rules).valid
+        )
 
     def test_origin_status_and_distinct_place_relations(self) -> None:
         origins: tuple[dict[str, JSONValue], ...] = (
@@ -309,9 +321,13 @@ class SharedTests(unittest.TestCase):
         )
         for origin in origins:
             self.change_data("consumer", "origin", origin)
-            self.assertTrue(validate(self.root, self.catalog, inspectors=self.rules).valid)
+            self.assertTrue(
+                validate(self.root / "knowledge", self.catalog, inspectors=self.rules).valid
+            )
         self.change_data("consumer", "origin", {"status": "variable", "placeIds": ["br"]})
-        self.assertFalse(validate(self.root, self.catalog, inspectors=self.rules).valid)
+        self.assertFalse(
+            validate(self.root / "knowledge", self.catalog, inspectors=self.rules).valid
+        )
         self.change_data("consumer", "origin", {"status": "known", "placeIds": ["varied"]})
         self.check_error("reference.missing", "/data/origin/placeIds/0")
         self.change_data("consumer", "jurisdictionPlaceIds", ["missing"])
@@ -323,11 +339,12 @@ class SharedTests(unittest.TestCase):
 
     def test_production_cli_validates_authoring_models(self) -> None:
         shutil.rmtree(self.root)
-        self.root.mkdir()
+        (self.root / "knowledge").mkdir(parents=True)
+        (self.root / "knowledge-taxonomies").mkdir()
         for name in ("vocabulary", "place"):
             shutil.copytree(REPO / "authoring/examples" / name, self.path(name))
         result = subprocess.run(
-            [sys.executable, "-m", "tools.cli", "--root", str(self.root)],
+            [sys.executable, "-m", "tools.cli", "--root", str(self.root / "knowledge")],
             cwd=REPO,
             capture_output=True,
             text=True,
@@ -393,7 +410,7 @@ class SharedTests(unittest.TestCase):
             ],
         )
         report = validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=("pharmaceutical-forms",),
@@ -416,10 +433,10 @@ class SharedTests(unittest.TestCase):
             self.path(folder).mkdir()
             self.update(folder, value)
             previous = folder
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
 
     def test_region_can_be_located_within_subdivision(self) -> None:
         self.change_data("region", "parentId", "sao-paulo")
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())

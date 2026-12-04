@@ -6,6 +6,7 @@ from pathlib import PurePosixPath
 
 from tools.io import Diagnostic, JSONValue
 from tools.model import Facts, Inspector, Reference
+from tools.sources import domain_path
 
 MESH = "substance.mesh-class"
 CHEBI = "substance.chebi-class"
@@ -127,7 +128,7 @@ class SubstanceTaxonomyIndex:
         codes: dict[tuple[str, str], str] = {}
         versions: dict[str, str] = {}
         for identifier, node in self.nodes.items():
-            folder, root = PurePosixPath(node.file).parent, ROOTS[node.profile]
+            folder, root = domain_path(node.file).parent, ROOTS[node.profile]
             if folder == root or not folder.is_relative_to(root):
                 errors.append(
                     Diagnostic(

@@ -21,6 +21,7 @@ from tools.protocols import ProtocolIndex
 from tools.schemas import LOCALES, Catalog
 from tools.shared import INSPECTORS as SHARED_INSPECTORS
 from tools.shared import SharedIndex
+from tools.sources import EDITORIAL_ROOTS, REGISTRY, SHARED, Sources, role_errors
 from tools.substance_taxonomies import INSPECTORS as SUBSTANCE_TAXONOMY_INSPECTORS
 from tools.substance_taxonomies import SubstanceTaxonomyIndex
 from tools.substances import INSPECTORS as SUBSTANCE_INSPECTORS
@@ -42,19 +43,23 @@ MAX_ENTITIES = 100_000
 MAX_DIAGNOSTICS = 1000
 
 
-def _discover(root: Path, errors: list[Diagnostic], editorial_files: list[str]) -> list[str]:
+def _discover(
+    root: Path,
+    errors: list[Diagnostic],
+    editorial_files: list[str],
+    budget: list[int],
+) -> list[str]:
     found: list[str] = []
-    if root.name not in ("knowledge", "knowledge-test") or not root.is_dir():
+    if root.name not in (*EDITORIAL_ROOTS, SHARED) or not root.is_dir():
         errors.append(
-            Diagnostic(
-                "path.root", ".", "", "Esperada pasta real chamada knowledge ou knowledge-test"
-            )
+            Diagnostic("path.root", root.name, "", "Fonte obrigatória ausente ou nome inválido")
         )
         return found
     if root.absolute() != root.resolve():
-        errors.append(Diagnostic("path.symlink", ".", "", "A raiz não pode atravessar symlinks"))
+        errors.append(
+            Diagnostic("path.symlink", root.name, "", "A raiz não pode atravessar symlinks")
+        )
         return found
-    entries = 0
 
     def onerror(error: OSError) -> None:
         errors.append(
@@ -68,12 +73,12 @@ def _discover(root: Path, errors: list[Diagnostic], editorial_files: list[str]) 
     ):
         parent = Path(folder)
         for name in sorted(directories + files):
-            entries += 1
-            if entries > MAX_ENTRIES:
+            budget[0] += 1
+            if budget[0] > MAX_ENTRIES:
                 errors.append(Diagnostic("limit.entries", ".", "", "Limite de entradas excedido"))
                 return found
             path = parent / name
-            relative = path.relative_to(root).as_posix()
+            relative = path.relative_to(root.parent).as_posix()
             try:
                 mode = path.lstat().st_mode
             except OSError:
@@ -89,10 +94,15 @@ def _discover(root: Path, errors: list[Diagnostic], editorial_files: list[str]) 
                 if name in (".git", ".work"):
                     directories.remove(name)
                 elif name == "_standards":
-                    if parent != root:
+                    if parent != root or root.name != SHARED:
                         directories.remove(name)
                         errors.append(
-                            Diagnostic("path.reserved", relative, "", "_standards pertence à raiz")
+                            Diagnostic(
+                                "path.reserved",
+                                relative,
+                                "",
+                                "_standards pertence à raiz de knowledge-taxonomies",
+                            )
                         )
                 elif name in ("_content", "_media"):
                     if not (parent / "_entity.json").is_file():
@@ -118,11 +128,12 @@ def _discover(root: Path, errors: list[Diagnostic], editorial_files: list[str]) 
             ):
                 editorial_files.append(relative)
             elif name == "_entity.json":
-                if len(found) >= MAX_ENTITIES:
+                if budget[1] >= MAX_ENTITIES:
                     errors.append(
                         Diagnostic("limit.entities", relative, "", "Limite de entidades excedido")
                     )
                     return found
+                budget[1] += 1
                 found.append(relative)
             elif name != "README.md":
                 errors.append(
@@ -135,6 +146,23 @@ def _discover(root: Path, errors: list[Diagnostic], editorial_files: list[str]) 
                 return found
         directories.sort()
     return found
+
+
+def discover(
+    sources: Sources,
+    errors: list[Diagnostic],
+    editorial_files: list[str],
+) -> list[str]:
+    if sources.editorial.name not in EDITORIAL_ROOTS:
+        errors.append(Diagnostic("path.root", ".", "", "Selecione knowledge ou knowledge-test"))
+        return []
+    budget = [0, 0]
+    paths: list[str] = []
+    for root in sources.roots:
+        paths.extend(_discover(root, errors, editorial_files, budget))
+        if any(error.code.startswith("limit.") for error in errors):
+            break
+    return paths
 
 
 def _common_errors(value: dict[str, JSONValue], filename: str) -> list[Diagnostic]:
@@ -232,9 +260,12 @@ def validate(
                 Diagnostic("publication.locale", ".", "", "Locale suportado é obrigatório")
             )
     editorial_files: list[str] = []
-    paths = _discover(root, errors, editorial_files)
+    sources = Sources(root)
+    paths = discover(sources, errors, editorial_files)
+    if any(error.code in ("path.root", "path.symlink") for error in errors):
+        return Report(mode, 0, 0, tuple(errors))
     editorial = EditorialIndex(
-        root, catalog, mode=mode, selected=set(ids), locale=locale, media_sink=media_sink
+        sources.base, catalog, mode=mode, selected=set(ids), locale=locale, media_sink=media_sink
     )
     if not paths and not errors:
         errors.append(Diagnostic("source.empty", ".", "", "Nenhuma entidade encontrada"))
@@ -245,7 +276,7 @@ def validate(
             )
             break
         try:
-            value = read_json(root, filename)
+            value = read_json(sources.base, filename)
         except InputError as error:
             errors.append(error.diagnostic)
             continue
@@ -312,6 +343,7 @@ def validate(
                 )
             )
             continue
+        errors.extend(role_errors(filename, profile))
         errors.extend(_common_errors(value, filename))
         facts = inspector(value)
         errors.extend(
@@ -427,7 +459,7 @@ def validate(
     )
     errors.extend(editorial.resolve(entities))
     for filename in editorial_files:
-        if filename != "_standards/sections.json" and filename not in editorial.registered:
+        if filename != REGISTRY and filename not in editorial.registered:
             errors.append(
                 Diagnostic(
                     "path.unregistered",

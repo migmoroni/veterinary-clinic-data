@@ -17,8 +17,8 @@ from tools.schemas import Catalog, SchemaStore
 from tools.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
-BASE = "biomedical/conditions/editorial/"
-LIFE = "biomedical/life/taxonomies/biological/genus/"
+BASE = "knowledge/biomedical/conditions/editorial/"
+LIFE = "knowledge-taxonomies/biomedical/life/taxonomies/biological/genus/"
 SNOMED = "http://snomed.info/sct"
 
 
@@ -36,8 +36,8 @@ class ConditionTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name) / "knowledge"
-        shutil.copytree(REPO / "tests/fixtures/conditions/knowledge", self.root)
+        self.root = Path(self.temp.name)
+        shutil.copytree(REPO / "tests/fixtures/conditions", self.root, dirs_exist_ok=True)
         self.catalog = Catalog(SchemaStore(REPO))
 
     def read(self, path: str) -> dict[str, JSONValue]:
@@ -58,7 +58,7 @@ class ConditionTests(unittest.TestCase):
         self.write(BASE + name, entity)
 
     def report(self) -> Report:
-        return validate(self.root, self.catalog)
+        return validate(self.root / "knowledge", self.catalog)
 
     def ids(self) -> tuple[str, ...]:
         return tuple(
@@ -68,7 +68,7 @@ class ConditionTests(unittest.TestCase):
 
     def publication(self, ids: tuple[str, ...] | None = None, locale: str = "pt-BR") -> Report:
         return validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=self.ids() if ids is None else ids,
@@ -385,7 +385,7 @@ class ConditionTests(unittest.TestCase):
         self.assert_error(self.report(), "schema.const")
 
     def test_vocabulary_scope_is_enforced(self) -> None:
-        path = "biomedical/conditions/taxonomies/types"
+        path = "knowledge-taxonomies/biomedical/conditions/taxonomies/types"
         value = self.read(path)
         obj(value["data"])["scope"] = ["life.taxon"]
         self.write(path, value)
@@ -443,7 +443,7 @@ class ConditionTests(unittest.TestCase):
         self.assert_error(self.report(), "condition.classification_duplicate")
 
     def test_overlapping_concepts_in_classification_claims_are_rejected(self) -> None:
-        path = "biomedical/conditions/taxonomies/classifications"
+        path = "knowledge-taxonomies/biomedical/conditions/taxonomies/classifications"
         vocabulary = self.read(path)
         concepts = items(obj(vocabulary["data"])["concepts"])
         extra_concept = copy.deepcopy(obj(concepts[0]))
@@ -468,12 +468,12 @@ class ConditionTests(unittest.TestCase):
         self.assertTrue(self.report().valid, self.report().to_dict())
 
     def test_reordering_places_cannot_hide_duplicate_classification(self) -> None:
-        place = self.read("geo/places/editorial/br")
+        place = self.read("knowledge/geo/places/editorial/br")
         place["id"] = "place-us"
         obj(items(place["identifiers"])[0])["value"] = "US"
-        destination = self.root / "geo/places/editorial/us"
+        destination = self.root / "knowledge/geo/places/editorial/us"
         destination.mkdir()
-        self.write("geo/places/editorial/us", place)
+        self.write("knowledge/geo/places/editorial/us", place)
         entries = items(self.data()["classifications"])
         obj(obj(entries[0])["context"])["placeIds"] = ["place-br", "place-us"]
         extra = copy.deepcopy(obj(entries[0]))
@@ -553,7 +553,7 @@ class ConditionTests(unittest.TestCase):
         shutil.move(self.root / BASE / "coded", destination)
         self.assertTrue(self.report().valid, self.report().to_dict())
         self.assertEqual(self.read(BASE + "organizational/renamed")["id"], "condition-coded")
-        shutil.move(destination, self.root / "outside")
+        shutil.move(destination, self.root / "knowledge/outside")
         self.assert_error(self.report(), "condition.path_root")
 
     def test_validation_never_contacts_terminology_or_external_sources(self) -> None:

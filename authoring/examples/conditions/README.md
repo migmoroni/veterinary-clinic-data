@@ -11,3 +11,7 @@ Publicação exige também o [contrato editorial](../../../docs/editorial-contra
 afirmam que uma monografia esteja clinicamente revisada ou publicável.
 Consulte [o contrato](../../../docs/conditions-contract.md) e o
 [roteiro de redação](../../models/condition-monograph.md).
+
+Cada exemplo completo usa um par de pastas irmãs: `knowledge/` para objetos
+e `knowledge-taxonomies/` para classificações e registro de seções. Valide
+com `--root <exemplo>/knowledge`; mantenha o par ao copiar um exemplo.

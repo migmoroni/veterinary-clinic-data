@@ -175,10 +175,9 @@ publicado exige nome no idioma, documento reviewed, description e references
 preenchidas, além de fontes e dependências selecionadas. O registro editorial
 não pode remover esse mínimo.
 
-No acervo oficial, os conceitos possuem páginas draft no idioma da referência.
-Os produtos não recebem afirmações jurídicas presumidas. O teste possui páginas
-nos seis locales, com textos de referência identificados como exemplos, e quatro
-produtos com cenários demonstrativos. As atribuições test-regulatory não afirmam
+Os conceitos e suas páginas nos seis locales pertencem à base compartilhada
+`knowledge-taxonomies/`. Produtos oficiais não recebem afirmações jurídicas
+presumidas. O editorial de teste contém quatro produtos com cenários demonstrativos. As atribuições test-regulatory não afirmam
 a situação real da marca; revisão estrutural não certifica conteúdo jurídico.
 
 O consumidor deve preservar sistema, código, edição, modo de atribuição, fonte,

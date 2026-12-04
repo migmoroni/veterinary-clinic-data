@@ -1,49 +1,32 @@
-# Acervo Oficial De Conhecimento
+# Objetos Oficiais De Conhecimento
 
-`knowledge/` é a fonte oficial de autoria. Cada entidade ocupa uma pasta com
-`_entity.json`; textos por idioma ficam em `_content/` e mídias em `_media/`.
-Objetos ficam em `editorial/`, classificações em `taxonomies/` de cada domínio.
-As pastas são livres. Em life, usamos a hierarquia biológica como convenção;
-as definições científicas ficam em `taxonomies/biological/`. Animais declaram
-`taxonId`; raças declaram `classificationId` do nível geral `breeds`, que aponta
-ao táxon científico. IDs não dependem de nomes ou caminhos.
+`knowledge/` contém os objetos oficiais em `<domínio>/editorial/`. Cada objeto
+ocupa uma pasta com `_entity.json`, textos em `_content/` e mídias em `_media/`.
+As pastas são livres e os IDs independem de nomes ou caminhos.
+
+As classificações ficam em `../knowledge-taxonomies/`, com seus próprios
+manifestos e páginas. Animais declaram `taxonId`; raças declaram `classificationId`
+do nível geral `breeds`, que aponta ao táxon científico. Objetos de todos os
+domínios referenciam suas classificações pelos campos previstos no perfil.
 
 ```text
 knowledge/
-├── _standards/sections.json
-├── biomedical/
-│   ├── life/{editorial,taxonomies}/
-│   ├── substance/{editorial,taxonomies}/
-│   └── conditions/{editorial,taxonomies}/
-├── catalog/
-│   ├── manufacturers/{editorial,taxonomies}/
-│   └── products/{editorial,taxonomies}/
-├── clinical/protocol/editorial/<molde>/
-└── geo/places/editorial/<lugar>/
+├── biomedical/{life,substance,conditions}/editorial/
+├── catalog/{manufacturers,products}/editorial/
+├── clinical/protocol/editorial/
+└── geo/places/editorial/
 ```
 
-Cada nível de `life/taxonomies/biological/` tem `_entity.json` e `_content/`.
-As páginas oficiais ainda não escritas são rascunhos em português; resumos e
-traduções podem ser acrescentados quando disponíveis. A página pertence à
-classificação, com identidade própria, mesmo sem objeto editorial correspondente.
-
-Dados científicos desconhecidos podem ficar omitidos na autoria. Valores e
-relações presentes sempre precisam ser válidos. Publicação exige completude
-por perfil, dependências e idioma. O acervo contém registros em elaboração;
-procedência editorial não certifica revisão científica ou disponibilidade atual.
-
-Todo `clinical` fornece moldes. O app materializa o uso no banco privado, com
-identidade e estrutura próprias, editáveis conforme o fluxo do consumidor.
-
-`knowledge-test/` é uma fonte independente de exemplos completos para testes.
-Ela usa os mesmos contratos e não participa da resolução de referências daqui.
-Nenhum exemplo demonstrativo precisa permanecer no acervo oficial.
-
-A partir da raiz do repositório:
+Dados desconhecidos podem ser omitidos na autoria. Valores e relações presentes
+precisam ser válidos; publicação exige completude por perfil, dependências e idioma.
+`clinical` fornece moldes que o app materializa no banco privado com identidade
+e estrutura próprias.
 
 ```bash
 mise run knowledge:check -- --root knowledge --mode authoring
 ```
 
-Consulte [autoria](../knowledge-authoring.md), [contratos e padrões](../docs/knowledge-standards.md)
-e [estado do plano](../docs/plans/knowledge-reform/state.md).
+O comando lê esta fonte e `knowledge-taxonomies/` como um catálogo único.
+O editorial de `knowledge-test/` não participa desta composição.
+Consulte [autoria](../knowledge-authoring.md),
+[composição](../docs/source-composition.md) e [estado do plano](../docs/plans/knowledge-reform/state.md).

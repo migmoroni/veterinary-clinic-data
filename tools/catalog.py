@@ -9,6 +9,7 @@ from tools.life import LifeNode
 from tools.model import Entity, Facts, Inspector, ProductItemReference, Reference, Selection
 from tools.product_regulatory import inspect_assignments
 from tools.shared import selection_facts
+from tools.sources import domain_path
 
 ORGANIZATION = "catalog.organization"
 PRODUCT = "catalog.product"
@@ -479,7 +480,7 @@ class CatalogIndex:
                 errors.append(Diagnostic(code, filename, pointer, message, related_id=related))
 
             root = ROOTS[node.profile]
-            folder = PurePosixPath(node.file).parent
+            folder = domain_path(node.file).parent
             if folder == root or not folder.is_relative_to(root):
                 error(
                     "catalog.path_root",

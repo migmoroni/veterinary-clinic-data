@@ -61,7 +61,7 @@ Exemplos completos de teste:
 
 - [Drontal Plus](../../knowledge-test/catalog/products/editorial/medications/antiparasitics/drontal-plus/_entity.json): apresentações com condições demonstrativas diferentes.
 - [Synulox 50 mg](../../knowledge-test/catalog/products/editorial/medications/antibiotics/synulox-50-mg/_entity.json): vínculo a uma autorização local de teste.
-- [Conceito EMA](../../knowledge-test/catalog/products/taxonomies/regulatory/eu-ema/prescription/_entity.json): código oficial, fonte, autoridade e páginas.
+- [Conceito EMA](../../knowledge-taxonomies/catalog/products/taxonomies/regulatory/eu-ema/prescription/_entity.json): código oficial, fonte, autoridade e páginas.
 
 Verifique com `mise run check:product-regulatory`, `mise run check:corpus` e
 `mise run check:publication`. O [contrato](../../docs/product-regulatory.md)

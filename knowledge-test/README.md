@@ -3,12 +3,15 @@
 Esta fonte permite experimentar autoria, relações, idiomas, documentos, mídias e
 integração futura com DuckDB/SQLite. As entidades têm nomes e contextos concretos;
 os fatos são ilustrativos, sem conferência científica ou regulatória nesta etapa.
-Os mesmos schemas de `knowledge/` validam esta raiz. Cada referência resolve aqui.
+Os mesmos schemas validam os objetos oficiais e de teste. Referências resolvem
+neste editorial e em `../knowledge-taxonomies/`, compondo um catálogo único.
 
 ## Organização
 
 Todos os objetos ficam em `editorial/` do domínio; as classificações ficam
-em `taxonomies/`. A organização interna é livre, com relações explícitas por ID.
+em `../knowledge-taxonomies/<domínio>/taxonomies/`. A organização interna é
+livre, com relações explícitas por ID. Os caminhos taxonômicos abaixo pertencem
+à fonte compartilhada.
 
 Em life, `taxonomies/biological/` contém 18 táxons científicos e dois níveis
 terminais `breeds`, de cães e gatos. São entidades descritivas: cada uma tem manifesto, resumo e página em
@@ -55,9 +58,10 @@ mise run knowledge:check -- --root knowledge-test --mode authoring
 mise run check:publication
 ```
 
-O gate de publicação inclui a raiz inteira nos seis idiomas. Novos exemplos
+O gate de publicação inclui este editorial e toda a base compartilhada nos seis idiomas. Novos exemplos
 entram sem manter uma lista manual de IDs. O acervo oficial registra separadamente
-sua seleção publicável e suas lacunas; o build escolhe uma raiz explicitamente.
+sua seleção publicável e suas lacunas; o build escolhe um editorial e combina
+com a taxonomia compartilhada. Consulte o [contrato de composição](../docs/source-composition.md).
 
 Consulte a [política de organização](../docs/knowledge-test-organization.md),
 [autoria](../knowledge-authoring.md) e a [ADR 013](../docs/plans/knowledge-reform/adr/013-authoring-and-test-corpus.md).

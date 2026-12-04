@@ -16,7 +16,7 @@ from tools.schemas import Catalog, SchemaStore
 from tools.validation import INSPECTORS, validate
 
 REPO = Path(__file__).resolve().parents[1]
-BASE = "biomedical/substance/editorial/"
+BASE = "knowledge/biomedical/substance/editorial/"
 CAS = "https://www.cas.org/cas-data/cas-registry"
 CHEBI = "https://www.ebi.ac.uk/chebi"
 ATCVET = "https://atcddd.fhi.no/atcvet"
@@ -32,8 +32,8 @@ class SubstanceTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name) / "knowledge"
-        shutil.copytree(REPO / "tests/fixtures/substances/knowledge", self.root)
+        self.root = Path(self.temp.name)
+        shutil.copytree(REPO / "tests/fixtures/substances", self.root, dirs_exist_ok=True)
         self.catalog = Catalog(
             SchemaStore(REPO, include_tests=True), REPO / "tests/contracts/profiles.json"
         )
@@ -63,7 +63,7 @@ class SubstanceTests(unittest.TestCase):
         return tuple(result)
 
     def check_error(self, code: str, pointer: str | None = None) -> None:
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertFalse(report.valid, report.to_dict())
         errors = [error for error in report.diagnostics if error.code == code]
         self.assertTrue(errors, report.to_dict())
@@ -88,11 +88,11 @@ class SubstanceTests(unittest.TestCase):
             )
 
     def test_chemical_salt_biological_mixture_and_closed_publication(self) -> None:
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         self.assertEqual(report.entities, 10)
         report = validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=self.ids(),
@@ -104,12 +104,12 @@ class SubstanceTests(unittest.TestCase):
 
     def test_biological_substance_requires_no_chemical_identifier(self) -> None:
         self.assertNotIn("identifiers", self.value("biological"))
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
 
     def test_two_products_share_identity_without_copying_definition(self) -> None:
         for product in ("a", "b"):
-            path = f"catalog/products/{product}/_entity.json"
+            path = f"knowledge/catalog/products/{product}/_entity.json"
             value = read_json(self.root, path)
             assert isinstance(value, dict)
             self.assertEqual(value["data"], {"substanceId": "substance-base"})
@@ -118,7 +118,7 @@ class SubstanceTests(unittest.TestCase):
         assert isinstance(localized, dict)
         localized["name"] = {"pt-BR": "Nome revisado", "en-US": "Revised name"}
         self.update("base", base)
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         self.assertEqual(self.value("base")["id"], "substance-base")
 
@@ -126,7 +126,7 @@ class SubstanceTests(unittest.TestCase):
         salt = self.value("salt")
         salt["localizedContent"] = self.value("base")["localizedContent"]
         self.update("salt", salt)
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         self.assertNotEqual(salt["id"], self.value("base")["id"])
 
@@ -136,9 +136,11 @@ class SubstanceTests(unittest.TestCase):
         assert isinstance(data, dict)
         del data["definitionSourceId"]
         self.update("base", value)
-        self.assertTrue(validate(self.root, self.catalog, inspectors=self.rules).valid)
+        self.assertTrue(
+            validate(self.root / "knowledge", self.catalog, inspectors=self.rules).valid
+        )
         report = validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=self.ids(),
@@ -166,7 +168,7 @@ class SubstanceTests(unittest.TestCase):
         dcb = data["names"][2]
         assert isinstance(dcb, dict)
         self.assertEqual(dcb["code"], "00123")
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
 
     def test_inn_status_dcb_language_and_code_are_not_free_aliases(self) -> None:
@@ -191,7 +193,7 @@ class SubstanceTests(unittest.TestCase):
         for name in cases:
             with self.subTest(name=name):
                 self.change("base", "names", [name])
-                report = validate(self.root, self.catalog, inspectors=self.rules)
+                report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
                 self.assertTrue(any(e.code.startswith("schema.") for e in report.diagnostics))
 
     def test_local_sources_resolve_in_all_domain_fields(self) -> None:
@@ -236,7 +238,9 @@ class SubstanceTests(unittest.TestCase):
 
     def test_cas_checksum_uses_published_example(self) -> None:
         self.set_identifier("base", CAS, "107-07-3")
-        self.assertTrue(validate(self.root, self.catalog, inspectors=self.rules).valid)
+        self.assertTrue(
+            validate(self.root / "knowledge", self.catalog, inspectors=self.rules).valid
+        )
         self.set_identifier("base", CAS, "107-07-4")
         self.check_error("substance.cas_checksum", "/identifiers/0/value")
 
@@ -265,7 +269,7 @@ class SubstanceTests(unittest.TestCase):
 
     def test_custom_identifier_namespace_is_preserved(self) -> None:
         self.set_identifier("base", "https://example.org/registry", "0001")
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
 
     def test_duplicate_internal_identity(self) -> None:
@@ -295,7 +299,7 @@ class SubstanceTests(unittest.TestCase):
                 }
             ],
         )
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         self.change(
             "salt",
@@ -335,7 +339,7 @@ class SubstanceTests(unittest.TestCase):
         data = self.value("base")["data"]
         assert isinstance(data, dict)
         self.change("salt", "classifications", data["classifications"])
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
 
     def test_atcvet_supports_five_levels_with_edition_context(self) -> None:
@@ -347,7 +351,7 @@ class SubstanceTests(unittest.TestCase):
                 for code in ("QA", "QA02", "QA02A", "QA02AA", "QA02AA01")
             ],
         )
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
 
     def test_classification_requires_context_and_valid_code(self) -> None:
@@ -490,15 +494,15 @@ class SubstanceTests(unittest.TestCase):
         destination = self.root / BASE / "organizational/renamed"
         destination.parent.mkdir()
         shutil.move(self.root / BASE / "base", destination)
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         self.assertEqual(self.value("organizational/renamed"), before)
-        shutil.move(destination, self.root / "outside")
+        shutil.move(destination, self.root / "knowledge/outside")
         self.check_error("substance.path_root")
 
     def test_publication_requires_dependencies_and_translation(self) -> None:
         report = validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=("substance-salt",),
@@ -512,7 +516,7 @@ class SubstanceTests(unittest.TestCase):
         with patch.object(
             socket.socket, "connect", side_effect=AssertionError("network forbidden")
         ):
-            report = validate(self.root, self.catalog, inspectors=self.rules)
+            report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
 
     def test_minimal_and_enriched_authoring_models_use_production_profiles(self) -> None:

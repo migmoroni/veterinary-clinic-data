@@ -39,7 +39,8 @@ dos documentos e o modelo de autoria.
 
 O registro contém vocabulário, localidade, táxon, raça, grupo, substância, condição,
 organização, produto e protocolo clínico. Documentos e mídias seguem o [contrato editorial](editorial-contract.md). `knowledge:check` fornece a interface do
-contrato atual em `knowledge/` e `knowledge-test/`. As duas fontes usam somente
+contrato atual: `--root` escolhe `knowledge/` ou `knowledge-test/`, combinado
+com a pasta irmã obrigatória `knowledge-taxonomies/`. As três fontes usam somente
 os perfis de produção. Registros do catálogo privado de testes unitários não
 integram nenhum desses acervos.
 
@@ -51,7 +52,7 @@ mise run knowledge:check -- --root knowledge --mode publication --id br --locale
 ```
 
 JSON Schema e a resolução de schemas são locais. A configuração de editor
-em `.vscode/settings.json` cobre as duas fontes e os modelos pelo envelope comum;
+em `.vscode/settings.json` cobre as três fontes e os modelos pelo envelope comum;
 a CLI verifica também o perfil e as relações. O snippet
 `.vscode/knowledge.code-snippets` gera um UUID novo, exige escolher um perfil
 e preencher seu corpo.

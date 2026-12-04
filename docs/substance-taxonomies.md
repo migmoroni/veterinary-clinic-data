@@ -110,12 +110,11 @@ resolvem localmente e aparecem em `references`. Recursos seguem o contrato
 editorial comum. A seleção publicada inclui todos os conceitos referenciados,
 seus pais e papéis; não exige os descendentes ou todos os objetos classificados.
 
-`knowledge/` preserva os termos e definições da fonte em inglês, com páginas em
-rascunho para revisão editorial. `knowledge-test/` exercita os seis locales,
-inclusive páginas, resumos e fechamento do grafo. Os nomes canônicos em inglês
-e as definições originais podem aparecer nos exemplos de cada locale: isso
-não representa uma tradução oficial de MeSH/ChEBI nem prontidão editorial do
-acervo oficial. Revisão estrutural do teste não certifica aplicação clínica.
+`knowledge-taxonomies/` mantém os conceitos e suas páginas nos seis locales,
+compartilhados pelos dois editoriais. Os nomes canônicos em inglês e definições
+originais podem aparecer em páginas de outros locales; isso não representa
+tradução oficial de MeSH/ChEBI. Estado editorial, origem e atribuição permanecem
+explícitos. Consulte o [contrato de composição](source-composition.md).
 
 ## Recorte E Proveniência
 

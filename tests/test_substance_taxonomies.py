@@ -15,15 +15,17 @@ from tools.substance_taxonomies import SubstanceTaxonomyIndex
 from tools.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
-BASE = "biomedical/substance/"
+BASE = "knowledge-taxonomies/biomedical/substance/"
+EDITORIAL = "knowledge/biomedical/substance/editorial/"
 
 
 class SubstanceTaxonomyTests(unittest.TestCase):
     def setUp(self) -> None:
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name) / "knowledge"
-        self.root.mkdir()
+        self.root = Path(temp.name)
+        (self.root / "knowledge").mkdir()
+        (self.root / "knowledge-taxonomies").mkdir()
         self.catalog = Catalog(SchemaStore(REPO))
         self.values: dict[str, dict[str, JSONValue]] = {}
         self.paths: dict[str, Path] = {}
@@ -42,7 +44,7 @@ class SubstanceTaxonomyTests(unittest.TestCase):
                 for namespace in ("mesh", "chebi")
             ],
         }
-        folder = self.root / "_standards"
+        folder = self.root / "knowledge-taxonomies/_standards"
         folder.mkdir()
         (folder / "sections.json").write_text(json.dumps(registry))
         self.node("mesh-root", "mesh", {"code": "D020228", "version": "2026"})
@@ -92,7 +94,7 @@ class SubstanceTaxonomyTests(unittest.TestCase):
             },
         }
         self.values["substance"] = value
-        self.paths["substance"] = self.root / BASE / "editorial/substance/_entity.json"
+        self.paths["substance"] = self.root / EDITORIAL / "substance/_entity.json"
         self.save("substance")
 
     def node(self, identifier: str, namespace: str, data: dict[str, JSONValue]) -> None:
@@ -149,7 +151,7 @@ class SubstanceTaxonomyTests(unittest.TestCase):
         locale: str = "pt-BR",
     ) -> set[str]:
         report = validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication" if publication else "authoring",
             locale=locale if publication else None,
@@ -254,7 +256,7 @@ class SubstanceTaxonomyTests(unittest.TestCase):
     def test_classification_is_not_substance_identity(self) -> None:
         self.values["another"] = copy.deepcopy(self.values["substance"])
         self.values["another"]["id"] = "another"
-        self.paths["another"] = self.root / BASE / "editorial/another/_entity.json"
+        self.paths["another"] = self.root / EDITORIAL / "another/_entity.json"
         self.save("another")
         self.assertEqual(self.errors(publication=True), set())
 
@@ -270,7 +272,7 @@ class SubstanceTaxonomyTests(unittest.TestCase):
         self.assertIn("substance.taxonomy_path", self.errors())
 
     def test_class_cannot_occupy_container_or_editorial(self) -> None:
-        destination = self.root / BASE / "editorial/misplaced"
+        destination = self.root / EDITORIAL / "misplaced"
         shutil.move(self.paths["mesh-child"].parent, destination)
         self.assertIn("substance.taxonomy_path", self.errors())
 
@@ -327,8 +329,8 @@ class SubstanceTaxonomyTests(unittest.TestCase):
         page = self.paths["mesh-child"].parent / "_content/pt-BR.md"
         page.write_text("## [Descrição](#description)\n\n## [Referências](#references)\n")
         self.assertIn("editorial.section_empty", self.errors(publication=True))
-        path = self.root / "_standards/sections.json"
-        value = read_json(self.root, "_standards/sections.json")
+        path = self.root / "knowledge-taxonomies/_standards/sections.json"
+        value = read_json(self.root, "knowledge-taxonomies/_standards/sections.json")
         assert isinstance(value, dict) and isinstance(value["profiles"], list)
         rule = value["profiles"][0]
         assert isinstance(rule, dict)
@@ -381,27 +383,26 @@ class SubstanceTaxonomyTests(unittest.TestCase):
             "chebi-24651": ("parentIds", ["chebi-25806", "chebi-33608", "chebi-37577"]),
             "chebi-35443": ("parentIds", ["chebi-35442"]),
         }
-        for corpus in ("knowledge", "knowledge-test"):
-            values: dict[str, dict[str, JSONValue]] = {}
-            for path in (REPO / corpus / BASE / "taxonomies").rglob("_entity.json"):
-                value = read_json(REPO, path.relative_to(REPO).as_posix())
-                assert isinstance(value, dict) and isinstance(value["id"], str)
-                values[value["id"]] = value
-            for identifier, (field, targets) in witnesses.items():
-                data = values[identifier]["data"]
-                assert isinstance(data, dict)
-                self.assertEqual(data[field], targets)
-            chemical = values["chebi-24651"]["data"]
-            role = values["chebi-35443"]["data"]
-            assert isinstance(chemical, dict) and isinstance(role, dict)
-            self.assertEqual(chemical["kind"], "chemicalClass")
-            self.assertEqual(role["kind"], "role")
-            self.assertGreater(
-                sum(v["profile"] == "substance.mesh-class" for v in values.values()), 500
-            )
-            self.assertGreater(
-                sum(v["profile"] == "substance.chebi-class" for v in values.values()), 200
-            )
+        values: dict[str, dict[str, JSONValue]] = {}
+        for path in (REPO / BASE / "taxonomies").rglob("_entity.json"):
+            value = read_json(REPO, path.relative_to(REPO).as_posix())
+            assert isinstance(value, dict) and isinstance(value["id"], str)
+            values[value["id"]] = value
+        for identifier, (field, targets) in witnesses.items():
+            data = values[identifier]["data"]
+            assert isinstance(data, dict)
+            self.assertEqual(data[field], targets)
+        chemical = values["chebi-24651"]["data"]
+        role = values["chebi-35443"]["data"]
+        assert isinstance(chemical, dict) and isinstance(role, dict)
+        self.assertEqual(chemical["kind"], "chemicalClass")
+        self.assertEqual(role["kind"], "role")
+        self.assertGreater(
+            sum(v["profile"] == "substance.mesh-class" for v in values.values()), 500
+        )
+        self.assertGreater(
+            sum(v["profile"] == "substance.chebi-class" for v in values.values()), 200
+        )
 
     def test_official_codes_and_editions_are_single_line_pinned_values(self) -> None:
         cases: tuple[tuple[str, str, JSONValue], ...] = (

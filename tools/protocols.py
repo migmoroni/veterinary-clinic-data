@@ -14,6 +14,7 @@ from tools.model import (
     Reference,
     Selection,
 )
+from tools.sources import domain_path
 from tools.values import interval_errors
 
 PROFILE = "clinical.protocol"
@@ -277,7 +278,7 @@ class ProtocolIndex:
             ) -> None:
                 errors.append(Diagnostic(code, filename, pointer, message, related_id=related))
 
-            folder = PurePosixPath(node.file).parent
+            folder = domain_path(node.file).parent
             if folder == ROOT or not folder.is_relative_to(ROOT):
                 error(
                     "protocol.path_root",

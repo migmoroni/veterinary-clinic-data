@@ -54,6 +54,7 @@ class CommonTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name) / "knowledge"
         self.root.mkdir()
+        (self.root.parent / "knowledge-taxonomies").mkdir()
         assert isinstance(self.sample, dict)
         self.value: dict[str, JSONValue] = copy.deepcopy(self.sample)
 
@@ -81,7 +82,7 @@ class CommonTests(unittest.TestCase):
         errors = [error for error in report.diagnostics if error.code == code]
         self.assertTrue(errors, report.to_dict())
         error = errors[0]
-        self.assertEqual(error.file, "example/_entity.json")
+        self.assertEqual(error.file, "knowledge/example/_entity.json")
         if pointer is not None:
             self.assertEqual(error.pointer, pointer)
         return error

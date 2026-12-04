@@ -2,7 +2,7 @@
 
 O documento `_content/<locale>.md` pertence à entidade. As seções usam
 `## [Título traduzido](#sectionKey)` conforme o [contrato editorial](../../docs/editorial-contract.md).
-O registro `_standards/sections.json` fica na raiz da fonte.
+O registro `knowledge-taxonomies/_standards/sections.json` fica na raiz da fonte.
 Este roteiro explica a redação; o exemplo publicável é sintético.
 
 ## Descrição — `description`, obrigatória

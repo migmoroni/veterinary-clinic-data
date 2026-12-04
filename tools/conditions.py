@@ -9,6 +9,7 @@ from tools.io import Diagnostic, JSONValue
 from tools.life import LifeNode
 from tools.model import Facts, Inspector, Reference, Selection
 from tools.shared import selection_facts
+from tools.sources import domain_path
 
 PROFILE = "condition.monograph"
 ROOT = PurePosixPath("biomedical/conditions/editorial")
@@ -185,7 +186,7 @@ class ConditionIndex:
     ) -> list[Diagnostic]:
         errors: list[Diagnostic] = []
         for identifier, condition in self.nodes.items():
-            folder = PurePosixPath(condition.file).parent
+            folder = domain_path(condition.file).parent
             if folder == ROOT or not folder.is_relative_to(ROOT):
                 errors.append(
                     Diagnostic(

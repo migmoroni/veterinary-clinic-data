@@ -1,11 +1,12 @@
 # Autoria De Conhecimento
 
-Edite `knowledge/` para conteúdo oficial e `knowledge-test/` para exemplos de
-integração. Cada raiz é autocontida e usa o mesmo contrato. JSON, Markdown e
+Edite `knowledge-taxonomies/` para classificações compartilhadas, `knowledge/`
+para objetos oficiais e `knowledge-test/` para objetos de teste. A validação
+combina as taxonomias com um único editorial, sob o mesmo contrato. JSON, Markdown e
 mídia são sincronizados integralmente com a máquina que executará o pipeline.
 
 1. Copie o modelo do perfil em `authoring/examples/`: objetos em `editorial/`,
-   classificações em `taxonomies/` do domínio.
+   classificações em `knowledge-taxonomies/<domínio>/taxonomies/`.
 2. Crie um ID estável e preencha os nomes e fatos conhecidos no `_entity.json`.
 3. Declare relações e classificações por ID nos campos próprios. A organização
    de pastas é livre. Em life, usamos a hierarquia biológica como convenção,
@@ -17,7 +18,8 @@ mídia são sincronizados integralmente com a máquina que executará o pipeline
    `## [Descrição](#description)`, e registre os documentos em `editorial.documents`.
 6. Coloque mídia em `_media/` e declare recursos, variantes, direitos, autores e
    textos alternativos/legendas. Não faça inventário manual de bytes ou hashes.
-7. Valide a raiz editada. Para publicar, informe explicitamente os IDs da seleção
+7. Valide a composição escolhendo o editorial com `--root`. Ao editar uma
+   taxonomia compartilhada, valide os dois editoriais. Para publicar, informe explicitamente os IDs da seleção
    e suas dependências, além do locale.
 
 ```bash
@@ -49,7 +51,7 @@ pais; organize a pasta por um deles e declare todos no manifesto. Consulte o
 Rótulos de campos ficam em `authoring/field-labels.json`; não são conceitos
 selecionáveis do catálogo. Os vocabulários de domínio ficam em `taxonomies/`.
 Via e forma farmacêutica usam eixos distintos. Origem variável usa o estado de
-`origin`; não é uma localidade. O registro de seções fica em `_standards/sections.json`.
+`origin`; não é uma localidade. O registro único de seções fica em `knowledge-taxonomies/_standards/sections.json`.
 
 `clinical/protocol/editorial/` fornece moldes de sequência e períodos. Seus IDs organizam
 a autoria; o uso no app materializa estrutura e relações próprias no banco privado.

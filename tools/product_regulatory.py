@@ -6,6 +6,7 @@ from pathlib import PurePosixPath
 
 from tools.io import Diagnostic, JSONValue
 from tools.model import Facts, Inspector, ProductItemReference, Reference
+from tools.sources import domain_path
 
 PROFILE = "catalog.regulatory-concept"
 ROOT = PurePosixPath("catalog/products/taxonomies/regulatory")
@@ -196,7 +197,7 @@ class ProductRegulatoryIndex:
         codes: dict[tuple[str, str], str] = {}
         schemes: dict[str, tuple[str, str, str, frozenset[str]]] = {}
         for identifier, node in self.concepts.items():
-            folder = PurePosixPath(node.file).parent
+            folder = domain_path(node.file).parent
             if folder == ROOT or not folder.is_relative_to(ROOT):
                 errors.append(
                     Diagnostic(

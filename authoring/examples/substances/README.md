@@ -18,3 +18,7 @@ Os exemplos de conceitos testam estrutura, não atribuição científica. Para a
 real, use o código, a edição e as relações conferidos na fonte. Consulte o
 [modelo de classificação](../../models/substance-classification.md) e o
 [contrato de taxonomias](../../../docs/substance-taxonomies.md).
+
+Cada exemplo completo usa um par de pastas irmãs: `knowledge/` para objetos
+e `knowledge-taxonomies/` para classificações e registro de seções. Valide
+com `--root <exemplo>/knowledge`; mantenha o par ao copiar um exemplo.

@@ -33,7 +33,7 @@ class CorporaTests(unittest.TestCase):
                 self.assertTrue(report.valid, report.to_dict())
                 self.assertGreater(report.entities, 0)
         profiles = {
-            str(obj(read_json(REPO / "knowledge-test", path))["profile"])
+            str(obj(read_json(REPO, path))["profile"])
             for path in manifest_paths(REPO / "knowledge-test").values()
         }
         self.assertEqual(profiles, self.catalog.bindings.keys())
@@ -51,7 +51,7 @@ class CorporaTests(unittest.TestCase):
     def test_test_corpus_taxonomic_roots_are_biological_domains(self) -> None:
         roots = []
         for path in manifest_paths(REPO / "knowledge-test").values():
-            value = obj(read_json(REPO / "knowledge-test", path))
+            value = obj(read_json(REPO, path))
             data = obj(value["data"])
             if (
                 value["profile"] == "life.taxon"
@@ -66,7 +66,9 @@ class CorporaTests(unittest.TestCase):
         for name in ("knowledge", "knowledge-test"):
             root = REPO / name
             paths = manifest_paths(root)
-            values = {identifier: obj(read_json(root, path)) for identifier, path in paths.items()}
+            values = {
+                identifier: obj(read_json(root.parent, path)) for identifier, path in paths.items()
+            }
             classifications = {
                 identifier: value
                 for identifier, value in values.items()
@@ -78,7 +80,9 @@ class CorporaTests(unittest.TestCase):
                 taxon_id = str(obj(value["data"])["taxonId"])
                 self.assertEqual(folder, Path(paths[taxon_id]).parent / "breeds")
                 self.assertEqual(values[taxon_id]["profile"], "life.taxon")
-                children = {child.name for child in (root / folder).iterdir() if child.is_dir()}
+                children = {
+                    child.name for child in (root.parent / folder).iterdir() if child.is_dir()
+                }
                 self.assertIn("_content", children)
                 self.assertLessEqual(children, {"_content", "_media"})
             for identifier, value in values.items():
@@ -93,14 +97,14 @@ class CorporaTests(unittest.TestCase):
         for name in ("knowledge", "knowledge-test"):
             root = REPO / name
             paths = manifest_paths(root)
-            value = obj(read_json(root, paths["872001ce-fd37-4d7f-ad1f-3f588d9639fb"]))
+            value = obj(read_json(root.parent, paths["872001ce-fd37-4d7f-ad1f-3f588d9639fb"]))
             aliases = obj(obj(value["localizedContent"])["aliases"])
             for locale in LOCALES:
                 names = aliases[locale]
                 assert isinstance(names, list)
                 self.assertIn("Canis familiaris", names)
             for path in paths.values():
-                entity = obj(read_json(root, path))
+                entity = obj(read_json(root.parent, path))
                 if entity["profile"] == "life.taxon":
                     self.assertNotEqual(
                         obj(entity["data"]).get("scientificName"), "Canis familiaris"
@@ -109,7 +113,7 @@ class CorporaTests(unittest.TestCase):
 
     def test_test_products_distinguish_patient_taxa_from_therapeutic_targets(self) -> None:
         for path in manifest_paths(REPO / "knowledge-test").values():
-            value = obj(read_json(REPO / "knowledge-test", path))
+            value = obj(read_json(REPO, path))
             if value["profile"] != "catalog.product":
                 continue
             data = obj(value["data"])
@@ -126,7 +130,7 @@ class CorporaTests(unittest.TestCase):
         root = REPO / "knowledge-test"
         paths = manifest_paths(root)
         for path in paths.values():
-            value = obj(read_json(root, path))
+            value = obj(read_json(root.parent, path))
             if value["profile"] != "clinical.protocol":
                 continue
             data = obj(value["data"])
@@ -137,7 +141,7 @@ class CorporaTests(unittest.TestCase):
             options = data.get("productOptions", [])
             assert isinstance(options, list)
             for option in options:
-                product = obj(read_json(root, paths[str(obj(option)["productId"])]))
+                product = obj(read_json(root.parent, paths[str(obj(option)["productId"])]))
                 categories = obj(obj(product["data"])["categories"])["conceptIds"]
                 assert isinstance(categories, list)
                 self.assertTrue(
@@ -151,6 +155,7 @@ class CorporaTests(unittest.TestCase):
     def test_publication_gate_includes_new_test_entities_without_an_id_inventory(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
+            (root / "knowledge-taxonomies").mkdir()
             for name in ("knowledge", "knowledge-test"):
                 shutil.copytree(
                     REPO / "knowledge-test/geo/places/editorial/br",
@@ -190,6 +195,7 @@ class CorporaTests(unittest.TestCase):
     def test_review_accepts_current_facts_and_detects_interval_loss(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
+            (root / "knowledge-taxonomies").mkdir()
             target = root / "knowledge/clinical/protocol/editorial/example/_entity.json"
             target.parent.mkdir(parents=True)
             (root / "knowledge-test").mkdir()
@@ -244,6 +250,7 @@ class CorporaTests(unittest.TestCase):
     def test_roots_do_not_resolve_references_from_each_other(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
+            (root / "knowledge-taxonomies").mkdir()
             official = root / "knowledge"
             testing = root / "knowledge-test"
             product = official / "catalog/products/editorial/example/_entity.json"
@@ -268,18 +275,23 @@ class CorporaTests(unittest.TestCase):
 
     def test_incomplete_content_fails_publication_in_either_root(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            target = (
+                base
+                / "knowledge-taxonomies/biomedical/life/taxonomies/biological/example/_entity.json"
+            )
+            target.parent.mkdir(parents=True)
+            value: dict[str, JSONValue] = {
+                "id": "example",
+                "profile": "life.taxon",
+                "schemaVersion": 1,
+                "data": {},
+                "localizedContent": {"name": {"pt-BR": "Em elaboração"}},
+            }
+            target.write_text(json.dumps(value))
             for name in ("knowledge", "knowledge-test"):
-                root = Path(temporary) / name
-                target = root / "biomedical/life/taxonomies/biological/example/_entity.json"
-                target.parent.mkdir(parents=True)
-                value: dict[str, JSONValue] = {
-                    "id": "example",
-                    "profile": "life.taxon",
-                    "schemaVersion": 1,
-                    "data": {},
-                    "localizedContent": {"name": {"pt-BR": "Em elaboração"}},
-                }
-                target.write_text(json.dumps(value))
+                root = base / name
+                root.mkdir()
                 self.assertTrue(validate(root, self.catalog).valid)
                 report = validate(
                     root, self.catalog, mode="publication", ids=("example",), locale="pt-BR"

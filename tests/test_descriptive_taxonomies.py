@@ -12,7 +12,7 @@ from tools.schemas import LOCALES, Catalog, SchemaStore
 from tools.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
-BIOLOGICAL = Path("biomedical/life/taxonomies/biological")
+BIOLOGICAL = Path("knowledge-taxonomies/biomedical/life/taxonomies/biological")
 GENUS = BIOLOGICAL / "example"
 SPECIES = GENUS / "species"
 
@@ -26,8 +26,8 @@ class DescriptiveTaxonomyTests(unittest.TestCase):
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name) / "knowledge"
-        shutil.copytree(REPO / "authoring/examples/life/knowledge", self.root)
+        self.root = Path(temporary.name)
+        shutil.copytree(REPO / "authoring/examples/life", self.root, dirs_exist_ok=True)
         self.catalog = Catalog(SchemaStore(REPO))
 
     def read(self, folder: Path) -> dict[str, JSONValue]:
@@ -40,10 +40,12 @@ class DescriptiveTaxonomyTests(unittest.TestCase):
         ids: tuple[str, ...] = ("example-taxon", "example-species")
         if objects:
             ids += ("animal-example", "example-breed", "example-species-breeds")
-        return validate(self.root, self.catalog, mode="publication", ids=ids, locale=locale)
+        return validate(
+            self.root / "knowledge", self.catalog, mode="publication", ids=ids, locale=locale
+        )
 
     def test_taxonomy_pages_publish_without_editorial_objects(self) -> None:
-        shutil.rmtree(self.root / "biomedical/life/editorial")
+        shutil.rmtree(self.root / "knowledge/biomedical/life/editorial")
         for locale in ("pt-BR", "en-US"):
             report = self.publish(locale)
             self.assertTrue(report.valid, report.to_dict())
@@ -55,7 +57,7 @@ class DescriptiveTaxonomyTests(unittest.TestCase):
         self.assertTrue(report.valid, report.to_dict())
         species = self.read(SPECIES)
         self.assertIn("summary", obj(species["localizedContent"]))
-        for path in (self.root / "biomedical/life/editorial").rglob("_entity.json"):
+        for path in (self.root / "knowledge/biomedical/life/editorial").rglob("_entity.json"):
             value = obj(read_json(self.root, path.relative_to(self.root).as_posix()))
             if value["profile"] == "life.breed":
                 classification = self.read(SPECIES / "breeds")
@@ -71,7 +73,7 @@ class DescriptiveTaxonomyTests(unittest.TestCase):
         value.pop("editorial", None)
         self.write(SPECIES, value)
         shutil.rmtree(self.root / SPECIES / "_content", ignore_errors=True)
-        self.assertTrue(validate(self.root, self.catalog).valid)
+        self.assertTrue(validate(self.root / "knowledge", self.catalog).valid)
         report = self.publish()
         self.assertIn("life.publication_editorial", {d.code for d in report.diagnostics})
 
@@ -86,7 +88,7 @@ class DescriptiveTaxonomyTests(unittest.TestCase):
 
     def test_parent_text_cannot_fill_a_child_page(self) -> None:
         (self.root / SPECIES / "_content/pt-BR.md").write_text("## [Sobre](#description)\n")
-        self.assertTrue(validate(self.root, self.catalog).valid)
+        self.assertTrue(validate(self.root / "knowledge", self.catalog).valid)
         report = self.publish()
         errors = [d for d in report.diagnostics if d.code == "editorial.section_empty"]
         self.assertEqual(len(errors), 1, report.to_dict())
@@ -96,19 +98,21 @@ class DescriptiveTaxonomyTests(unittest.TestCase):
         value = self.read(SPECIES)
         obj(obj(obj(value["editorial"])["documents"])["pt-BR"])["status"] = "draft"
         self.write(SPECIES, value)
-        self.assertTrue(validate(self.root, self.catalog).valid)
+        self.assertTrue(validate(self.root / "knowledge", self.catalog).valid)
         self.assertIn("editorial.review", {d.code for d in self.publish().diagnostics})
 
     def test_registry_cannot_remove_the_taxon_description(self) -> None:
-        (self.root / "_standards").mkdir(exist_ok=True)
+        (self.root / "knowledge-taxonomies/_standards").mkdir(exist_ok=True)
         registry = obj(read_json(REPO, "authoring/sections.json"))
         rules = registry["profiles"]
         assert isinstance(rules, list)
         for rule in rules:
             if obj(rule)["profile"] == "life.taxon":
                 obj(rule)["requiredSections"] = []
-        (self.root / "_standards/sections.json").write_text(json.dumps(registry))
-        report = validate(self.root, self.catalog)
+        (self.root / "knowledge-taxonomies/_standards/sections.json").write_text(
+            json.dumps(registry)
+        )
+        report = validate(self.root / "knowledge", self.catalog)
         self.assertIn("editorial.registry_minimum", {d.code for d in report.diagnostics})
 
     def test_moving_a_taxon_and_its_page_keeps_relationships(self) -> None:
@@ -132,7 +136,7 @@ class DescriptiveTaxonomyTests(unittest.TestCase):
 
     def test_parent_page_does_not_require_children_or_editorial_objects(self) -> None:
         report = validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=("example-taxon",),
@@ -186,26 +190,19 @@ class DescriptiveTaxonomyTests(unittest.TestCase):
                 self.assertEqual(errors[0].file, (SPECIES / "_content/pt-BR.md").as_posix())
 
     def test_every_corpus_taxonomic_level_has_its_own_manifest_and_page(self) -> None:
-        for name in ("knowledge", "knowledge-test"):
-            root = REPO / name
-            biological = root / BIOLOGICAL
-            for folder in sorted(p for p in biological.rglob("*") if p.is_dir()):
-                if any(part.startswith("_") for part in folder.relative_to(biological).parts):
-                    continue
-                with self.subTest(root=name, folder=folder.relative_to(root)):
-                    value = obj(
-                        read_json(root, (folder / "_entity.json").relative_to(root).as_posix())
-                    )
-                    expected = (
-                        "life.breed-classification" if folder.name == "breeds" else "life.taxon"
-                    )
-                    self.assertEqual(value["profile"], expected)
-                    documents = obj(obj(value["editorial"])["documents"])
-                    self.assertTrue(documents)
-                    for document in documents.values():
-                        self.assertTrue((folder / str(obj(document)["path"])).is_file())
-                    if name == "knowledge-test":
-                        self.assertEqual(set(documents), set(LOCALES))
-                        self.assertEqual(
-                            set(obj(obj(value["localizedContent"])["summary"])), set(LOCALES)
-                        )
+        root = REPO
+        biological = root / BIOLOGICAL
+        self.assertTrue((biological / "eukaryota/_entity.json").is_file())
+        for folder in sorted(p for p in biological.rglob("*") if p.is_dir()):
+            if any(part.startswith("_") for part in folder.relative_to(biological).parts):
+                continue
+            with self.subTest(folder=folder.relative_to(root)):
+                value = obj(read_json(root, (folder / "_entity.json").relative_to(root).as_posix()))
+                expected = "life.breed-classification" if folder.name == "breeds" else "life.taxon"
+                self.assertEqual(value["profile"], expected)
+                documents = obj(obj(value["editorial"])["documents"])
+                self.assertTrue(documents)
+                for document in documents.values():
+                    self.assertTrue((folder / str(obj(document)["path"])).is_file())
+                self.assertEqual(set(documents), set(LOCALES))
+                self.assertEqual(set(obj(obj(value["localizedContent"])["summary"])), set(LOCALES))

@@ -1,7 +1,9 @@
 # Veterinary Clinic Data
 
-O acervo oficial fica em `knowledge/`; `knowledge-test/` contém exemplos completos
-para testes com os mesmos contratos. JSON, Markdown e mídias locais são
+`knowledge-taxonomies/` reúne as taxonomias compartilhadas. Os objetos oficiais
+ficam em `knowledge/`; os exemplos completos ficam em `knowledge-test/`.
+Cada operação combina as taxonomias com apenas um editorial, formando um catálogo
+único. Veja o [contrato de composição](docs/source-composition.md). JSON, Markdown e mídias locais são
 sincronizados com a nuvem. Seus arquivos permanecem fora do Git do aplicativo.
 
 A validação local cobre contratos comuns, vocabulários, localidades, life,

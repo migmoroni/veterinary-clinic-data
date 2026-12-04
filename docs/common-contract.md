@@ -84,8 +84,9 @@ Exigências editoriais e clínicas adicionais são implementadas pelos perfis.
 
 ## Descoberta E Limites
 
-O comando recebe uma pasta real chamada `knowledge`. Varre somente essa raiz,
-sem seguir symlinks. `backups/` e `nao-usar/` externos nunca são consultados.
+O comando recebe o editorial `knowledge` ou `knowledge-test` e o combina com a
+pasta irmã obrigatória `knowledge-taxonomies`. Varre somente essas duas fontes,
+sem seguir symlinks. Caminhos de diagnóstico incluem o nome da fonte. `backups/` e `nao-usar/` externos nunca são consultados.
 Dentro da raiz, `.git` e `.work` são diretórios técnicos excluídos; qualquer
 symlink encontrado, inclusive na entrada de uma exclusão, é erro. Diretórios
 reservados desconhecidos são erros. `_entity.json` define um proprietário;
@@ -94,12 +95,13 @@ Entidades descendentes têm sua própria propriedade, sem herança de arquivos.
 
 São aceitos manifestos e `README.md` como guias. `_content/` e `_media/` têm
 propriedade imediata e todos os seus arquivos precisam estar declarados.
-`_standards/sections.json` registra seções e regras editoriais na raiz.
+`knowledge-taxonomies/_standards/sections.json` registra seções e regras
+editoriais compartilhadas.
 Outros arquivos na fonte são erros; não se ignora JSON desconhecido. Não executar
 código, seguir URLs, resolver schemas remotos ou escrever dentro da fonte.
 
 Manifestos têm no máximo 2 MiB e profundidade JSON 64. A descoberta tem limite
-inicial de 500 mil entradas e 100 mil entidades; exceder um limite é falha
+inicial de 500 mil entradas e 100 mil entidades na composição inteira; exceder um limite é falha
 explícita. Mídia é verificada em fluxo; Markdown tem limite de 4 MiB por documento e mídia
 de 8 GiB por arquivo. A prova geral de escala pertence à fase 10. Cada manifesto é processado separadamente;
 o índice retém só identidade, caminho, locales e referências necessárias.
@@ -141,8 +143,10 @@ registro; os testes constroem sua instância isolada.
 
 `knowledge/` e `knowledge-test/` seguem o mesmo contrato. O primeiro é a fonte
 oficial; o segundo reúne exemplos completos para testes de integração e autoria,
-sem certificação factual. Cada validação recebe uma única raiz e resolve somente
-seus arquivos e referências. Não há fallback ou combinação dos acervos.
+sem certificação factual. Cada validação combina um editorial com a base única
+`knowledge-taxonomies/`; ambos resolvem no mesmo índice. Os editoriais não são
+combinados. Colisões de ID falham, sem precedência entre fontes.
+Contrato: [composição](source-composition.md).
 
 Fatos desconhecidos são omitidos na autoria. Completar um cadastro não exige
 inventar nome científico, rank, natureza ou fonte. A publicação exige os campos

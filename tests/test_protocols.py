@@ -16,7 +16,7 @@ from tools.schemas import LOCALES, Catalog, SchemaStore
 from tools.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
-BASE = "clinical/protocol/editorial/"
+BASE = "knowledge/clinical/protocol/editorial/"
 
 
 def obj(value: JSONValue) -> dict[str, JSONValue]:
@@ -33,8 +33,8 @@ class ProtocolTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name) / "knowledge"
-        shutil.copytree(REPO / "tests/fixtures/protocols/knowledge", self.root)
+        self.root = Path(self.temp.name)
+        shutil.copytree(REPO / "tests/fixtures/protocols", self.root, dirs_exist_ok=True)
         self.catalog = Catalog(SchemaStore(REPO))
 
     def value(self, name: str = "sequence") -> dict[str, JSONValue]:
@@ -57,7 +57,7 @@ class ProtocolTests(unittest.TestCase):
         self.write(entity)
 
     def report(self) -> Report:
-        return validate(self.root, self.catalog)
+        return validate(self.root / "knowledge", self.catalog)
 
     def ids(self) -> tuple[str, ...]:
         return tuple(
@@ -68,7 +68,7 @@ class ProtocolTests(unittest.TestCase):
 
     def publish(self, locale: str = "pt-BR", ids: tuple[str, ...] | None = None) -> Report:
         return validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=self.ids() if ids is None else ids,
@@ -413,7 +413,10 @@ class ProtocolTests(unittest.TestCase):
 
     def test_route_vocabulary_must_allow_protocol_profile(self) -> None:
         self.step_change("dosages", [self.dosage()])
-        p = self.root / "catalog/products/taxonomies/administration-routes/_entity.json"
+        p = (
+            self.root
+            / "knowledge-taxonomies/catalog/products/taxonomies/administration-routes/_entity.json"
+        )
         value = obj(read_json(self.root, p.relative_to(self.root).as_posix()))
         obj(value["data"])["scope"] = ["catalog.product"]
         p.write_text(json.dumps(value))
@@ -437,7 +440,7 @@ class ProtocolTests(unittest.TestCase):
             self.write(original)
 
     def test_manifest_path_must_be_in_protocol_domain(self) -> None:
-        (self.root / BASE / "sequence").rename(self.root / "misplaced")
+        (self.root / BASE / "sequence").rename(self.root / "knowledge/misplaced")
         self.error("protocol.path_root")
 
     def test_validation_does_not_use_network(self) -> None:
@@ -462,9 +465,17 @@ class ProtocolTests(unittest.TestCase):
         self.error("editorial.review", self.publish())
 
     def test_model_examples_use_production_cli(self) -> None:
-        root = REPO / "authoring/examples/protocols/enriched/knowledge"
+        root = REPO / "authoring/examples/protocols/enriched"
         result = subprocess.run(
-            [sys.executable, "-m", "tools.cli", "--root", str(root), "--mode", "authoring"],
+            [
+                sys.executable,
+                "-m",
+                "tools.cli",
+                "--root",
+                str(root / "knowledge"),
+                "--mode",
+                "authoring",
+            ],
             capture_output=True,
             text=True,
             check=False,
@@ -527,7 +538,7 @@ class ProtocolTests(unittest.TestCase):
             "sources": [{"id": "evidence", "title": "Medição ilustrativa"}],
             "data": {"taxonId": "taxon-species"},
         }
-        path = "biomedical/life/editorial/animal/_entity.json"
+        path = "knowledge/biomedical/life/editorial/animal/_entity.json"
         (self.root / path).parent.mkdir(parents=True)
         age: dict[str, JSONValue] = {"basis": "calendar", "min": 1, "max": 3, "unit": "month"}
         obj(value["data"])["features"] = {
@@ -566,11 +577,11 @@ class ProtocolTests(unittest.TestCase):
         self.error("reference.source")
 
     def test_minimal_authoring_model_has_no_invented_sequence(self) -> None:
-        root = REPO / "authoring/examples/protocols/minimal/knowledge"
-        result = validate(root, Catalog(SchemaStore(REPO)))
+        root = REPO / "authoring/examples/protocols/minimal"
+        result = validate(root / "knowledge", Catalog(SchemaStore(REPO)))
         self.assertTrue(result.valid, result.to_dict())
         result = validate(
-            root,
+            root / "knowledge",
             Catalog(SchemaStore(REPO)),
             mode="publication",
             ids=("example-protocol",),

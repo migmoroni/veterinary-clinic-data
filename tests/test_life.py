@@ -15,15 +15,15 @@ from tools.schemas import Catalog, SchemaStore
 from tools.validation import INSPECTORS, validate
 
 REPO = Path(__file__).resolve().parents[1]
-BASE = "biomedical/life/taxonomies/biological"
+BASE = "knowledge-taxonomies/biomedical/life/taxonomies/biological"
 ROOT = BASE + "/root"
 GENUS = ROOT + "/organizational/genus"
 SPECIES = GENUS + "/species"
 DOMESTIC = SPECIES + "/domestic"
 CLASSIFICATION = DOMESTIC + "/breeds"
-BREED = "biomedical/life/editorial/root/organizational/genus/species/domestic/breed"
+BREED = "knowledge/biomedical/life/editorial/root/organizational/genus/species/domestic/breed"
 VARIETY = BREED + "/variety"
-ANIMAL = "biomedical/life/editorial/animals/domestic"
+ANIMAL = "knowledge/biomedical/life/editorial/animals/domestic"
 SYNONYM = DOMESTIC + "/synonyms/alternate"
 
 
@@ -39,8 +39,8 @@ class LifeTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name) / "knowledge"
-        shutil.copytree(REPO / "tests/fixtures/life/knowledge", self.root)
+        self.root = Path(self.temp.name)
+        shutil.copytree(REPO / "tests/fixtures/life", self.root, dirs_exist_ok=True)
         self.catalog = Catalog(
             SchemaStore(REPO, include_tests=True), REPO / "tests/contracts/profiles.json"
         )
@@ -66,7 +66,7 @@ class LifeTests(unittest.TestCase):
         self.update(folder, entity)
 
     def check_error(self, code: str, pointer: str | None = None) -> None:
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertFalse(report.valid, report.to_dict())
         errors = [error for error in report.diagnostics if error.code == code]
         self.assertTrue(errors, report.to_dict())
@@ -77,7 +77,7 @@ class LifeTests(unittest.TestCase):
         )
 
     def test_taxa_animals_breeds_and_closed_publication(self) -> None:
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         values = [
             self.value(str(p.parent.relative_to(self.root)))
@@ -90,7 +90,7 @@ class LifeTests(unittest.TestCase):
         self.assertEqual(counts["life.breed-classification"], 1)
         self.assertEqual(report.entities, 14)
         report = validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             locale="pt-BR",
@@ -115,7 +115,9 @@ class LifeTests(unittest.TestCase):
         assert isinstance(data, dict)
         del data["taxonRank"]
         self.update(GENUS, value)
-        self.assertTrue(validate(self.root, self.catalog, inspectors=self.rules).valid)
+        self.assertTrue(
+            validate(self.root / "knowledge", self.catalog, inspectors=self.rules).valid
+        )
         data["taxonRank"] = "breed"
         self.update(GENUS, value)
         self.check_error("schema.enum", "/data/taxonRank")
@@ -144,7 +146,7 @@ class LifeTests(unittest.TestCase):
 
     def test_taxonomic_parent_is_independent_of_folder(self) -> None:
         self.change(DOMESTIC, "parentNameUsageID", "taxon-genus")
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
 
     def test_nested_definition_does_not_infer_parent(self) -> None:
@@ -153,11 +155,11 @@ class LifeTests(unittest.TestCase):
         assert isinstance(data, dict)
         del data["parentNameUsageID"]
         self.update(GENUS, value)
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
 
     def test_taxon_definition_stays_inside_taxonomies(self) -> None:
-        target = self.root / "biomedical/life/editorial/classification"
+        target = self.root / "knowledge/biomedical/life/editorial/classification"
         shutil.move(self.root / ROOT, target)
         self.check_error("life.path_root")
 
@@ -165,20 +167,20 @@ class LifeTests(unittest.TestCase):
         original = self.value(ANIMAL)
         target = self.root / BREED / "nested-animal"
         shutil.move(self.root / ANIMAL, target)
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         self.assertEqual(self.value(BREED + "/nested-animal"), original)
 
     def test_move_without_reclassification_preserves_consumers_and_ids(self) -> None:
-        original = self.value("catalog/products/sample")
+        original = self.value("knowledge/catalog/products/sample")
         before = self.value(BREED)
-        target = "biomedical/life/editorial/another-group/renamed-breed"
+        target = "knowledge/biomedical/life/editorial/another-group/renamed-breed"
         (self.root / target).parent.mkdir(parents=True)
         shutil.move(self.root / BREED, self.root / target)
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         self.assertEqual(self.value(target), before)
-        self.assertEqual(self.value("catalog/products/sample"), original)
+        self.assertEqual(self.value("knowledge/catalog/products/sample"), original)
 
     def test_renaming_and_translation_preserve_references(self) -> None:
         for folder in (DOMESTIC, BREED):
@@ -187,7 +189,7 @@ class LifeTests(unittest.TestCase):
             assert isinstance(localized, dict) and isinstance(localized["name"], dict)
             localized["name"]["pt-BR"] = "Nome revisado"
             self.update(folder, entity)
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
 
     def test_duplicate_identity(self) -> None:
@@ -246,7 +248,7 @@ class LifeTests(unittest.TestCase):
         self.check_error("reference.source", "/data/nameAccordingToSourceId")
 
     def test_partial_measurement_and_variable_origin_are_explicit(self) -> None:
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         self.assertNotIn("max", json.dumps(self.value(BREED)))
         self.assertNotIn('"varied"', json.dumps(self.value(ANIMAL)))
@@ -314,7 +316,7 @@ class LifeTests(unittest.TestCase):
                 }
             ],
         )
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         self.assertEqual(self.value(SPECIES)["id"], "taxon-species")
         self.change(
@@ -341,7 +343,7 @@ class LifeTests(unittest.TestCase):
 
     def test_publication_does_not_infer_translation_or_selection(self) -> None:
         report = validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=("breed-example",),
@@ -355,9 +357,11 @@ class LifeTests(unittest.TestCase):
         value = self.value(ROOT)
         value["localizedContent"] = {"name": {}}
         self.update(ROOT, value)
-        self.assertTrue(validate(self.root, self.catalog, inspectors=self.rules).valid)
+        self.assertTrue(
+            validate(self.root / "knowledge", self.catalog, inspectors=self.rules).valid
+        )
         report = validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=("taxon-root",),
@@ -436,7 +440,7 @@ class LifeTests(unittest.TestCase):
                 ]
             },
         )
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
 
     def test_classifications_resolve_concepts_scope_and_cardinality(self) -> None:
@@ -445,7 +449,7 @@ class LifeTests(unittest.TestCase):
             "classifications",
             [{"vocabularyId": "life-morphology", "conceptIds": ["brachycephalic"]}],
         )
-        report = validate(self.root, self.catalog, inspectors=self.rules)
+        report = validate(self.root / "knowledge", self.catalog, inspectors=self.rules)
         self.assertTrue(report.valid, report.to_dict())
         cases: tuple[tuple[dict[str, JSONValue], str], ...] = (
             ({"vocabularyId": "life-morphology", "conceptIds": ["missing"]}, "concept.missing"),
@@ -486,7 +490,7 @@ class LifeTests(unittest.TestCase):
 
     def test_publication_requires_the_selected_taxonomy(self) -> None:
         report = validate(
-            self.root,
+            self.root / "knowledge",
             self.catalog,
             mode="publication",
             ids=("animal-example",),

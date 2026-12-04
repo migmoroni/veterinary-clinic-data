@@ -10,12 +10,18 @@ from typing import TextIO
 from tools.io import Diagnostic, InputError, JSONValue
 from tools.model import Report
 from tools.schemas import Catalog, SchemaStore
+from tools.sources import Sources
 from tools.validation import validate
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verificar a fonte de conhecimento local")
-    parser.add_argument("--root", type=Path, default=Path("knowledge"))
+    parser.add_argument(
+        "--root",
+        type=Path,
+        default=Path("knowledge"),
+        help="Editorial knowledge ou knowledge-test; usa knowledge-taxonomies irmã",
+    )
     parser.add_argument("--mode", choices=("authoring", "publication"), default="authoring")
     parser.add_argument("--id", action="append", default=[], dest="ids")
     parser.add_argument("--locale")
@@ -32,7 +38,10 @@ def main() -> int:
     try:
         if arguments.media_inventory is not None:
             destination = arguments.media_inventory.resolve()
-            if destination.is_relative_to(arguments.root.resolve()):
+            if any(
+                destination.is_relative_to(root.resolve())
+                for root in Sources(arguments.root).protected_roots
+            ):
                 raise InputError(
                     Diagnostic(
                         "output.source",

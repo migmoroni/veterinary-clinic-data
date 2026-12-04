@@ -21,3 +21,7 @@ mise run knowledge:check -- --root authoring/examples/editorial/knowledge --mode
 O [contrato editorial](../../../docs/editorial-contract.md) define autoria real,
 revisão, fontes, direitos, variantes e os limites da inspeção de formatos.
 Para iniciar uma entidade real, gere IDs novos e informe seus próprios metadados.
+
+Cada exemplo completo usa um par de pastas irmãs: `knowledge/` para objetos
+e `knowledge-taxonomies/` para classificações e registro de seções. Valide
+com `--root <exemplo>/knowledge`; mantenha o par ao copiar um exemplo.

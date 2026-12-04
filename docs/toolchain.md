@@ -3,7 +3,7 @@
 O runtime é **CPython 3.14.10**, selecionado em `mise.toml`. As dependências
 foram revisadas e instaladas no ambiente virtual local, com versões exatas e
 hashes em `requirements.txt` e `requirements-dev.txt`, para Linux x86_64.
-A [revisão de segurança e licenças](dependency-review.md) registra os 14 pacotes.
+A [revisão de segurança e licenças](dependency-review.md) registra os pacotes fixados e o DuckDB usado na prova de leitura.
 
 O preparo inicial é uma ação explícita do operador:
 
@@ -57,8 +57,11 @@ a CLI verifica também o perfil e as relações. O snippet
 `.vscode/knowledge.code-snippets` gera um UUID novo, exige escolher um perfil
 e preencher seu corpo.
 
-DuckDB participa da prova na fase 10. Este ambiente não importa o pipeline,
-o código ou as dependências do servidor Rails.
+DuckDB 2.0.1 participa da prova direta de leitura, como dependência de desenvolvimento
+fixada localmente. Este ambiente não importa código do pipeline Rails.
+`check:duckdb` verifica fontes e exemplos, `check:scale` executa os cenários integrais
+e `check:handoff` confere hashes, projeções, campos exercitados e documentação.
+O [contrato de entrega](knowledge-source-contract.md) reúne as interfaces e limites.
 
 Os gates dos acervos são `mise run check:corpus` (contratos e referências das duas
 raízes) e `mise run check:publication` (seleções de teste e prontidão por locale).

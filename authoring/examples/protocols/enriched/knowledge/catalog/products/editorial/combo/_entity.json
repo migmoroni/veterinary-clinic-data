@@ -209,7 +209,11 @@
         "sourceId": "evidence",
         "id": "authorization-2"
       }
-    ]
+    ],
+    "therapeuticSpectrum": {
+      "kind": "narrow",
+      "sourceId": "evidence"
+    }
   },
   "localizedContent": {
     "name": {

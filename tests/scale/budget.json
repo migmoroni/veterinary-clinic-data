@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "referenceHardware": {
+    "cpu": "Intel Core i5-12450H",
+    "memoryGiB": 31,
+    "storage": "local NVMe filesystem; Linux x86_64"
+  },
+  "duckdbVersion": "2.0.1",
+  "duckdbMemoryMiB": 512,
+  "maxRssMiB": 1536,
+  "maxTemporaryMiB": 4096,
+  "threads": 2,
+  "batchSize": 64,
+  "metadata": {
+    "minimumEntities": 50000,
+    "minimumJsonBytes": 524288000,
+    "generationTimeoutSeconds": 600,
+    "validationTimeoutSeconds": 1800,
+    "readingTimeoutSeconds": 600
+  },
+  "media": {
+    "minimumBytes": 1073741824,
+    "minimumSmallFiles": 2000,
+    "generationTimeoutSeconds": 600,
+    "validationTimeoutSeconds": 900,
+    "readingTimeoutSeconds": 600
+  }
+}

@@ -1,0 +1,2711 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "knowledge.vocabulary": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "scope": [
+          "VARCHAR"
+        ],
+        "purpose": "VARCHAR",
+        "structure": "VARCHAR",
+        "selection": {
+          "min": "BIGINT",
+          "max": "BIGINT"
+        },
+        "concepts": [
+          "JSON"
+        ]
+      }
+    },
+    "geo.place": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "kind": "VARCHAR",
+        "parentId": "VARCHAR",
+        "centroid": {
+          "latitude": "DOUBLE",
+          "longitude": "DOUBLE"
+        }
+      }
+    },
+    "life.taxon": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "scientificName": "VARCHAR",
+        "taxonRank": "VARCHAR",
+        "taxonomicStatus": "VARCHAR",
+        "parentNameUsageID": "VARCHAR",
+        "acceptedNameUsageID": "VARCHAR",
+        "nameAccordingToSourceId": "VARCHAR",
+        "nomenclaturalCode": "VARCHAR",
+        "externalMatches": [
+          {
+            "relation": "VARCHAR",
+            "identifier": {
+              "system": "VARCHAR",
+              "value": "VARCHAR",
+              "version": "VARCHAR",
+              "sourceId": "VARCHAR"
+            }
+          }
+        ]
+      }
+    },
+    "life.breed-classification": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "taxonId": "VARCHAR"
+      }
+    },
+    "life.breed": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "kind": "VARCHAR",
+        "classificationId": "VARCHAR",
+        "parentBreedId": "VARCHAR",
+        "features": {
+          "origin": {
+            "status": "VARCHAR",
+            "placeIds": [
+              "VARCHAR"
+            ]
+          },
+          "size": {
+            "vocabularyId": "VARCHAR",
+            "conceptIds": [
+              "VARCHAR"
+            ]
+          },
+          "measurements": [
+            {
+              "kind": "VARCHAR",
+              "range": {
+                "min": "DOUBLE",
+                "max": "DOUBLE",
+                "unit": "VARCHAR"
+              },
+              "context": {
+                "sex": "VARCHAR",
+                "lifeStage": "VARCHAR",
+                "age": {
+                  "basis": "VARCHAR",
+                  "unit": "VARCHAR",
+                  "min": "DOUBLE",
+                  "max": "DOUBLE"
+                }
+              },
+              "sourceId": "VARCHAR"
+            }
+          ]
+        },
+        "classifications": [
+          {
+            "vocabularyId": "VARCHAR",
+            "conceptIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      }
+    },
+    "life.animal": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "taxonId": "VARCHAR",
+        "classifications": [
+          {
+            "vocabularyId": "VARCHAR",
+            "conceptIds": [
+              "VARCHAR"
+            ]
+          }
+        ],
+        "features": {
+          "origin": {
+            "status": "VARCHAR",
+            "placeIds": [
+              "VARCHAR"
+            ]
+          },
+          "size": {
+            "vocabularyId": "VARCHAR",
+            "conceptIds": [
+              "VARCHAR"
+            ]
+          },
+          "measurements": [
+            {
+              "kind": "VARCHAR",
+              "range": {
+                "min": "DOUBLE",
+                "max": "DOUBLE",
+                "unit": "VARCHAR"
+              },
+              "context": {
+                "sex": "VARCHAR",
+                "lifeStage": "VARCHAR",
+                "age": {
+                  "basis": "VARCHAR",
+                  "unit": "VARCHAR",
+                  "min": "DOUBLE",
+                  "max": "DOUBLE"
+                }
+              },
+              "sourceId": "VARCHAR"
+            }
+          ]
+        }
+      }
+    },
+    "substance.definition": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "nature": "VARCHAR",
+        "compositionKind": "VARCHAR",
+        "definitionSourceId": "VARCHAR",
+        "names": [
+          {
+            "system": "VARCHAR",
+            "text": "VARCHAR",
+            "language": "VARCHAR",
+            "sourceId": "VARCHAR",
+            "status": "VARCHAR",
+            "code": "VARCHAR"
+          }
+        ],
+        "classifications": [
+          {
+            "system": "VARCHAR",
+            "code": "VARCHAR",
+            "version": "VARCHAR",
+            "sourceId": "VARCHAR",
+            "conceptId": "VARCHAR",
+            "relation": "VARCHAR"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "VARCHAR",
+            "substanceId": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "externalMatches": [
+          {
+            "relation": "VARCHAR",
+            "identifier": {
+              "system": "VARCHAR",
+              "value": "VARCHAR",
+              "version": "VARCHAR",
+              "sourceId": "VARCHAR"
+            }
+          }
+        ]
+      }
+    },
+    "condition.monograph": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "definitionSourceId": "VARCHAR",
+        "classifications": [
+          {
+            "selection": {
+              "vocabularyId": "VARCHAR",
+              "conceptIds": [
+                "VARCHAR"
+              ]
+            },
+            "sourceId": "VARCHAR",
+            "context": {
+              "scope": "VARCHAR",
+              "placeIds": [
+                "VARCHAR"
+              ],
+              "asOf": "VARCHAR"
+            }
+          }
+        ],
+        "relevantTaxa": [
+          {
+            "taxonId": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "etiologicAgents": [
+          {
+            "taxonId": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "causativeSubstances": [
+          {
+            "substanceId": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "externalMatches": [
+          {
+            "relation": "VARCHAR",
+            "identifier": {
+              "system": "VARCHAR",
+              "value": "VARCHAR",
+              "version": "VARCHAR",
+              "sourceId": "VARCHAR"
+            }
+          }
+        ],
+        "meshClassifications": [
+          {
+            "conceptId": "VARCHAR",
+            "relation": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ]
+      }
+    },
+    "catalog.organization": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "definitionSourceId": "VARCHAR",
+        "website": "VARCHAR",
+        "contacts": [
+          {
+            "purpose": "VARCHAR",
+            "email": "VARCHAR",
+            "telephone": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "locations": [
+          {
+            "placeId": "VARCHAR",
+            "address": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "serviceAreas": [
+          {
+            "placeId": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "categories": {
+          "vocabularyId": "VARCHAR",
+          "conceptIds": [
+            "VARCHAR"
+          ]
+        },
+        "classifications": [
+          {
+            "selection": {
+              "vocabularyId": "VARCHAR",
+              "conceptIds": [
+                "VARCHAR"
+              ]
+            },
+            "sourceId": "VARCHAR",
+            "context": {
+              "scope": "VARCHAR",
+              "placeIds": [
+                "VARCHAR"
+              ],
+              "asOf": "VARCHAR"
+            }
+          }
+        ]
+      }
+    },
+    "catalog.product": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "kind": "VARCHAR",
+        "definitionSourceId": "VARCHAR",
+        "contentUnit": "VARCHAR",
+        "categories": {
+          "vocabularyId": "VARCHAR",
+          "conceptIds": [
+            "VARCHAR"
+          ]
+        },
+        "classifications": [
+          {
+            "selection": {
+              "vocabularyId": "VARCHAR",
+              "conceptIds": [
+                "VARCHAR"
+              ]
+            },
+            "sourceId": "VARCHAR",
+            "context": {
+              "scope": "VARCHAR",
+              "placeIds": [
+                "VARCHAR"
+              ],
+              "asOf": "VARCHAR"
+            }
+          }
+        ],
+        "organizations": [
+          {
+            "organizationId": "VARCHAR",
+            "role": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "applicableTaxa": [
+          {
+            "taxonId": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "targets": [
+          {
+            "target": {
+              "id": "VARCHAR",
+              "profile": "VARCHAR",
+              "vocabularyId": "VARCHAR",
+              "conceptIds": [
+                "VARCHAR"
+              ]
+            },
+            "purpose": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "formulation": {
+          "form": {
+            "vocabularyId": "VARCHAR",
+            "conceptIds": [
+              "VARCHAR"
+            ]
+          },
+          "routes": {
+            "vocabularyId": "VARCHAR",
+            "conceptIds": [
+              "VARCHAR"
+            ]
+          },
+          "components": [
+            {
+              "id": "VARCHAR",
+              "substanceId": "VARCHAR",
+              "role": "VARCHAR",
+              "sourceId": "VARCHAR",
+              "strength": {
+                "numerator": {
+                  "value": "DOUBLE",
+                  "unit": "VARCHAR"
+                },
+                "denominator": {
+                  "value": "DOUBLE",
+                  "unit": "VARCHAR"
+                }
+              }
+            }
+          ]
+        },
+        "presentations": [
+          {
+            "id": "VARCHAR",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "packageCount": "BIGINT",
+            "content": {
+              "value": "DOUBLE",
+              "unit": "VARCHAR"
+            },
+            "sourceId": "VARCHAR",
+            "gtin": "VARCHAR",
+            "availability": [
+              {
+                "placeId": "VARCHAR",
+                "status": "VARCHAR",
+                "asOf": "VARCHAR",
+                "sourceId": "VARCHAR"
+              }
+            ]
+          }
+        ],
+        "authorizations": [
+          {
+            "identifier": {
+              "system": "VARCHAR",
+              "value": "VARCHAR",
+              "version": "VARCHAR",
+              "sourceId": "VARCHAR"
+            },
+            "authorityId": "VARCHAR",
+            "holderId": "VARCHAR",
+            "jurisdictionId": "VARCHAR",
+            "sourceId": "VARCHAR",
+            "presentationIds": [
+              "VARCHAR"
+            ],
+            "id": "VARCHAR"
+          }
+        ],
+        "marketAreas": [
+          {
+            "placeId": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "applicableLifeStages": [
+          {
+            "stage": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "therapeuticSpectrum": {
+          "kind": "VARCHAR",
+          "sourceId": "VARCHAR"
+        },
+        "regulatory": [
+          {
+            "conceptId": "VARCHAR",
+            "jurisdictionId": "VARCHAR",
+            "authorityId": "VARCHAR",
+            "asOf": "VARCHAR",
+            "sourceId": "VARCHAR",
+            "scope": {
+              "level": "VARCHAR",
+              "presentationIds": [
+                "VARCHAR"
+              ]
+            },
+            "authorizationId": "VARCHAR",
+            "validFrom": "VARCHAR",
+            "validUntil": "VARCHAR",
+            "notes": {
+              "pt-BR": "VARCHAR",
+              "pt-PT": "VARCHAR",
+              "gn-PY": "VARCHAR",
+              "en-US": "VARCHAR",
+              "es-ES": "VARCHAR",
+              "fr-FR": "VARCHAR"
+            }
+          }
+        ]
+      }
+    },
+    "clinical.protocol": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "kind": "VARCHAR",
+        "definitionSourceId": "VARCHAR",
+        "applicability": [
+          {
+            "subject": {
+              "id": "VARCHAR",
+              "profile": "VARCHAR"
+            },
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "productOptions": [
+          {
+            "productId": "VARCHAR",
+            "presentationId": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "substanceOptions": [
+          {
+            "substanceId": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "indications": [
+          {
+            "conditionId": "VARCHAR",
+            "sourceId": "VARCHAR"
+          }
+        ],
+        "start": {
+          "kind": "VARCHAR",
+          "age": {
+            "basis": "VARCHAR",
+            "unit": "VARCHAR",
+            "min": "DOUBLE",
+            "max": "DOUBLE"
+          },
+          "sourceId": "VARCHAR",
+          "conditionId": "VARCHAR"
+        },
+        "steps": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "localizedContent": {
+              "name": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "summary": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "sourceId": "VARCHAR",
+            "intervalToNext": {
+              "basis": "VARCHAR",
+              "unit": "VARCHAR",
+              "value": "DOUBLE"
+            },
+            "dosages": [
+              {
+                "target": {
+                  "id": "VARCHAR",
+                  "profile": "VARCHAR"
+                },
+                "amount": {
+                  "value": "DOUBLE",
+                  "unit": "VARCHAR"
+                },
+                "perBodyMass": {
+                  "value": "DOUBLE",
+                  "unit": "VARCHAR"
+                },
+                "route": {
+                  "vocabularyId": "VARCHAR",
+                  "conceptId": "VARCHAR"
+                },
+                "sourceId": "VARCHAR"
+              }
+            ]
+          }
+        ],
+        "ending": {
+          "kind": "VARCHAR",
+          "fromStepId": "VARCHAR",
+          "mode": "VARCHAR",
+          "additionalCycles": "BIGINT"
+        },
+        "courseDuration": {
+          "period": {
+            "basis": "VARCHAR",
+            "unit": "VARCHAR",
+            "value": "DOUBLE"
+          },
+          "sourceId": "VARCHAR"
+        },
+        "review": {
+          "reviewer": "VARCHAR",
+          "reviewedOn": "VARCHAR",
+          "sourceIds": [
+            "VARCHAR"
+          ]
+        }
+      }
+    },
+    "knowledge.mesh-concept": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "code": "VARCHAR",
+        "version": "VARCHAR",
+        "sourceId": "VARCHAR",
+        "broaderIds": [
+          "VARCHAR"
+        ],
+        "treeNumbers": [
+          "VARCHAR"
+        ]
+      }
+    },
+    "substance.chebi-class": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "code": "VARCHAR",
+        "version": "VARCHAR",
+        "sourceId": "VARCHAR",
+        "kind": "VARCHAR",
+        "parentIds": [
+          "VARCHAR"
+        ],
+        "roleIds": [
+          "VARCHAR"
+        ]
+      }
+    },
+    "catalog.regulatory-concept": {
+      "id": "VARCHAR",
+      "profile": "VARCHAR",
+      "schemaVersion": "BIGINT",
+      "identifiers": [
+        {
+          "system": "VARCHAR",
+          "value": "VARCHAR",
+          "version": "VARCHAR",
+          "sourceId": "VARCHAR"
+        }
+      ],
+      "sources": [
+        {
+          "id": "VARCHAR",
+          "title": "VARCHAR",
+          "url": "VARCHAR",
+          "authors": [
+            "VARCHAR"
+          ],
+          "license": {
+            "name": "VARCHAR",
+            "url": "VARCHAR"
+          },
+          "published": "VARCHAR",
+          "accessed": "VARCHAR"
+        }
+      ],
+      "localizedContent": {
+        "name": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        },
+        "aliases": {
+          "pt-BR": [
+            "VARCHAR"
+          ],
+          "pt-PT": [
+            "VARCHAR"
+          ],
+          "gn-PY": [
+            "VARCHAR"
+          ],
+          "en-US": [
+            "VARCHAR"
+          ],
+          "es-ES": [
+            "VARCHAR"
+          ],
+          "fr-FR": [
+            "VARCHAR"
+          ]
+        },
+        "summary": {
+          "pt-BR": "VARCHAR",
+          "pt-PT": "VARCHAR",
+          "gn-PY": "VARCHAR",
+          "en-US": "VARCHAR",
+          "es-ES": "VARCHAR",
+          "fr-FR": "VARCHAR"
+        }
+      },
+      "editorial": {
+        "documents": {
+          "pt-BR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "pt-PT": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "gn-PY": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "en-US": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "es-ES": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          },
+          "fr-FR": {
+            "id": "VARCHAR",
+            "path": "VARCHAR",
+            "status": "VARCHAR",
+            "sectionSources": "MAP(VARCHAR, VARCHAR[])"
+          }
+        },
+        "resources": [
+          {
+            "id": "VARCHAR",
+            "kind": "VARCHAR",
+            "use": "VARCHAR",
+            "variants": [
+              {
+                "path": "VARCHAR",
+                "mimeType": "VARCHAR",
+                "locale": "VARCHAR"
+              }
+            ],
+            "localizedContent": {
+              "alt": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              },
+              "caption": {
+                "pt-BR": "VARCHAR",
+                "pt-PT": "VARCHAR",
+                "gn-PY": "VARCHAR",
+                "en-US": "VARCHAR",
+                "es-ES": "VARCHAR",
+                "fr-FR": "VARCHAR"
+              }
+            },
+            "creators": [
+              "VARCHAR"
+            ],
+            "license": {
+              "name": "VARCHAR",
+              "url": "VARCHAR"
+            },
+            "sourceIds": [
+              "VARCHAR"
+            ]
+          }
+        ]
+      },
+      "data": {
+        "system": "VARCHAR",
+        "code": "VARCHAR",
+        "codeOrigin": "VARCHAR",
+        "version": "VARCHAR",
+        "kind": "VARCHAR",
+        "authorityId": "VARCHAR",
+        "jurisdictionIds": [
+          "VARCHAR"
+        ],
+        "sourceId": "VARCHAR",
+        "broaderIds": [
+          "VARCHAR"
+        ],
+        "assignmentMode": "VARCHAR"
+      }
+    }
+  }
+}

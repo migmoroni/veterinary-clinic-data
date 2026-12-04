@@ -76,3 +76,28 @@ Markdown usa o parser CommonMark, com HTML desabilitado. A configuração segue 
 [orientação de segurança do projeto](https://markdown-it-py.readthedocs.io/en/latest/security.html).
 Na fase 01 ele verifica links dos documentos e modelos, sem processar o acervo
 ativo ou implementar seu contrato editorial. Não há plugins adicionais.
+
+## DuckDB Na Prova De Leitura
+
+DuckDB 2.0.1 é a versão prevista na fase 10 e já fixada no workspace do servidor.
+O pin local pertence a `requirements-dev.txt`: o validador de autoria não exige
+DuckDB em produção. A instalação no ambiente de dados foi autorizada pelo usuário e concluída
+com o wheel fixado, sem extras ou dependências adicionais.
+
+Consulta de procedência em 2026-12-04:
+
+- Publicação oficial: [duckdb 2.0.1 no PyPI](https://pypi.org/project/duckdb/2.0.1/).
+  DuckDB Foundation; projeto [duckdb-python](https://github.com/duckdb/duckdb-python).
+- Licença MIT; Python >= 3.11, com compatibilidade declarada para Python 3.14.
+- Wheel Linux x86_64 `duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl`.
+  SHA-256 `39ffeb136abed770a496e5592a464f18a07b1543e7ddb1ff6453215e179f1647`,
+  conferido com o metadado oficial e com o pin do servidor.
+- A versão não está retirada; a API do PyPI não retornou vulnerabilidades.
+  Essa consulta não certifica ausência de falhas e não constitui nova auditoria OSV.
+- Nenhum extra (`all`, pandas, numpy ou pyarrow) é necessário. O wheel não tem
+  dependências de runtime obrigatórias adicionais.
+
+O comando proposto usa somente wheels, versão e hash exatos, sem resolução de
+dependências ou compilação. As extensões e configurações de leitura seguirão a
+[documentação de segurança do DuckDB](https://duckdb.org/docs/2.0/operations_manual/securing_duckdb/overview).
+Nenhum SQL vem dos dados de autoria. O ensaio não importa o pipeline Rails.

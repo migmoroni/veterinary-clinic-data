@@ -118,7 +118,11 @@
         "sourceId": "evidence",
         "gtin": "95200002"
       }
-    ]
+    ],
+    "therapeuticSpectrum": {
+      "kind": "narrow",
+      "sourceId": "evidence"
+    }
   },
   "localizedContent": {
     "name": {

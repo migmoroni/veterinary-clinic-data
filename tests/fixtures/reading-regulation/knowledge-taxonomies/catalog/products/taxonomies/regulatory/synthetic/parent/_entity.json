@@ -1,0 +1,29 @@
+{
+  "id": "reading-reg-parent",
+  "profile": "catalog.regulatory-concept",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "en-US": "Synthetic regulatory parent"
+    }
+  },
+  "sources": [
+    {
+      "id": "synthetic",
+      "title": "Synthetic contract witness"
+    }
+  ],
+  "data": {
+    "system": "https://example.org/regulation",
+    "code": "parent",
+    "codeOrigin": "local",
+    "version": "1",
+    "kind": "controlSchedule",
+    "authorityId": "org-authority-us",
+    "jurisdictionIds": [
+      "br"
+    ],
+    "sourceId": "synthetic",
+    "assignmentMode": "direct"
+  }
+}

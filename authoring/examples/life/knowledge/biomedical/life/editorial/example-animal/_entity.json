@@ -3,7 +3,20 @@
   "profile": "life.animal",
   "schemaVersion": 1,
   "data": {
-    "taxonId": "example-species"
+    "taxonId": "example-species",
+    "features": {
+      "origin": {
+        "status": "unknown"
+      }
+    },
+    "classifications": [
+      {
+        "vocabularyId": "reading-life-classes",
+        "conceptIds": [
+          "synthetic"
+        ]
+      }
+    ]
   },
   "localizedContent": {
     "name": {

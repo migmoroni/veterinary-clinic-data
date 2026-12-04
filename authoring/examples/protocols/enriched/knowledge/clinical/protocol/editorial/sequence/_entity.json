@@ -82,6 +82,14 @@
       "sourceIds": [
         "evidence"
       ]
+    },
+    "courseDuration": {
+      "period": {
+        "basis": "elapsed",
+        "value": 2,
+        "unit": "d"
+      },
+      "sourceId": "evidence"
     }
   },
   "localizedContent": {

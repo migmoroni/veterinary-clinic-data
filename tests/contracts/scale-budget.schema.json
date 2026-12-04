@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "referenceHardware": {
+      "type": "object",
+      "properties": {
+        "cpu": {
+          "type": "string",
+          "minLength": 1
+        },
+        "memoryGiB": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "storage": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "cpu",
+        "memoryGiB",
+        "storage"
+      ],
+      "additionalProperties": false
+    },
+    "duckdbVersion": {
+      "const": "2.0.1"
+    },
+    "duckdbMemoryMiB": {
+      "const": 512
+    },
+    "maxRssMiB": {
+      "const": 1536
+    },
+    "maxTemporaryMiB": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "threads": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "batchSize": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "minimumEntities": {
+          "type": "integer",
+          "minimum": 50000
+        },
+        "minimumJsonBytes": {
+          "type": "integer",
+          "minimum": 524288000
+        },
+        "generationTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "validationTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "readingTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "minimumEntities",
+        "minimumJsonBytes",
+        "generationTimeoutSeconds",
+        "validationTimeoutSeconds",
+        "readingTimeoutSeconds"
+      ],
+      "additionalProperties": false
+    },
+    "media": {
+      "type": "object",
+      "properties": {
+        "minimumBytes": {
+          "type": "integer",
+          "minimum": 1073741824
+        },
+        "minimumSmallFiles": {
+          "type": "integer",
+          "minimum": 2000
+        },
+        "generationTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "validationTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "readingTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "minimumBytes",
+        "minimumSmallFiles",
+        "generationTimeoutSeconds",
+        "validationTimeoutSeconds",
+        "readingTimeoutSeconds"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "referenceHardware",
+    "duckdbVersion",
+    "duckdbMemoryMiB",
+    "maxRssMiB",
+    "maxTemporaryMiB",
+    "threads",
+    "batchSize",
+    "metadata",
+    "media"
+  ],
+  "additionalProperties": false
+}

@@ -6,7 +6,18 @@
     "scientificName": "Exemplus",
     "taxonRank": "genus",
     "taxonomicStatus": "accepted",
-    "nameAccordingToSourceId": "classification"
+    "nameAccordingToSourceId": "classification",
+    "nomenclaturalCode": "ICZN",
+    "externalMatches": [
+      {
+        "relation": "related",
+        "identifier": {
+          "system": "https://example.org/taxonomy",
+          "value": "example-taxon",
+          "sourceId": "classification"
+        }
+      }
+    ]
   },
   "localizedContent": {
     "name": {

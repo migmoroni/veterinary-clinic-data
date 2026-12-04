@@ -1,0 +1,33 @@
+{
+  "id": "reading-life-classes",
+  "profile": "knowledge.vocabulary",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "en-US": "Synthetic reading class",
+      "pt-BR": "Classificação sintética de leitura"
+    }
+  },
+  "data": {
+    "scope": [
+      "life.animal"
+    ],
+    "purpose": "Synthetic contract witness",
+    "structure": "list",
+    "selection": {
+      "min": 0
+    },
+    "concepts": [
+      {
+        "id": "synthetic",
+        "role": "concept",
+        "localizedContent": {
+          "name": {
+            "en-US": "Synthetic classification",
+            "pt-BR": "Classificação sintética"
+          }
+        }
+      }
+    ]
+  }
+}

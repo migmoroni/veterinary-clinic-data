@@ -7,7 +7,18 @@
     "taxonRank": "species",
     "taxonomicStatus": "accepted",
     "nameAccordingToSourceId": "classification",
-    "parentNameUsageID": "example-taxon"
+    "parentNameUsageID": "example-taxon",
+    "nomenclaturalCode": "ICZN",
+    "externalMatches": [
+      {
+        "relation": "related",
+        "identifier": {
+          "system": "https://example.org/taxonomy",
+          "value": "example-species",
+          "sourceId": "classification"
+        }
+      }
+    ]
   },
   "localizedContent": {
     "name": {

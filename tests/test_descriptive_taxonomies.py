@@ -39,7 +39,12 @@ class DescriptiveTaxonomyTests(unittest.TestCase):
     def publish(self, locale: str = "pt-BR", *, objects: bool = False) -> Report:
         ids: tuple[str, ...] = ("example-taxon", "example-species")
         if objects:
-            ids += ("animal-example", "example-breed", "example-species-breeds")
+            ids += (
+                "animal-example",
+                "example-breed",
+                "example-species-breeds",
+                "reading-life-classes",
+            )
         return validate(
             self.root / "knowledge", self.catalog, mode="publication", ids=ids, locale=locale
         )
@@ -49,7 +54,7 @@ class DescriptiveTaxonomyTests(unittest.TestCase):
         for locale in ("pt-BR", "en-US"):
             report = self.publish(locale)
             self.assertTrue(report.valid, report.to_dict())
-            self.assertEqual(report.entities, 3)
+            self.assertEqual(report.entities, 4)
             self.assertEqual(report.selected, 2)
 
     def test_objects_reference_the_descriptive_taxon_without_copying_it(self) -> None:

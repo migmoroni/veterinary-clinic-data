@@ -1,0 +1,20 @@
+{
+  "id": "br",
+  "profile": "geo.place",
+  "schemaVersion": 1,
+  "data": {
+    "kind": "country"
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "BR",
+      "en-US": "BR"
+    }
+  },
+  "identifiers": [
+    {
+      "system": "urn:iso:std:iso:3166",
+      "value": "BR"
+    }
+  ]
+}

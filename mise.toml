@@ -68,3 +68,12 @@ run = ".venv/bin/python -m tools.testing --pattern test_product_regulatory.py"
 
 [tasks."check:condition-taxonomy"]
 run = ".venv/bin/python -m tools.testing --pattern test_condition_taxonomy.py"
+
+[tasks."check:duckdb"]
+run = ".venv/bin/python -m tools.reading_gate"
+
+[tasks."check:scale"]
+run = ".venv/bin/python -m tools.scale"
+
+[tasks."check:handoff"]
+run = ".venv/bin/python -m tools.handoff"

@@ -1,7 +1,7 @@
 # Fase 02 — Extração E Uso Único Na Autoria
 
-Estado: em implementação. Dependência: [01](01-package-contract.md) aprovada e preparação
-das ferramentas de empacotamento autorizada e concluída.
+Estado: concluída. Aceite: [validação 02](validation-02.md). Dependência:
+[01](01-package-contract.md) aprovada e ambientes preparados após autorização.
 
 ## 1. Especificação
 

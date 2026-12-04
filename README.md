@@ -9,7 +9,8 @@ sincronizados com a nuvem. Seus arquivos permanecem fora do Git do aplicativo.
 A validação local cobre contratos comuns, vocabulários, localidades, life,
 substâncias, condições, organizações, produtos, Markdown, idiomas, mídias e
 protocolos clínicos. A reforma da fonte está concluída. O trabalho atual é
-empacotar seu motor único para uso pela autoria e pelo hub Rails.
+entregar seu motor único para o hub Rails. API, CLI e autoria já usam o wheel
+instalado, com [aceite da extração](docs/plans/knowledge-validator/validation-02.md).
 
 - [Comece pelo plano do validador](docs/plans/knowledge-validator/README.md).
 - [Estado e próxima ação](docs/plans/knowledge-validator/state.md).

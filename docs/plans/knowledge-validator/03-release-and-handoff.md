@@ -1,6 +1,7 @@
 # Fase 03 — Entrega Versionada Para O Hub
 
-Estado: pendente. Dependência: [02](02-extract-validator.md) aprovada.
+Estado: em implementação. Dependência: [02](02-extract-validator.md) aprovada
+na [validação 02](validation-02.md).
 
 ## 1. Especificação
 

@@ -23,7 +23,7 @@ relações e incompletude. Usar o envelope existente, sem novos campos redundant
 Publicação exige documento com description; o registro não pode remover esse
 mínimo. `life.breed-classification` define o nível terminal `breeds`, ligado
 por `taxonId` à espécie/subespécie; não recebe rank científico. Objetos de raças
-usam `classificationId`, sem duplicar o vínculo ao táxon. Há no máximo uma
+usam `classification` com perfil `life.breed-classification`, sem duplicar o vínculo ao táxon. Há no máximo uma
 classificação de raças por táxon. Seu documento segue o mesmo mínimo editorial.
 Validar schemas antes de implementar regras.
 

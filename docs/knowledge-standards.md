@@ -87,13 +87,14 @@ Substance usa taxonomias descritivas MeSH e ChEBI, com relações próprias de c
 referência. Conditions usa MeSH descritivo com o mesmo perfil knowledge.mesh-concept,
 identidade única por código e relações explícitas entre domínios.
 
-Os objetos de animais e raças ficam em `life/editorial/`, nos perfis
-`life.animal` e `life.breed`. Animais usam `taxonId`; raças usam `classificationId`
-para `life.breed-classification`, o nível terminal `breeds` do táxon. Essa extensão
-do catálogo tem definição, resumo e página, sem rank científico ou cópias das
-raças individuais. Seu `taxonId` identifica a espécie/subespécie. Um animal editorial é
-um objeto do catálogo, não um paciente individual. Definições classificatórias
-como reino, família e gênero não criam objetos editoriais.
+Os objetos ficam em `life/editorial/`, no perfil neutro `life.entry`, para
+qualquer grupo de seres vivos. `classification: {id, profile}` aponta a
+`life.taxon` de qualquer rank ou a `life.breed-classification`, o nível terminal
+`breeds` do táxon. O objeto pode referenciar um táxon com descendentes. Essa
+extensão do catálogo tem definição, resumo e página, sem rank científico ou
+cópias das raças individuais. Seu `taxonId` identifica a espécie/subespécie.
+Definições classificatórias não exigem objetos editoriais correspondentes.
+Variações editoriais podem declarar `parentEntryId` de objeto da mesma classificação.
 
 A organização das pastas é livre em todos os domínios. Por convenção, life
 aproveita a hierarquia biológica para localizar objetos. Essa organização não

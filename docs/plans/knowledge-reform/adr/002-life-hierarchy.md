@@ -8,10 +8,10 @@ Em todos os domínios, `editorial/` contém os objetos e `taxonomies/` contém
 as classificações. Os objetos declaram suas classificações por ID. Pastas são
 organização de autoria; não determinam relações, identidade ou significado.
 
-Life usa a hierarquia biológica como convenção para localizar animais e raças.
+Life usa a hierarquia biológica como convenção para localizar seus objetos.
 Os níveis classificatórios são definidos em `taxonomies/biological/`. Objetos
-de animais apontam a esses táxons por `taxonId`; raças usam `classificationId`
-para o nível terminal descritivo `breeds`. Não existe manifesto editorial para
+`life.entry` apontam por `classification: {id, profile}` a qualquer rank
+científico ou ao nível terminal descritivo `breeds`. Não existe manifesto editorial para
 representar apenas um nível classificatório.
 
 ## Consequências

@@ -10,9 +10,10 @@ Seus fatos, traduções e períodos não recebem conferência científica nesta 
 A classificação biológica fica em
 `knowledge-taxonomies/biomedical/life/taxonomies/biological/`. As raízes deste
 recorte representam domínios biológicos, com pais e nomes aceitos explícitos.
-Animais, raças e variedades concretas ficam em `life/editorial/`. Animais usam
-`taxonId`; raças usam `classificationId` para o nível terminal `breeds` da espécie
-ou subespécie. `breeds` define a classificação geral de raças, sem rank científico
+Os objetos ficam em `life/editorial/` como `life.entry`, com
+`classification: {id, profile}` para o táxon científico em qualquer rank ou
+para o nível descritivo `breeds` da espécie ou subespécie. Variações editoriais
+com pai conhecido declaram `parentEntryId`. `breeds` define a classificação geral de raças, sem rank científico
 ou raças individuais na árvore taxonômica. A organização editorial é livre; este acervo usa a hierarquia como
 convenção. Dentro de `editorial/`, as pastas usadas apenas para organizar
 níveis classificatórios não têm manifesto. Em `taxonomies/biological/`, cada

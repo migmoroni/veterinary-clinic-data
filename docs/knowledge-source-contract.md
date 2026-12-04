@@ -8,7 +8,7 @@ compartilhada; objetos ficam no editorial. As pastas internas são organização
 autoral livre. IDs e campos explícitos definem identidade e relações.
 Ver [composição](source-composition.md).
 
-Os 14 perfis e suas versões estão no [registro canônico](../contracts/knowledge/profiles.json).
+Os 13 perfis e suas versões estão no [registro canônico](../contracts/knowledge/profiles.json).
 O [lock de entrega](../tests/reading/source.lock.json) fixa SHA-256 de todos os
 schemas de produção, registro, versões dos padrões, projeções SQL/tipos, orçamento,
 registro de seções e rótulos. `check:handoff` confere os arquivos atuais contra esse
@@ -21,8 +21,7 @@ inventários que o autor mantém para editar objetos.
 | `geo.place` | [Localidades, hierarquia e coordenadas](shared-contract.md) |
 | `life.taxon` | [Definição biológica e nomes científicos](life-contract.md) |
 | `life.breed-classification` | [Nível terminal descritivo de raças](life-contract.md) |
-| `life.animal` | [Objeto animal e classificação biológica](life-contract.md) |
-| `life.breed` | [Raça ou variedade](life-contract.md) |
+| `life.entry` | [Objeto editorial e classificação de life](life-contract.md) |
 | `substance.definition` | [Objeto de substância](substances-contract.md) |
 | `knowledge.mesh-concept` | [Conceito MeSH compartilhado](conditions-taxonomy.md) |
 | `substance.chebi-class` | [Classe química ou papel ChEBI](substance-taxonomies.md) |
@@ -49,8 +48,9 @@ de domínio ligados na tabela. A matriz abaixo identifica os espaços de IDs.
 | --- | --- | --- |
 | `sources`, identificadores e fatos com fonte | `sources[*].id` do próprio objeto | Uma fonte por campo escalar; listas locais não vazias quando presentes |
 | Táxon `parentNameUsageID` / `acceptedNameUsageID` | `life.taxon` global | Pai ou aceito conforme status; sem ciclos |
-| Animal `taxonId`; nível de raças `taxonId` | Táxon científico global | Exatamente um |
-| Raça `classificationId` / `parentBreedId` | Nível de raças global / raça global | Classificação obrigatória; variedade exige pai coerente |
+| Objeto life `classification: {id, profile}` | Táxon científico global de qualquer rank ou nível de raças global | Exatamente uma; sem exigência de folha terminal |
+| Objeto life `parentEntryId` | Outro `life.entry` global | Opcional; mesma classificação e sem ciclos |
+| Nível de raças `taxonId` | Táxon científico global species/subspecies | Exatamente um |
 | Seleções `{vocabularyId, conceptIds}` | Vocabulário global + conceitos locais desse vocabulário | Cardinalidade do campo e eixo; grupos não são escolhas clínicas |
 | Vocabulário `children` e `matches.target` | Nós locais; par vocabulário/conceito em correspondências | Árvore autoral; correspondência tem relação explícita |
 | MeSH `broaderIds`; ChEBI `parentIds/roleIds` | Conceitos globais do mesmo perfil | Zero ou vários; sem ciclos; isA e hasRole distintos |
@@ -72,7 +72,7 @@ de domínio ligados na tabela. A matriz abaixo identifica os espaços de IDs.
 
 DuckDB 2.0.1 recebe listas de caminhos dos `_entity.json` originais. O leitor
 não fornece cópias JSONL, CSV ou um corpus normalizado. Tipos explícitos dos
-[14 perfis](../tests/reading/types.json) definem STRUCT, LIST e escalares; não há
+[13 perfis](../tests/reading/types.json) definem STRUCT, LIST e escalares; não há
 inferência por amostragem. A expansão e os joins das relações ocorrem no
 [SQL de verificação](../tests/reading/project.sql).
 

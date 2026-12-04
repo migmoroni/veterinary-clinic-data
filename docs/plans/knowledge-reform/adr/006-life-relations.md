@@ -6,14 +6,16 @@ Status: adotado.
 
 `life.taxon` define o registro taxonômico em `taxonomies/biological/`: identidade,
 nome científico, rank, status, pai ou nome aceito e fonte.
-`life.animal` e `life.breed` são objetos em `editorial/`. Animais usam `taxonId`;
-raças e variedades usam `classificationId` do nível terminal `breeds`, definido
-por `life.breed-classification` e relacionado ao táxon científico por `taxonId`.
-Variedades referenciam seu pai com a mesma classificação.
+`life.entry` representa todos os objetos em `editorial/`, para qualquer
+grupo de seres vivos. `classification: {id, profile}` aponta a `life.taxon`
+de qualquer rank ou a `life.breed-classification`, o nível terminal `breeds`
+relacionado ao táxon científico por `taxonId`. O destino pode ter descendentes.
+Variações editoriais podem declarar `parentEntryId` de objeto da mesma classificação.
+O perfil do objeto não codifica seu reino nem sua posição classificatória.
 
 Porte, conformação craniana e condição racial são classificações em vocabulários.
-Os objetos selecionam conceitos por ID. Não há animais editoriais que representem
-apenas agrupamentos por características.
+Os objetos selecionam conceitos por ID. Agrupamentos por características
+são conceitos classificatórios definidos em taxonomies.
 
 ## Consequências
 

@@ -86,7 +86,7 @@ molde; não se cria parada implícita pela duração. Não derivar proteção bi
 ## Aplicabilidade E Alvos
 
 `kind` começa com `vaccine` e `antiparasitic`. `applicability` lista `subject`
-tipado (`life.taxon`, `life.animal`, `life.breed`) e `sourceId`. Táxon direto precisa
+tipado (`life.taxon`, `life.entry`) e `sourceId`. Táxon direto precisa
 ser aceito. Não resolver sinônimo ou extrair geografia do idioma.
 
 `productOptions` lista alternativas medicinais por `productId`, `sourceId` e,

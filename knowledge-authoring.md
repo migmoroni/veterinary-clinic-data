@@ -39,8 +39,11 @@ Não é preciso criar objeto em `editorial/` para dar uma página à classifica�
 Pais e nomes aceitos permanecem referências explícitas. O
 [modelo de táxon](authoring/models/life-taxon.md) detalha o procedimento.
 O [modelo de breeds](authoring/models/life-breed-classification.md) define o nível
-terminal geral de raças. Objetos de raças usam `classificationId` para esse nível;
-ele aponta ao táxon científico por `taxonId`. Raças individuais ficam em editorial.
+terminal geral de raças e aponta ao táxon científico por `taxonId`.
+Objetos `life.entry` usam `classification: {id, profile}` para esse nível ou
+para um táxon científico de qualquer rank, inclusive com descendentes.
+O [modelo de objeto](authoring/models/life-entry.md) detalha a autoria.
+Raças individuais ficam em editorial.
 
 Em substance, os conceitos ficam em `taxonomies/mesh/` e `taxonomies/chebi/`.
 Conditions usa `taxonomies/mesh/`, compartilhando o perfil knowledge.mesh-concept

@@ -51,7 +51,7 @@ Ensaios obrigatórios:
    aninhadas, composições, referências, idiomas e metadados de mídia. Incluir
    resumos e documentos próprios dos táxons em `taxonomies/biological/`, com
    relações taxonômicas e dos objetos, sem restringir páginas à pasta `editorial/`.
-   Verificar a cadeia raça/variedade → `classificationId` → nível `breeds` →
+   Verificar a cadeia objeto `life.entry` → `classification.id` → nível `breeds` →
    `taxonId` → ancestral científico; não duplicar objetos de raças na taxonomia.
 2. Metadados em escala: JSON de tamanhos variados, muitos arquivos, vocabulários
    e relações densas. Medir tempo, RSS, bytes lidos e temporários.

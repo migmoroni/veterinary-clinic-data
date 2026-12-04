@@ -13,10 +13,11 @@ classificações aplicáveis por ID. Nenhum pai ou rank é inferido do caminho.
 
 - `life.taxon` define a classificação biológica em `life/taxonomies/biological/`,
   com os termos Darwin Core e IDs estáveis.
-- `life.animal` representa o objeto de catálogo de um animal em `life/editorial/`,
-  com `taxonId` obrigatório. Não é o registro de um paciente individual.
-- `life.breed` representa raças e variedades concretas, com `classificationId` do nível `breeds` e, quando
-  pertinente, `parentBreedId`; a posição da pasta não define esses vínculos.
+- `life.entry` representa objetos em `life/editorial/`, de qualquer grupo
+  biológico, com `classification: {id, profile}` obrigatória. O destino pode ser
+  um táxon de qualquer rank ou o nível descritivo `breeds`, inclusive com
+  descendentes. Variações editoriais podem declarar `parentEntryId` de objeto
+  da mesma classificação. A posição da pasta não define esses vínculos.
 - Características classificatórias são seleções de `knowledge.vocabulary`.
   Braquicefalia e condição racial pertencem a eixos em `taxonomies/`.
 - Todos os objetos, inclusive localidades e protocolos, ocupam `editorial/`.

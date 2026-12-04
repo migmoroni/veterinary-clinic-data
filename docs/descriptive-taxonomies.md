@@ -54,11 +54,12 @@ continua em `taxonomies/`, inclusive quando tem resumo, página e mídia.
 
 ## Relação Com Os Objetos
 
-Um objeto `life.animal` aponta ao táxon científico por `taxonId`. Um objeto
-`life.breed` aponta por `classificationId` ao nível geral `breeds`; esse nível
-aponta à espécie/subespécie por `taxonId`. O ID do objeto e o ID de sua classificação
+Todo objeto `life.entry` declara `classification: {id, profile}`. O destino
+pode ser `life.taxon` em qualquer rank científico, inclusive com descendentes,
+ou `life.breed-classification` para o nível geral `breeds`. Esse nível aponta
+à espécie/subespécie por `taxonId`. O ID do objeto e o ID de sua classificação
 são distintos. A página da classificação explica seu nível; a página do objeto
-apresenta seu conteúdo veterinário.
+apresenta seu conteúdo próprio, para qualquer grupo de seres vivos.
 
 ```text
 taxonomies/biological/.../canis-lupus-familiaris/
@@ -68,7 +69,7 @@ taxonomies/biological/.../canis-lupus-familiaris/
     ├── _entity.json                  life.breed-classification → taxonId
     └── _content/<locale>.md
 
-editorial/.../pug/_entity.json         life.breed → classificationId de breeds
+editorial/.../pug/_entity.json         life.entry → classification de breeds
 ```
 
 `breeds/` descreve o nível geral de raças, uma extensão do catálogo além dos
@@ -78,8 +79,9 @@ nível; as fontes incluem as classificações de raças caninas e felinas.
 Consulte o [modelo de autoria de breeds](../authoring/models/life-breed-classification.md).
 
 Não mantemos listas inversas de objetos ou descendentes nos manifestos. O
-consumidor encontra filhos científicos por `parentNameUsageID`, animais e o
-nível de raças por `taxonId`, e raças/variedades por `classificationId`. A consulta
+consumidor encontra filhos científicos por `parentNameUsageID`, o nível de
+raças por `taxonId` e objetos por `classification.id`. Variações editoriais com
+pai conhecido usam `parentEntryId` de objeto da mesma classificação. A consulta
 pode percorrer a cadeia de IDs, sem copiar ou herdar conteúdo ou características.
 
 Links textuais usam `entity:<id>` e seguem a seleção fechada de publicação.

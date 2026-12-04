@@ -17,7 +17,9 @@ Os nomes e definições oficiais em inglês têm sua origem explicitada nas pág
 
 Objetos ficam em editorial e classificações em taxonomies, com organização física
 livre e relações explícitas. Life usa biological, com life.taxon e o nível terminal
-life.breed-classification; animais apontam por taxonId e raças por classificationId.
+life.breed-classification. Todos os objetos de life usam life.entry, com classification
+tipada para qualquer rank científico ou breeds; variações editoriais podem
+declarar parentEntryId de objeto da mesma classificação.
 
 Substance usa taxonomias descritivas MeSH 2026 (589 conceitos) e ChEBI 257 (223),
 com páginas próprias, múltiplos pais, fontes e edições. Os objetos referenciam
@@ -35,9 +37,10 @@ desenvolvimento. O conteúdo taxonômico selecionado pelo usuário preserva prov
 
 O [contrato da fonte](../../knowledge-source-contract.md) está entregue, com
 hashes, perfis, referências, exemplos, idiomas e limites verificados. A
-[validação 10](validation-10.md) registra 575 testes dos dados, publicação por
-locale, 53.148 entidades com 573 MiB de JSON e cenário separado de mais de 1 GiB
-de mídia. Os 14 checks gerais de validate-workspace passaram.
+[validação de life](validation-life-entry.md) registra 579 testes dos dados,
+publicação por locale e os 14 checks gerais de validate-workspace em PASS.
+A [validação 10](validation-10.md) documenta o ensaio com 53.148 entidades,
+573 MiB de JSON e cenário separado de mais de 1 GiB de mídia.
 
 Próxima tarefa, em veterinary-clinic: revisar os planos knowledge-server para
 este contrato. Rails deve capturar as duas fontes e gerar um SQLite de consumo;
@@ -55,7 +58,7 @@ permanecem identificadas; não bloqueiam a autoria incompleta.
 | --- | --- | --- |
 | 01 — Contrato comum | Concluída | [Validação 01](validation-01.md) |
 | 02 — Vocabulários/localidades | Concluída | [Validação 02](validation-02.md) |
-| 03 — Life | Concluída; contrato descritivo validado | [Validação 09c](validation-09c.md) |
+| 03 — Life | Concluída; objetos editoriais e classificações validados | [Validação Life](validation-life-entry.md) |
 | 04 — Substâncias | Concluída; classificações descritivas validadas | [Validação 09d](validation-09d.md) |
 | 05 — Condições | Concluída | [Validação 05](validation-05.md) |
 | 06 — Fabricantes/produtos | Concluída | [Validação 06](validation-06.md) |
@@ -83,7 +86,7 @@ exemplos demonstrativos pertencem a `knowledge-test/`.
 - [ADR 003](adr/003-source-and-consumers.md): fonte direta e fronteira do servidor.
 - [ADR 004](adr/004-common-contract.md): identidade global e contratos locais.
 - [ADR 005](adr/005-shared-profiles.md): eixos e identidade geográfica.
-- [ADR 006](adr/006-life-relations.md): definições biológicas, animais, raças e classificações.
+- [ADR 006](adr/006-life-relations.md): definições biológicas, objetos e classificações de life.
 - [ADR 007](adr/007-substance-identity.md): substância, denominação e classificação.
 - [ADR 008](adr/008-condition-monographs.md): monografias, causalidade e contexto.
 - [ADR 009](adr/009-catalog-identity.md): produto, preparação e unidade comercial.

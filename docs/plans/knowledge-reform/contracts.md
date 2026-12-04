@@ -99,9 +99,9 @@ veterinary-clinic-data/
 ```
 
 Classificações ficam em `taxonomies/` do domínio. Definições biológicas usam
-`life/taxonomies/biological/`; animais usam `taxonId`, raças usam `classificationId`
-do nível terminal `breeds`, e ambos podem usar seleções de
-vocabulários. Cada definição existe uma única vez. A taxonomia biológica é
+`life/taxonomies/biological/`; objetos usam `life.entry` com `classification`
+tipada para qualquer rank científico ou o nível terminal `breeds`. Variações
+editoriais podem declarar `parentEntryId`; todos podem selecionar vocabulários. Cada definição existe uma única vez. A taxonomia biológica é
 descritiva: cada nível representado tem `_entity.json` e `_content/`, com resumo
 e página pelo ID do táxon, sem duplicação em `editorial/`. A estrutura de diretórios
 é uma convenção de organização, sem impor relações entre os registros.

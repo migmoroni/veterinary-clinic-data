@@ -14,12 +14,12 @@ Biological usa uma entidade `life.taxon` por nível científico representado. `_
 declara identidade e relações Darwin Core; `localizedContent.summary` descreve
 o nível brevemente; `editorial.documents` aponta para `_content/<locale>.md`.
 Fontes e mídias usam o envelope comum. A página se identifica pelo ID do táxon.
-Animais editoriais referenciam esse ID em `taxonId`. A extensão terminal
+Objetos `life.entry` referenciam esse ID em `classification`, com perfil `life.taxon`. A extensão terminal
 `life.breed-classification` define `breeds`, com pai científico em `taxonId` e
 conteúdo próprio, sem rank científico. Há no máximo uma definição por espécie
 ou subespécie. Raças e variedades concretas ficam em editorial e apontam ao nível
-por `classificationId`, sem duplicar o táxon. Uma variedade e seu pai compartilham
-essa classificação. Não são criados subtáxons para raças individuais.
+por `classification` com perfil `life.breed-classification`, sem duplicar o táxon.
+Uma variação editorial pode declarar `parentEntryId` de objeto da mesma classificação. Não são criados subtáxons para raças individuais.
 
 A autoria aceita rascunhos e traduções incompletas. A publicação do táxon exige
 documento revisado no locale escolhido com `description` preenchida, além dos

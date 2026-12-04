@@ -1,7 +1,7 @@
 # Life: Objetos E Classificações
 
-Os perfis vigentes são `life.taxon`, `life.breed-classification`, `life.animal`
-e `life.breed`, versão 1.
+Os perfis vigentes são `life.taxon`, `life.breed-classification` e `life.entry`,
+versão 1.
 Cada entidade tem ID estável e manifesto próprio. As duas fontes usam os mesmos
 contratos; fatos desconhecidos podem permanecer ausentes na autoria.
 
@@ -11,12 +11,14 @@ contratos; fatos desconhecidos podem permanecer ausentes na autoria.
 | --- | --- | --- |
 | `biomedical/life/taxonomies/biological/` | Táxons científicos e o nível terminal descritivo `breeds` | Relações científicas ou `taxonId` da classificação de raças |
 | `biomedical/life/taxonomies/<eixo>/` | Vocabulários de porte, conformação e condição racial | Conceitos e seleções por ID |
-| `biomedical/life/editorial/` | Objetos `life.animal` e `life.breed` | `taxonId` no animal, `classificationId` na raça e demais eixos declarados |
+| `biomedical/life/editorial/` | Objetos `life.entry` | `classification` tipada e demais eixos declarados |
 
-`editorial/` contém objetos do catálogo. Um `life.animal` descreve um animal
-identificado no catálogo por espécie/subespécie; não representa um paciente
-individual do app. Raças e variedades concretas usam `life.breed`. Um nível
-classificatório, como família ou gênero, é uma definição em `taxonomies/`.
+`editorial/` contém objetos do catálogo no perfil neutro `life.entry`.
+Life abrange seres vivos de qualquer grupo biológico. A posição classificatória
+do objeto é declarada em `data.classification`, independentemente do perfil.
+Um objeto pode referenciar qualquer rank científico ou o nível descritivo de
+raças; o táxon pode ter descendentes. Nenhum objeto representa um paciente
+individual do app. As definições classificatórias ficam em `taxonomies/`.
 
 A organização interna das pastas é livre. Por convenção, o acervo de life usa
 a hierarquia biológica para facilitar a navegação. A pasta não determina
@@ -37,8 +39,9 @@ pasta em `taxonomies/biological/` contém `_entity.json` e `_content/<locale>.md
 `localizedContent.summary` oferece uma descrição curta; `editorial.documents`
 declara os textos completos. O mesmo envelope admite fontes e mídias próprias.
 A página pertence ao táxon, inclusive família ou gênero, sem criar outro
-objeto em `editorial/`. Animais usam `taxonId`; raças usam `classificationId`
-para o nível terminal `breeds`, que por sua vez aponta ao táxon científico.
+objeto em `editorial/`. Quando há objeto editorial, sua `classification`
+aponta à definição científica ou ao nível terminal `breeds`, que por sua vez
+aponta ao táxon científico. A existência da definição não exige um objeto.
 
 A autoria permite textos em elaboração e traduções ausentes. A publicação do
 táxon exige uma página revisada no locale selecionado, com `description`
@@ -80,7 +83,7 @@ certificar a nomenclatura. O conjunto rejeita ciclos e referências inexistentes
 ou de perfil incorreto.
 
 Sinônimos exigem `acceptedNameUsageID` e apontam diretamente ao nome aceito,
-sem `parentNameUsageID`. Não criam animais nem descendência biológica. Sua
+sem `parentNameUsageID`. Não criam objetos editoriais nem descendência biológica. Sua
 pasta é livre dentro da taxonomia. Nome popular traduzido não é sinônimo
 científico. Características veterinárias pertencem aos objetos, não à definição
 taxonômica.
@@ -106,37 +109,51 @@ por táxon na fonte. A relação é explícita, independente do nome da pasta.
 
 Esse nível é terminal na taxonomia. Raças individuais e suas variedades são
 objetos em `editorial/`; não criamos definições taxonômicas duplicadas para elas.
-Os objetos o referenciam por `classificationId`. A consulta raça → classificação
+Os objetos o referenciam por `classification: {id, profile}` com perfil
+`life.breed-classification`. A consulta objeto → classificação
 → táxon recupera a linhagem, sem repetir o táxon em cada raça nem manter listas
 inversas. Resumo, fontes e documentos usam o envelope comum. A publicação exige
 o nome e uma página revisada com `description` no locale solicitado; autoria
 aceita páginas e fatos ainda em elaboração.
 
-## Objetos De Animais E Raças
+## Objetos Editoriais De Life
 
-`life.animal.data.taxonId` é obrigatório e aponta a `life.taxon`.
-`life.breed.data` contém `kind: breed` ou `kind: variety` e `classificationId`
-obrigatório, apontando a `life.breed-classification`. Uma variedade concreta
-exige `parentBreedId`; uma raça não recebe esse campo. Pai e variedade apontam
-à mesma classificação de raças, sem ciclos. Variedade não é um rank científico
-nem um agrupamento por uma característica isolada.
+Todo objeto usa `life.entry`. `data.classification` é obrigatória e contém
+`id` e `profile` do destino: `life.taxon` ou `life.breed-classification`.
+O perfil declarado deve corresponder ao manifesto referenciado. A referência
+científica exige um táxon aceito quando seu status é conhecido. A autoria
+permite que essa definição ainda esteja em elaboração; a publicação exige
+sua definição completa e inclusão de toda a cadeia de dependências.
 
-O táxon do animal ou da classificação de raças deve ser aceito e ter rank
-species/subspecies quando esses fatos estão declarados. A autoria permite
-referenciar um táxon em elaboração; a publicação exige sua definição completa
-e inclusão de toda a cadeia de referências na seleção.
+A classificação determina a posição do objeto. Não há tipo editorial por
+reino, espécie, subespécie, raça ou variedade, nem restrição a folhas da árvore.
+Rank e parentesco científico pertencem à definição em taxonomies. O nível
+`breeds` mantém sua natureza de extensão classificatória, sem rank científico.
 
-Exemplo estrutural de objeto:
+Quando uma variação editorial tem outro objeto como pai, `parentEntryId`
+declara essa relação. Pai e filho usam `life.entry`, apontam à mesma
+classificação e não formam ciclos. O campo é opcional: sua ausência não infere
+pai pela pasta nem afirma uma relação desconhecida. Ancestralidade taxonômica
+é obtida da classificação; não se repete em uma cadeia de objetos.
+
+Exemplo estrutural de objeto, válido para qualquer rank científico:
 
 ```json
 {
-  "id": "animal-id",
-  "profile": "life.animal",
+  "id": "entry-id",
+  "profile": "life.entry",
   "schemaVersion": 1,
-  "localizedContent": {"name": {"pt-BR": "Nome do animal"}},
-  "data": {"taxonId": "taxon-id"}
+  "localizedContent": {"name": {"pt-BR": "Nome do objeto"}},
+  "data": {
+    "classification": {"id": "taxon-id", "profile": "life.taxon"}
+  }
 }
 ```
+
+Para um objeto de raça, a mesma estrutura usa
+`classification: {"id": "breeds-id", "profile": "life.breed-classification"}`.
+Características conhecidas, fontes, documentos e mídias permanecem no próprio
+objeto. O [modelo de autoria](../authoring/models/life-entry.md) detalha o preenchimento.
 
 ## Características E Classificações
 
@@ -148,7 +165,7 @@ o eixo de porte selecionado em `features.size`. Agrupadores de navegação
 (`role: group`) não são opções selecionáveis.
 
 Braquicefalia pertence ao eixo de conformação craniana. A classificação é
-selecionada por um objeto pertinente, como uma raça, sem criar um animal
+selecionada por um objeto pertinente, como uma raça, sem criar um objeto editorial
 chamado “cães braquicefálicos”. Condição racial, incluindo “sem raça definida”,
 é um eixo próprio. Isso não cria uma raça e não caracteriza todos os indivíduos
 de uma espécie. O app pode usar esse vocabulário para classificar seus pacientes.
@@ -172,9 +189,9 @@ distintos. Não há herança automática, limiares universais ou conversão impl
 | --- | --- |
 | `parentNameUsageID` | `life.taxon` aceito e mais amplo |
 | `acceptedNameUsageID` | `life.taxon` aceito |
-| `taxonId` do animal ou classificação de raças | `life.taxon` aceito species/subspecies |
-| `classificationId` da raça/variedade | `life.breed-classification` |
-| `parentBreedId` | `life.breed` com o mesmo `classificationId` |
+| `classification` do objeto | `life.taxon` aceito de qualquer rank ou `life.breed-classification`, conforme perfil declarado |
+| `taxonId` da classificação de raças | `life.taxon` aceito species/subspecies |
+| `parentEntryId` | `life.entry` com a mesma `classification` |
 | `classifications`, `features.size` | Vocabulário e conceitos existentes, no escopo e cardinalidade |
 | `features.origin.placeIds` | `geo.place` |
 | `sourceId` e `nameAccordingToSourceId` | Fontes locais da entidade |

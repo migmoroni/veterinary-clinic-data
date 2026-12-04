@@ -19,8 +19,9 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 **Reforma concluída. [Validação final](validation-10.md).**
 As fases 01–10 e revisões 09b–09g estão concluídas. O [state](state.md) registra
 a base compartilhada de taxonomias e os dois editoriais independentes.
-A [validação 10](validation-10.md) registra 575 testes dos dados e 14
-verificações gerais em PASS. A leitura direta e a escala estão comprovadas no
+Os [gates de life](validation-life-entry.md) registram 579 testes dos dados e
+14 verificações gerais em PASS. A [validação 10](validation-10.md) registra
+o ensaio de escala. A leitura direta e o contrato estão documentados no
 [contrato de entrega](../../knowledge-source-contract.md). A composição de teste publica nos
 seis locales; a oficial mantém suas pendências editoriais e seleção publicável.
 O [contrato de composição](../../source-composition.md) define a leitura direta

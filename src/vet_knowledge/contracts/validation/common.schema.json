@@ -67,7 +67,7 @@
         "pointer": {
           "type": "string",
           "maxLength": 4096,
-          "pattern": "^(?:/(?:[^~]|~[01])*)*$"
+          "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
         },
         "message": {
           "type": "string",

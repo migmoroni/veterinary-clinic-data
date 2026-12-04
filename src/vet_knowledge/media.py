@@ -4,7 +4,7 @@ import hashlib
 import os
 from pathlib import Path
 
-from tools.io import Diagnostic, InputError, JSONValue, open_regular
+from vet_knowledge.io import Diagnostic, InputError, JSONValue, open_regular
 
 MAX_MEDIA_BYTES = 8 * 1024**3
 CHUNK_BYTES = 1024**2

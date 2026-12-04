@@ -13,9 +13,9 @@ from pathlib import Path
 
 from markdown_it import MarkdownIt
 
-from tools.io import read_json
-from tools.schemas import SchemaStore
 from tools.testing import run
+from vet_knowledge.io import read_json
+from vet_knowledge.schemas import SchemaStore
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -61,7 +61,7 @@ class ToolingTests(unittest.TestCase):
         installed = {
             d.metadata["Name"].replace("_", "-").lower() for d in importlib.metadata.distributions()
         }
-        self.assertEqual(installed - {"pip"}, pins.keys())
+        self.assertEqual(installed - {"pip", "vet-knowledge"}, pins.keys())
 
     def test_authoring_snippet_matches_common_and_fixture_schema(self) -> None:
         raw = read_json(REPO, ".vscode/knowledge.code-snippets")
@@ -75,7 +75,7 @@ class ToolingTests(unittest.TestCase):
         expanded = expanded.replace("choose-profile", "test.record").replace(
             "$UUID", "429b2032-878c-4698-a50b-d436506bed4d"
         )
-        store = SchemaStore(REPO, include_tests=True)
+        store = SchemaStore(fixture_root=REPO)
         store.validator("tests/contracts/record.schema.json").validate(json.loads(expanded))
         settings = read_json(REPO, ".vscode/settings.json")
         assert isinstance(settings, dict)

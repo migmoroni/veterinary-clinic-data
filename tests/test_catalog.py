@@ -11,10 +11,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tools.io import JSONValue, read_json
-from tools.model import Facts, Report
-from tools.schemas import Catalog, SchemaStore
-from tools.validation import INSPECTORS, validate
+from vet_knowledge.io import JSONValue, read_json
+from vet_knowledge.model import Facts, Report
+from vet_knowledge.schemas import Catalog, SchemaStore
+from vet_knowledge.validation import INSPECTORS, validate
 
 REPO = Path(__file__).resolve().parents[1]
 PRODUCT = "knowledge/catalog/products/editorial/"
@@ -41,7 +41,7 @@ def at(value: JSONValue, path: tuple[str | int, ...]) -> JSONValue:
 
 
 def inspect_use(value: dict[str, JSONValue]) -> Facts:
-    from tools.catalog import product_item_facts
+    from vet_knowledge.catalog import product_item_facts
 
     return product_item_facts(obj(value["data"])["item"], "/data/item")
 
@@ -53,7 +53,7 @@ class CatalogTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         shutil.copytree(REPO / "tests/fixtures/catalog", self.root, dirs_exist_ok=True)
         self.catalog = Catalog(
-            SchemaStore(REPO, include_tests=True), REPO / "tests/contracts/profiles.json"
+            SchemaStore(fixture_root=REPO), REPO / "tests/contracts/profiles.json"
         )
         self.rules = {**INSPECTORS, "test.catalog-use": inspect_use}
 
@@ -113,7 +113,7 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(errors, report.to_dict())
         if pointer is not None:
             self.assertEqual(errors[0].pointer, pointer, report.to_dict())
-        self.catalog.store.validator("contracts/knowledge/report.schema.json").validate(
+        self.catalog.store.validator("contracts/validation/report.schema.json").validate(
             report.to_dict()
         )
 
@@ -815,7 +815,8 @@ class CatalogTests(unittest.TestCase):
                     [
                         sys.executable,
                         "-m",
-                        "tools.cli",
+                        "vet_knowledge",
+                        "validate",
                         "--root",
                         str(REPO / "authoring/examples/catalog" / name / "knowledge"),
                         "--mode",
@@ -827,7 +828,7 @@ class CatalogTests(unittest.TestCase):
                     check=False,
                 )
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                self.assertTrue(json.loads(result.stdout)["valid"])
+                self.assertEqual(json.loads(result.stdout)["status"], "valid")
 
 
 if __name__ == "__main__":

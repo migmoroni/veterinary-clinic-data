@@ -5,10 +5,10 @@ import hashlib
 import json
 from pathlib import Path
 
-from tools.io import Diagnostic, InputError, JSONValue, read_json
-from tools.schemas import LOCALES, Catalog, SchemaStore
-from tools.sources import Sources
-from tools.validation import discover, validate
+from vet_knowledge.io import Diagnostic, InputError, JSONValue, read_json
+from vet_knowledge.schemas import LOCALES, Catalog, SchemaStore
+from vet_knowledge.sources import Sources
+from vet_knowledge.validation import discover, validate
 
 REPO = Path(__file__).resolve().parents[1]
 REVIEW = "docs/plans/knowledge-reform/preservation-review.json"
@@ -204,7 +204,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Gates dos acervos oficial e de teste")
     parser.add_argument("mode", choices=("corpus", "publication"))
     args = parser.parse_args()
-    store = SchemaStore(REPO, include_tests=True)
+    store = SchemaStore(fixture_root=REPO)
     catalog = Catalog(store)
     errors: list[Diagnostic] = []
     reports: list[JSONValue] = []

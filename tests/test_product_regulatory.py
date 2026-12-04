@@ -8,10 +8,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tools.io import JSONValue, read_json
-from tools.model import Report
-from tools.schemas import LOCALES, Catalog, SchemaStore
-from tools.validation import validate
+from vet_knowledge.io import JSONValue, read_json
+from vet_knowledge.model import Report
+from vet_knowledge.schemas import LOCALES, Catalog, SchemaStore
+from vet_knowledge.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 ROOT = "knowledge-taxonomies/catalog/products/taxonomies/regulatory"
@@ -40,7 +40,7 @@ class ProductRegulatoryTests(unittest.TestCase):
             self.root / "knowledge/biomedical/conditions/editorial/example",
             dirs_exist_ok=True,
         )
-        self.catalog = Catalog(SchemaStore(REPO))
+        self.catalog = Catalog(SchemaStore())
         registry = obj(read_json(self.root, "knowledge-taxonomies/_standards/sections.json"))
         array(registry["profiles"]).append(
             {

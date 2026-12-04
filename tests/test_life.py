@@ -9,10 +9,10 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from tools.io import JSONValue, read_json
-from tools.model import Facts, Reference
-from tools.schemas import Catalog, SchemaStore
-from tools.validation import INSPECTORS, validate
+from vet_knowledge.io import JSONValue, read_json
+from vet_knowledge.model import Facts, Reference
+from vet_knowledge.schemas import Catalog, SchemaStore
+from vet_knowledge.validation import INSPECTORS, validate
 
 REPO = Path(__file__).resolve().parents[1]
 BASE = "knowledge-taxonomies/biomedical/life/taxonomies/biological"
@@ -42,7 +42,7 @@ class LifeTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         shutil.copytree(REPO / "tests/fixtures/life", self.root, dirs_exist_ok=True)
         self.catalog = Catalog(
-            SchemaStore(REPO, include_tests=True), REPO / "tests/contracts/profiles.json"
+            SchemaStore(fixture_root=REPO), REPO / "tests/contracts/profiles.json"
         )
         self.rules = {
             **INSPECTORS,
@@ -72,7 +72,7 @@ class LifeTests(unittest.TestCase):
         self.assertTrue(errors, report.to_dict())
         if pointer is not None:
             self.assertEqual(errors[0].pointer, pointer, report.to_dict())
-        self.catalog.store.validator("contracts/knowledge/report.schema.json").validate(
+        self.catalog.store.validator("contracts/validation/report.schema.json").validate(
             report.to_dict()
         )
 
@@ -429,7 +429,8 @@ class LifeTests(unittest.TestCase):
             [
                 sys.executable,
                 "-m",
-                "tools.cli",
+                "vet_knowledge",
+                "validate",
                 "--root",
                 str(REPO / "authoring/examples/life/knowledge"),
                 "--mode",
@@ -441,7 +442,7 @@ class LifeTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertTrue(json.loads(result.stdout)["valid"])
+        self.assertEqual(json.loads(result.stdout)["status"], "valid")
 
     def test_external_match_cannot_repeat_with_another_relation(self) -> None:
         identifier: dict[str, JSONValue] = {

@@ -74,7 +74,7 @@ um teste impede conexões externas durante a validação.
 
 Contrato, matriz e fontes: [catalog-contract.md](../../catalog-contract.md).
 Decisão: [ADR 009](adr/009-catalog-identity.md). Termos efetivos consultados ficam
-em `contracts/knowledge/standards.lock.json`.
+em `src/vet_knowledge/contracts/knowledge/standards.lock.json`.
 
 ## Correção Autorizada No App
 

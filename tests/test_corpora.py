@@ -10,9 +10,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools.corpus import audit_preservation, digest, main, manifest_paths
-from tools.io import JSONValue, read_json
-from tools.schemas import LOCALES, Catalog, SchemaStore
-from tools.validation import validate
+from vet_knowledge.io import JSONValue, read_json
+from vet_knowledge.schemas import LOCALES, Catalog, SchemaStore
+from vet_knowledge.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -24,7 +24,7 @@ def obj(value: JSONValue) -> dict[str, JSONValue]:
 
 class CorporaTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.catalog = Catalog(SchemaStore(REPO, include_tests=True))
+        self.catalog = Catalog(SchemaStore(fixture_root=REPO))
 
     def test_both_corpora_follow_the_same_authoring_contract(self) -> None:
         for name in ("knowledge", "knowledge-test"):

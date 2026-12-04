@@ -6,11 +6,11 @@ import unittest
 from pathlib import Path
 from typing import ClassVar
 
-from tools.io import JSONValue, read_json
-from tools.schemas import SchemaStore
+from vet_knowledge.io import JSONValue
+from vet_knowledge.schemas import SchemaStore
 
 REPO = Path(__file__).resolve().parents[1]
-CONTRACTS = "src/vet_knowledge/contracts/validation/"
+CONTRACTS = "contracts/validation/"
 
 
 def obj(value: JSONValue) -> dict[str, JSONValue]:
@@ -104,8 +104,8 @@ class ValidatorContractTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.store = SchemaStore(REPO, include_tests=True)
-        cls.protocol = obj(read_json(REPO, CONTRACTS + "protocol.json"))
+        cls.store = SchemaStore(fixture_root=REPO)
+        cls.protocol = obj(cls.store.read(CONTRACTS + "protocol.json"))
 
     def accepts(self, schema: str, value: JSONValue) -> None:
         errors = self.store.errors(CONTRACTS + schema + ".schema.json", value, ".")
@@ -382,6 +382,7 @@ class ValidatorContractTests(unittest.TestCase):
         value: dict[str, JSONValue] = {
             "entityId": "canis",
             "resourceId": "portrait",
+            "locale": None,
             "path": "knowledge/biomedical/life/editorial/canis/_media/portrait.jpg",
             "mimeType": "image/jpeg",
             "bytes": 8589934592,
@@ -433,7 +434,7 @@ class ValidatorContractTests(unittest.TestCase):
     def test_new_schemas_resolve_only_local_registered_references(self) -> None:
         documents = [name for name in self.store.paths.values() if name.startswith(CONTRACTS)]
         self.assertEqual(len(documents), 8)
-        self.assertEqual(len(self.store.documents), 65)
+        self.assertEqual(len(self.store.documents), 64)
 
 
 if __name__ == "__main__":

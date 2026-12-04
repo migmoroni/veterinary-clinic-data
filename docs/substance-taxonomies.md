@@ -144,7 +144,7 @@ Arquivos de referência MeSH:
 [descritores 2026](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz),
 [ações 2026](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/pa2026.xml).
 A edição e as fontes adotadas estão também em
-[`standards.lock.json`](../contracts/knowledge/standards.lock.json).
+[`standards.lock.json`](../src/vet_knowledge/contracts/knowledge/standards.lock.json).
 
 ## Direitos E Operação
 

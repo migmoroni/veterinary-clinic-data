@@ -4,11 +4,11 @@ from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
-from tools.io import Diagnostic, JSONValue
-from tools.model import Facts, Inspector, Reference
-from tools.sources import domain_path
-from tools.taxonomies import CHEBI as CHEBI_CLASS
-from tools.taxonomies import MESH as MESH_CLASS
+from vet_knowledge.io import Diagnostic, JSONValue
+from vet_knowledge.model import Facts, Inspector, Reference
+from vet_knowledge.sources import domain_path
+from vet_knowledge.taxonomies import CHEBI as CHEBI_CLASS
+from vet_knowledge.taxonomies import MESH as MESH_CLASS
 
 CAS = "https://www.cas.org/cas-data/cas-registry"
 CHEBI = "https://www.ebi.ac.uk/chebi"

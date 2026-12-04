@@ -6,10 +6,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.io import JSONValue, read_json
-from tools.model import Report
-from tools.schemas import Catalog, SchemaStore
-from tools.validation import validate
+from vet_knowledge.io import JSONValue, read_json
+from vet_knowledge.model import Report
+from vet_knowledge.schemas import Catalog, SchemaStore
+from vet_knowledge.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -26,7 +26,7 @@ class DraftTests(unittest.TestCase):
         self.root = Path(temporary.name)
         (self.root / "knowledge").mkdir()
         (self.root / "knowledge-taxonomies").mkdir()
-        self.catalog = Catalog(SchemaStore(REPO))
+        self.catalog = Catalog(SchemaStore())
 
     def entity(self, profile: str, data: dict[str, JSONValue]) -> dict[str, JSONValue]:
         return {

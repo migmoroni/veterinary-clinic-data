@@ -16,7 +16,7 @@ run = [
 ]
 
 [tasks."schemas:check"]
-run = ".venv/bin/python -m tools.schemas"
+run = ".venv/bin/python -m tools.schema_gate"
 
 [tasks."check:common"]
 run = ".venv/bin/python -m tools.testing --pattern test_common.py"
@@ -25,7 +25,7 @@ run = ".venv/bin/python -m tools.testing --pattern test_common.py"
 run = ".venv/bin/python -m tools.gates"
 
 [tasks."knowledge:check"]
-run = ".venv/bin/python -m tools.cli"
+run = ".venv/bin/python -m vet_knowledge validate"
 
 [tasks."check:shared"]
 run = ".venv/bin/python -m tools.testing --pattern test_shared.py"
@@ -77,3 +77,14 @@ run = ".venv/bin/python -m tools.scale"
 
 [tasks."check:handoff"]
 run = ".venv/bin/python -m tools.handoff"
+
+[tasks."package:build"]
+description = "Construir o wheel offline com backend preparado"
+run = ".work/validator-build/bin/python -m tools.package_build"
+
+[tasks."check:package"]
+description = "Conferir artefato/instalações preparados e executar provas do pacote"
+run = [
+  ".venv/bin/python -m tools.package_build --check",
+  ".venv/bin/python -m tools.testing --pattern test_validator_package.py",
+]

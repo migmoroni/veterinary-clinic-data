@@ -11,11 +11,11 @@ from pathlib import Path
 from typing import ClassVar
 from unittest.mock import patch
 
-from tools.io import Diagnostic, InputError, JSONValue, read_json, safe_relative
-from tools.model import Facts, Reference, Report
-from tools.schemas import Catalog, SchemaStore
-from tools.validation import validate
-from tools.values import interval_errors
+from vet_knowledge.io import Diagnostic, InputError, JSONValue, read_json, safe_relative
+from vet_knowledge.model import Facts, Reference, Report
+from vet_knowledge.schemas import Catalog, SchemaStore
+from vet_knowledge.validation import validate
+from vet_knowledge.values import interval_errors
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -44,7 +44,7 @@ class CommonTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.store = SchemaStore(REPO, include_tests=True)
+        cls.store = SchemaStore(fixture_root=REPO)
         cls.catalog = Catalog(cls.store, REPO / "tests/contracts/profiles.json")
         cls.sample = read_json(REPO, "tests/fixtures/common/knowledge/example/_entity.json")
         assert isinstance(cls.sample, dict)
@@ -91,7 +91,28 @@ class CommonTests(unittest.TestCase):
         self.write(self.value)
         report = self.report()
         self.assertTrue(report.valid, report.to_dict())
-        self.store.validator("contracts/knowledge/report.schema.json").validate(report.to_dict())
+        self.store.validator("contracts/validation/report.schema.json").validate(report.to_dict())
+
+    def test_schema_branch_diagnostic_keeps_code_without_dumping_entity(self) -> None:
+        errors = self.store.errors(
+            "contracts/knowledge/profiles/product.schema.json",
+            {
+                "id": "product",
+                "profile": "catalog.product",
+                "schemaVersion": 1,
+                "localizedContent": {"name": {"en-US": "x" * 900}},
+                "data": {
+                    "kind": "general",
+                    "formulation": {"kind": "single", "padding": "x" * 1001},
+                },
+            },
+            "knowledge/catalog/products/editorial/product/_entity.json",
+        )
+        report = Report("authoring", 0, 0, tuple(errors))
+        branch = next(d for d in report.diagnostics if d.code == "schema.not")
+        self.assertEqual(branch.pointer, "/data")
+        self.assertNotIn("x" * 900, branch.message)
+        self.assertFalse(report.truncated)
 
     def test_unknown_field(self) -> None:
         self.value["surprise"] = 1
@@ -309,7 +330,7 @@ class CommonTests(unittest.TestCase):
 
     def test_json_size_and_depth_limits(self) -> None:
         path = self.write(self.value)
-        with patch("tools.io.MAX_JSON_BYTES", 5):
+        with patch("vet_knowledge.io.MAX_JSON_BYTES", 5):
             self.assert_error("limit.bytes", "")
         path.write_text("[" * 66 + "0" + "]" * 66)
         self.assert_error("limit.depth")
@@ -394,25 +415,25 @@ class CommonTests(unittest.TestCase):
     def test_empty_source_and_limits_fail(self) -> None:
         self.assertFalse(self.report().valid)
         self.write(self.value)
-        with patch("tools.validation.MAX_ENTITIES", 0):
+        with patch("vet_knowledge.validation.MAX_ENTITIES", 0):
             self.assertFalse(self.report().valid)
-        with patch("tools.validation.MAX_ENTRIES", 0):
+        with patch("vet_knowledge.validation.MAX_ENTRIES", 0):
             self.assertFalse(self.report().valid)
 
     def test_production_registry_cannot_use_test_profile(self) -> None:
         self.write(self.value)
-        production = Catalog(SchemaStore(REPO))
+        production = Catalog(SchemaStore())
         self.assertFalse(validate(self.root, production).valid)
 
     def test_cli_reports_json_failure_and_usage_error(self) -> None:
         self.write(self.value)
-        command = [sys.executable, "-m", "tools.cli", "--root", str(self.root)]
+        command = [sys.executable, "-m", "vet_knowledge", "validate", "--root", str(self.root)]
         result = subprocess.run(command, cwd=REPO, capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 1, result.stderr)
         report = json.loads(result.stdout)
-        self.assertFalse(report["valid"])
-        self.assertEqual(report["diagnostics"][0]["code"], "profile.unknown")
-        self.store.validator("contracts/knowledge/report.schema.json").validate(report)
+        self.assertEqual(report["status"], "invalid")
+        self.assertEqual(report["report"]["diagnostics"][0]["code"], "profile.unknown")
+        self.store.validator("contracts/validation/response.schema.json").validate(report)
         result = subprocess.run(
             [*command, "--registry", "tests/contracts/profiles.json"],
             cwd=REPO,
@@ -424,7 +445,7 @@ class CommonTests(unittest.TestCase):
 
     def test_schema_remote_reference_rejected_without_network(self) -> None:
         temp = Path(self.temporary.name) / "schemas"
-        shutil.copytree(REPO / "contracts", temp / "contracts")
+        shutil.copytree(SchemaStore().root / "contracts", temp / "contracts")
         path = temp / "contracts/knowledge/common/id.schema.json"
         path.write_text(
             json.dumps(
@@ -441,7 +462,7 @@ class CommonTests(unittest.TestCase):
 
     def test_local_schema_missing_reference_and_duplicate_registry_fail(self) -> None:
         temp = Path(self.temporary.name) / "schemas"
-        shutil.copytree(REPO / "contracts", temp / "contracts")
+        shutil.copytree(SchemaStore().root / "contracts", temp / "contracts")
         path = temp / "contracts/knowledge/common/id.schema.json"
         path.write_text(
             json.dumps(
@@ -467,7 +488,7 @@ class CommonTests(unittest.TestCase):
     def test_all_validation_works_offline(self) -> None:
         self.write(self.value)
         with patch("socket.socket", side_effect=AssertionError("Rede proibida")):
-            store = SchemaStore(REPO, include_tests=True)
+            store = SchemaStore(fixture_root=REPO)
             catalog = Catalog(store, REPO / "tests/contracts/profiles.json")
             report = validate(self.root, catalog, inspectors={"test.record": fixture_facts})
             self.assertTrue(report.valid, report.to_dict())
@@ -487,14 +508,14 @@ class CommonTests(unittest.TestCase):
                 path.write_text("{}")
             return status
 
-        with patch("tools.io.os.fstat", side_effect=changing_stat):
+        with patch("vet_knowledge.io.os.fstat", side_effect=changing_stat):
             with self.assertRaises(InputError) as caught:
                 read_json(self.root, "example/_entity.json")
         self.assertEqual(caught.exception.diagnostic.code, "source.changed")
 
     def test_registry_duplicate_profiles_rejected(self) -> None:
         temp = Path(self.temporary.name) / "contracts-repository"
-        shutil.copytree(REPO / "contracts", temp / "contracts")
+        shutil.copytree(SchemaStore().root / "contracts", temp / "contracts")
         shutil.copytree(REPO / "tests/contracts", temp / "tests/contracts")
         path = temp / "tests/contracts/profiles.json"
         raw = read_json(temp, "tests/contracts/profiles.json")
@@ -502,7 +523,7 @@ class CommonTests(unittest.TestCase):
         raw["profiles"].insert(1, copy.deepcopy(raw["profiles"][0]))
         path.write_text(json.dumps(raw))
         with self.assertRaises(InputError) as caught:
-            Catalog(SchemaStore(temp, include_tests=True), path)
+            Catalog(SchemaStore(temp, fixture_root=temp), path)
         self.assertEqual(caught.exception.diagnostic.code, "profile.duplicate")
         self.assertEqual(caught.exception.diagnostic.pointer, "/profiles/1")
 
@@ -517,13 +538,13 @@ class CommonTests(unittest.TestCase):
             with self.subTest(ids=ids):
                 report = self.report("publication", ids, "pt-BR")
                 self.assertFalse(report.valid)
-                self.store.validator("contracts/knowledge/report.schema.json").validate(
+                self.store.validator("contracts/validation/report.schema.json").validate(
                     report.to_dict()
                 )
 
     def test_schema_unknown_format_rejected(self) -> None:
         temp = Path(self.temporary.name) / "contracts-repository"
-        shutil.copytree(REPO / "contracts", temp / "contracts")
+        shutil.copytree(SchemaStore().root / "contracts", temp / "contracts")
         path = temp / "contracts/knowledge/common/id.schema.json"
         raw = read_json(temp, "contracts/knowledge/common/id.schema.json")
         assert isinstance(raw, dict)
@@ -544,4 +565,4 @@ class CommonTests(unittest.TestCase):
         (self.root / " ").write_text("irrelevante")
         report = self.report()
         self.assertFalse(report.valid)
-        self.store.validator("contracts/knowledge/report.schema.json").validate(report.to_dict())
+        self.store.validator("contracts/validation/report.schema.json").validate(report.to_dict())

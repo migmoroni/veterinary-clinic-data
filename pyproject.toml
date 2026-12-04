@@ -1,3 +1,21 @@
+[build-system]
+requires = ["flit_core==4.2.0"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "vet-knowledge"
+version = "0.1.0"
+description = "Validação offline da fonte de conhecimento veterinário"
+requires-python = ">=3.14,<3.15"
+license = "MIT"
+license-files = ["LICENSE.md"]
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+  "jsonschema==4.26.0",
+  "referencing==0.37.0",
+  "markdown-it-py==4.3.0",
+]
+
 [tool.ruff]
 target-version = "py314"
 line-length = 100
@@ -11,5 +29,5 @@ quote-style = "double"
 [tool.mypy]
 python_version = "3.14"
 strict = true
-mypy_path = "typings"
+mypy_path = ["src", "typings"]
 cache_dir = ".work/mypy"

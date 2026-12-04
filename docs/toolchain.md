@@ -17,9 +17,35 @@ usando o PyPI oficial. O Python precisa estar previamente disponível pelo mise;
 instalações automáticas de ferramentas estão desabilitadas neste projeto.
 O preparo não modifica o Python global.
 
+O motor é uma dependência local instalada por wheel. Com as dependências do
+ambiente de desenvolvimento preparadas, o backend usa ambiente separado:
+
+```bash
+mise exec -- python -m venv .work/validator-build
+.work/validator-build/bin/python -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps -r requirements-build.txt
+mise run package:build
+```
+
+Cada instalação exige autorização prévia. O build funciona offline e produz
+`.work/package/build.json`, `dist/*.whl` e `project.txt`, que fixa o SHA-256.
+Preparar a instalação regular e o ambiente de aceitação explicitamente:
+
+```bash
+.venv/bin/python -m pip --isolated install --no-index --no-deps --force-reinstall --require-hashes -r .work/package/project.txt
+mise exec -- python -m venv .work/validator-acceptance
+.work/validator-acceptance/bin/python -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps -r requirements.txt
+.work/validator-acceptance/bin/python -m pip --isolated install --no-index --no-deps --force-reinstall --require-hashes -r .work/package/project.txt
+```
+
+Alterar código, schemas ou metadados de runtime exige reconstruir e reinstalar
+o wheel explicitamente. `check` e `check:package` rejeitam artefato/instalação
+desatualizados; nunca os corrigem instalando. Não usar editable ou `PYTHONPATH`.
+O [contrato do pacote](validator-package.md) define identidade e proveniência.
+
 Após o preparo, os gates funcionam offline e não instalam dependências:
 
 ```bash
+mise run check:package
 mise run schemas:check
 mise run check:common
 mise run check:shared
@@ -37,8 +63,9 @@ formatação, mypy estrito, testes sem casos ignorados e diff íntegro. Os teste
 usam unittest; suíte vazia é falha. O parser CommonMark também verifica os links
 dos documentos e o modelo de autoria.
 
-O registro contém vocabulário, localidade, táxon, raça, grupo, substância, condição,
-organização, produto e protocolo clínico. Documentos e mídias seguem o [contrato editorial](editorial-contract.md). `knowledge:check` fornece a interface do
+O registro contém vocabulário, localidade, táxon, classificação de raças, objeto
+de life, conceitos MeSH/ChEBI, substância, condição, organização, produto, conceito
+regulatório e protocolo clínico. Documentos e mídias seguem o [contrato editorial](editorial-contract.md). `knowledge:check` fornece a interface do
 contrato atual: `--root` escolhe `knowledge/` ou `knowledge-test/`, combinado
 com a pasta irmã obrigatória `knowledge-taxonomies/`. As três fontes usam somente
 os perfis de produção. Registros do catálogo privado de testes unitários não

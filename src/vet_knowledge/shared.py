@@ -4,9 +4,9 @@ from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
-from tools.io import Diagnostic, JSONValue, pointer_part
-from tools.model import Entity, Facts, Inspector, Reference, Selection
-from tools.sources import domain_path
+from vet_knowledge.io import Diagnostic, JSONValue, pointer_part
+from vet_knowledge.model import Entity, Facts, Inspector, Reference, Selection
+from vet_knowledge.sources import domain_path
 
 COUNTRY = "urn:iso:std:iso:3166"
 SUBDIVISION = "urn:iso:std:iso:3166:-2"

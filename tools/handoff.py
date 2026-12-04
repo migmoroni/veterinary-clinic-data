@@ -7,16 +7,16 @@ from pathlib import Path
 
 from markdown_it import MarkdownIt
 
-from tools.io import JSONValue, read_json
 from tools.reading_source import obj
-from tools.schemas import Catalog, SchemaStore
+from vet_knowledge.io import JSONValue, read_json
+from vet_knowledge.schemas import Catalog, SchemaStore
 
 REPO = Path(__file__).resolve().parents[1]
 LOCK = "tests/reading/source.lock.json"
 
 
 def contract() -> dict[str, JSONValue]:
-    paths = sorted((REPO / "contracts/knowledge").rglob("*.json"))
+    paths = sorted((REPO / "src/vet_knowledge/contracts/knowledge").rglob("*.json"))
     paths.extend(
         REPO / p
         for p in (
@@ -31,9 +31,9 @@ def contract() -> dict[str, JSONValue]:
     files: dict[str, JSONValue] = {
         p.relative_to(REPO).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths
     }
-    catalog = Catalog(SchemaStore(REPO))
+    catalog = Catalog(SchemaStore())
     profiles: dict[str, JSONValue] = {
-        name: {"schemaVersion": binding.version, "schema": binding.schema}
+        name: {"schemaVersion": binding.version, "schema": "src/vet_knowledge/" + binding.schema}
         for name, binding in sorted(catalog.bindings.items())
     }
     return {"schemaVersion": 1, "files": files, "profiles": profiles}
@@ -48,9 +48,9 @@ def check() -> list[str]:
     if read_json(REPO, LOCK) != contract():
         errors.append("Lock do contrato diverge dos schemas/projeções atuais")
     types = obj(obj(read_json(REPO, "tests/reading/types.json"))["profiles"])
-    catalog = Catalog(SchemaStore(REPO))
+    catalog = Catalog(SchemaStore())
     for profile, binding in catalog.bindings.items():
-        raw = obj(read_json(REPO, binding.schema))
+        raw = obj(catalog.store.read(binding.schema))
         clauses = raw["allOf"]
         assert isinstance(clauses, list)
         fields = obj(obj(obj(obj(clauses[1])["properties"])["data"])["properties"])

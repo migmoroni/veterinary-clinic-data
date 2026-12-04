@@ -1,56 +1,55 @@
 {
   "schemaVersion": 1,
   "files": {
-    "contracts/knowledge/common/catalog-classification.schema.json": "d28969d70126a990a74f32fc078171e4332542b160198f6172b6b553f0919d56",
-    "contracts/knowledge/common/catalog-item-reference.schema.json": "1c05ba83835d53be6163719a60e80ad3036d6c32fe4b26ae7f7b3683ab568f5b",
-    "contracts/knowledge/common/catalog-unit.schema.json": "a643f763640887923f127afdbcc057f4c79a40e59544404c4264ab3442cad020",
-    "contracts/knowledge/common/concept-reference.schema.json": "b71033edaf3ecf66d073cc7cd213e168fb219594b38c2c13209f03eccf369edd",
-    "contracts/knowledge/common/concept-selection.schema.json": "2665802aab2e565f4a387308f470441942a6312c17895cf1d5db68397b5015f9",
-    "contracts/knowledge/common/condition-coding.schema.json": "2c22f46929dae84d489c02d263086b2c700366a6e36f720e9e6fdd12524225d5",
-    "contracts/knowledge/common/editorial.schema.json": "f2285d619441df977acadad53ec49631decd430cabbaaba84c8a80b4ac39ca4e",
-    "contracts/knowledge/common/envelope.schema.json": "02cf67cbc2d42b566307654d0261bf323ff10848b3e4126a63e02a3f7c49fb91",
-    "contracts/knowledge/common/gs1-keys.schema.json": "3eaf5ecaba7105d3570958725c640d816e3cb9a4015434cb942057fd56f69663",
-    "contracts/knowledge/common/id.schema.json": "e976eff300591db98f9788c79974d580394c0a5494a766bb053b3541f103e09b",
-    "contracts/knowledge/common/identifier.schema.json": "ce3ff54c229d145d7cf8186f55d244614ef3975e377a3fd62f485338b87ef21b",
-    "contracts/knowledge/common/interval.schema.json": "7d3717a17f99d8024a76dcea20d40d1ce9576ee0a83350afe61ca80a69310b20",
-    "contracts/knowledge/common/iso3166.schema.json": "8c471f7bed28f402e020377d74167d9423ceb9d682bbe7e460a6bb4efa40d296",
-    "contracts/knowledge/common/life-classifications.schema.json": "e057e3da19ec806488aeacee611c11d0061ad34fda2526674e5be7688a6d2c0a",
-    "contracts/knowledge/common/life-features.schema.json": "6a71f64ca5617d1a0ea3853572a49e7116708b3b6735d333c0888c376e0f5bdf",
-    "contracts/knowledge/common/localized-aliases.schema.json": "f830be0fb398933d3930e30280b2dbaee9ea8237d5937fe7422476d8172e1aa6",
-    "contracts/knowledge/common/localized-text.schema.json": "bdf5d521342e4fdc1903a142f1fd2510235dad19ee35a59aecc5c2102cc9f637",
-    "contracts/knowledge/common/media-resource.schema.json": "9df2c18e439f76b298e212d9f48f043d994e6dcab2c672432ad689b8222be62b",
-    "contracts/knowledge/common/origin.schema.json": "630a16f9cf4bd883def6b23d2e220294224a71114e77971e7e7fac1ecb358680",
-    "contracts/knowledge/common/product-regulatory-assignment.schema.json": "be7bf869961b1449b001ddf14514cffa6dabae083a2ac6597fed26f11814109d",
-    "contracts/knowledge/common/profile.schema.json": "d0b5be133e1d76df31ed03a1fc40e4086b689bac8596d6d1621ef7444a2bb692",
-    "contracts/knowledge/common/quantity.schema.json": "44223df890ad98286b733fd754e66a4a1dba268d978728d275f683915677d12e",
-    "contracts/knowledge/common/reference.schema.json": "dad22f2bda306a2a55700dcc69dfb321ff1beade2aa30dad82c7ae5c209b2fc8",
-    "contracts/knowledge/common/source.schema.json": "95812496d72a443c1f92dbe75ae013129713b400f0b5d15623d81f332cf9dfe9",
-    "contracts/knowledge/common/substance-identifier.schema.json": "125b7b727534eed7498fc1d86e92fd03da7c78a3d48a2390334dc0ebed553dab",
-    "contracts/knowledge/common/temporal-period.schema.json": "85df2cfbc6de40d54d35bb852ef6cdf1e50e9e66788cce1e348315439782df30",
-    "contracts/knowledge/common/temporal-range.schema.json": "ab17d9d70e52d9cdfb43b0eb389bc8562af3b6fd31f5d4c9ca6d581e874527fe",
-    "contracts/knowledge/common/text.schema.json": "da9ba62860602ac5cb49b4dc6d31c7b6d6f71bd9e5b054654b96a0358d9654fb",
-    "contracts/knowledge/common/unit.schema.json": "3b1291ddb67b6d6dc806fd6ab781e9584ce7843c807f083315396b51788e8204",
-    "contracts/knowledge/common/uri.schema.json": "25999babd7f846737e23a389226869593beef23b09a361b84b1421ff6f336e29",
-    "contracts/knowledge/field-labels.schema.json": "b6d3e9b74eada9094dd93381dc456d8d3b925da50692b264aca36b81539b496e",
-    "contracts/knowledge/profiles/condition.schema.json": "745c0b324bdc20d11ad343d001520746f861e3f7ab317f33e6363456cab67c3d",
-    "contracts/knowledge/profiles/life-breed-classification.schema.json": "18f59d165a799bebbac0c9fddac8ce9102e7f7fe0bdb63c53eb5b04bce76b571",
-    "contracts/knowledge/profiles/life-entry.schema.json": "71fff9dbf07b8dbcf5ea07c97bd224ff90d418e3e52c61c25804301b1f99c272",
-    "contracts/knowledge/profiles/life-taxon.schema.json": "392105eeed82467d8d8d18ffdcdcc808bf129ccc1559168c3ae2fa337a86d068",
-    "contracts/knowledge/profiles/mesh-concept.schema.json": "cf39721c35ffd907b3e554f2e1dc8957eeab52832390f4d72b41feba7fd624e7",
-    "contracts/knowledge/profiles/organization.schema.json": "e4dcdeb6fccbb6aa9b93f8cc9cdee3df9ed03210468804947759c18c7e320270",
-    "contracts/knowledge/profiles/place.schema.json": "aaee20e822e2feba0b77b1ef295ed7c5c0c81b80667990823af37bc74a0659c4",
-    "contracts/knowledge/profiles/product-regulatory-concept.schema.json": "400d28e44be87790c6d0de3e6d0f1caa9b78c9725845df17158d9a0515b76f0b",
-    "contracts/knowledge/profiles/product.schema.json": "12779b20fabaea9601be0bfa69bf703fddaa842418a1ae6eeb977f9f2ec10eda",
-    "contracts/knowledge/profiles/protocol.schema.json": "90ebbf1c35b8b46bb3219acd80318a898a6173ad28727388aae73fd8191ee612",
-    "contracts/knowledge/profiles/substance-chebi-class.schema.json": "607ad6df62d04e2d1006a1fb41c1440b11ac36061f5656e1d6e3abd96e3dbce1",
-    "contracts/knowledge/profiles/substance.schema.json": "2705a91117dd087357d3b826355f5093742b6644643fb6aba0328d925b082906",
-    "contracts/knowledge/profiles/vocabulary.schema.json": "ebdff4c726e65fbd356544279a6301392bfc2ef6ab2e61eddf136e68e6661da4",
-    "contracts/knowledge/profiles.json": "34fc3483e32bc706ad8d38b1f188d5298cf61e7580a58cafe8d44d56ae7ba012",
-    "contracts/knowledge/registry.schema.json": "002fe60795d06497cccf824fa9acaf2eec7c020a7e09fbf7827b9d6e4a32a236",
-    "contracts/knowledge/report.schema.json": "0e495c397ac971ca1dbb4e7543df248d7621617a40265f7ce61d2b64bb3b1cdd",
-    "contracts/knowledge/sections.schema.json": "1e1b3a0cf4bc2cdda09d2282d07512c09db223a609d00c0e7d01d4e51da86abd",
-    "contracts/knowledge/standards-lock.schema.json": "338718d01ff84ccbd3d9c234516d49a1fadc0883d4f3aac6dcd6cb46610175b2",
-    "contracts/knowledge/standards.lock.json": "3e18256f9d153a16c0da79c1206f9e7ff239d73809d932f2ea8029bf31162e24",
+    "src/vet_knowledge/contracts/knowledge/common/catalog-classification.schema.json": "d28969d70126a990a74f32fc078171e4332542b160198f6172b6b553f0919d56",
+    "src/vet_knowledge/contracts/knowledge/common/catalog-item-reference.schema.json": "1c05ba83835d53be6163719a60e80ad3036d6c32fe4b26ae7f7b3683ab568f5b",
+    "src/vet_knowledge/contracts/knowledge/common/catalog-unit.schema.json": "a643f763640887923f127afdbcc057f4c79a40e59544404c4264ab3442cad020",
+    "src/vet_knowledge/contracts/knowledge/common/concept-reference.schema.json": "b71033edaf3ecf66d073cc7cd213e168fb219594b38c2c13209f03eccf369edd",
+    "src/vet_knowledge/contracts/knowledge/common/concept-selection.schema.json": "2665802aab2e565f4a387308f470441942a6312c17895cf1d5db68397b5015f9",
+    "src/vet_knowledge/contracts/knowledge/common/condition-coding.schema.json": "2c22f46929dae84d489c02d263086b2c700366a6e36f720e9e6fdd12524225d5",
+    "src/vet_knowledge/contracts/knowledge/common/editorial.schema.json": "f2285d619441df977acadad53ec49631decd430cabbaaba84c8a80b4ac39ca4e",
+    "src/vet_knowledge/contracts/knowledge/common/envelope.schema.json": "02cf67cbc2d42b566307654d0261bf323ff10848b3e4126a63e02a3f7c49fb91",
+    "src/vet_knowledge/contracts/knowledge/common/gs1-keys.schema.json": "3eaf5ecaba7105d3570958725c640d816e3cb9a4015434cb942057fd56f69663",
+    "src/vet_knowledge/contracts/knowledge/common/id.schema.json": "e976eff300591db98f9788c79974d580394c0a5494a766bb053b3541f103e09b",
+    "src/vet_knowledge/contracts/knowledge/common/identifier.schema.json": "ce3ff54c229d145d7cf8186f55d244614ef3975e377a3fd62f485338b87ef21b",
+    "src/vet_knowledge/contracts/knowledge/common/interval.schema.json": "7d3717a17f99d8024a76dcea20d40d1ce9576ee0a83350afe61ca80a69310b20",
+    "src/vet_knowledge/contracts/knowledge/common/iso3166.schema.json": "8c471f7bed28f402e020377d74167d9423ceb9d682bbe7e460a6bb4efa40d296",
+    "src/vet_knowledge/contracts/knowledge/common/life-classifications.schema.json": "e057e3da19ec806488aeacee611c11d0061ad34fda2526674e5be7688a6d2c0a",
+    "src/vet_knowledge/contracts/knowledge/common/life-features.schema.json": "6a71f64ca5617d1a0ea3853572a49e7116708b3b6735d333c0888c376e0f5bdf",
+    "src/vet_knowledge/contracts/knowledge/common/localized-aliases.schema.json": "f830be0fb398933d3930e30280b2dbaee9ea8237d5937fe7422476d8172e1aa6",
+    "src/vet_knowledge/contracts/knowledge/common/localized-text.schema.json": "bdf5d521342e4fdc1903a142f1fd2510235dad19ee35a59aecc5c2102cc9f637",
+    "src/vet_knowledge/contracts/knowledge/common/media-resource.schema.json": "9df2c18e439f76b298e212d9f48f043d994e6dcab2c672432ad689b8222be62b",
+    "src/vet_knowledge/contracts/knowledge/common/origin.schema.json": "630a16f9cf4bd883def6b23d2e220294224a71114e77971e7e7fac1ecb358680",
+    "src/vet_knowledge/contracts/knowledge/common/product-regulatory-assignment.schema.json": "be7bf869961b1449b001ddf14514cffa6dabae083a2ac6597fed26f11814109d",
+    "src/vet_knowledge/contracts/knowledge/common/profile.schema.json": "d0b5be133e1d76df31ed03a1fc40e4086b689bac8596d6d1621ef7444a2bb692",
+    "src/vet_knowledge/contracts/knowledge/common/quantity.schema.json": "44223df890ad98286b733fd754e66a4a1dba268d978728d275f683915677d12e",
+    "src/vet_knowledge/contracts/knowledge/common/reference.schema.json": "dad22f2bda306a2a55700dcc69dfb321ff1beade2aa30dad82c7ae5c209b2fc8",
+    "src/vet_knowledge/contracts/knowledge/common/source.schema.json": "95812496d72a443c1f92dbe75ae013129713b400f0b5d15623d81f332cf9dfe9",
+    "src/vet_knowledge/contracts/knowledge/common/substance-identifier.schema.json": "125b7b727534eed7498fc1d86e92fd03da7c78a3d48a2390334dc0ebed553dab",
+    "src/vet_knowledge/contracts/knowledge/common/temporal-period.schema.json": "85df2cfbc6de40d54d35bb852ef6cdf1e50e9e66788cce1e348315439782df30",
+    "src/vet_knowledge/contracts/knowledge/common/temporal-range.schema.json": "ab17d9d70e52d9cdfb43b0eb389bc8562af3b6fd31f5d4c9ca6d581e874527fe",
+    "src/vet_knowledge/contracts/knowledge/common/text.schema.json": "da9ba62860602ac5cb49b4dc6d31c7b6d6f71bd9e5b054654b96a0358d9654fb",
+    "src/vet_knowledge/contracts/knowledge/common/unit.schema.json": "3b1291ddb67b6d6dc806fd6ab781e9584ce7843c807f083315396b51788e8204",
+    "src/vet_knowledge/contracts/knowledge/common/uri.schema.json": "25999babd7f846737e23a389226869593beef23b09a361b84b1421ff6f336e29",
+    "src/vet_knowledge/contracts/knowledge/field-labels.schema.json": "b6d3e9b74eada9094dd93381dc456d8d3b925da50692b264aca36b81539b496e",
+    "src/vet_knowledge/contracts/knowledge/profiles/condition.schema.json": "745c0b324bdc20d11ad343d001520746f861e3f7ab317f33e6363456cab67c3d",
+    "src/vet_knowledge/contracts/knowledge/profiles/life-breed-classification.schema.json": "18f59d165a799bebbac0c9fddac8ce9102e7f7fe0bdb63c53eb5b04bce76b571",
+    "src/vet_knowledge/contracts/knowledge/profiles/life-entry.schema.json": "71fff9dbf07b8dbcf5ea07c97bd224ff90d418e3e52c61c25804301b1f99c272",
+    "src/vet_knowledge/contracts/knowledge/profiles/life-taxon.schema.json": "392105eeed82467d8d8d18ffdcdcc808bf129ccc1559168c3ae2fa337a86d068",
+    "src/vet_knowledge/contracts/knowledge/profiles/mesh-concept.schema.json": "cf39721c35ffd907b3e554f2e1dc8957eeab52832390f4d72b41feba7fd624e7",
+    "src/vet_knowledge/contracts/knowledge/profiles/organization.schema.json": "e4dcdeb6fccbb6aa9b93f8cc9cdee3df9ed03210468804947759c18c7e320270",
+    "src/vet_knowledge/contracts/knowledge/profiles/place.schema.json": "aaee20e822e2feba0b77b1ef295ed7c5c0c81b80667990823af37bc74a0659c4",
+    "src/vet_knowledge/contracts/knowledge/profiles/product-regulatory-concept.schema.json": "400d28e44be87790c6d0de3e6d0f1caa9b78c9725845df17158d9a0515b76f0b",
+    "src/vet_knowledge/contracts/knowledge/profiles/product.schema.json": "12779b20fabaea9601be0bfa69bf703fddaa842418a1ae6eeb977f9f2ec10eda",
+    "src/vet_knowledge/contracts/knowledge/profiles/protocol.schema.json": "90ebbf1c35b8b46bb3219acd80318a898a6173ad28727388aae73fd8191ee612",
+    "src/vet_knowledge/contracts/knowledge/profiles/substance-chebi-class.schema.json": "607ad6df62d04e2d1006a1fb41c1440b11ac36061f5656e1d6e3abd96e3dbce1",
+    "src/vet_knowledge/contracts/knowledge/profiles/substance.schema.json": "2705a91117dd087357d3b826355f5093742b6644643fb6aba0328d925b082906",
+    "src/vet_knowledge/contracts/knowledge/profiles/vocabulary.schema.json": "ebdff4c726e65fbd356544279a6301392bfc2ef6ab2e61eddf136e68e6661da4",
+    "src/vet_knowledge/contracts/knowledge/profiles.json": "34fc3483e32bc706ad8d38b1f188d5298cf61e7580a58cafe8d44d56ae7ba012",
+    "src/vet_knowledge/contracts/knowledge/registry.schema.json": "002fe60795d06497cccf824fa9acaf2eec7c020a7e09fbf7827b9d6e4a32a236",
+    "src/vet_knowledge/contracts/knowledge/sections.schema.json": "1e1b3a0cf4bc2cdda09d2282d07512c09db223a609d00c0e7d01d4e51da86abd",
+    "src/vet_knowledge/contracts/knowledge/standards-lock.schema.json": "338718d01ff84ccbd3d9c234516d49a1fadc0883d4f3aac6dcd6cb46610175b2",
+    "src/vet_knowledge/contracts/knowledge/standards.lock.json": "3e18256f9d153a16c0da79c1206f9e7ff239d73809d932f2ea8029bf31162e24",
     "tests/reading/types.json": "6f966d26eb8840afcb92added6b28784f948d6392a11e40d4123d7e1da921a7c",
     "tests/reading/project.sql": "f51a6769605ce79073b1c3f3efd465f5f1dba063ef039a0b5e6dd64a6cbdd3c5",
     "tests/reading/witnesses.sql": "740cd47e78372805f89fd9d0f3d009691dce8ce02331c3fc03433e929b01f902",
@@ -61,55 +60,55 @@
   "profiles": {
     "catalog.organization": {
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/organization.schema.json"
+      "schema": "src/vet_knowledge/contracts/knowledge/profiles/organization.schema.json"
     },
     "catalog.product": {
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/product.schema.json"
+      "schema": "src/vet_knowledge/contracts/knowledge/profiles/product.schema.json"
     },
     "catalog.regulatory-concept": {
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/product-regulatory-concept.schema.json"
+      "schema": "src/vet_knowledge/contracts/knowledge/profiles/product-regulatory-concept.schema.json"
     },
     "clinical.protocol": {
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/protocol.schema.json"
+      "schema": "src/vet_knowledge/contracts/knowledge/profiles/protocol.schema.json"
     },
     "condition.monograph": {
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/condition.schema.json"
+      "schema": "src/vet_knowledge/contracts/knowledge/profiles/condition.schema.json"
     },
     "geo.place": {
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/place.schema.json"
+      "schema": "src/vet_knowledge/contracts/knowledge/profiles/place.schema.json"
     },
     "knowledge.mesh-concept": {
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/mesh-concept.schema.json"
+      "schema": "src/vet_knowledge/contracts/knowledge/profiles/mesh-concept.schema.json"
     },
     "knowledge.vocabulary": {
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/vocabulary.schema.json"
+      "schema": "src/vet_knowledge/contracts/knowledge/profiles/vocabulary.schema.json"
     },
     "life.breed-classification": {
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/life-breed-classification.schema.json"
+      "schema": "src/vet_knowledge/contracts/knowledge/profiles/life-breed-classification.schema.json"
     },
     "life.entry": {
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/life-entry.schema.json"
+      "schema": "src/vet_knowledge/contracts/knowledge/profiles/life-entry.schema.json"
     },
     "life.taxon": {
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/life-taxon.schema.json"
+      "schema": "src/vet_knowledge/contracts/knowledge/profiles/life-taxon.schema.json"
     },
     "substance.chebi-class": {
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/substance-chebi-class.schema.json"
+      "schema": "src/vet_knowledge/contracts/knowledge/profiles/substance-chebi-class.schema.json"
     },
     "substance.definition": {
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/substance.schema.json"
+      "schema": "src/vet_knowledge/contracts/knowledge/profiles/substance.schema.json"
     }
   }
 }

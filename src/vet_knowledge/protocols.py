@@ -4,18 +4,18 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
-from tools.catalog import CatalogNode
-from tools.io import Diagnostic, JSONValue
-from tools.life import LifeNode
-from tools.model import (
+from vet_knowledge.catalog import CatalogNode
+from vet_knowledge.io import Diagnostic, JSONValue
+from vet_knowledge.life import LifeNode
+from vet_knowledge.model import (
     Facts,
     Inspector,
     ProductItemReference,
     Reference,
     Selection,
 )
-from tools.sources import domain_path
-from tools.values import interval_errors
+from vet_knowledge.sources import domain_path
+from vet_knowledge.values import interval_errors
 
 PROFILE = "clinical.protocol"
 ROOT = PurePosixPath("clinical/protocol/editorial")

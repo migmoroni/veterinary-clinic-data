@@ -6,13 +6,14 @@ Atualizado em: 2026-12-04.
 
 Executar [02 — Extração e autoria](02-extract-validator.md). Ler este state,
 [índice](README.md), [contratos](contracts.md), especificação e inventário.
-A fase 01 está aprovada; o backend está preparado. O pacote instalável ainda não existe.
+A fase 01 está aprovada; o backend está preparado. O wheel está instalado em `.venv/` e no ambiente de aceitação; os gates da
+extração estão em execução.
 
 ## Base Verificada
 
-O repositório de dados possui regras Python em `tools/`, contratos em
-`contracts/knowledge/`, CLI de autoria e 13 perfis. O `pyproject.toml` configura
-Ruff/mypy; o pacote instalável é uma entrega pendente. A
+O repositório de dados possui regras Python e contratos em `src/vet_knowledge/`,
+API/CLI e 13 perfis. O `pyproject.toml` configura build, Ruff e mypy. O aceite da
+extração e a entrega versionada estão pendentes. A
 [validação da fonte](../knowledge-reform/validation-life-entry.md) registra os
 gates existentes; não comprova distribuição ou integração deste motor no hub.
 
@@ -21,7 +22,7 @@ gates existentes; não comprova distribuição ou integração deste motor no hu
 | Fase | Estado | Aceite |
 | --- | --- | --- |
 | 01 — Contrato | Concluída | [28 testes contratuais, 607 dos dados e 14 gates gerais PASS](validation-01.md) |
-| 02 — Extração | Pendente; próxima | Única implementação e instalação isolada, consumidores adaptados |
+| 02 — Extração | Em validação | Única implementação e instalação isolada, consumidores adaptados |
 | 03 — Entrega | Pendente | Wheel reproduzível, dependências, conformidade e escala |
 
 Depois: fase 02 de `knowledge-server` fixa/testa a dependência e o SQLite; fase 03

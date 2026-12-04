@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from tools.io import JSONValue
+from vet_knowledge.io import JSONValue
 
 
 def interval_errors(

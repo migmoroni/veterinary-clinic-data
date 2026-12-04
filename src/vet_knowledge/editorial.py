@@ -10,11 +10,18 @@ from urllib.parse import unquote, urlsplit
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
-from tools.io import Diagnostic, InputError, JSONValue, open_regular, read_json, safe_relative
-from tools.media import inspect_media
-from tools.model import Entity
-from tools.schemas import LOCALES, Catalog, valid_uri
-from tools.sources import REGISTRY
+from vet_knowledge.io import (
+    Diagnostic,
+    InputError,
+    JSONValue,
+    open_regular,
+    read_json,
+    safe_relative,
+)
+from vet_knowledge.media import inspect_media
+from vet_knowledge.model import Entity
+from vet_knowledge.schemas import LOCALES, Catalog, valid_uri
+from vet_knowledge.sources import REGISTRY
 
 MAX_MARKDOWN_BYTES = 4 * 1024**2
 DOCUMENT_MINIMUMS = {

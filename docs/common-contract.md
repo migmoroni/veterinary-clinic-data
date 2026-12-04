@@ -30,7 +30,7 @@ Referências entre entidades são tipadas por `profile` e `id`, ou por campos de
 ID cujo destino é fixado pelo perfil. Não levam uma cópia do objeto de destino.
 
 `schemaVersion` é a versão inteira do contrato do perfil. Não registra alterações
-no conteúdo. O registro `contracts/knowledge/profiles.json` aceita uma única
+no conteúdo. O registro `src/vet_knowledge/contracts/knowledge/profiles.json` aceita uma única
 versão vigente por perfil; perfil ou versão não registrados são erros. Versões
 de pacotes e revisões da fonte pertencem ao consumidor futuro.
 
@@ -112,8 +112,11 @@ sem transformar truncamento em sucesso.
 Diagnósticos incluem `code`, `file` relativo, `pointer` JSON Pointer e `message`;
 `line`, `column` e `relatedId` entram quando aplicáveis. Um JSON malformado aponta
 linha/coluna; duplicatas e valores não finitos apontam seu campo. Relatórios
-seguem `contracts/knowledge/report.schema.json`. Comando inválido retorna 2;
-fonte inválida retorna 1 e relatório JSON; fonte válida retorna 0.
+seguem o [protocolo do pacote](validator-package.md#resultado-e-limites), com
+[resposta](../src/vet_knowledge/contracts/validation/response.schema.json) e
+[report](../src/vet_knowledge/contracts/validation/report.schema.json) separados.
+Fonte válida retorna 0; fonte inválida, 1; chamada inválida, 2; falha interna, 3;
+identidade incompatível, 4.
 
 ## Ferramentas E Fronteiras
 

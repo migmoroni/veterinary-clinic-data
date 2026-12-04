@@ -4,9 +4,9 @@ from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
-from tools.io import Diagnostic, JSONValue
-from tools.model import Facts, Inspector, Reference
-from tools.sources import domain_path
+from vet_knowledge.io import Diagnostic, JSONValue
+from vet_knowledge.model import Facts, Inspector, Reference
+from vet_knowledge.sources import domain_path
 
 MESH = "knowledge.mesh-concept"
 CHEBI = "substance.chebi-class"

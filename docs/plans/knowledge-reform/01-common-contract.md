@@ -21,7 +21,7 @@ biblioteca adicional exige aplicar o Stop & Ask.
 
 ## Contrato/Schema
 
-- Criar `contracts/knowledge/common/` com envelope, identificadores, fontes,
+- Criar `src/vet_knowledge/contracts/knowledge/common/` com envelope, identificadores, fontes,
   campos localizados, quantidades, intervalos e referências tipadas reutilizáveis.
 - Criar o registro de perfis/versões, os formatos de diagnósticos e o registro
   `standards.lock.json`. Metaschemas e referências se resolvem localmente.

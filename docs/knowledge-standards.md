@@ -370,7 +370,7 @@ instância ou exigir seus IDs autorais para organizar os registros locais.
 | GS1 e ISO 3166 | Subconjuntos selecionados | URI, data de consulta, termos/códigos e evidência da revisão |
 | ChEBI e VetSCT/SNOMED CT | Referências opcionais | Identificador, edição/fonte quando aplicável e direitos necessários |
 
-A fase 01 cria `contracts/knowledge/standards.lock.json` com esse registro;
+A fase 01 cria `src/vet_knowledge/contracts/knowledge/standards.lock.json` com esse registro;
 cada fase completa apenas os termos que realmente usa. Esse arquivo registra
 decisões, não dispara downloads. Quando uma fonte não oferece versão estável
 na página consultada, registrar a evidência e a data sem inventar uma release.

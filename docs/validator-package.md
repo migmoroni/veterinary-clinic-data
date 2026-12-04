@@ -5,9 +5,9 @@ e seus schemas pertencem a este repositório. A autoria e o worker Rails executa
 essa implementação sobre `knowledge/` ou `knowledge-test/`, combinada com a irmã
 `knowledge-taxonomies/`. O servidor mantém captura, fila, DuckDB, SQLite e releases.
 
-A especificação e os schemas desta página estão implementados na fase 01 do
-[plano](plans/knowledge-validator/README.md). A CLI instalável, a extração e o
-artefato de entrega pertencem às fases 02/03; não estão disponíveis ainda.
+O código instalável, a API e a CLI estão em `src/vet_knowledge/`. Os testes usam
+um wheel regular, sem importar o checkout. A entrega versionada para o hub tem
+aceite separado na fase 03 do [plano](plans/knowledge-validator/README.md).
 
 ## Código E Recursos
 
@@ -36,7 +36,8 @@ integram a identidade normativa do motor.
 
 ## API Python
 
-As declarações abaixo especificam a API a implementar na fase 02. Os dataclasses
+A API pública está em `vet_knowledge.api`; identidade e descrição estão em
+`vet_knowledge.identity`. As declarações abaixo resumem essas interfaces. Os dataclasses
 são imutáveis; não há estado global de uma validação anterior. As estruturas de
 retorno possuem `to_dict()` com os nomes dos schemas JSON, sem `Any`.
 
@@ -81,7 +82,8 @@ diagnósticos, sem permitir que o chamador informe um sucesso incoerente.
 `Diagnostic` preserva `code`, `file`, `pointer`, `message`, `line`, `column` e
 `related_id`; campos opcionais ausentes não são serializados como null.
 `MediaFact` é o dataclass tipado do
-[schema de inventário](../src/vet_knowledge/contracts/validation/media-fact.schema.json).
+[schema de inventário](../src/vet_knowledge/contracts/validation/media-fact.schema.json),
+incluindo `locale` opcional da variante, serializado como null quando não localizado.
 
 Uma única função aplica leitura, schemas, índices, relações, documentos, mídia e
 requisitos de publicação. API e CLI chamam essa função. `InvocationError` carrega
@@ -315,7 +317,7 @@ mise exec -- python -m venv .work/validator-build
 .work/validator-build/bin/python -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps -r requirements-build.txt
 ```
 
-Na fase 02, declarar `[build-system]` com `requires = ["flit_core==4.2.0"]` e
+O `pyproject.toml` declara `[build-system]` com `requires = ["flit_core==4.2.0"]` e
 `build-backend = "flit_core.buildapi"`, metadados estáticos, pacote `src/`, versão
 única no `pyproject.toml`, descrição restrita e licença. As dependências diretas
 são jsonschema 4.26.0, referencing 0.37.0 e markdown-it-py 4.3.0. Seus requisitos
@@ -328,7 +330,7 @@ SOURCE_DATE_EPOCH=1796342400 .work/validator-build/bin/python -m pip --isolated 
 ```
 
 O epoch de uma entrega limpa é o timestamp do commit; `1796342400` é um exemplo
-fixo para ensaios. O wrapper de build da fase 02 apenas prepara snapshot/metadata,
+fixo para ensaios. `mise run package:build` prepara snapshot/metadata,
 chama o backend padrão e verifica artefatos. Não reimplementa wheel/sdist.
 Preparação ou instalação do pacote e de suas dependências são comandos separados
 e autorizados; os gates não instalam. Aceite usa wheel regular num ambiente limpo
@@ -338,8 +340,8 @@ bloqueia a prova correspondente, não a transforma em aprovação.
 ## Inventário De Extração
 
 O inventário completo dos módulos, consumidores e provas está em
-[validator-inventory.md](validator-inventory.md). A fase 02 preserva as expectativas
-dos 579 testes existentes e acrescenta provas do pacote instalado. Não manter
+[validator-inventory.md](validator-inventory.md). A suíte preserva as expectativas
+dos 579 testes de domínio e acrescenta provas do protocolo e do pacote instalado. Não manter
 reexports dos módulos removidos nem um segundo catálogo autoral fora do pacote.
 
 Operação no hub: [fase 02 do servidor](../../veterinary-clinic/docs/plans/knowledge-server/02-source-revisions.md),

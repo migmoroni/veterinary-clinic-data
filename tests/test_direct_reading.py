@@ -7,10 +7,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tools.io import InputError, JSONValue, read_json
 from tools.reading import Reader
 from tools.reading_source import obj, snapshot
 from tools.scale import media_entity
+from vet_knowledge.io import InputError, JSONValue, read_json
 
 REPO = Path(__file__).resolve().parents[1]
 FIXTURE = REPO / "tests/fixtures/conditions"

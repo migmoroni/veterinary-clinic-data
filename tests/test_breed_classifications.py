@@ -7,10 +7,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.io import JSONValue, read_json
-from tools.model import Report
-from tools.schemas import Catalog, SchemaStore
-from tools.validation import validate
+from vet_knowledge.io import JSONValue, read_json
+from vet_knowledge.model import Report
+from vet_knowledge.schemas import Catalog, SchemaStore
+from vet_knowledge.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 BIOLOGICAL = Path("knowledge-taxonomies/biomedical/life/taxonomies/biological")
@@ -31,7 +31,7 @@ class BreedClassificationTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         shutil.copytree(REPO / "authoring/examples/life", self.root, dirs_exist_ok=True)
-        self.catalog = Catalog(SchemaStore(REPO))
+        self.catalog = Catalog(SchemaStore())
 
     def read(self, folder: Path) -> dict[str, JSONValue]:
         return obj(read_json(self.root, (folder / "_entity.json").as_posix()))

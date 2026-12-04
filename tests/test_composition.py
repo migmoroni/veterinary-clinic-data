@@ -11,9 +11,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools.corpus import manifest_paths
-from tools.io import JSONValue
-from tools.schemas import Catalog, SchemaStore
-from tools.validation import validate
+from vet_knowledge.io import JSONValue
+from vet_knowledge.schemas import Catalog, SchemaStore
+from vet_knowledge.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 TAXON = "biomedical/life/taxonomies/biological/canis"
@@ -30,7 +30,7 @@ class CompositionTests(unittest.TestCase):
         self.testing = self.base / "knowledge-test"
         for root in (self.shared, self.official, self.testing):
             root.mkdir()
-        self.catalog = Catalog(SchemaStore(REPO))
+        self.catalog = Catalog(SchemaStore())
         self.taxon: dict[str, JSONValue] = {
             "id": "canis",
             "profile": "life.taxon",
@@ -117,12 +117,12 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("path.symlink", self.codes())
 
     def test_global_entity_budget(self) -> None:
-        with patch("tools.validation.MAX_ENTITIES", 1):
+        with patch("vet_knowledge.validation.MAX_ENTITIES", 1):
             self.assertIn("limit.entities", self.codes())
 
     def test_global_entry_budget(self) -> None:
         count = max(sum(1 for _ in root.rglob("*")) for root in (self.official, self.shared))
-        with patch("tools.validation.MAX_ENTRIES", count):
+        with patch("vet_knowledge.validation.MAX_ENTRIES", count):
             self.assertIn("limit.entries", self.codes())
 
     def test_publication_dependency_crosses_sources(self) -> None:
@@ -146,7 +146,8 @@ class CompositionTests(unittest.TestCase):
                     [
                         sys.executable,
                         "-m",
-                        "tools.cli",
+                        "vet_knowledge",
+                        "validate",
                         "--root",
                         str(self.official),
                         "--media-inventory",
@@ -157,7 +158,7 @@ class CompositionTests(unittest.TestCase):
                     capture_output=True,
                     check=False,
                 )
-                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.returncode, 2)
                 self.assertIn("output.source", result.stdout)
                 self.assertFalse(output.exists())
 
@@ -166,7 +167,7 @@ class CompositionTests(unittest.TestCase):
         target = self.base / "external.json"
         path.rename(target)
         path.symlink_to(target)
-        from tools.io import InputError
+        from vet_knowledge.io import InputError
 
         with self.assertRaises(InputError):
             manifest_paths(self.official)

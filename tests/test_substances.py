@@ -10,10 +10,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tools.io import JSONValue, read_json
-from tools.model import Facts, Reference
-from tools.schemas import Catalog, SchemaStore
-from tools.validation import INSPECTORS, validate
+from vet_knowledge.io import JSONValue, read_json
+from vet_knowledge.model import Facts, Reference
+from vet_knowledge.schemas import Catalog, SchemaStore
+from vet_knowledge.validation import INSPECTORS, validate
 
 REPO = Path(__file__).resolve().parents[1]
 BASE = "knowledge/biomedical/substance/editorial/"
@@ -35,7 +35,7 @@ class SubstanceTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         shutil.copytree(REPO / "tests/fixtures/substances", self.root, dirs_exist_ok=True)
         self.catalog = Catalog(
-            SchemaStore(REPO, include_tests=True), REPO / "tests/contracts/profiles.json"
+            SchemaStore(fixture_root=REPO), REPO / "tests/contracts/profiles.json"
         )
         self.rules = {**INSPECTORS, "test.substance-product": inspect_product}
 
@@ -69,7 +69,7 @@ class SubstanceTests(unittest.TestCase):
         self.assertTrue(errors, report.to_dict())
         if pointer is not None:
             self.assertEqual(errors[0].pointer, pointer, report.to_dict())
-        self.catalog.store.validator("contracts/knowledge/report.schema.json").validate(
+        self.catalog.store.validator("contracts/validation/report.schema.json").validate(
             report.to_dict()
         )
 
@@ -526,7 +526,8 @@ class SubstanceTests(unittest.TestCase):
                     [
                         sys.executable,
                         "-m",
-                        "tools.cli",
+                        "vet_knowledge",
+                        "validate",
                         "--root",
                         str(REPO / "authoring/examples/substances" / name / "knowledge"),
                         "--mode",
@@ -538,10 +539,10 @@ class SubstanceTests(unittest.TestCase):
                     check=False,
                 )
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                self.assertTrue(json.loads(result.stdout)["valid"])
+                self.assertEqual(json.loads(result.stdout)["status"], "valid")
 
     def test_long_relation_graph_is_iterative(self) -> None:
-        from tools.substances import SubstanceIndex
+        from vet_knowledge.substances import SubstanceIndex
 
         index = SubstanceIndex()
         for position in range(1100):

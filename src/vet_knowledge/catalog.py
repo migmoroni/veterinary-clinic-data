@@ -4,12 +4,12 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
-from tools.io import Diagnostic, JSONValue
-from tools.life import LifeNode
-from tools.model import Entity, Facts, Inspector, ProductItemReference, Reference, Selection
-from tools.product_regulatory import inspect_assignments
-from tools.shared import selection_facts
-from tools.sources import domain_path
+from vet_knowledge.io import Diagnostic, JSONValue
+from vet_knowledge.life import LifeNode
+from vet_knowledge.model import Entity, Facts, Inspector, ProductItemReference, Reference, Selection
+from vet_knowledge.product_regulatory import inspect_assignments
+from vet_knowledge.shared import selection_facts
+from vet_knowledge.sources import domain_path
 
 ORGANIZATION = "catalog.organization"
 PRODUCT = "catalog.product"

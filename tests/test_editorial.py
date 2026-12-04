@@ -15,10 +15,10 @@ from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
 
-from tools.io import JSONValue, read_json
-from tools.model import Facts, Report
-from tools.schemas import LOCALES, Catalog, SchemaStore
-from tools.validation import INSPECTORS, validate
+from vet_knowledge.io import JSONValue, read_json
+from vet_knowledge.model import Facts, Report
+from vet_knowledge.schemas import LOCALES, Catalog, SchemaStore
+from vet_knowledge.validation import INSPECTORS, validate
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -41,7 +41,7 @@ class EditorialTests(unittest.TestCase):
         shutil.copytree(REPO / "tests/fixtures/editorial", self.root.parent, dirs_exist_ok=True)
         self.folder = self.root / "example"
         self.catalog = Catalog(
-            SchemaStore(REPO, include_tests=True), REPO / "tests/contracts/profiles.json"
+            SchemaStore(fixture_root=REPO), REPO / "tests/contracts/profiles.json"
         )
         self.rules = {**INSPECTORS, "test.record": lambda _: Facts()}
 
@@ -474,9 +474,9 @@ class EditorialTests(unittest.TestCase):
 
     def test_limits_fail_explicitly(self) -> None:
         self.media()
-        with patch("tools.editorial.MAX_MARKDOWN_BYTES", 3):
+        with patch("vet_knowledge.editorial.MAX_MARKDOWN_BYTES", 3):
             self.error("limit.markdown")
-        with patch("tools.media.MAX_MEDIA_BYTES", 3):
+        with patch("vet_knowledge.media.MAX_MEDIA_BYTES", 3):
             self.error("limit.media")
 
     def test_condition_can_publish_with_editorial_and_provenance(self) -> None:
@@ -524,7 +524,8 @@ class EditorialTests(unittest.TestCase):
             [
                 sys.executable,
                 "-m",
-                "tools.cli",
+                "vet_knowledge",
+                "validate",
                 "--root",
                 str(self.root),
                 "--media-inventory",
@@ -614,7 +615,8 @@ class EditorialTests(unittest.TestCase):
             [
                 sys.executable,
                 "-m",
-                "tools.cli",
+                "vet_knowledge",
+                "validate",
                 "--root",
                 str(self.root),
                 "--media-inventory",
@@ -635,7 +637,8 @@ class EditorialTests(unittest.TestCase):
             [
                 sys.executable,
                 "-m",
-                "tools.cli",
+                "vet_knowledge",
+                "validate",
                 "--root",
                 str(self.root),
                 "--media-inventory",
@@ -646,13 +649,13 @@ class EditorialTests(unittest.TestCase):
             check=False,
             cwd=REPO,
         )
-        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.returncode, 2)
         self.assertIn("output.source", result.stdout)
         self.assertFalse(output.exists())
 
     def test_media_hash_over_multiple_blocks_and_detects_change(self) -> None:
-        from tools.io import InputError, open_regular
-        from tools.media import CHUNK_BYTES, inspect_media
+        from vet_knowledge.io import InputError, open_regular
+        from vet_knowledge.media import CHUNK_BYTES, inspect_media
 
         self.media()
         path = self.folder / "_media/image.png"
@@ -669,7 +672,7 @@ class EditorialTests(unittest.TestCase):
         self.assertEqual(caught.exception.diagnostic.code, "source.changed")
 
     def test_additional_declared_format_headers(self) -> None:
-        from tools.media import signature
+        from vet_knowledge.media import signature
 
         jpeg = b"\xff\xd8\xff\xe0" + bytes(20)
         webp = b"RIFF" + (16).to_bytes(4, "little") + b"WEBPVP8 " + bytes(8)
@@ -681,7 +684,7 @@ class EditorialTests(unittest.TestCase):
 
     def test_authoring_example_passes_production_contract_in_six_locales(self) -> None:
         root = REPO / "authoring/examples/editorial/knowledge"
-        catalog = Catalog(SchemaStore(REPO))
+        catalog = Catalog(SchemaStore())
         self.assertTrue(validate(root, catalog).valid)
         for language in LOCALES:
             report = validate(
@@ -709,8 +712,8 @@ class EditorialTests(unittest.TestCase):
     def test_media_size_is_checked_while_streaming(self) -> None:
         import os
 
-        from tools.io import InputError
-        from tools.media import inspect_media
+        from vet_knowledge.io import InputError
+        from vet_knowledge.media import inspect_media
 
         self.media()
         actual_stat = os.fstat
@@ -721,8 +724,8 @@ class EditorialTests(unittest.TestCase):
             return os.stat_result(values)
 
         with (
-            patch("tools.media.MAX_MEDIA_BYTES", 3),
-            patch("tools.media.os.fstat", side_effect=undersized),
+            patch("vet_knowledge.media.MAX_MEDIA_BYTES", 3),
+            patch("vet_knowledge.media.os.fstat", side_effect=undersized),
         ):
             with self.assertRaises(InputError) as caught:
                 inspect_media(self.root, "example/_media/image.png", "image", "image/png")

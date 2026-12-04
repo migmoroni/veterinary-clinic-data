@@ -9,10 +9,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tools.io import JSONValue
-from tools.model import Report
-from tools.schemas import Catalog, SchemaStore
-from tools.validation import validate
+from vet_knowledge.io import JSONValue
+from vet_knowledge.model import Report
+from vet_knowledge.schemas import Catalog, SchemaStore
+from vet_knowledge.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 MESH = "knowledge.mesh-concept"
@@ -30,7 +30,7 @@ class ConditionTaxonomyTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         (self.root / "knowledge").mkdir()
-        self.catalog = Catalog(SchemaStore(REPO))
+        self.catalog = Catalog(SchemaStore())
         self.values: dict[str, dict[str, JSONValue]] = {}
         self.paths: dict[str, Path] = {}
         for identifier, code, domain in (

@@ -12,10 +12,10 @@ from typing import Self
 
 import duckdb
 
-from tools.io import Diagnostic, InputError, JSONValue, read_json
 from tools.reading_source import Snapshot, inventory, obj, snapshot
-from tools.schemas import Catalog, SchemaStore
-from tools.validation import validate
+from vet_knowledge.io import Diagnostic, InputError, JSONValue, read_json
+from vet_knowledge.schemas import Catalog, SchemaStore
+from vet_knowledge.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -79,7 +79,7 @@ class Reader:
         if duckdb.__version__ != "2.0.1":
             raise InputError(Diagnostic("reading.version", ".", "", "DuckDB 2.0.1 obrigatório"))
         initial_files = inventory(self.root)
-        report = validate(self.root, Catalog(SchemaStore(REPO)))
+        report = validate(self.root, Catalog(SchemaStore()))
         if not report.valid:
             diagnostic = next(
                 (d for d in report.diagnostics if d.code.startswith("schema.")),

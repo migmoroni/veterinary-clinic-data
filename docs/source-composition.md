@@ -25,8 +25,9 @@ O registro de seções é único em `knowledge-taxonomies/_standards/sections.js
 
 ## Interface E Invariantes
 
-`validate(root, catalog, ...)` e `tools.cli --root` selecionam a pasta editorial
-chamada `knowledge` ou `knowledge-test`. A pasta irmã `knowledge-taxonomies` é
+A API `vet_knowledge.api.validate` recebe um `AuthoringRequest` ou
+`PublicationRequest`. A CLI `python -m vet_knowledge validate --root` seleciona
+a pasta editorial chamada `knowledge` ou `knowledge-test`. A pasta irmã `knowledge-taxonomies` é
 obrigatória. Ambas são diretórios reais, sem symlinks nos ancestrais ou conteúdo.
 Fontes vazias são permitidas individualmente; uma composição sem entidades falha.
 Não é permitido combinar os dois editoriais na mesma execução.

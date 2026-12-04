@@ -68,7 +68,7 @@ O recorte contém conceitos e definições, não listas completas de substância
 controladas, limites numéricos de resíduos, períodos de carência, modelos de
 receituário ou decisões sobre cada marca. A data de consulta não equivale ao
 início de vigência. Edições e fontes ficam em
-[standards.lock.json](../contracts/knowledge/standards.lock.json).
+[standards.lock.json](../src/vet_knowledge/contracts/knowledge/standards.lock.json).
 
 ## Conceitos
 

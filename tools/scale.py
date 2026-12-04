@@ -14,11 +14,11 @@ import time
 import wave
 from pathlib import Path
 
-from tools.io import InputError, JSONValue, read_json
 from tools.reading import Reader
 from tools.reading_source import canonical, obj, snapshot, string
-from tools.schemas import Catalog, SchemaStore
-from tools.validation import validate
+from vet_knowledge.io import InputError, JSONValue, read_json
+from vet_knowledge.schemas import Catalog, SchemaStore
+from vet_knowledge.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 PROFILES = {
@@ -186,7 +186,7 @@ def worker(stage: str, scenario: str, base: Path) -> int:
                     large_bytes=int(str(scenario_budget["minimumBytes"])),
                 )
         elif stage == "validation":
-            report = validate(base / "knowledge-test", Catalog(SchemaStore(REPO)))
+            report = validate(base / "knowledge-test", Catalog(SchemaStore()))
             result = report.to_dict()
             if not report.valid:
                 print(json.dumps(result, ensure_ascii=False))
@@ -231,7 +231,7 @@ def worker(stage: str, scenario: str, base: Path) -> int:
 
 def run() -> int:
     budget = obj(read_json(REPO, "tests/scale/budget.json"))
-    store = SchemaStore(REPO, include_tests=True)
+    store = SchemaStore(fixture_root=REPO)
     errors = store.errors(
         "tests/contracts/scale-budget.schema.json", budget, "tests/scale/budget.json"
     )

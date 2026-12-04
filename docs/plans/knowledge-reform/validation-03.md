@@ -44,7 +44,7 @@ e rejeitam repetição do mesmo alvo sob relações diferentes.
 
 Contrato/mapeamentos: [life-contract.md](../../life-contract.md).
 Decisão: [ADR 006](adr/006-life-relations.md). Darwin Core fixado em 2026-10-13,
-com termos efetivos em `contracts/knowledge/standards.lock.json`.
+com termos efetivos em `src/vet_knowledge/contracts/knowledge/standards.lock.json`.
 
 ## Skill No Repositório Do App
 

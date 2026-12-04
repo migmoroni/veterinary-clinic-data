@@ -5,27 +5,27 @@ import stat
 from collections.abc import Callable, Mapping
 from pathlib import Path
 
-from tools.catalog import INSPECTORS as CATALOG_INSPECTORS
-from tools.catalog import CatalogIndex
-from tools.conditions import INSPECTORS as CONDITION_INSPECTORS
-from tools.conditions import ConditionIndex
-from tools.editorial import EditorialIndex
-from tools.io import Diagnostic, InputError, JSONValue, read_json
-from tools.life import INSPECTORS as LIFE_INSPECTORS
-from tools.life import LifeIndex
-from tools.model import Entity, Inspector, Report
-from tools.product_regulatory import INSPECTORS as REGULATORY_INSPECTORS
-from tools.product_regulatory import ProductRegulatoryIndex
-from tools.protocols import INSPECTORS as PROTOCOL_INSPECTORS
-from tools.protocols import ProtocolIndex
-from tools.schemas import LOCALES, Catalog
-from tools.shared import INSPECTORS as SHARED_INSPECTORS
-from tools.shared import SharedIndex
-from tools.sources import EDITORIAL_ROOTS, REGISTRY, SHARED, Sources, role_errors
-from tools.substances import INSPECTORS as SUBSTANCE_INSPECTORS
-from tools.substances import SubstanceIndex
-from tools.taxonomies import INSPECTORS as TAXONOMY_INSPECTORS
-from tools.taxonomies import TaxonomyIndex
+from vet_knowledge.catalog import INSPECTORS as CATALOG_INSPECTORS
+from vet_knowledge.catalog import CatalogIndex
+from vet_knowledge.conditions import INSPECTORS as CONDITION_INSPECTORS
+from vet_knowledge.conditions import ConditionIndex
+from vet_knowledge.editorial import EditorialIndex
+from vet_knowledge.io import Diagnostic, InputError, JSONValue, read_json
+from vet_knowledge.life import INSPECTORS as LIFE_INSPECTORS
+from vet_knowledge.life import LifeIndex
+from vet_knowledge.model import Entity, Inspector, Report
+from vet_knowledge.product_regulatory import INSPECTORS as REGULATORY_INSPECTORS
+from vet_knowledge.product_regulatory import ProductRegulatoryIndex
+from vet_knowledge.protocols import INSPECTORS as PROTOCOL_INSPECTORS
+from vet_knowledge.protocols import ProtocolIndex
+from vet_knowledge.schemas import LOCALES, Catalog
+from vet_knowledge.shared import INSPECTORS as SHARED_INSPECTORS
+from vet_knowledge.shared import SharedIndex
+from vet_knowledge.sources import EDITORIAL_ROOTS, REGISTRY, SHARED, Sources, role_errors
+from vet_knowledge.substances import INSPECTORS as SUBSTANCE_INSPECTORS
+from vet_knowledge.substances import SubstanceIndex
+from vet_knowledge.taxonomies import INSPECTORS as TAXONOMY_INSPECTORS
+from vet_knowledge.taxonomies import TaxonomyIndex
 
 INSPECTORS: Mapping[str, Inspector] = {
     **SHARED_INSPECTORS,

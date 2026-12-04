@@ -9,11 +9,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.io import JSONValue, read_json
-from tools.model import Facts, Reference, Selection
-from tools.schemas import Catalog, SchemaStore
-from tools.shared import INSPECTORS, origin_references, selection_facts
-from tools.validation import validate
+from vet_knowledge.io import JSONValue, read_json
+from vet_knowledge.model import Facts, Reference, Selection
+from vet_knowledge.schemas import Catalog, SchemaStore
+from vet_knowledge.shared import INSPECTORS, origin_references, selection_facts
+from vet_knowledge.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -46,7 +46,7 @@ class SharedTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         shutil.copytree(REPO / "tests/fixtures/shared", self.root, dirs_exist_ok=True)
         self.catalog = Catalog(
-            SchemaStore(REPO, include_tests=True), REPO / "tests/contracts/profiles.json"
+            SchemaStore(fixture_root=REPO), REPO / "tests/contracts/profiles.json"
         )
         self.rules = {**INSPECTORS, "test.consumer": inspect_consumer}
 
@@ -87,7 +87,7 @@ class SharedTests(unittest.TestCase):
         if pointer is not None:
             self.assertEqual(matches[0].pointer, pointer)
         self.assertTrue(matches[0].file.endswith("/_entity.json"))
-        self.catalog.store.validator("contracts/knowledge/report.schema.json").validate(
+        self.catalog.store.validator("contracts/validation/report.schema.json").validate(
             report.to_dict()
         )
 
@@ -344,14 +344,21 @@ class SharedTests(unittest.TestCase):
         for name in ("vocabulary", "place"):
             shutil.copytree(REPO / "authoring/examples" / name, self.path(name))
         result = subprocess.run(
-            [sys.executable, "-m", "tools.cli", "--root", str(self.root / "knowledge")],
+            [
+                sys.executable,
+                "-m",
+                "vet_knowledge",
+                "validate",
+                "--root",
+                str(self.root / "knowledge"),
+            ],
             cwd=REPO,
             capture_output=True,
             text=True,
             check=False,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertTrue(json.loads(result.stdout)["valid"])
+        self.assertEqual(json.loads(result.stdout)["status"], "valid")
 
     def test_field_binding_rejects_other_axis(self) -> None:
         self.change_data(

@@ -68,22 +68,30 @@ class ObjectPairs:
         self.pairs = pairs
 
 
-def _normalize(value: object, filename: str, pointer: str = "", depth: int = 0) -> JSONValue:
-    if depth > MAX_JSON_DEPTH:
+def _normalize(
+    value: object, filename: str, pointer: str = "", depth: int = 0, max_depth: int = MAX_JSON_DEPTH
+) -> JSONValue:
+    if depth > max_depth:
         raise InputError(Diagnostic("limit.depth", filename, pointer, "Profundidade JSON excedida"))
     if isinstance(value, ObjectPairs):
         result: dict[str, JSONValue] = {}
         for key, item in value.pairs:
+            try:
+                key.encode("utf-8")
+            except UnicodeEncodeError as error:
+                raise InputError(
+                    Diagnostic("json.encoding", filename, pointer, "Chave contém Unicode inválido")
+                ) from error
             position = pointer + "/" + pointer_part(key)
             if key in result:
                 raise InputError(
                     Diagnostic("json.duplicate_key", filename, position, "Chave JSON repetida")
                 )
-            result[key] = _normalize(item, filename, position, depth + 1)
+            result[key] = _normalize(item, filename, position, depth + 1, max_depth)
         return result
     if isinstance(value, list):
         return [
-            _normalize(item, filename, pointer + "/" + str(index), depth + 1)
+            _normalize(item, filename, pointer + "/" + str(index), depth + 1, max_depth)
             for index, item in enumerate(value)
         ]
     if isinstance(value, float) and not math.isfinite(value):
@@ -99,6 +107,24 @@ def _normalize(value: object, filename: str, pointer: str = "", depth: int = 0) 
     if value is None or isinstance(value, (bool, int, float)):
         return value
     raise InputError(Diagnostic("json.value", filename, pointer, "Tipo JSON inválido"))
+
+
+def decode_json(content: bytes, filename: str, *, max_depth: int = MAX_JSON_DEPTH) -> JSONValue:
+    try:
+        raw: object = json.loads(content.decode("utf-8"), object_pairs_hook=ObjectPairs)
+        return _normalize(raw, filename, max_depth=max_depth)
+    except UnicodeDecodeError as error:
+        raise InputError(Diagnostic("json.encoding", filename, "", "Esperado UTF-8")) from error
+    except json.JSONDecodeError as error:
+        raise InputError(
+            Diagnostic("json.syntax", filename, "", error.msg, error.lineno, error.colno)
+        ) from error
+    except RecursionError as error:
+        raise InputError(
+            Diagnostic("limit.depth", filename, "", "Profundidade JSON excedida")
+        ) from error
+    except ValueError as error:
+        raise InputError(Diagnostic("json.value", filename, "", "Valor JSON inválido")) from error
 
 
 def _open_directory(path: Path) -> int:
@@ -150,18 +176,7 @@ def read_json(root: Path, relative: str) -> JSONValue:
             raise InputError(
                 Diagnostic("source.changed", relative, "", "Arquivo mudou durante a leitura")
             )
-        raw: object = json.loads(content.decode("utf-8"), object_pairs_hook=ObjectPairs)
-        return _normalize(raw, relative)
-    except UnicodeDecodeError as error:
-        raise InputError(Diagnostic("json.encoding", relative, "", "Esperado UTF-8")) from error
-    except json.JSONDecodeError as error:
-        raise InputError(
-            Diagnostic("json.syntax", relative, "", error.msg, error.lineno, error.colno)
-        ) from error
-    except RecursionError as error:
-        raise InputError(
-            Diagnostic("limit.depth", relative, "", "Profundidade JSON excedida")
-        ) from error
+        return decode_json(content, relative)
     except OSError as error:
         raise InputError(
             Diagnostic(

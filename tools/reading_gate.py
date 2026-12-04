@@ -5,8 +5,8 @@ from collections import defaultdict
 from pathlib import Path
 
 from tools.handoff import fingerprint
-from tools.io import Diagnostic, InputError, JSONValue
 from tools.reading import Reader
+from vet_knowledge.io import Diagnostic, InputError, JSONValue
 
 REPO = Path(__file__).resolve().parents[1]
 

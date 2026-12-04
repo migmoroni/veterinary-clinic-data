@@ -6,9 +6,9 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.io import Diagnostic, InputError, JSONValue, open_regular, read_json
-from tools.sources import REGISTRY, Sources
-from tools.validation import discover
+from vet_knowledge.io import Diagnostic, InputError, JSONValue, open_regular, read_json
+from vet_knowledge.sources import REGISTRY, Sources
+from vet_knowledge.validation import discover
 
 
 def obj(value: JSONValue) -> dict[str, JSONValue]:

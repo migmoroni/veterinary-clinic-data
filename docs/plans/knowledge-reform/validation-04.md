@@ -47,7 +47,7 @@ conexões externas durante a validação.
 
 Contrato, referências primárias e limites: [substances-contract.md](../../substances-contract.md).
 Decisão: [ADR 007](adr/007-substance-identity.md). Termos efetivos registrados em
-`contracts/knowledge/standards.lock.json`, com FHIR R5 5.0.0 fixado.
+`src/vet_knowledge/contracts/knowledge/standards.lock.json`, com FHIR R5 5.0.0 fixado.
 
 ## Skill No Repositório Do App
 

@@ -29,6 +29,16 @@
     },
     "sha256": {
       "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "locale": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/locale"
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   },
   "required": [
@@ -37,7 +47,8 @@
     "path",
     "mimeType",
     "bytes",
-    "sha256"
+    "sha256",
+    "locale"
   ],
   "additionalProperties": false
 }

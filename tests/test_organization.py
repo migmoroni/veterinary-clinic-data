@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.io import read_json
-from tools.schemas import Catalog, SchemaStore
-from tools.validation import validate
+from vet_knowledge.io import read_json
+from vet_knowledge.schemas import Catalog, SchemaStore
+from vet_knowledge.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -19,7 +19,7 @@ class OrganizationTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         shutil.copytree(REPO / "tests/fixtures/protocols", self.root, dirs_exist_ok=True)
-        self.catalog = Catalog(SchemaStore(REPO))
+        self.catalog = Catalog(SchemaStore())
 
     def test_reorganize_objects_and_taxonomies_without_changing_relationships(self) -> None:
         before = {}

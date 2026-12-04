@@ -23,7 +23,7 @@ Status: concluída. [Gates e evidências](validation-09g.md) aprovados.
 ## Sequência E Gates
 
 1. Especificar [contrato MeSH de condições](../../conditions-taxonomy.md) e ADR 018.
-2. Validar schemas com `.venv/bin/python -m tools.schemas`.
+2. Validar schemas com `mise run schemas:check`.
 3. Criar provas negativas/positivas e registrar falhas antes da implementação.
 4. Implementar relações, fonte oficial, autoria, exemplos e consumidores atuais.
 5. Rodar `.venv/bin/python -m tools.testing --pattern test_condition_taxonomy.py`,

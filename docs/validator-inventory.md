@@ -1,73 +1,56 @@
 # Inventário Do Motor De Knowledge
 
-Inventário da fase 01, sobre o commit `eb8c80cd`, com 26 módulos em `tools/`,
-50 arquivos JSON de produção (48 schemas, registro e lock) e 579 testes em
-20 arquivos. Os novos testes do protocolo são adicionais. Este inventário
-delimita a extração da fase 02; não indica que os arquivos já foram movidos.
+O runtime tem 22 módulos Python em `src/vet_knowledge/`, 58 recursos JSON
+(49 de knowledge e nove de protocolo), `py.typed` e metadados de build. São 47
+schemas autorais e oito schemas do protocolo. Os nove schemas sintéticos de
+`tests/contracts/` só entram no gate explícito das fixtures; não entram no wheel.
 
-## Módulos
+## Responsabilidades
 
-| Módulo atual em tools | Destino | Responsabilidade | Imports internos |
-| --- | --- | --- | --- |
-| `__init__.py` | `tools/__init__.py` | Pacote das ferramentas locais | — |
-| `catalog.py` | `src/vet_knowledge/catalog.py` | Organizações, produtos, apresentações e composição | `tools.io`, `tools.life`, `tools.model`, `tools.product_regulatory`, `tools.shared`, `tools.sources` |
-| `cli.py` | `src/vet_knowledge/cli.py` | Subcomandos validate/request/describe e saída do protocolo | `tools.io`, `tools.model`, `tools.schemas`, `tools.sources`, `tools.validation` |
-| `conditions.py` | `src/vet_knowledge/conditions.py` | Monografias e relações de condições | `tools.io`, `tools.life`, `tools.model`, `tools.shared`, `tools.sources` |
-| `corpus.py` | `tools/corpus.py` | Gates dos acervos e inventário de preservação | `tools.io`, `tools.schemas`, `tools.sources`, `tools.validation` |
-| `editorial.py` | `src/vet_knowledge/editorial.py` | Seções, CommonMark, links, recursos, direitos e publicação | `tools.io`, `tools.media`, `tools.model`, `tools.schemas`, `tools.sources` |
-| `gates.py` | `tools/gates.py` | Runner Ruff/mypy/testes; incluir src/ após extração | — |
-| `handoff.py` | `tools/handoff.py` | Fingerprint da entrega dos dados, SQL e documentação | `tools.io`, `tools.reading_source`, `tools.schemas` |
-| `io.py` | `src/vet_knowledge/io.py` | Leitura segura, JSON e diagnósticos | — |
-| `life.py` | `src/vet_knowledge/life.py` | Táxons, classificações de raças e objetos life.entry | `tools.io`, `tools.model`, `tools.shared`, `tools.sources`, `tools.values` |
-| `media.py` | `src/vet_knowledge/media.py` | Leitura em fluxo, MIME/cabeçalhos e hashes | `tools.io` |
-| `model.py` | `src/vet_knowledge/model.py` | Fatos, referências, entidades e relatório tipados | `tools.io` |
-| `product_regulatory.py` | `src/vet_knowledge/product_regulatory.py` | Conceitos e declarações regulatórias por jurisdição | `tools.io`, `tools.model`, `tools.sources` |
-| `protocols.py` | `src/vet_knowledge/protocols.py` | Templates de sequência e produtos/intervalos | `tools.catalog`, `tools.io`, `tools.life`, `tools.model`, `tools.sources`, `tools.values` |
-| `reading.py` | `tools/reading.py` | Prova DuckDB dos arquivos originais e fidelidade das projeções | `tools.io`, `tools.reading_source`, `tools.schemas`, `tools.validation` |
-| `reading_gate.py` | `tools/reading_gate.py` | Runner e evidência agregada da prova de leitura | `tools.handoff`, `tools.io`, `tools.reading` |
-| `reading_source.py` | `tools/reading_source.py` | Snapshots/hashes para testemunhos da prova; usa leitura segura do pacote | `tools.io`, `tools.sources`, `tools.validation` |
-| `scale.py` | `tools/scale.py` | Geradores/medição dos budgets; não integra runtime | `tools.io`, `tools.reading`, `tools.reading_source`, `tools.schemas`, `tools.validation` |
-| `schemas.py` | `src/vet_knowledge/schemas.py` | Schemas/registry instalados; separar main de gate em tools/schema_gate.py | `tools.io` |
-| `shared.py` | `src/vet_knowledge/shared.py` | Vocabulários, localidades e referências comuns | `tools.io`, `tools.model`, `tools.sources` |
-| `sources.py` | `src/vet_knowledge/sources.py` | Composição editorial + taxonomias e papéis de cada raiz | `tools.io` |
-| `substances.py` | `src/vet_knowledge/substances.py` | Naturezas e relações das substâncias | `tools.io`, `tools.model`, `tools.sources`, `tools.taxonomies` |
-| `taxonomies.py` | `src/vet_knowledge/taxonomies.py` | MeSH e ChEBI, caminhos, pais, identidade dos conceitos | `tools.io`, `tools.model`, `tools.sources` |
-| `testing.py` | `tools/testing.py` | Runner unittest sem skips/expected failures | — |
-| `validation.py` | `src/vet_knowledge/validation.py` | Uma execução das regras/índices; núcleo interno para testes explícitos | `tools.catalog`, `tools.conditions`, `tools.editorial`, `tools.io`, `tools.life`, `tools.model`, `tools.product_regulatory`, `tools.protocols`, `tools.schemas`, `tools.shared`, `tools.sources`, `tools.substances`, `tools.taxonomies` |
-| `values.py` | `src/vet_knowledge/values.py` | Intervalos e valores compartilhados | `tools.io` |
+| Módulos do pacote | Responsabilidade |
+| --- | --- |
+| `__init__`, `__main__`, `cli` | Módulo e comandos validate/request/describe |
+| `api` | Pedidos tipados, identidade esperada, resultado e sink de mídia |
+| `identity` | Proveniência e integridade de código/recursos instalados |
+| `inventory` | Inventário JSONL limitado, seguro e atômico |
+| `io`, `sources` | JSON estrito, leitura segura e composição das duas raízes |
+| `schemas` | Recursos instalados, refs locais, catálogo e fixtures explícitas |
+| `model`, `values` | Diagnósticos, relatório, fatos e valores compartilhados |
+| `shared`, `life` | Vocabulários, localidades, táxons, raças e objetos life |
+| `taxonomies`, `substances`, `conditions` | MeSH/ChEBI e objetos biomédicos |
+| `catalog`, `product_regulatory`, `protocols` | Organizações, produtos, regulação e templates |
+| `media`, `editorial` | Leitura em fluxo, hashes, Markdown, recursos e direitos |
+| `validation` | Uma aplicação das regras, índices, referências e seleção |
 
-As 17 responsabilidades do motor importam somente stdlib, jsonschema,
-referencing, markdown-it-py e módulos do próprio motor. Não há ciclos com
-`tools/`. `schemas.main` é gate do repositório; ao extraí-lo, criar a tarefa
-correspondente sem um módulo de reexport. Remover `tools.cli` e atualizar
-as tarefas para `python -m vet_knowledge`. `tools.reading_source` permanece
-prova de desenvolvimento; seu `discover` usa o núcleo do pacote.
+O pacote importa apenas stdlib, jsonschema, referencing, markdown-it-py e seus
+próprios módulos. Não importa `tools/`, acervos, DuckDB ou código do servidor.
+As ferramentas locais são `tools/__init__`, `corpus`, `gates`, `handoff`,
+`package_build`, `reading`, `reading_gate`, `reading_source`, `scale`,
+`schema_gate` e `testing`. Elas dependem da instalação regular do pacote;
+`package_build` usa só a stdlib e inicializa o build antes dessa instalação.
 
 ## Recursos E Consumidores
 
-| Consumidor/recurso | Ação obrigatória na fase 02 |
+| Consumidor/recurso | Contrato atual |
 | --- | --- |
-| `contracts/knowledge/` | Mover os 50 JSON para o pacote, atualizar paths em profiles.json e refs que partem da raiz; sem cópia no caminho removido |
-| `src/vet_knowledge/contracts/validation/` | Conservar schemas e protocol.json no pacote e verificar os refs locais |
-| `tools/schemas.py`, `SchemaStore`, `Catalog` | Resolver recursos instalados; fixtures extras somente na API interna de testes |
-| `tests/contracts/` | Permanecer nos testes, fora do registro e wheel de produção |
-| `tools/cli.py`, `mise.toml` | Substituir entrypoint; nenhuma opção pública de catálogo/inspector |
-| `.vscode/settings.json`, snippets | Paths canônicos do pacote no editor; manter schemas offline e UUID por objeto |
-| `authoring/examples/`, `authoring/models/`, `authoring/sections.json`, `authoring/field-labels.json` | Permanecer suporte de autoria; ajustar referências e validar com schemas instalados |
-| `tests/test_*.py`, fixtures | Ajustar imports, patch targets e montagem explícita de catálogos de teste; preservar as expectativas de domínio |
-| `tests/reading/types.json`, `project.sql`, `witnesses.sql` | Prova direta dos originais; paths do schema atuais, sem etapa de corpus intermediário |
-| `tests/reading/source.lock.json`, `tools.handoff` | Atualizar inventário dos paths, fingerprint e evidência check:duckdb após a extração |
-| `tools.corpus`, `tools.scale`, `tools.reading*` | Importar o pacote instalado e manter budgets/seleções/cenários |
-| `typings/`, `pyproject.toml`, `requirements*.txt` | Tipagem estrita em src/tools/tests; separar build/runtime/dev e distribuir py.typed |
-| `README.md`, `knowledge-authoring.md`, `docs/**/*.md`, `docs/plans/**` | Atualizar referências ativas ao código, schemas e execução; conferir links |
-| `knowledge/`, `knowledge-test/`, `knowledge-taxonomies/` | Somente leitura; formato, IDs, relações, seções e arquivos editoriais preservados |
-| Hub Rails | Consumidor futuro do artefato nas fases 02/03 do servidor; sua implementação não entra nesta extração |
+| `src/vet_knowledge/contracts/knowledge/` | Schemas autorais, perfis e padrões canônicos; resposta usa o protocolo |
+| `src/vet_knowledge/contracts/validation/` | Pedido, identidade, resposta, inventário, limites e entrega |
+| `tests/contracts/` | Registro sintético fora do wheel, habilitado somente pelos testes |
+| `mise.toml` | Autoria usa `python -m vet_knowledge`; gates nunca instalam |
+| `.vscode/`, `authoring/` | Editor offline, snippets e modelos validam o contrato canônico |
+| `tests/test_*.py` | Importam a instalação; patch targets pertencem a `vet_knowledge` |
+| `tests/reading/` | Tipos/SQL leem os originais; lock registra os caminhos canônicos |
+| `tools.corpus`, `tools.reading*`, `tools.scale` | Reutilizam o motor instalado, com seleções e budgets fixados |
+| `pyproject.toml`, `typings/`, `requirements*.txt` | Ruff/mypy estrito em src/tools/tests; runtime/build/dev separados |
+| `knowledge/`, `knowledge-test/`, `knowledge-taxonomies/` | Somente leitura; formato, IDs, relações e arquivos preservados |
+| Hub Rails | Consumidor da entrega nas fases 02/03 do servidor |
 
-O fingerprint atual de handoff cobre schemas, projeções SQL, budgets, labels
-e o registro concreto de seções. A identidade do pacote é distinta, conforme
+A identidade do motor inclui código e recursos normativos; o fingerprint de
+handoff cobre schemas autorais, SQL, budgets, labels e o registro concreto de
+seções. Suas finalidades são distintas, conforme
 [validator-package.md](validator-package.md#identidade-e-proveniência).
 
-## Provas Que Devem Ser Preservadas
+## Cobertura De Domínio
 
 A contagem é uma fotografia; o aceite exige preservar cada expectativa, não
 apenas manter um total. Não copiar a implementação para servir de oráculo.
@@ -95,10 +78,10 @@ apenas manter um total. Não copiar a implementação para servir de oráculo.
 | `test_substances.py` | 36 | Substâncias, naturezas, relações e incompletude autoral |
 | `test_tooling.py` | 6 | Ambiente fixado, gate sem skips, links e editor offline |
 
-Cobertura adicional exigida na fase 02: API e duas interfaces da CLI com
+Cobertura adicional do pacote: API e duas interfaces da CLI com
 diagnósticos equivalentes, wheel instalado fora do checkout, identidade,
 recursos empacotados, mudanças de seções sem rebuild, rejeição de código
-injetado, seleção de 100 mil IDs e truncamento seguro. Na fase 03: entrega
+injetado, seleção de 100 mil IDs e truncamento seguro. A fase 03 verifica entrega
 reproduzível, hashes reais, proveniência, conformidade e escala integral.
 
 ## Fronteira Operacional

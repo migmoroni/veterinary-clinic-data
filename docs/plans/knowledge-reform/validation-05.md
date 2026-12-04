@@ -56,7 +56,7 @@ ou mudar nomes preserva seu ID. Um teste proíbe conexões externas na validaç�
 
 Contrato e fontes primárias: [conditions-contract.md](../../conditions-contract.md).
 Decisão: [ADR 008](adr/008-condition-monographs.md). Padrões e termos consultados
-estão em `contracts/knowledge/standards.lock.json`.
+estão em `src/vet_knowledge/contracts/knowledge/standards.lock.json`.
 
 ## Skill No Repositório Do App
 

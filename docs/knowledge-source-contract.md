@@ -8,7 +8,7 @@ compartilhada; objetos ficam no editorial. As pastas internas são organização
 autoral livre. IDs e campos explícitos definem identidade e relações.
 Ver [composição](source-composition.md).
 
-Os 13 perfis e suas versões estão no [registro canônico](../contracts/knowledge/profiles.json).
+Os 13 perfis e suas versões estão no [registro canônico](../src/vet_knowledge/contracts/knowledge/profiles.json).
 O [lock de entrega](../tests/reading/source.lock.json) fixa SHA-256 de todos os
 schemas de produção, registro, versões dos padrões, projeções SQL/tipos, orçamento,
 registro de seções e rótulos. `check:handoff` confere os arquivos atuais contra esse
@@ -141,7 +141,8 @@ ao encerrar; os relatórios permanecem.
 
 ## Responsabilidades Para Knowledge-server E App
 
-A revisão posterior do plano do servidor precisa definir e testar:
+O [plano do servidor](../../veterinary-clinic/docs/plans/knowledge-server/README.md)
+define e testa as seguintes responsabilidades:
 
 1. Captura consistente das duas fontes, fingerprint dos contratos e execução
    offline reproduzível do build, coordenada pelo Rails.
@@ -162,5 +163,7 @@ A revisão posterior do plano do servidor precisa definir e testar:
    do aplicativo permanece sem knowledge inicial embarcado.
 
 Esta entrega comprova a fonte e sua leitura. A geração do SQLite de produção,
-APIs, fila operacional, distribuição e consumo pelo app pertencem à próxima
-revisão de `knowledge-server` no repositório da aplicação.
+APIs, fila operacional, distribuição e consumo pelo app têm aceite no plano
+`knowledge-server` no repositório da aplicação. O servidor fixa a dependência
+[vet-knowledge](validator-package.md), sua identidade e o hash do wheel; o digest
+da revisão de conteúdo e o fingerprint desta prova não substituem essa identidade.

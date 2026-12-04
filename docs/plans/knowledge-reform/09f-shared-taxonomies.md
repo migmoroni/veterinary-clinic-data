@@ -30,7 +30,7 @@ intermediário, fallbacks, supressões de lint ou testes ignorados.
 ## Quality Gate
 
 ```sh
-.venv/bin/python -m tools.schemas
+mise run schemas:check
 .venv/bin/python -m tools.testing --pattern test_composition.py
 .venv/bin/python -m tools.gates
 .venv/bin/python -m tools.corpus corpus

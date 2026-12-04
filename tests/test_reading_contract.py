@@ -4,15 +4,15 @@ import json
 import unittest
 from pathlib import Path
 
-from tools.io import read_json
-from tools.schemas import Catalog, SchemaStore
+from vet_knowledge.io import read_json
+from vet_knowledge.schemas import Catalog, SchemaStore
 
 REPO = Path(__file__).resolve().parents[1]
 
 
 class ReadingContractTests(unittest.TestCase):
     def test_budgets_are_valid_and_meet_the_accepted_scale(self) -> None:
-        store = SchemaStore(REPO, include_tests=True)
+        store = SchemaStore(fixture_root=REPO)
         budget = read_json(REPO, "tests/scale/budget.json")
         self.assertEqual(store.errors("tests/contracts/scale-budget.schema.json", budget, "."), [])
         assert isinstance(budget, dict)
@@ -26,7 +26,7 @@ class ReadingContractTests(unittest.TestCase):
         self.assertEqual(budget["duckdbMemoryMiB"], 512)
 
     def test_every_profile_has_an_explicit_envelope_and_domain_projection(self) -> None:
-        store = SchemaStore(REPO, include_tests=True)
+        store = SchemaStore(fixture_root=REPO)
         value = read_json(REPO, "tests/reading/types.json")
         self.assertEqual(store.errors("tests/contracts/reading-types.schema.json", value, "."), [])
         assert isinstance(value, dict) and isinstance(value["profiles"], dict)

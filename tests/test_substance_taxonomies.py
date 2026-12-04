@@ -9,10 +9,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tools.io import JSONValue, read_json
-from tools.schemas import LOCALES, Catalog, SchemaStore
-from tools.taxonomies import TaxonomyIndex
-from tools.validation import validate
+from vet_knowledge.io import JSONValue, read_json
+from vet_knowledge.schemas import LOCALES, Catalog, SchemaStore
+from vet_knowledge.taxonomies import TaxonomyIndex
+from vet_knowledge.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
 BASE = "knowledge-taxonomies/biomedical/substance/"
@@ -26,7 +26,7 @@ class SubstanceTaxonomyTests(unittest.TestCase):
         self.root = Path(temp.name)
         (self.root / "knowledge").mkdir()
         (self.root / "knowledge-taxonomies").mkdir()
-        self.catalog = Catalog(SchemaStore(REPO))
+        self.catalog = Catalog(SchemaStore())
         self.values: dict[str, dict[str, JSONValue]] = {}
         self.paths: dict[str, Path] = {}
         registry: dict[str, JSONValue] = {

@@ -1,11 +1,12 @@
-# ADR 013 — Autoria Incompleta E Acervos Independentes
+# ADR 013 — Autoria Incompleta E Editoriais Independentes
 
 Status: adotado; decisões expressas do autor.
 
-`knowledge/` é o acervo oficial. `knowledge-test/` é um acervo independente para
+`knowledge/` contém os objetos oficiais e `knowledge-test/` os objetos para
 experimentar dados completos, relações, idiomas, documentos e mídias. Ambos usam
-os mesmos perfis, schemas e validadores. A raiz é escolhida explicitamente; não
-há busca complementar, herança ou referências resolvidas no outro acervo.
+os mesmos perfis, schemas e validadores. O editorial é escolhido explicitamente
+e combinado com `knowledge-taxonomies/`, conforme a [ADR 017](017-shared-taxonomies.md).
+As referências não são resolvidas no outro editorial.
 
 Autoria aceita fatos desconhecidos omitidos. Em life, nome científico, rank,
 status e fonte da interpretação podem faltar. Natureza de substância também pode
@@ -18,8 +19,7 @@ A publicação continua exigindo completude da seleção e de suas dependências
 locale. Campo ausente não é erro na autoria quando desconhecido; campo presente
 inválido é erro. Não existem schemas permissivos exclusivos para testes.
 
-Exemplos e textos demonstrativos saem da fonte oficial e podem ser incorporados
-a `knowledge-test/` no contrato atual. Seus valores sintéticos são estruturalmente
+Objetos demonstrativos pertencem a `knowledge-test/`. Seus valores sintéticos são estruturalmente
 válidos; fontes e revisão se identificam como demonstração. Mesmo nomes reais não
 certificam correção científica, clínica ou regulatória nessa base. O acervo de teste
 não é uma fonte de publicação oficial nem um formato intermediário para DuckDB.

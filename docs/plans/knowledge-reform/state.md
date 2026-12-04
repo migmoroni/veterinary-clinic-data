@@ -2,12 +2,14 @@
 
 ## Situação
 
-**Fases 01–09 e revisões 09b–09e concluídas; fase 10 pendente.**
+**Fases 01–09 e revisões 09b–09f concluídas; fase 10 pendente.**
 
-knowledge/ contém 1.444 entidades e 844 documentos em rascunho, com autoria
-incompleta permitida. knowledge-test/ contém 996 entidades nos quatorze perfis,
-5.358 documentos e quatro mídias; sua publicação integral passa nos seis locales.
-A seleção oficial de 93 entidades também é publicável nos seis idiomas.
+A base `knowledge-taxonomies/` contém 863 classificações compartilhadas e
+5.106 documentos. `knowledge/` contém 588 objetos oficiais; `knowledge-test/`
+contém 133 objetos, 252 documentos e quatro mídias. Cada validação combina a
+base compartilhada com apenas um editorial: 1.451 entidades no catálogo oficial,
+996 no catálogo de teste. Os 6.947 arquivos de conteúdo escolhidos ou preservados
+mantêm seus bytes; README e caminhos de fonte expressam a organização atual.
 
 Objetos ficam em editorial e classificações em taxonomies, com organização física
 livre e relações explícitas. Life usa biological, com life.taxon e o nível terminal
@@ -15,27 +17,26 @@ life.breed-classification; animais apontam por taxonId e raças por classificati
 
 Substance usa taxonomias descritivas MeSH 2026 (589 conceitos) e ChEBI 257 (223),
 com páginas próprias, múltiplos pais, fontes e edições. Os objetos referenciam
-conceitos locais em classifications. MeSH usa classifiedAs; ChEBI distingue isA
-de hasRole. As páginas oficiais dessas classificações estão em inglês e draft,
-aguardando revisão e tradução editorial. A fonte é lida diretamente, sem corpus
-intermediário ou dependência nova.
+conceitos em classifications: MeSH usa classifiedAs; ChEBI distingue isA de hasRole.
+Produtos possuem 19 conceitos regulatórios compartilhados; cada editorial fornece
+as autoridades e localidades referenciadas. Atribuições declaram jurisdição,
+autoridade, fonte, escopo e datas. A ausência de informação não significa liberação.
 
-Produtos possuem taxonomia regulatória descritiva com 19 conceitos e sete
-organizações de referência. Atribuições declaram jurisdição, autoridade, fonte,
-escopo e datas. Resumos por apresentação não substituem condições diretas;
-ausência de informação não significa liberação. O oficial mantém rascunhos;
-os quatro produtos de teste têm cenários regulatórios demonstrativos.
+A leitura usa os arquivos originais das duas fontes, com um índice global de IDs
+sem sobrescrita. Registro de seções, documentos e inventários identificam sua fonte.
+Não há corpus intermediário ou dependência nova. O conteúdo taxonômico selecionado
+pelo usuário preserva proveniência e status; sua promoção não é nova revisão factual.
 
 ## Próxima Ação
 
-Executar a [fase 10](10-scale-and-handoff.md): leitura direta pelo DuckDB, escala
-e entrega do contrato de entrada, incluindo as taxonomias descritivas e suas
-atribuições científicas e regulatórias. A [09e](09e-product-regulatory.md) está concluída.
-
-A [validação 09e](validation-09e.md) registra 516 testes dos dados e 14
-verificações gerais em PASS: 211 testes Vitest, 40 Rust e 112 Rails. Os dois
-acervos são válidos em autoria. A prontidão editorial do oficial permanece
-explícita; a revisão do consumidor Rails/app ocorre após a prova da fase 10.
+Executar a [fase 10](10-scale-and-handoff.md): leitura direta DuckDB da base
+compartilhada com um editorial, escala e entrega do contrato ao servidor.
+A [09f](09f-shared-taxonomies.md) está concluída. A
+[validação 09f](validation-09f.md) registra 536 testes dos dados, 20 provas de
+composição e 14 verificações gerais em PASS. O catálogo de teste completo e a
+seleção oficial de 93 entidades publicam nos seis locales; a publicação integral
+do oficial mantém suas pendências explícitas. Rails/app serão ajustados após
+concluir a prova de leitura e o handoff desta reforma.
 
 O usuário autoriza corrigir normalmente falhas fora do escopo durante este
 plano. Não pedir novamente autorização para essas correções. Dependências novas,
@@ -58,6 +59,7 @@ conflitos e ambiguidades estruturais/clínicas continuam sujeitos a Stop & Ask.
 | 09c — Taxonomia descritiva | Concluída; páginas e nível terminal breeds validados | [Validação 09c](validation-09c.md) |
 | 09d — Taxonomias de substâncias | Concluída | [Validação 09d](validation-09d.md) |
 | 09e — Regulação de produtos | Concluída | [Validação 09e](validation-09e.md) |
+| 09f — Taxonomias compartilhadas | Concluída | [Validação 09f](validation-09f.md) |
 | 10 — Escala/entrega | Pendente | — |
 
 ## Decisões
@@ -80,10 +82,11 @@ exemplos demonstrativos pertencem a `knowledge-test/`.
 - [ADR 010](adr/010-editorial-identity.md): documentos, seções, variantes e publicação.
 - [ADR 011](adr/011-protocol-sequence-time.md): molde, sequência e período para o próximo item.
 - [ADR 012](adr/012-clinical-templates.md): templates de clinical, instâncias locais e caminho `protocol`.
-- [ADR 013](adr/013-authoring-and-test-corpus.md): autoria incompleta e acervos independentes.
+- [ADR 013](adr/013-authoring-and-test-corpus.md): autoria incompleta e editoriais independentes.
 - [ADR 014](adr/014-descriptive-taxonomies.md): entidades classificatórias com conteúdo próprio.
 - [ADR 015](adr/015-substance-taxonomies.md): conceitos MeSH/ChEBI e vínculos de substâncias.
 - [ADR 016](adr/016-product-regulatory.md): conceitos regulatórios e contexto de produtos.
+- [ADR 017](adr/017-shared-taxonomies.md): taxonomias compartilhadas e catálogo composto.
 
 Produto medicinal tem formulação única; composição/forma/concentração diferente
 exige outro produto. Embalagens compartilham a preparação e têm IDs locais;

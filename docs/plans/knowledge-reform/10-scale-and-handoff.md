@@ -1,9 +1,11 @@
 # Fase 10 — Leitura Direta, Escala E Entrega Ao Servidor
 
-Dependência: [09c](09c-descriptive-taxonomy.md). Esta fase prova que o contrato de autoria
-é consumível; não implementa o pipeline Rails ou o banco SQLite de produção.
-Os ensaios selecionam uma raiz por vez: oficial `knowledge/` ou de integração
-`knowledge-test/`, sem combinação ou fallback. Autoria incompleta não se torna
+Dependência: [09f](09f-shared-taxonomies.md). Esta fase prova que o contrato de
+autoria é consumível; não implementa o pipeline Rails ou o banco SQLite de produção.
+Cada ensaio lê diretamente `knowledge-taxonomies/` e um editorial escolhido:
+`knowledge/` ou `knowledge-test/`. A composição forma um único catálogo e o
+handoff define a entrada para um único SQLite. IDs duplicados falham, sem
+precedência entre fontes. Ver [composição](../../source-composition.md). Autoria incompleta não se torna
 publicável; o acervo de teste comprova o contrato preenchido sem certificação factual.
 
 ## Especificação
@@ -15,7 +17,7 @@ não comprova que o modelo funciona com centenas de megabytes de JSON.
 
 Definir o contrato de entrega que permitirá revisar `knowledge-server` em uma
 tarefa posterior. Deixar explícito o que o consumidor ainda deverá implementar:
-captura consistente, projeção SQLite, Markdown/mídia, publicação, atualização
+captura consistente das duas fontes, projeção SQLite, Markdown/mídia, publicação, atualização
 incremental e integração do app.
 
 ## Contrato/Schema
@@ -41,7 +43,9 @@ incremental e integração do app.
 
 Ensaios obrigatórios:
 
-1. Leitura do acervo reformado e fixtures de todos os perfis, incluindo estruturas
+1. Leitura conjunta da base compartilhada e de cada editorial, sem copiar arquivos
+   para uma raiz intermediária. Provar referências entre fontes, origem dos
+   documentos/mídias e isolamento do outro editorial. Incluir fixtures de todos os perfis, com estruturas
    aninhadas, composições, referências, idiomas e metadados de mídia. Incluir
    resumos e documentos próprios dos táxons em `taxonomies/biological/`, com
    relações taxonômicas e dos objetos, sem restringir páginas à pasta `editorial/`.

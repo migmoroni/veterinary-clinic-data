@@ -2,9 +2,11 @@
 
 ## Escopo
 
-Este plano pertence a `veterinary-clinic-data`. As fontes são `knowledge/`, oficial,
-e `knowledge-test/`, de testes. Cada operação escolhe uma raiz autocontida e usa
-os mesmos schemas, sem resolver referências ou completar fatos com a outra.
+Este plano pertence a `veterinary-clinic-data`. `knowledge-taxonomies/` contém
+as classificações compartilhadas. Cada operação combina essa base com um
+editorial: `knowledge/` oficial ou `knowledge-test/` de testes, usando os mesmos
+schemas e um índice global de identidades. Não se combinam os dois editoriais.
+Contrato: [composição](../../source-composition.md).
 Documentação, contratos, exemplos e verificações também ficam
 neste workspace; não se copiam conteúdos reais ou mídias para o Git do app.
 
@@ -62,10 +64,13 @@ na autoria; sua estrutura interna não estabelece relações entre registros.
 
 ```text
 veterinary-clinic-data/
+├── knowledge-taxonomies/
+│   ├── _standards/                    # registro único de seções
+│   ├── biomedical/{life,substance,conditions}/taxonomies/
+│   └── catalog/{manufacturers,products}/taxonomies/
 ├── knowledge/
-│   ├── _standards/                    # seções e configuração editorial
 │   ├── biomedical/
-│   │   ├── life/{editorial,taxonomies}/
+│   │   ├── life/editorial/
 │   │   ├── substance/editorial/<substância>/
 │   │   └── conditions/editorial/<condição>/
 │   ├── catalog/
@@ -73,7 +78,7 @@ veterinary-clinic-data/
 │   │   └── products/editorial/<grupo>/<produto>/
 │   ├── clinical/protocol/editorial/<nome-legível>/
 │   └── geo/places/editorial/<localidade>/
-├── knowledge-test/                    # mesmo formato, dados para integração
+├── knowledge-test/                    # somente objetos editoriais de teste
 ├── contracts/knowledge/
 │   ├── common/                        # envelope e tipos reutilizáveis
 │   ├── profiles/                      # schemas e regras por domínio

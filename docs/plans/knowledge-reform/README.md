@@ -2,7 +2,9 @@
 
 ## Invariantes E Fronteiras
 
-A autoria permanece em `knowledge/`, organizada por entidades e seus contextos.
+A autoria usa `knowledge-taxonomies/` para classificações compartilhadas e
+`knowledge/` ou `knowledge-test/` para objetos oficiais ou demonstrativos.
+Cada composição combina a base compartilhada com um único editorial.
 Objetos ficam em `editorial/`, classificações em `taxonomies/`; a organização
 de pastas é livre. IDs estáveis, relações
 explícitas, padrões adequados a cada domínio e leitura direta pelo DuckDB
@@ -15,12 +17,13 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 ## Comece Aqui
 
 **Próxima fase: [10 — Escala e entrega](10-scale-and-handoff.md).**
-As fases 01–09 e revisões 09b–09e estão concluídas. O [state](state.md) registra
-as classificações descritivas de life e substance, a regulação de products e
-as referências dos objetos.
-A [validação 09e](validation-09e.md) registra 516 testes dos dados e 14
-verificações gerais em PASS. A base de teste publica nos seis locales; a fonte
-oficial mantém suas pendências editoriais e a seleção publicável explícita.
+As fases 01–09 e revisões 09b–09f estão concluídas. O [state](state.md) registra
+a base compartilhada de taxonomias e os dois editoriais independentes.
+A [validação 09f](validation-09f.md) registra 536 testes dos dados e 14
+verificações gerais em PASS. A composição de teste publica integralmente nos
+seis locales; a oficial mantém suas pendências editoriais e seleção publicável.
+O [contrato de composição](../../source-composition.md) define a leitura direta
+de `knowledge-taxonomies/` com o editorial escolhido em um catálogo único.
 A [revisão temporal](protocol-time-review.md) registra a semântica confirmada.
 A [ADR 012](adr/012-clinical-templates.md) define `clinical` como moldes que o app
 materializa com estrutura própria; a fase 09 adota `clinical/protocol/editorial/`.
@@ -55,7 +58,8 @@ indicado pelo usuário, mantida aqui para que o plano seja autocontido.
 | [09c](09c-descriptive-taxonomy.md) | Táxons com resumo, documentos e página próprios | 09b |
 | [09d](09d-substance-taxonomies.md) | MeSH e ChEBI descritivos, vínculos e publicação | 09c |
 | [09e](09e-product-regulatory.md) | Conceitos regulatórios e aplicações por produto/apresentação | 09d |
-| [10](10-scale-and-handoff.md) | Prova de leitura direta, escala e entrega ao servidor | 09e |
+| [09f](09f-shared-taxonomies.md) | Taxonomias compartilhadas e composição com um editorial | 09e |
+| [10](10-scale-and-handoff.md) | Prova de leitura direta, escala e entrega ao servidor | 09f |
 
 Nas fases 01–08, schemas e exemplos sintéticos estabelecem o contrato; o acervo
 ativo é reformado na fase 09. Essa ordem evita alterar centenas de registros

@@ -1,5 +1,7 @@
 # Fase 10 — Leitura Direta, Escala E Entrega Ao Servidor
 
+Status: concluída. [Gates e evidências](validation-10.md) aprovados.
+
 Dependência: [09g](09g-conditions-mesh.md). Esta fase prova que o contrato de
 autoria é consumível; não implementa o pipeline Rails ou o banco SQLite de produção.
 Cada ensaio lê diretamente `knowledge-taxonomies/` e um editorial escolhido:

@@ -16,11 +16,12 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 
 ## Comece Aqui
 
-**Próxima fase: [10 — Escala e entrega](10-scale-and-handoff.md).**
-As fases 01–09 e revisões 09b–09g estão concluídas. O [state](state.md) registra
+**Reforma concluída. [Validação final](validation-10.md).**
+As fases 01–10 e revisões 09b–09g estão concluídas. O [state](state.md) registra
 a base compartilhada de taxonomias e os dois editoriais independentes.
-A [validação 09g](validation-09g.md) registra 560 testes dos dados e 14
-verificações gerais em PASS. A composição de teste publica integralmente nos
+A [validação 10](validation-10.md) registra 575 testes dos dados e 14
+verificações gerais em PASS. A leitura direta e a escala estão comprovadas no
+[contrato de entrega](../../knowledge-source-contract.md). A composição de teste publica nos
 seis locales; a oficial mantém suas pendências editoriais e seleção publicável.
 O [contrato de composição](../../source-composition.md) define a leitura direta
 de `knowledge-taxonomies/` com o editorial escolhido em um catálogo único.

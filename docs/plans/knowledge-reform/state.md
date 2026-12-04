@@ -2,7 +2,7 @@
 
 ## Situação
 
-**Fases 01–09 e revisões 09b–09g concluídas; fase 10 pendente.**
+**Plano concluído: fases 01–10 e revisões 09b–09g aprovadas.**
 
 A base `knowledge-taxonomies/` contém 3.010 classificações compartilhadas e
 17.994 documentos. `knowledge/` contém 588 objetos oficiais; `knowledge-test/`
@@ -28,23 +28,26 @@ autoridade, fonte, escopo e datas. A ausência de informação não significa li
 
 A leitura usa os arquivos originais das duas fontes, com um índice global de IDs
 sem sobrescrita. Registro de seções, documentos e inventários identificam sua fonte.
-Não há corpus intermediário ou dependência nova. O conteúdo taxonômico selecionado
-pelo usuário preserva proveniência e status; sua promoção não é nova revisão factual.
+A prova lê a fonte diretamente com DuckDB 2.0.1, fixado como dependência de
+desenvolvimento. O conteúdo taxonômico selecionado pelo usuário preserva proveniência e status; sua promoção não é nova revisão factual.
 
-## Próxima Ação
+## Entrega E Próxima Tarefa
 
-Executar a [fase 10](10-scale-and-handoff.md): leitura direta DuckDB da base
-compartilhada com um editorial, escala e entrega ao servidor. Rails/app serão
-ajustados após a prova de leitura e o handoff desta reforma.
+O [contrato da fonte](../../knowledge-source-contract.md) está entregue, com
+hashes, perfis, referências, exemplos, idiomas e limites verificados. A
+[validação 10](validation-10.md) registra 575 testes dos dados, publicação por
+locale, 53.148 entidades com 573 MiB de JSON e cenário separado de mais de 1 GiB
+de mídia. Os 14 checks gerais de validate-workspace passaram.
 
-A [validação 09g](validation-09g.md) registra 560 testes dos dados, publicação
-da composição de teste e da seleção oficial nos seis locales, auditoria de
-2.149 descritores NLM e 14 verificações gerais em PASS. Evidências em
-`.work/evidence/conditions-mesh/`.
+Próxima tarefa, em veterinary-clinic: revisar os planos knowledge-server para
+este contrato. Rails deve capturar as duas fontes e gerar um SQLite de consumo;
+o app deve obter o catálogo por idioma após a instalação. Essa adaptação ainda
+não está implementada por esta reforma. O handoff inclui conteúdo retirado,
+referências do banco privado e instâncias independentes dos templates clinical.
 
-O usuário autoriza corrigir normalmente falhas fora do escopo durante este
-plano. Não pedir novamente autorização para essas correções. Dependências novas,
-conflitos e ambiguidades estruturais/clínicas continuam sujeitos a Stop & Ask.
+Evidências locais: `.work/evidence/phase10/`. As fixtures grandes de escala são
+descartáveis e foram removidas. Lacunas factuais/editoriais do acervo oficial
+permanecem identificadas; não bloqueiam a autoria incompleta.
 
 ## Fases
 
@@ -65,7 +68,7 @@ conflitos e ambiguidades estruturais/clínicas continuam sujeitos a Stop & Ask.
 | 09e — Regulação de produtos | Concluída | [Validação 09e](validation-09e.md) |
 | 09f — Taxonomias compartilhadas | Concluída | [Validação 09f](validation-09f.md) |
 | 09g — MeSH de condições | Concluída | [Validação 09g](validation-09g.md) |
-| 10 — Escala/entrega | Pendente | — |
+| 10 — Escala/entrega | Concluída | [Validação 10](validation-10.md) |
 
 ## Decisões
 
@@ -93,6 +96,7 @@ exemplos demonstrativos pertencem a `knowledge-test/`.
 - [ADR 016](adr/016-product-regulatory.md): conceitos regulatórios e contexto de produtos.
 - [ADR 017](adr/017-shared-taxonomies.md): taxonomias compartilhadas e catálogo composto.
 - [ADR 018](adr/018-conditions-mesh.md): conceitos MeSH únicos e classificações de condições.
+- [ADR 019](adr/019-direct-reading-and-budgets.md): leitura direta, lotes, identidade e orçamentos de escala.
 
 Produto medicinal tem formulação única; composição/forma/concentração diferente
 exige outro produto. Embalagens compartilham a preparação e têm IDs locais;
@@ -101,8 +105,7 @@ subitem, sem posição ou concatenação. GTIN pertence à apresentação e GLN 
 é opcional da organização. Fontes, papéis e jurisdição são explícitos.
 Contrato e matriz: [catalog-contract.md](../../catalog-contract.md).
 
-Pontos a fechar: orçamentos, leitura direta, escala e handoff (10). A prontidão
-editorial oficial permanece registrada, sem exigir enriquecimento factual para
+A prontidão editorial oficial permanece registrada, sem exigir enriquecimento factual para
 concluir a prova técnica. Ampliar ISO além dos 70 países e BR-SP revisados somente
 com conferência da fonte. Unidades além do subconjunto UCUM também exigem revisão;
 não inferir potência, preparo ou unidades clínicas.

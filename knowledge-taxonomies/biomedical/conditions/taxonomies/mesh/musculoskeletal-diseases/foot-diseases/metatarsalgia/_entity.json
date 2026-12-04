@@ -1,0 +1,111 @@
+{
+  "id": "mesh-d037061",
+  "profile": "knowledge.mesh-concept",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D037061",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "C05.360.500",
+      "C05.550.610",
+      "C23.888.592.612.540",
+      "F02.830.816.444.463",
+      "G11.561.790.444.492"
+    ],
+    "broaderIds": [
+      "mesh-d005534",
+      "mesh-d007592",
+      "mesh-d010146"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Metatarsalgia",
+      "pt-PT": "Metatarsalgia",
+      "gn-PY": "Metatarsalgia",
+      "en-US": "Metatarsalgia",
+      "es-ES": "Metatarsalgia",
+      "fr-FR": "Metatarsalgia"
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D037061. Courtesy of the U.S. National Library of Medicine. Edition snapshot; not necessarily the most current NLM data. No NLM endorsement.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-04",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

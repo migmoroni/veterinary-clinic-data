@@ -15,6 +15,7 @@ PROFILE = "condition.monograph"
 ROOT = PurePosixPath("biomedical/conditions/editorial")
 SNOMED = "http://snomed.info/sct"
 CLINICAL_FIELDS = (
+    ("meshClassifications", "conceptId", "knowledge.mesh-concept"),
     ("relevantTaxa", "taxonId", "life.taxon"),
     ("etiologicAgents", "taxonId", "life.taxon"),
     ("causativeSubstances", "substanceId", "substance.definition"),
@@ -65,8 +66,6 @@ def inspect_condition(value: dict[str, JSONValue]) -> Facts:
 
     if "definitionSourceId" in data:
         source(data, "definitionSourceId", "/data")
-    if "categories" in data:
-        selection(data["categories"], "/data/categories")
     for field, target_field, profile in CLINICAL_FIELDS:
         seen_targets: set[str] = set()
         for index, item in enumerate(_items(data.get(field, []))):

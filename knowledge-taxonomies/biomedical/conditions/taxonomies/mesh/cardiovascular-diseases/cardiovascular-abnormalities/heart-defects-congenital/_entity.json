@@ -1,0 +1,120 @@
+{
+  "id": "mesh-d006330",
+  "profile": "knowledge.mesh-concept",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D006330",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "C14.240.400",
+      "C14.280.400",
+      "C16.131.240.400"
+    ],
+    "broaderIds": [
+      "mesh-d006331",
+      "mesh-d018376"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Heart Defects, Congenital",
+      "pt-PT": "Heart Defects, Congenital",
+      "gn-PY": "Heart Defects, Congenital",
+      "en-US": "Heart Defects, Congenital",
+      "es-ES": "Heart Defects, Congenital",
+      "fr-FR": "Heart Defects, Congenital"
+    },
+    "aliases": {
+      "en-US": [
+        "Abnormality, Heart",
+        "Congenital Heart Defect",
+        "Congenital Heart Defects",
+        "Congenital Heart Disease",
+        "Defects, Congenital Heart",
+        "Heart Abnormalities",
+        "Heart Defect, Congenital",
+        "Heart, Malformation Of"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D006330. Courtesy of the U.S. National Library of Medicine. Edition snapshot; not necessarily the most current NLM data. No NLM endorsement.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-04",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

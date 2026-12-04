@@ -1,0 +1,18 @@
+## [Description](#description)
+
+**Hypoxia** — MeSH D000860, edition 2026.
+
+Official descriptor from the National Library of Medicine.
+
+### Source definition
+
+Sub-optimal OXYGEN levels in the ambient air of living organisms.
+    
+
+[MeSH D000860](source:mesh)
+
+## [References](#references)
+
+[MeSH 2026 — D000860](source:mesh)
+
+Courtesy of the U.S. National Library of Medicine. This edition snapshot does not necessarily reflect the most current NLM data. No NLM endorsement.

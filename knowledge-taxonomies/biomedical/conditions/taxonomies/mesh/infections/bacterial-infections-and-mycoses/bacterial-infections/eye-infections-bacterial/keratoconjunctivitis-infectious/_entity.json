@@ -1,0 +1,117 @@
+{
+  "id": "mesh-d007639",
+  "profile": "knowledge.mesh-concept",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D007639",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "C01.150.252.289.450",
+      "C01.375.354.450",
+      "C11.187.183.394.520",
+      "C11.204.564.585.500",
+      "C11.294.354.450",
+      "C22.500"
+    ],
+    "broaderIds": [
+      "mesh-d000820",
+      "mesh-d007637",
+      "mesh-d015818"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Keratoconjunctivitis, Infectious",
+      "pt-PT": "Keratoconjunctivitis, Infectious",
+      "gn-PY": "Keratoconjunctivitis, Infectious",
+      "en-US": "Keratoconjunctivitis, Infectious",
+      "es-ES": "Keratoconjunctivitis, Infectious",
+      "fr-FR": "Keratoconjunctivitis, Infectious"
+    },
+    "aliases": {
+      "en-US": [
+        "Infectious Keratoconjunctivitis"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D007639. Courtesy of the U.S. National Library of Medicine. Edition snapshot; not necessarily the most current NLM data. No NLM endorsement.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-04",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

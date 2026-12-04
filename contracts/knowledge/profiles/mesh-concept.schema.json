@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Descritor MeSH compartilhado por domínios: código único, edição, fonte e relações broader explícitas. A organização física não define a hierarquia.",
+  "allOf": [
+    {
+      "$ref": "../common/envelope.schema.json"
+    },
+    {
+      "properties": {
+        "profile": {
+          "const": "knowledge.mesh-concept"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "pattern": "^D(?:[0-9]{6}|[0-9]{9})$",
+              "not": {
+                "pattern": "[\\r\\n]"
+              }
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^[0-9]{4}$",
+              "not": {
+                "pattern": "[\\r\\n]"
+              }
+            },
+            "sourceId": {
+              "$ref": "../common/id.schema.json"
+            },
+            "broaderIds": {
+              "type": "array",
+              "items": {
+                "$ref": "../common/id.schema.json"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "treeNumbers": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-NVZ][0-9]{2}(?:\\.[0-9]{3})*$",
+                "not": {
+                  "pattern": "[\\r\\n]"
+                }
+              }
+            }
+          },
+          "required": [
+            "code",
+            "version",
+            "sourceId"
+          ],
+          "additionalProperties": false
+        },
+        "identifiers": {
+          "maxItems": 0
+        }
+      }
+    }
+  ]
+}

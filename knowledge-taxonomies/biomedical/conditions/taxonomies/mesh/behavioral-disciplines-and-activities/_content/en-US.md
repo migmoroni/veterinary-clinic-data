@@ -1,0 +1,18 @@
+## [Description](#description)
+
+**Behavioral Disciplines and Activities** — MeSH D004191, edition 2026.
+
+Official descriptor from the National Library of Medicine.
+
+### Source definition
+
+The specialties in psychiatry and psychology, their diagnostic techniques and tests, their therapeutic methods, and psychiatric and psychological services.
+    
+
+[MeSH D004191](source:mesh)
+
+## [References](#references)
+
+[MeSH 2026 — D004191](source:mesh)
+
+Courtesy of the U.S. National Library of Medicine. This edition snapshot does not necessarily reflect the most current NLM data. No NLM endorsement.

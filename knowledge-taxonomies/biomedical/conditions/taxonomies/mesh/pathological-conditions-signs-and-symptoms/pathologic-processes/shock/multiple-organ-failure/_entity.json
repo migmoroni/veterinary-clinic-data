@@ -1,0 +1,113 @@
+{
+  "id": "mesh-d009102",
+  "profile": "knowledge.mesh-concept",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D009102",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "C23.550.835.525"
+    ],
+    "broaderIds": [
+      "mesh-d012769"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Multiple Organ Failure",
+      "pt-PT": "Multiple Organ Failure",
+      "gn-PY": "Multiple Organ Failure",
+      "en-US": "Multiple Organ Failure",
+      "es-ES": "Multiple Organ Failure",
+      "fr-FR": "Multiple Organ Failure"
+    },
+    "aliases": {
+      "en-US": [
+        "MODS",
+        "Multiple Organ Dysfunction Syndrome",
+        "Organ Dysfunction Syndrome, Multiple",
+        "Organ Failure, Multiple"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D009102. Courtesy of the U.S. National Library of Medicine. Edition snapshot; not necessarily the most current NLM data. No NLM endorsement.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-04",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

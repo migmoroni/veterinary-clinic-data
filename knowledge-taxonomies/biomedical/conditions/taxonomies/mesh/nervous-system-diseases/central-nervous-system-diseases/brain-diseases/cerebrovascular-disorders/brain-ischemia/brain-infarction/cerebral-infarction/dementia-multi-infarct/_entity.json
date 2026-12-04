@@ -1,0 +1,121 @@
+{
+  "id": "mesh-d015161",
+  "profile": "knowledge.mesh-concept",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D015161",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "C10.228.140.300.150.477.200.199",
+      "C10.228.140.300.400.408",
+      "C10.228.140.300.775.200.200.199",
+      "C10.228.140.380.230.250",
+      "C14.907.253.092.477.200.199",
+      "C14.907.253.855.200.200.199",
+      "C23.550.513.355.250.200.199",
+      "C23.550.717.489.250.200.199",
+      "F03.615.400.350.400"
+    ],
+    "broaderIds": [
+      "mesh-d002544",
+      "mesh-d015140"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Dementia, Multi-Infarct",
+      "pt-PT": "Dementia, Multi-Infarct",
+      "gn-PY": "Dementia, Multi-Infarct",
+      "en-US": "Dementia, Multi-Infarct",
+      "es-ES": "Dementia, Multi-Infarct",
+      "fr-FR": "Dementia, Multi-Infarct"
+    },
+    "aliases": {
+      "en-US": [
+        "Dementia Multi-Infarct",
+        "Dementia, Multiinfarct",
+        "Multi-Infarct Dementia"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D015161. Courtesy of the U.S. National Library of Medicine. Edition snapshot; not necessarily the most current NLM data. No NLM endorsement.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-04",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

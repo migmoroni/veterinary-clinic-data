@@ -40,7 +40,10 @@ próprio em `taxonomies/sizes/`.
 Os componentes apontam para substâncias; caixas e frascos são apresentações do
 produto. `biomedical/substance/` demonstra bases, sais, hidratos, antígeno e uma
 mistura química. `biomedical/conditions/` reúne toxocaríase, raiva e piodermite,
-com hospedeiros e agentes etiológicos em relações distintas.
+com hospedeiros e agentes etiológicos em relações distintas. Também demonstra
+febre, gestação, fratura, síndrome vestibular e comportamento estereotipado.
+Classificações MeSH admitem vários conceitos e correspondências externas
+permanecem explícitas. As atribuições destes exemplos são ilustrativas.
 
 `catalog/manufacturers/` contém organizações com nomes próprios. Em
 `catalog/manufacturers/editorial/zoetis/`, arquivos PNG, WAV, MP4 e PDF servem

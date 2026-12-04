@@ -13,7 +13,7 @@ TAXONOMY_PROFILES = frozenset(
         "knowledge.vocabulary",
         "life.taxon",
         "life.breed-classification",
-        "substance.mesh-class",
+        "knowledge.mesh-concept",
         "substance.chebi-class",
         "catalog.regulatory-concept",
     }

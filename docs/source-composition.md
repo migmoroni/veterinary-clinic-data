@@ -11,6 +11,7 @@ veterinary-clinic-data/
     _standards/sections.json
     biomedical/life/taxonomies/biological/...
     biomedical/substance/taxonomies/{mesh,chebi}/...
+    biomedical/conditions/taxonomies/{mesh,classifications}/...
     catalog/products/taxonomies/...
   knowledge/<domínio>/editorial/...
   knowledge-test/<domínio>/editorial/...
@@ -38,10 +39,12 @@ Nenhuma fonte sobrescreve outra. Dependências e fechamento de publicação são
 resolvidos sobre o índice único, preservando locale, documentos e segurança de mídia.
 
 Perfis classificatórios (`knowledge.vocabulary`, `life.taxon`,
-`life.breed-classification`, `substance.mesh-class`, `substance.chebi-class`,
+`life.breed-classification`, `knowledge.mesh-concept`, `substance.chebi-class`,
 `catalog.regulatory-concept`) pertencem a `knowledge-taxonomies` e `taxonomies/`.
 Objetos pertencem ao editorial selecionado; classificações não podem ser copiadas
-para ele. Regras de domínio continuam exigindo a localização correspondente.
+para ele. Regras de domínio continuam exigindo a localização correspondente. MeSH usa
+knowledge.mesh-concept nos domínios substance e conditions, com código único
+e referências entre ambos; nenhuma cópia de conceito é criada por domínio.
 Autoridades regulatórias e localidades são objetos: cada editorial fornece as
 identidades referenciadas pelas taxonomias compartilhadas.
 

@@ -231,7 +231,11 @@
         "TreeNumber",
         "broader descriptor",
         "PharmacologicalAction",
-        "edition-pinned local descriptive concepts"
+        "edition-pinned local descriptive concepts",
+        "PreferredConceptYN / equivalent terms only",
+        "C22 / C23 / C25 / C26 complete selected branches",
+        "C broad groups and selected F/G states",
+        "single DescriptorUI across substance and conditions"
       ]
     },
     {

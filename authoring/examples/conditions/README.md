@@ -2,7 +2,7 @@
 
 `minimal/knowledge` é uma identidade em elaboração, sem código, classificação
 ou tradução inventada. `enriched/knowledge` demonstra referências tipadas para
-táxons, agente biológico, substância e classificação com jurisdição. Os dados
+táxons, agente biológico, substância, conceito MeSH e classificação com jurisdição. Os dados
 são sintéticos, sem orientação clínica. Os números e códigos não representam
 uma terminologia médica real.
 

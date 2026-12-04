@@ -19,7 +19,7 @@ clínica permanece texto. Não se cria uma relação para cada frase de uma seç
 | Campo em data | Destino/escopo | Cardinalidade e significado |
 | --- | --- | --- |
 | `definitionSourceId` | Fonte local | 0..1 na autoria; exigida para publicação |
-| `categories` | Vocabulário `condition-types` | 0..1 seleção; exatamente um conceito quando declarada; natureza da condição |
+| `meshClassifications` | `knowledge.mesh-concept` | 0..N conceitos; cada vínculo classifiedAs tem fonte local e não afirma equivalência |
 | `classifications` | Seleções de `condition-classifications` | 0..N afirmações com fonte e contexto explícitos |
 | `relevantTaxa/*/taxonId` | `life.taxon` aceito | 0..N táxons aos quais a monografia é relevante; cada afirmação tem `sourceId` |
 | `etiologicAgents/*/taxonId` | `life.taxon` aceito | 0..N agentes biológicos causais; cada afirmação tem `sourceId` |
@@ -36,9 +36,12 @@ Objetos de animais/raças e conceitos de vocabulário não substituem a definiç
 taxonômica referenciada como agente etiológico.
 A validação exige táxon aceito, sem substituir automaticamente um sinônimo.
 
-Categorias usam o vocabulário compartilhado, seu escopo e sua cardinalidade.
-A fonte da definição sustenta a natureza editorial da condição; enriquecimentos
-específicos têm fonte própria. Classificações têm `selection`, `sourceId` e
+A [taxonomia MeSH](conditions-taxonomy.md) oferece classificações descritivas
+para doenças, sinais, lesões, síndromes, comportamento e estados fisiológicos.
+Cada monografia pode ter vários vínculos em meshClassifications. Conceitos MeSH
+são compartilhados com substance por ID; a pasta não limita sua reutilização.
+A fonte da definição sustenta a monografia; cada vínculo tem fonte própria.
+Classificações contextualizadas têm `selection`, `sourceId` e
 `context`. O contexto é `{ "scope": "general" }` para uma afirmação geral
 sustentada pela fonte, ou `scope: "jurisdiction"` com `placeIds` não vazio e
 `asOf` como data completa de referência. Notificação legal deve usar jurisdição;
@@ -58,8 +61,12 @@ mesmo que as relações ou fontes mudem.
 
 O identificador exige `system` como URI, `value`, `version` e `sourceId`.
 `identifiers` do envelope aceita identificações próprias com fonte, mas códigos
-SNOMED ficam exclusivamente nas correspondências, para explicitar a relação.
+MeSH e SNOMED ficam exclusivamente nas correspondências, para explicitar a relação.
 Nenhuma correspondência é obrigatória para autoria ou publicação.
+
+Para MeSH, `system` é `http://id.nlm.nih.gov/mesh`, `value` é o Descriptor UI
+(D seguido de seis ou nove dígitos) e `version` é a edição anual. Classificar em
+um grupo não cria correspondência exact; cada relação externa é explícita.
 
 Para SNOMED/VetSCT, `system` é `http://snomed.info/sct`, o código é texto com
 6–18 dígitos sem zero inicial e `version` é uma URI de edição datada:

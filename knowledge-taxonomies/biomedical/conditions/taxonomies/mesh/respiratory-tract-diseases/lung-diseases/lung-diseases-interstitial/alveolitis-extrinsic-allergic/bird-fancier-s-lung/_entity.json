@@ -1,0 +1,117 @@
+{
+  "id": "mesh-d001716",
+  "profile": "knowledge.mesh-concept",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D001716",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "C08.381.483.125.125",
+      "C08.674.055.125",
+      "C20.543.480.680.075.125",
+      "C24.125"
+    ],
+    "broaderIds": [
+      "mesh-d000542",
+      "mesh-d009784"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Bird Fancier's Lung",
+      "pt-PT": "Bird Fancier's Lung",
+      "gn-PY": "Bird Fancier's Lung",
+      "en-US": "Bird Fancier's Lung",
+      "es-ES": "Bird Fancier's Lung",
+      "fr-FR": "Bird Fancier's Lung"
+    },
+    "aliases": {
+      "en-US": [
+        "Avian Hypersensitivity Pneumonitis",
+        "Hypersensitivity Pneumonitis, Avian",
+        "Pneumonitis, Avian Hypersensitivity",
+        "Pneumonitis, Hypersensitivity, Avian"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D001716. Courtesy of the U.S. National Library of Medicine. Edition snapshot; not necessarily the most current NLM data. No NLM endorsement.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-04",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

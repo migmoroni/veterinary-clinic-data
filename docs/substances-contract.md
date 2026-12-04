@@ -109,7 +109,7 @@ As taxonomias descritivas ficam em `taxonomies/mesh/` e `taxonomies/chebi/`,
 com conceitos, fontes, edições, resumos e páginas próprios. `data.classifications`
 referencia esses conceitos com `conceptId`, `relation` e `sourceId` local:
 
-- `classifiedAs`: conceito MeSH (`substance.mesh-class`).
+- `classifiedAs`: conceito MeSH (`knowledge.mesh-concept`).
 - `isA`: classe química ChEBI (`substance.chebi-class`, kind chemicalClass).
 - `hasRole`: papel ChEBI (`substance.chebi-class`, kind role).
 
@@ -165,7 +165,7 @@ no locale escolhido e todas as dependências explicitamente selecionadas.
 Não há fallback de idioma, deduplicação por nome ou inferência de equivalência.
 
 Schemas não importam aplicação. `tools/substances.py` e
-`tools/substance_taxonomies.py` validam regras específicas e retêm somente
+`tools/taxonomies.py` validam regras específicas e retêm somente
 metadados compactos para relações, identidade e prontidão.
 Os JSON são lidos diretamente; não há corpus intermediário antes do DuckDB.
 

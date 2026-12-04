@@ -22,16 +22,16 @@ from tools.schemas import LOCALES, Catalog
 from tools.shared import INSPECTORS as SHARED_INSPECTORS
 from tools.shared import SharedIndex
 from tools.sources import EDITORIAL_ROOTS, REGISTRY, SHARED, Sources, role_errors
-from tools.substance_taxonomies import INSPECTORS as SUBSTANCE_TAXONOMY_INSPECTORS
-from tools.substance_taxonomies import SubstanceTaxonomyIndex
 from tools.substances import INSPECTORS as SUBSTANCE_INSPECTORS
 from tools.substances import SubstanceIndex
+from tools.taxonomies import INSPECTORS as TAXONOMY_INSPECTORS
+from tools.taxonomies import TaxonomyIndex
 
 INSPECTORS: Mapping[str, Inspector] = {
     **SHARED_INSPECTORS,
     **LIFE_INSPECTORS,
     **SUBSTANCE_INSPECTORS,
-    **SUBSTANCE_TAXONOMY_INSPECTORS,
+    **TAXONOMY_INSPECTORS,
     **CONDITION_INSPECTORS,
     **CATALOG_INSPECTORS,
     **REGULATORY_INSPECTORS,
@@ -231,7 +231,7 @@ def validate(
     shared = SharedIndex()
     life = LifeIndex()
     substances = SubstanceIndex()
-    substance_taxonomies = SubstanceTaxonomyIndex()
+    taxonomies = TaxonomyIndex()
     conditions = ConditionIndex()
     products = CatalogIndex()
     regulatory = ProductRegulatoryIndex()
@@ -364,7 +364,7 @@ def validate(
         shared.collect(value, filename)
         life.collect(value, filename)
         substances.collect(value, filename)
-        substance_taxonomies.collect(value, filename)
+        taxonomies.collect(value, filename)
         conditions.collect(value, filename)
         products.collect(value, filename)
         regulatory.collect(value, filename)
@@ -448,7 +448,7 @@ def validate(
     )
     errors.extend(life.errors(mode=mode, selected=selected))
     errors.extend(substances.errors(mode=mode, selected=selected))
-    errors.extend(substance_taxonomies.errors())
+    errors.extend(taxonomies.errors())
     errors.extend(regulatory.errors(mode=mode, selected=selected, locale=locale))
     errors.extend(conditions.errors(life.nodes, mode=mode, selected=selected))
     errors.extend(

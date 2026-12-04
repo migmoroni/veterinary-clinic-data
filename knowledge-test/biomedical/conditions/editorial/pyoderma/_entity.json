@@ -14,16 +14,33 @@
   },
   "data": {
     "definitionSourceId": "test-editorial",
-    "categories": {
-      "vocabularyId": "condition-types",
-      "conceptIds": [
-        "disease.infectiousAndParasitic.bacterial"
-      ]
-    },
     "relevantTaxa": [
       {
         "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
         "sourceId": "test-editorial"
+      }
+    ],
+    "meshClassifications": [
+      {
+        "conceptId": "mesh-d017192",
+        "relation": "classifiedAs",
+        "sourceId": "test-editorial"
+      },
+      {
+        "conceptId": "mesh-d012874",
+        "relation": "classifiedAs",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "externalMatches": [
+      {
+        "relation": "close",
+        "identifier": {
+          "system": "http://id.nlm.nih.gov/mesh",
+          "value": "D011711",
+          "version": "2026",
+          "sourceId": "test-editorial"
+        }
       }
     ]
   },

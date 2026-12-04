@@ -19,7 +19,7 @@ from tools.sources import REGISTRY
 MAX_MARKDOWN_BYTES = 4 * 1024**2
 DOCUMENT_MINIMUMS = {
     "catalog.regulatory-concept": frozenset({"description", "references"}),
-    "substance.mesh-class": frozenset({"description"}),
+    "knowledge.mesh-concept": frozenset({"description"}),
     "substance.chebi-class": frozenset({"description"}),
     "condition.monograph": frozenset({"description", "references"}),
     "life.taxon": frozenset({"description"}),
@@ -180,8 +180,8 @@ class EditorialIndex:
         ):
             code = {
                 "catalog.regulatory-concept": "regulatory.publication_editorial",
-                "substance.mesh-class": "substance.taxonomy_publication_editorial",
-                "substance.chebi-class": "substance.taxonomy_publication_editorial",
+                "knowledge.mesh-concept": "taxonomy.publication_editorial",
+                "substance.chebi-class": "taxonomy.publication_editorial",
                 "condition.monograph": "condition.publication_editorial",
                 "life.taxon": "life.publication_editorial",
                 "life.breed-classification": "life.publication_editorial",
@@ -615,13 +615,16 @@ class EditorialIndex:
                         related_id=identifier,
                     )
                 )
-            if profile == "condition.monograph" and not section_sources.get("description"):
+            if profile in (
+                "condition.monograph",
+                "knowledge.mesh-concept",
+            ) and not section_sources.get("description"):
                 self.errors.append(
                     Diagnostic(
                         "editorial.section_source",
                         full,
                         "/sections/description",
-                        "Descrição clínica exige fonte associada à seção",
+                        "Descrição exige fonte associada à seção",
                         related_id=identifier,
                     )
                 )

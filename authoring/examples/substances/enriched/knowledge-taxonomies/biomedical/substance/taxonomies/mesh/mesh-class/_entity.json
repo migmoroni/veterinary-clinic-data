@@ -1,6 +1,6 @@
 {
   "id": "mesh-class",
-  "profile": "substance.mesh-class",
+  "profile": "knowledge.mesh-concept",
   "schemaVersion": 1,
   "data": {
     "code": "D000871",
@@ -24,12 +24,22 @@
       "pt-BR": {
         "id": "doc-pt-BR",
         "path": "_content/pt-BR.md",
-        "status": "reviewed"
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "coding"
+          ]
+        }
       },
       "en-US": {
         "id": "doc-en-US",
         "path": "_content/en-US.md",
-        "status": "reviewed"
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "coding"
+          ]
+        }
       }
     }
   }

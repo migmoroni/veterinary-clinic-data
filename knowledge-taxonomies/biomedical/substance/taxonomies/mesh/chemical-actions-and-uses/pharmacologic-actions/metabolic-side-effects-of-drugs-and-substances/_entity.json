@@ -1,16 +1,18 @@
 {
   "id": "mesh-d065606",
-  "profile": "substance.mesh-class",
+  "profile": "knowledge.mesh-concept",
   "schemaVersion": 1,
   "data": {
     "code": "D065606",
     "version": "2026",
     "sourceId": "mesh",
     "treeNumbers": [
+      "C25.100.812",
       "D27.505.389"
     ],
     "broaderIds": [
-      "mesh-d020228"
+      "mesh-d020228",
+      "mesh-d064420"
     ]
   },
   "localizedContent": {

@@ -1,0 +1,126 @@
+{
+  "id": "mesh-d015466",
+  "profile": "knowledge.mesh-concept",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D015466",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "C04.557.337.539.250.400",
+      "C15.378.190.636.370.400",
+      "C15.378.508.539.250.400",
+      "C23.550.291.500.485.400"
+    ],
+    "broaderIds": [
+      "mesh-d015464"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Leukemia, Myeloid, Chronic-Phase",
+      "pt-PT": "Leukemia, Myeloid, Chronic-Phase",
+      "gn-PY": "Leukemia, Myeloid, Chronic-Phase",
+      "en-US": "Leukemia, Myeloid, Chronic-Phase",
+      "es-ES": "Leukemia, Myeloid, Chronic-Phase",
+      "fr-FR": "Leukemia, Myeloid, Chronic-Phase"
+    },
+    "aliases": {
+      "en-US": [
+        "Granulocytic Leukemia, Chronic, Stable Phase",
+        "Granulocytic Leukemia, Chronic, Stable-Phase",
+        "Leukemia, Granulocytic, Chronic Phase",
+        "Leukemia, Granulocytic, Chronic-Phase",
+        "Leukemia, Myelogenous, Chronic Phase",
+        "Leukemia, Myelogenous, Chronic-Phase",
+        "Leukemia, Myeloid, Chronic Phase",
+        "Leukemia, Myeloid, Stable Phase",
+        "Leukemia, Myeloid, Stable-Phase",
+        "Myelogenous Leukemia, Chronic, Chronic Phase",
+        "Myelogenous Leukemia, Chronic, Chronic-Phase",
+        "Myeloid Leukemia, Chronic, Chronic Phase",
+        "Myeloid Leukemia, Chronic, Chronic-Phase",
+        "Myeloid Leukemia, Chronic, Stable-Phase"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D015466. Courtesy of the U.S. National Library of Medicine. Edition snapshot; not necessarily the most current NLM data. No NLM endorsement.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-04",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

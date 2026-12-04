@@ -1,0 +1,106 @@
+{
+  "id": "condition-test-pregnancy",
+  "profile": "condition.monograph",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Gestação animal",
+      "pt-PT": "Gestação animal",
+      "gn-PY": "Animal pregnancy",
+      "en-US": "Animal pregnancy",
+      "es-ES": "Gestación animal",
+      "fr-FR": "Gestation animale"
+    }
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Gestação animal. Dados ilustrativos, sem validação científica; classificação para exercitar o contrato."
+    }
+  ],
+  "data": {
+    "definitionSourceId": "test-editorial",
+    "meshClassifications": [
+      {
+        "conceptId": "mesh-d011247",
+        "relation": "classifiedAs",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "externalMatches": [
+      {
+        "relation": "close",
+        "identifier": {
+          "system": "http://id.nlm.nih.gov/mesh",
+          "value": "D011270",
+          "version": "2026",
+          "sourceId": "test-editorial"
+        }
+      }
+    ]
+  },
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
+}

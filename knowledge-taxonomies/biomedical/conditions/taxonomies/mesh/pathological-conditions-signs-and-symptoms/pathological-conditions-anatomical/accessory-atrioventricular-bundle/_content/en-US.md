@@ -1,0 +1,18 @@
+## [Description](#description)
+
+**Accessory Atrioventricular Bundle** — MeSH D058606, edition 2026.
+
+Official descriptor from the National Library of Medicine.
+
+### Source definition
+
+Extra impulse-conducting tissue in the heart that creates abnormal impulse-conducting connections between HEART ATRIA and HEART VENTRICLES.
+    
+
+[MeSH D058606](source:mesh)
+
+## [References](#references)
+
+[MeSH 2026 — D058606](source:mesh)
+
+Courtesy of the U.S. National Library of Medicine. This edition snapshot does not necessarily reflect the most current NLM data. No NLM endorsement.

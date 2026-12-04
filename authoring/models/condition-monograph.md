@@ -5,6 +5,16 @@ O documento `_content/<locale>.md` pertence à entidade. As seções usam
 O registro `knowledge-taxonomies/_standards/sections.json` fica na raiz da fonte.
 Este roteiro explica a redação; o exemplo publicável é sintético.
 
+## Classificações E Correspondências
+
+Em `data.meshClassifications`, registre um ou mais vínculos `{conceptId,
+relation: "classifiedAs", sourceId}`. Busque o conceito pelo código oficial
+na fonte compartilhada, incluindo substance. Não crie uma cópia em conditions.
+A pasta do objeto é livre e não determina sua classificação. Ausência de
+informação permite omitir a lista. Correspondências com descritores específicos
+usam externalMatches com relação, código e edição explícitos. Consulte a
+[taxonomia de condições](../../docs/conditions-taxonomy.md).
+
 ## Descrição — `description`, obrigatória
 
 Definir a condição e seus limites, distinguindo agente etiológico e doença.

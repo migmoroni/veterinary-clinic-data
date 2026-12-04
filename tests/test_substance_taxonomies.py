@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 from tools.io import JSONValue, read_json
 from tools.schemas import LOCALES, Catalog, SchemaStore
-from tools.substance_taxonomies import SubstanceTaxonomyIndex
+from tools.taxonomies import TaxonomyIndex
 from tools.validation import validate
 
 REPO = Path(__file__).resolve().parents[1]
@@ -37,7 +37,9 @@ class SubstanceTaxonomyTests(unittest.TestCase):
             ],
             "profiles": [
                 {
-                    "profile": "substance." + namespace + "-class",
+                    "profile": "knowledge.mesh-concept"
+                    if namespace == "mesh"
+                    else "substance.chebi-class",
                     "allowedSections": ["description", "references"],
                     "requiredSections": ["description"],
                 }
@@ -101,7 +103,7 @@ class SubstanceTaxonomyTests(unittest.TestCase):
         data["sourceId"] = "source"
         self.values[identifier] = {
             "id": identifier,
-            "profile": "substance." + namespace + "-class",
+            "profile": "knowledge.mesh-concept" if namespace == "mesh" else "substance.chebi-class",
             "schemaVersion": 1,
             "data": data,
             "localizedContent": {"name": {locale: identifier for locale in LOCALES}},
@@ -118,6 +120,7 @@ class SubstanceTaxonomyTests(unittest.TestCase):
                         "id": "page-" + locale.lower(),
                         "path": "_content/" + locale + ".md",
                         "status": "reviewed",
+                        "sectionSources": {"description": ["source"]},
                     }
                     for locale in LOCALES
                 }
@@ -172,7 +175,7 @@ class SubstanceTaxonomyTests(unittest.TestCase):
             shutil.rmtree(self.paths[identifier].parent / "_content")
             self.save(identifier)
         self.assertEqual(self.errors(), set())
-        self.assertIn("substance.taxonomy_publication_editorial", self.errors(publication=True))
+        self.assertIn("taxonomy.publication_editorial", self.errors(publication=True))
 
     def test_classification_target_must_exist(self) -> None:
         self.data("substance")["classifications"] = [
@@ -199,12 +202,12 @@ class SubstanceTaxonomyTests(unittest.TestCase):
     def test_chebi_parent_kind_must_match(self) -> None:
         self.data("chebi-child")["parentIds"] = ["chebi-role"]
         self.save("chebi-child")
-        self.assertIn("substance.taxonomy_relation_kind", self.errors())
+        self.assertIn("taxonomy.relation_kind", self.errors())
 
     def test_role_link_requires_chemical_owner_and_role_target(self) -> None:
         self.data("chebi-role")["roleIds"] = ["chebi-child"]
         self.save("chebi-role")
-        self.assertIn("substance.taxonomy_relation_kind", self.errors())
+        self.assertIn("taxonomy.relation_kind", self.errors())
 
     def test_parent_cannot_cross_taxonomy(self) -> None:
         self.data("mesh-child")["broaderIds"] = ["chebi-child"]
@@ -216,22 +219,22 @@ class SubstanceTaxonomyTests(unittest.TestCase):
             parent_values: list[JSONValue] = list(parents)
             self.data("mesh-root")["broaderIds"] = parent_values
             self.save("mesh-root")
-            self.assertIn("substance.taxonomy_cycle", self.errors())
+            self.assertIn("taxonomy.cycle", self.errors())
 
     def test_chebi_cycles_are_rejected(self) -> None:
         self.data("chebi-chemical")["parentIds"] = ["chebi-child"]
         self.save("chebi-chemical")
-        self.assertIn("substance.taxonomy_cycle", self.errors())
+        self.assertIn("taxonomy.cycle", self.errors())
 
     def test_same_official_code_cannot_have_two_entities(self) -> None:
         self.data("mesh-child")["code"] = "D020228"
         self.save("mesh-child")
-        self.assertIn("substance.taxonomy_code_collision", self.errors())
+        self.assertIn("taxonomy.code_collision", self.errors())
 
     def test_one_edition_per_taxonomy(self) -> None:
         self.data("mesh-child")["version"] = "2025"
         self.save("mesh-child")
-        self.assertIn("substance.taxonomy_version", self.errors())
+        self.assertIn("taxonomy.version", self.errors())
 
     def test_class_source_must_resolve(self) -> None:
         self.data("chebi-child")["sourceId"] = "missing"
@@ -269,12 +272,12 @@ class SubstanceTaxonomyTests(unittest.TestCase):
     def test_class_must_stay_in_its_namespace(self) -> None:
         destination = self.root / BASE / "taxonomies/chebi/misplaced"
         shutil.move(self.paths["mesh-child"].parent, destination)
-        self.assertIn("substance.taxonomy_path", self.errors())
+        self.assertIn("taxonomy.path", self.errors())
 
     def test_class_cannot_occupy_container_or_editorial(self) -> None:
         destination = self.root / EDITORIAL / "misplaced"
         shutil.move(self.paths["mesh-child"].parent, destination)
-        self.assertIn("substance.taxonomy_path", self.errors())
+        self.assertIn("taxonomy.path", self.errors())
 
     def test_publication_requires_all_referenced_classes_and_parents(self) -> None:
         self.assertIn("publication.dependency", self.errors(publication=True, ids=("substance",)))
@@ -351,28 +354,28 @@ class SubstanceTaxonomyTests(unittest.TestCase):
         self.save("mesh-child")
         (self.paths["mesh-child"].parent / "_content/pt-BR.md").unlink()
         self.assertEqual(self.errors(), set())
-        self.assertIn("substance.taxonomy_publication_editorial", self.errors(publication=True))
+        self.assertIn("taxonomy.publication_editorial", self.errors(publication=True))
 
     def test_graph_validation_is_iterative_beyond_python_recursion_limit(self) -> None:
-        index = SubstanceTaxonomyIndex()
+        index = TaxonomyIndex()
         for number in range(2200):
             data: dict[str, JSONValue] = {"code": f"D{number:09}", "version": "2026"}
             if number:
                 data["broaderIds"] = [f"node-{number - 1}"]
             index.collect(
-                {"id": f"node-{number}", "profile": "substance.mesh-class", "data": data},
+                {"id": f"node-{number}", "profile": "knowledge.mesh-concept", "data": data},
                 f"{BASE}taxonomies/mesh/node-{number}/_entity.json",
             )
         self.assertEqual(index.errors(), [])
         index.collect(
             {
                 "id": "node-0",
-                "profile": "substance.mesh-class",
+                "profile": "knowledge.mesh-concept",
                 "data": {"code": "D000000000", "version": "2026", "broaderIds": ["node-2199"]},
             },
             f"{BASE}taxonomies/mesh/node-0/_entity.json",
         )
-        self.assertIn("substance.taxonomy_cycle", {error.code for error in index.errors()})
+        self.assertIn("taxonomy.cycle", {error.code for error in index.errors()})
 
     def test_reference_witnesses_keep_real_multiple_parents_and_class_role_distinction(
         self,
@@ -398,7 +401,7 @@ class SubstanceTaxonomyTests(unittest.TestCase):
         self.assertEqual(chemical["kind"], "chemicalClass")
         self.assertEqual(role["kind"], "role")
         self.assertGreater(
-            sum(v["profile"] == "substance.mesh-class" for v in values.values()), 500
+            sum(v["profile"] == "knowledge.mesh-concept" for v in values.values()), 500
         )
         self.assertGreater(
             sum(v["profile"] == "substance.chebi-class" for v in values.values()), 200
@@ -419,7 +422,8 @@ class SubstanceTaxonomyTests(unittest.TestCase):
             assert isinstance(data, dict)
             data[field] = value
             namespace = "mesh" if identifier.startswith("mesh") else "chebi"
-            schema = f"contracts/knowledge/profiles/substance-{namespace}-class.schema.json"
+            name = "mesh-concept" if namespace == "mesh" else "substance-chebi-class"
+            schema = f"contracts/knowledge/profiles/{name}.schema.json"
             self.assertTrue(self.catalog.store.errors(schema, entity, identifier))
 
 

@@ -43,6 +43,9 @@ terminal geral de raças. Objetos de raças usam `classificationId` para esse n�
 ele aponta ao táxon científico por `taxonId`. Raças individuais ficam em editorial.
 
 Em substance, os conceitos ficam em `taxonomies/mesh/` e `taxonomies/chebi/`.
+Conditions usa `taxonomies/mesh/`, compartilhando o perfil knowledge.mesh-concept
+e a identidade por código com substance. Objetos de condições admitem múltiplos
+vínculos meshClassifications com fonte; confira o [contrato](docs/conditions-taxonomy.md).
 Cada um tem manifesto e página; objetos em `editorial/` usam `classifications`.
 Informe conceptId, relation e a fonte da atribuição. Uma classe pode ter múltiplos
 pais; organize a pasta por um deles e declare todos no manifesto. Consulte o

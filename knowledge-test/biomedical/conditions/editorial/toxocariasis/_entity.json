@@ -14,12 +14,6 @@
   },
   "data": {
     "definitionSourceId": "test-editorial",
-    "categories": {
-      "vocabularyId": "condition-types",
-      "conceptIds": [
-        "disease.infectiousAndParasitic.parasitic"
-      ]
-    },
     "relevantTaxa": [
       {
         "taxonId": "872001ce-fd37-4d7f-ad1f-3f588d9639fb",
@@ -30,6 +24,24 @@
       {
         "taxonId": "d5da8ac7-1ccd-46c4-8ca7-c26dbfde7fb9",
         "sourceId": "test-editorial"
+      }
+    ],
+    "meshClassifications": [
+      {
+        "conceptId": "mesh-d006374",
+        "relation": "classifiedAs",
+        "sourceId": "test-editorial"
+      }
+    ],
+    "externalMatches": [
+      {
+        "relation": "close",
+        "identifier": {
+          "system": "http://id.nlm.nih.gov/mesh",
+          "value": "D014120",
+          "version": "2026",
+          "sourceId": "test-editorial"
+        }
       }
     ]
   },

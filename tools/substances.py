@@ -7,8 +7,8 @@ from pathlib import PurePosixPath
 from tools.io import Diagnostic, JSONValue
 from tools.model import Facts, Inspector, Reference
 from tools.sources import domain_path
-from tools.substance_taxonomies import CHEBI as CHEBI_CLASS
-from tools.substance_taxonomies import MESH as MESH_CLASS
+from tools.taxonomies import CHEBI as CHEBI_CLASS
+from tools.taxonomies import MESH as MESH_CLASS
 
 CAS = "https://www.cas.org/cas-data/cas-registry"
 CHEBI = "https://www.ebi.ac.uk/chebi"

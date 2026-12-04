@@ -32,6 +32,31 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "system": {
+            "const": "http://id.nlm.nih.gov/mesh"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "pattern": "^D(?:[0-9]{6}|[0-9]{9})$",
+            "not": {
+              "pattern": "\\s"
+            }
+          },
+          "version": {
+            "pattern": "^[0-9]{4}$",
+            "not": {
+              "pattern": "\\s"
+            }
+          }
+        }
+      }
     }
   ]
 }

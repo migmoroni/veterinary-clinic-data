@@ -36,15 +36,16 @@ Referências: [escopo](https://www.ebi.ac.uk/chebi/about),
 Ambos os perfis usam `schemaVersion: 1` e o envelope comum. Em `data`, `code`,
 `version` e `sourceId` são obrigatórios; a fonte resolve no próprio manifesto.
 O código identifica o conceito oficial, enquanto `id` é a referência global
-do catálogo. Há uma entidade por código dentro de cada taxonomia e uma única
+do catálogo. MeSH compartilha seu perfil e identidade com conditions: um código
+aparece uma vez, mesmo quando suas relações atravessam os dois domínios. Há uma entidade por código dentro de cada taxonomia e uma única
 edição de cada referência por acervo. A edição não faz parte do ID interno.
 
 | Perfil | Campo | Semântica |
 | --- | --- | --- |
-| `substance.mesh-class` | `code` | Descriptor UI MeSH: D seguido de seis ou nove dígitos |
+| `knowledge.mesh-concept` | `code` | Descriptor UI MeSH: D seguido de seis ou nove dígitos |
 | | `version` | Edição anual |
 | | `broaderIds` | Conceitos locais MeSH imediatamente mais amplos; admite múltiplos pais |
-| | `treeNumbers` | Posições oficiais opcionais da categoria D; não definem relações locais |
+| | `treeNumbers` | Posições oficiais opcionais; o recorte de substance usa D, e conceitos compartilhados também preservam posições de conditions |
 | `substance.chebi-class` | `code` | CHEBI: seguido de inteiro positivo |
 | | `version` | Número positivo da edição da ontologia, como texto |
 | | `kind` | `chemicalClass` ou `role`, obrigatório |
@@ -81,7 +82,7 @@ local. Correspondências aproximadas continuam explícitas em `externalMatches`.
 }
 ```
 
-`classifiedAs` resolve em `substance.mesh-class`; `isA` em uma classe química
+`classifiedAs` resolve em `knowledge.mesh-concept`, inclusive em outro domínio; `isA` em uma classe química
 ChEBI; `hasRole` em um papel ChEBI. A fonte da atribuição pertence ao objeto e é
 distinta da fonte que define o conceito. Não é necessário repetir o código e a
 edição em cada objeto: eles pertencem ao conceito referenciado.
@@ -130,7 +131,7 @@ não fazem parte deste perfil. Objetos moleculares individuais não são copiado
 para taxonomies. Dados consultados em EMBL-EBI/OLS são material de autoria;
 validação e publicação funcionam offline.
 
-O recorte contém **589 conceitos MeSH e 223 ChEBI**. Há 148 conceitos MeSH e
+O recorte contém **589 conceitos MeSH e 223 ChEBI**. Há 149 conceitos MeSH e
 78 ChEBI com múltiplos pais. A organização física chega a 12 níveis.
 
 O recorte não declara cobertura integral de todas as substâncias ou de todos os
@@ -157,6 +158,9 @@ ChEBI: dados atribuídos a EMBL-EBI, sob CC BY 4.0 conforme sua
 [página institucional](https://www.ebi.ac.uk/chebi/about). A seleção, organização
 de arquivos e textos editoriais do catálogo são próprios e devem ser identificados
 como adaptações. As condições de uso precisam acompanhar os pacotes.
+
+O conceito D065606 inclui seus pais em D27 e C25 e é reutilizado por conditions.
+A [taxonomia de condições](conditions-taxonomy.md) documenta o recorte C/F/G.
 
 Os manifestos e Markdown são a fonte direta. Não se instala um motor de ontologias
 no app, não se exige serviço externo durante validação e não se cria representação

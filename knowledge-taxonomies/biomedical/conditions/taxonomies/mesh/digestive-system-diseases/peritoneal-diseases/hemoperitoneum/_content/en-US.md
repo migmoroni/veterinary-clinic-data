@@ -1,0 +1,18 @@
+## [Description](#description)
+
+**Hemoperitoneum** — MeSH D006465, edition 2026.
+
+Official descriptor from the National Library of Medicine.
+
+### Source definition
+
+Accumulations of blood in the PERITONEAL CAVITY due to internal HEMORRHAGE.
+    
+
+[MeSH D006465](source:mesh)
+
+## [References](#references)
+
+[MeSH 2026 — D006465](source:mesh)
+
+Courtesy of the U.S. National Library of Medicine. This edition snapshot does not necessarily reflect the most current NLM data. No NLM endorsement.

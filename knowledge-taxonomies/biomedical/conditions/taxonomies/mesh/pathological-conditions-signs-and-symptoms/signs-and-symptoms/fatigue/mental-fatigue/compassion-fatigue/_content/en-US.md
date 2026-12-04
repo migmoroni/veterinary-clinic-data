@@ -1,0 +1,18 @@
+## [Description](#description)
+
+**Compassion Fatigue** — MeSH D000068376, edition 2026.
+
+Official descriptor from the National Library of Medicine.
+
+### Source definition
+
+Emotional distress caused by repeated or prolonged expression of compassion or empathy. It may occur in individuals working in care giving professions.
+    
+
+[MeSH D000068376](source:mesh)
+
+## [References](#references)
+
+[MeSH 2026 — D000068376](source:mesh)
+
+Courtesy of the U.S. National Library of Medicine. This edition snapshot does not necessarily reflect the most current NLM data. No NLM endorsement.

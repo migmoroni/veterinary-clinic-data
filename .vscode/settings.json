@@ -25,9 +25,11 @@
     {
       "fileMatch": [
         "/knowledge-taxonomies/**/substance/taxonomies/mesh/**/_entity.json",
-        "/authoring/examples/**/substance/taxonomies/mesh/**/_entity.json"
+        "/authoring/examples/**/substance/taxonomies/mesh/**/_entity.json",
+        "/knowledge-taxonomies/**/conditions/taxonomies/mesh/**/_entity.json",
+        "/authoring/examples/**/conditions/taxonomies/mesh/**/_entity.json"
       ],
-      "url": "./contracts/knowledge/profiles/substance-mesh-class.schema.json"
+      "url": "./contracts/knowledge/profiles/mesh-concept.schema.json"
     },
     {
       "fileMatch": [
@@ -58,6 +60,14 @@
         "/authoring/examples/**/products/editorial/**/_entity.json"
       ],
       "url": "./contracts/knowledge/profiles/product.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/knowledge/**/conditions/editorial/**/_entity.json",
+        "/knowledge-test/**/conditions/editorial/**/_entity.json",
+        "/authoring/examples/**/conditions/editorial/**/_entity.json"
+      ],
+      "url": "./contracts/knowledge/profiles/condition.schema.json"
     }
   ],
   "json.schemaDownload.enable": false

@@ -65,3 +65,6 @@ run = ".venv/bin/python -m tools.testing --pattern test_substance_taxonomies.py"
 
 [tasks."check:product-regulatory"]
 run = ".venv/bin/python -m tools.testing --pattern test_product_regulatory.py"
+
+[tasks."check:condition-taxonomy"]
+run = ".venv/bin/python -m tools.testing --pattern test_condition_taxonomy.py"

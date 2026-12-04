@@ -7,8 +7,10 @@ O registro de seções compartilhado fica em `_standards/sections.json`.
 
 - Life: taxonomia descritiva biological, nível terminal breeds e vocabulários auxiliares.
 - Substance: conceitos descritivos MeSH e ChEBI, com códigos, edições e relações explícitas.
-- Conditions, produtos e organizações: vocabulários de seus domínios; produtos
-  também possuem conceitos regulatórios descritivos.
+- Conditions: MeSH descritivo e classificações contextualizadas. O perfil MeSH
+  e a identidade por código são compartilhados com substance.
+- Produtos e organizações: vocabulários de seus domínios; produtos também
+  possuem conceitos regulatórios descritivos.
 
 Uma validação lê esta base e exatamente um editorial. Autoridades e localidades
 referenciadas são objetos fornecidos pelo editorial escolhido. IDs duplicados

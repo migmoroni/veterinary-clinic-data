@@ -1,0 +1,18 @@
+## [Description](#description)
+
+**XYY Karyotype** — MeSH D014997, edition 2026.
+
+Official descriptor from the National Library of Medicine.
+
+### Source definition
+
+Abnormal genetic constitution in males characterized by an extra Y chromosome.
+    
+
+[MeSH D014997](source:mesh)
+
+## [References](#references)
+
+[MeSH 2026 — D014997](source:mesh)
+
+Courtesy of the U.S. National Library of Medicine. This edition snapshot does not necessarily reflect the most current NLM data. No NLM endorsement.

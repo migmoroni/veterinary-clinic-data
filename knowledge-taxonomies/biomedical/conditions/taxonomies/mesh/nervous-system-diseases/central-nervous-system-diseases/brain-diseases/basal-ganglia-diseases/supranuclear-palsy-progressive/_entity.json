@@ -1,0 +1,123 @@
+{
+  "id": "mesh-d013494",
+  "profile": "knowledge.mesh-concept",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D013494",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "C10.228.140.079.882",
+      "C10.228.662.700",
+      "C10.292.562.750.500",
+      "C10.574.945.500",
+      "C10.597.622.447.690",
+      "C11.590.472.500",
+      "C23.888.592.636.447.690"
+    ],
+    "broaderIds": [
+      "mesh-d001480",
+      "mesh-d009069",
+      "mesh-d009886",
+      "mesh-d024801"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Supranuclear Palsy, Progressive",
+      "pt-PT": "Supranuclear Palsy, Progressive",
+      "gn-PY": "Supranuclear Palsy, Progressive",
+      "en-US": "Supranuclear Palsy, Progressive",
+      "es-ES": "Supranuclear Palsy, Progressive",
+      "fr-FR": "Supranuclear Palsy, Progressive"
+    },
+    "aliases": {
+      "en-US": [
+        "Palsy, Progressive Supranuclear",
+        "Progressive Supranuclear Palsy",
+        "Richardson's Syndrome",
+        "Steele-Richardson-Olszewski Disease",
+        "Steele-Richardson-Olszewski Syndrome"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D013494. Courtesy of the U.S. National Library of Medicine. Edition snapshot; not necessarily the most current NLM data. No NLM endorsement.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-04",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

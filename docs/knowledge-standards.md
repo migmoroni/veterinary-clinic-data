@@ -42,7 +42,7 @@ schemas, nem obrigação de preencher informação que não se conhece.
 | `life` | Darwin Core, classe Taxon | Termos taxonômicos e relações; extensões próprias para raças e conhecimento veterinário |
 | Vocabulários | SKOS | Conceitos, rótulos, hierarquia e correspondências; serialização JSON própria |
 | `substance` | FHIR R5 SubstanceDefinition, MeSH e ChEBI | Objetos de substâncias e conceitos descritivos por referência |
-| `conditions` | Monografia própria; VetSCT/SNOMED CT quando aplicável | Estrutura editorial própria e codificação externa opcional |
+| `conditions` | Monografia própria e MeSH; correspondências externas opcionais | Taxonomia descritiva de condições, sinais, lesões e estados fisiológicos |
 | Fabricantes | Schema.org Organization | Organização identificável e seus papéis |
 | Produtos em geral | Schema.org Product e GS1 Web Vocabulary | Identidade comercial, fabricante, apresentações e identificadores |
 | Medicamentos | FHIR R5 Medication Definition; conceitos IDMP | Composição, forma, apresentação e autorização; sem implementar todo o modelo regulatório |
@@ -84,7 +84,8 @@ O ID interno corresponde a `taxonID`, escrito uma única vez. Biological é uma
 resumo localizado e conteúdo próprio em `_content/`, permitindo página pelo ID
 do táxon. Dados científicos usam Darwin Core; o conteúdo usa o envelope comum.
 Substance usa taxonomias descritivas MeSH e ChEBI, com relações próprias de cada
-referência. A taxonomia principal de conditions será formalizada em tarefa própria.
+referência. Conditions usa MeSH descritivo com o mesmo perfil knowledge.mesh-concept,
+identidade única por código e relações explícitas entre domínios.
 
 Os objetos de animais e raças ficam em `life/editorial/`, nos perfis
 `life.animal` e `life.breed`. Animais usam `taxonId`; raças usam `classificationId`
@@ -172,9 +173,13 @@ Contratos: [substâncias](substances-contract.md) e
 **Efeito na autoria:** um arquivo por substância, reutilizado por vários produtos,
 com nomenclatura organizada e informações opcionais conforme sua natureza.
 
-## Conditions: Monografia Veterinária, Com Codificação Opcional
+## Conditions: Monografia Veterinária E MeSH Descritivo
 
 O perfil `condition.monograph` versão 1 é uma monografia própria reutilizável.
+A [taxonomia MeSH](conditions-taxonomy.md) usa a edição 2026, com ramos de C
+e conceitos pertinentes de F/G, incluindo estados fisiológicos. Os vínculos
+meshClassifications permitem múltiplas classificações com fonte; equivalência
+externa permanece explícita em externalMatches.
 Identidade, nomes/aliases, natureza editorial, classificações contextualizadas,
 táxons relevantes e relações causais têm campos definidos. Cada relação clínica
 tem fonte e destino tipado. Agente biológico é `life.taxon` aceito; substância

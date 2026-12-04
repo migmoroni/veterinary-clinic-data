@@ -1,0 +1,119 @@
+{
+  "id": "mesh-d000082802",
+  "profile": "knowledge.mesh-concept",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D000082802",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "C04.697.098.500.580",
+      "C23.550.727.098.500.580",
+      "G02.111.158.750.500",
+      "G03.191.750.500",
+      "G03.197.810",
+      "G03.295.436.500",
+      "G03.493.360.500",
+      "G04.270.810"
+    ],
+    "broaderIds": [
+      "mesh-d002471",
+      "mesh-d006019",
+      "mesh-d019069"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Warburg Effect, Oncologic",
+      "pt-PT": "Warburg Effect, Oncologic",
+      "gn-PY": "Warburg Effect, Oncologic",
+      "en-US": "Warburg Effect, Oncologic",
+      "es-ES": "Warburg Effect, Oncologic",
+      "fr-FR": "Warburg Effect, Oncologic"
+    },
+    "aliases": {
+      "en-US": [
+        "Aerobic Glycolysis, Oncologic"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D000082802. Courtesy of the U.S. National Library of Medicine. Edition snapshot; not necessarily the most current NLM data. No NLM endorsement.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-04",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

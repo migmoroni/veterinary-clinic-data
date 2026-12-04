@@ -1,0 +1,119 @@
+{
+  "id": "mesh-d052879",
+  "profile": "knowledge.mesh-concept",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D052879",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "C10.228.854.811",
+      "C10.314.875",
+      "C10.574.910",
+      "C18.654.521.500.133.699.923.640",
+      "C23.550.737.625"
+    ],
+    "broaderIds": [
+      "mesh-d003711",
+      "mesh-d009410",
+      "mesh-d013118",
+      "mesh-d014806",
+      "mesh-d019636"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Subacute Combined Degeneration",
+      "pt-PT": "Subacute Combined Degeneration",
+      "gn-PY": "Subacute Combined Degeneration",
+      "en-US": "Subacute Combined Degeneration",
+      "es-ES": "Subacute Combined Degeneration",
+      "fr-FR": "Subacute Combined Degeneration"
+    },
+    "aliases": {
+      "en-US": [
+        "Neuropathy, Subacute Combined Degeneration",
+        "Subacute Combined Neuropathy Degeneration"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D052879. Courtesy of the U.S. National Library of Medicine. Edition snapshot; not necessarily the most current NLM data. No NLM endorsement.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-04",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

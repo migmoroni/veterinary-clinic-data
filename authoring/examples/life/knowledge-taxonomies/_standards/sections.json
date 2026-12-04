@@ -382,6 +382,16 @@
         "description",
         "references"
       ]
+    },
+    {
+      "profile": "knowledge.mesh-concept",
+      "allowedSections": [
+        "description",
+        "references"
+      ],
+      "requiredSections": [
+        "description"
+      ]
     }
   ]
 }

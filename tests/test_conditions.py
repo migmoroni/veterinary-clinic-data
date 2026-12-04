@@ -367,25 +367,8 @@ class ConditionTests(unittest.TestCase):
         self.write(BASE + "uncoded", value)
         self.assert_error(self.report(), "schema.required")
 
-    def test_category_uses_exactly_one_concept_on_its_axis(self) -> None:
-        for concepts, code in (
-            ([], "schema.min_items"),
-            (["example-type", "another"], "schema.max_items"),
-            (["missing"], "concept.missing"),
-        ):
-            with self.subTest(concepts=concepts):
-                self.change(
-                    "categories", {"vocabularyId": "condition-types", "conceptIds": list(concepts)}
-                )
-                self.assert_error(self.report(), code)
-        self.change(
-            "categories",
-            {"vocabularyId": "condition-classifications", "conceptIds": ["example-assessment"]},
-        )
-        self.assert_error(self.report(), "schema.const")
-
     def test_vocabulary_scope_is_enforced(self) -> None:
-        path = "knowledge-taxonomies/biomedical/conditions/taxonomies/types"
+        path = "knowledge-taxonomies/biomedical/conditions/taxonomies/classifications"
         value = self.read(path)
         obj(value["data"])["scope"] = ["life.taxon"]
         self.write(path, value)
@@ -426,7 +409,7 @@ class ConditionTests(unittest.TestCase):
 
     def test_classification_axis_and_concepts_are_checked(self) -> None:
         for vocab, concept, code in (
-            ("condition-types", "example-type", "schema.const"),
+            ("other-axis", "example-type", "schema.const"),
             ("condition-classifications", "missing", "concept.missing"),
         ):
             with self.subTest(vocab=vocab, concept=concept):
@@ -519,7 +502,7 @@ class ConditionTests(unittest.TestCase):
                 "host-one",
                 "host-two",
                 "substance-example",
-                "condition-types",
+                "mesh-example",
                 "condition-classifications",
                 "place-br",
             }

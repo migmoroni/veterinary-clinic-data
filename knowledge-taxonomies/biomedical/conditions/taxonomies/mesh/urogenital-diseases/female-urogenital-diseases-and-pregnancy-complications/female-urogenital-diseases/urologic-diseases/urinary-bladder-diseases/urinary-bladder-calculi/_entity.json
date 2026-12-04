@@ -1,0 +1,122 @@
+{
+  "id": "mesh-d001744",
+  "profile": "knowledge.mesh-concept",
+  "schemaVersion": 1,
+  "data": {
+    "code": "D001744",
+    "version": "2026",
+    "sourceId": "mesh",
+    "treeNumbers": [
+      "C12.050.351.968.829.521",
+      "C12.050.351.968.967.500.925",
+      "C12.200.777.829.720",
+      "C12.200.777.967.500.925",
+      "C12.950.829.521",
+      "C12.950.967.500.925",
+      "C23.300.175.850.875"
+    ],
+    "broaderIds": [
+      "mesh-d001745",
+      "mesh-d014545"
+    ]
+  },
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Urinary Bladder Calculi",
+      "pt-PT": "Urinary Bladder Calculi",
+      "gn-PY": "Urinary Bladder Calculi",
+      "en-US": "Urinary Bladder Calculi",
+      "es-ES": "Urinary Bladder Calculi",
+      "fr-FR": "Urinary Bladder Calculi"
+    },
+    "aliases": {
+      "en-US": [
+        "Bladder Calculi",
+        "Bladder Stones",
+        "Calculi of Urinary Bladder",
+        "Cystoliths",
+        "Urinary Bladder Stones",
+        "Vesical Calculi"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "mesh",
+      "title": "MeSH 2026: D001744. Courtesy of the U.S. National Library of Medicine. Edition snapshot; not necessarily the most current NLM data. No NLM endorsement.",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+      "authors": [
+        "National Library of Medicine"
+      ],
+      "accessed": "2026-12-04",
+      "license": {
+        "name": "NLM Terms and Conditions",
+        "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+      }
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "mesh"
+          ]
+        }
+      }
+    }
+  }
+}

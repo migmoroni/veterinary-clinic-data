@@ -57,9 +57,9 @@
       "schema": "contracts/knowledge/profiles/protocol.schema.json"
     },
     {
-      "profile": "substance.mesh-class",
+      "profile": "knowledge.mesh-concept",
       "schemaVersion": 1,
-      "schema": "contracts/knowledge/profiles/substance-mesh-class.schema.json"
+      "schema": "contracts/knowledge/profiles/mesh-concept.schema.json"
     },
     {
       "profile": "substance.chebi-class",

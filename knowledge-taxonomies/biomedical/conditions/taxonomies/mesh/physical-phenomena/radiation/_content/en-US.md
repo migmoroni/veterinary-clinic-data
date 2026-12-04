@@ -1,0 +1,18 @@
+## [Description](#description)
+
+**Radiation** — MeSH D011827, edition 2026.
+
+Official descriptor from the National Library of Medicine.
+
+### Source definition
+
+Emission or propagation of acoustic waves (SOUND), ELECTROMAGNETIC ENERGY waves (such as LIGHT; RADIO WAVES; GAMMA RAYS; or X-RAYS), or a stream of subatomic particles (such as ELECTRONS; NEUTRONS; PROTONS; or ALPHA PARTICLES).
+    
+
+[MeSH D011827](source:mesh)
+
+## [References](#references)
+
+[MeSH 2026 — D011827](source:mesh)
+
+Courtesy of the U.S. National Library of Medicine. This edition snapshot does not necessarily reflect the most current NLM data. No NLM endorsement.

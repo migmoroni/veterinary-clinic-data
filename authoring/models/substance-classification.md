@@ -2,9 +2,10 @@
 
 1. Identifique o conceito na referência oficial, conferindo seu significado,
    código, edição e pais. Um resultado por nome é um candidato à revisão.
-2. Crie uma pasta legível sob `biomedical/substance/taxonomies/mesh/` ou `chebi/`.
+2. Para MeSH, busque primeiro o código nos domínios substance e conditions.
+   Se já existir, reutilize seu ID. Crie uma pasta legível sob `biomedical/substance/taxonomies/mesh/` ou `chebi/`.
    Organize por uma cadeia de pais; os outros vínculos permanecem no manifesto.
-3. Defina um ID estável e o perfil `substance.mesh-class` ou
+3. Defina um ID estável e o perfil `knowledge.mesh-concept` ou
    `substance.chebi-class`. Preencha `data.code`, `version` e `sourceId`.
 4. Em MeSH, declare `broaderIds` e, se necessário, `treeNumbers`. Em ChEBI,
    declare `kind` (chemicalClass/role), `parentIds` e `roleIds` quando conhecidos.

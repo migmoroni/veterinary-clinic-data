@@ -1,0 +1,47 @@
+{
+  "id": "mesh-example",
+  "profile": "knowledge.mesh-concept",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "en-US": "Synthetic MeSH concept",
+      "pt-BR": "Conceito MeSH sintético"
+    }
+  },
+  "data": {
+    "code": "D000001",
+    "version": "2026",
+    "sourceId": "example"
+  },
+  "sources": [
+    {
+      "id": "example",
+      "title": "Synthetic structural fixture; code syntax is not a clinical assertion",
+      "url": "https://example.org/mesh"
+    }
+  ],
+  "editorial": {
+    "documents": {
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "example"
+          ]
+        }
+      },
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "example"
+          ]
+        }
+      }
+    }
+  }
+}

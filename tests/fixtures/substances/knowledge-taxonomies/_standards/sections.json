@@ -384,7 +384,7 @@
       ]
     },
     {
-      "profile": "substance.mesh-class",
+      "profile": "knowledge.mesh-concept",
       "allowedSections": [
         "description",
         "references"

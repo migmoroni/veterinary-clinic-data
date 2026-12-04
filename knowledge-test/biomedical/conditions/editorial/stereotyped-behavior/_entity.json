@@ -1,0 +1,95 @@
+{
+  "id": "condition-test-stereotyped-behavior",
+  "profile": "condition.monograph",
+  "schemaVersion": 1,
+  "localizedContent": {
+    "name": {
+      "pt-BR": "Comportamento estereotipado",
+      "pt-PT": "Comportamento estereotipado",
+      "gn-PY": "Stereotyped behavior",
+      "en-US": "Stereotyped behavior",
+      "es-ES": "Comportamiento estereotipado",
+      "fr-FR": "Comportement stéréotypé"
+    }
+  },
+  "sources": [
+    {
+      "id": "test-editorial",
+      "title": "Acervo de teste: Comportamento estereotipado. Dados ilustrativos, sem validação científica; classificação para exercitar o contrato."
+    }
+  ],
+  "data": {
+    "definitionSourceId": "test-editorial",
+    "meshClassifications": [
+      {
+        "conceptId": "mesh-d013239",
+        "relation": "classifiedAs",
+        "sourceId": "test-editorial"
+      }
+    ]
+  },
+  "editorial": {
+    "documents": {
+      "pt-BR": {
+        "id": "doc-pt-BR",
+        "path": "_content/pt-BR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "pt-PT": {
+        "id": "doc-pt-PT",
+        "path": "_content/pt-PT.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "gn-PY": {
+        "id": "doc-gn-PY",
+        "path": "_content/gn-PY.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "en-US": {
+        "id": "doc-en-US",
+        "path": "_content/en-US.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "es-ES": {
+        "id": "doc-es-ES",
+        "path": "_content/es-ES.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      },
+      "fr-FR": {
+        "id": "doc-fr-FR",
+        "path": "_content/fr-FR.md",
+        "status": "reviewed",
+        "sectionSources": {
+          "description": [
+            "test-editorial"
+          ]
+        }
+      }
+    }
+  }
+}

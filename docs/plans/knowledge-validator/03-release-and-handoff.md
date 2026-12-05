@@ -1,12 +1,15 @@
 # Fase 03 — Entrega Versionada Para O Hub
 
+Escopo concluído: pacote de validação. Sua ampliação para produção e a fronteira
+com o hub seguem o [plano do produtor](../knowledge-producer/README.md).
+
 Estado: concluída. Aceite: [validação 03](validation-03.md). Dependência:
 [02](02-extract-validator.md) aprovada na [validação 02](validation-02.md).
 
 ## 1. Especificação
 
-Entregar o pacote e suas dependências verificáveis para consumo local pelo hub.
-A autoria e o servidor usam a mesma implementação; o destino instala uma versão
+Entregar o pacote e suas dependências verificáveis para uso local e composição do produtor.
+A autoria e o produtor usam a mesma implementação; o destino instala uma versão
 específica sem acessar o checkout dos dados em runtime.
 
 ## 2. Contrato/Schema
@@ -17,7 +20,7 @@ necessários e seus hashes. Incluir casos sintéticos de conformidade e resultad
 esperados como material de teste separado, nunca dentro do pacote de runtime.
 
 Preparar uma pasta de entrega local fora das raízes autorais. Documentar como o
-hub verifica, instala e fixa a dependência e os wheels de terceiros aprovados.
+consumidor Python verifica, instala e fixa a dependência e os wheels de terceiros aprovados.
 Instalação usa arquivos locais e hashes, sem resolver versões na rede. Artefatos
 gerados não são commitados como código; origem, locks e evidências são registrados.
 
@@ -58,7 +61,7 @@ novo artefato mesmo quando os schemas normativos não mudam.
 
 Reutilizar o ensaio de escala dos dados com o pacote instalado. Medir tempo/RSS e
 streaming nos cenários completos já fixados; não elevar budgets nem reduzir a
-entrada para acomodar a extração. Essa prova valida o motor, não o produtor Rails.
+entrada para acomodar a extração. Essa prova valida o motor, não o produtor completo.
 
 ## 4. Implementação Mínima
 
@@ -68,9 +71,9 @@ existentes; não criar registry, novo serviço ou segundo pipeline de produção
 
 Atualizar `docs/validator-package.md`, contrato de entrada e handoff com referências
 ao pacote e à matriz de responsabilidades. Atualizar o state dos dois planos:
-próxima execução é [knowledge-server fase 02](../../../../veterinary-clinic/docs/plans/knowledge-server/02-source-revisions.md).
-A captura/build operacionais e a remoção das regras autorais Ruby têm aceite
-conjunto na fase 03 do servidor. Não anunciar essa integração como pronta aqui.
+próxima execução é [P01 do produtor](../knowledge-producer/01-producer-contract.md).
+Captura/build pertencem ao produtor; a retirada das regras autorais do hub
+pertence a H03. Os aceites são próprios; não anunciar essas capacidades aqui.
 
 ## 5. Quality Gate
 
@@ -86,4 +89,4 @@ mise run check:handoff
 
 O gate falha se a entrega ou algum teste estiver ausente. Cumprir os
 [gates comuns](contracts.md#restrições-e-gates-comuns), registrar artefatos, hashes,
-reprodução isolada, escala e limitações. Só então entregar à fase 02 do servidor.
+reprodução isolada, escala e limitações. A evolução segue P01 do produtor.

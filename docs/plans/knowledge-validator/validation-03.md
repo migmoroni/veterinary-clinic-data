@@ -111,9 +111,9 @@ identidades e os logs/resultados dos 14 comandos em `workspace/`.
 
 ## Handoff
 
-O plano do validador está concluído. O próximo trabalho é a
-[fase 02 de knowledge-server](../../../../veterinary-clinic/docs/plans/knowledge-server/02-source-revisions.md):
-fixar/verificar a dependência, fechar revisão composta, seleção e DDL SQLite.
-A captura/build operacionais e a remoção das regras autorais Ruby têm aceite
-na fase 03 do servidor. O consumo pelo app tem suas próprias fases. Não há
-migrations ou camadas de compatibilidade nesta entrega.
+O plano do validador está concluído. Seus resultados comprovam o pacote e a
+validade da fonte. A próxima execução é [P01 do produtor](../knowledge-producer/01-producer-contract.md),
+que amplia o motor no repositório dos dados. O
+[mapa da fase 02](../../../../veterinary-clinic/docs/plans/knowledge-server/phase-02-review.md)
+define as provas aproveitadas e a nova fronteira de recebimento no hub.
+Geração de pacotes, imagem e integração no app têm aceites próprios pendentes.

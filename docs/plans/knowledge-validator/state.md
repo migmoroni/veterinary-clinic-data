@@ -1,13 +1,13 @@
 # Estado Do Motor Único De Validação
 
-Atualizado em: 2026-12-04. **Plano concluído.**
+Atualizado em: 2026-12-05. **Plano concluído.**
 
 ## Próxima Ação
 
-Executar a [fase 03 de knowledge-server](../../../../veterinary-clinic/docs/plans/knowledge-server/03-duckdb-build.md)
-no repositório da aplicação: ativar captura/build compostos e remover as regras
-autorais Ruby substituídas. A dependência, sua invocação e os contratos de
-revisão/seleção/SQLite têm [aceite na fase 02](../../../../veterinary-clinic/docs/plans/knowledge-server/validation-02.md).
+Executar [P01 — Contratos do produtor](../knowledge-producer/01-producer-contract.md).
+O motor de validação entregue é reutilizado no pacote completo, cuja construção
+pertence aos dados. O hub recebe pacotes prontos; sua nova fronteira tem aceite
+pendente em H02/H03. [Aproveitamento da fase 02](../../../../veterinary-clinic/docs/plans/knowledge-server/phase-02-review.md).
 
 ## Entrega Verificada
 
@@ -41,11 +41,11 @@ revisão/seleção/SQLite têm [aceite na fase 02](../../../../veterinary-clinic
 
 ## Fronteiras E Decisões
 
-[ADR 001](adr/001-validator-ownership.md): os dados mantêm uma implementação das
-regras; Rails usa o pacote e mantém autenticação, captura, fila, supervisão,
-DuckDB/SQLite e publicação. A integração operacional e o app têm seus próprios
-aceites no [plano do servidor](../../../../veterinary-clinic/docs/plans/knowledge-server/state.md).
-Não há migrations, compatibilidade de formatos ou import de código da fonte.
+[ADR 001](adr/001-validator-ownership.md): uma implementação de regras nos dados.
+O [produtor](../knowledge-producer/state.md) acrescenta construção de pacotes;
+o [hub](../../../../veterinary-clinic/docs/plans/knowledge-server/state.md) recebe,
+verifica e distribui os resultados. As instalações/provas abaixo não aprovam
+essas capacidades ainda pendentes. Sem migrations ou import de código da fonte.
 
 ## Validação
 

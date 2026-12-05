@@ -59,6 +59,6 @@ Descoberta segura → leitura JSON original → schemas e índices de domínio �
 referências/publicação. O índice editorial lê Markdown e mídia no local original.
 Não há corpus intermediário, conversão de versões, fallback ou cópia operacional.
 
-Na prova DuckDB e no futuro servidor, o par selecionado fornece entradas diretas
+Na prova DuckDB e no produtor completo, o par selecionado fornece entradas diretas
 para um único SQLite. A adaptação do servidor/app pertence à entrega posterior
 do contrato. A separação de pastas não define dois bancos nem dois pacotes.

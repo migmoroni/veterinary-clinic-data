@@ -1,5 +1,8 @@
 # Fase 02 — Extração E Uso Único Na Autoria
 
+Escopo concluído: pacote de validação. Sua ampliação para produção e a fronteira
+com o hub seguem o [plano do produtor](../knowledge-producer/README.md).
+
 Estado: concluída. Aceite: [validação 02](validation-02.md). Dependência:
 [01](01-package-contract.md) aprovada e ambientes preparados após autorização.
 

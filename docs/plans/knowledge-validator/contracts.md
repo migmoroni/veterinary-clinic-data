@@ -8,14 +8,13 @@ direitos e segurança de leitura. Autoria aceita informação ausente conforme o
 contratos; publicação aplica seus requisitos à seleção explícita e ao locale.
 São os 13 perfis de [knowledge-source-contract.md](../../knowledge-source-contract.md).
 
-Rails valida suas requisições e controla arquivos operacionais, captura imutável,
-fila, processos, timeout/cancelamento e releases. O produtor verifica a fidelidade
-das projeções e a integridade do SQLite e dos objetos gerados. Esses controles
-protegem outras fronteiras; não reimplementam a validade autoral em Ruby/SQL.
+Este contrato cobre o núcleo de validação entregue. O [produtor](../knowledge-producer/README.md)
+reutiliza o núcleo para captura e geração de artefatos. O hub mantém recebimento,
+verificação nativa, fila, releases e publicação; não reimplementa validade autoral.
 
-O pacote pertence a `veterinary-clinic-data`, sem dependência de Rails, DuckDB,
-app, rede ou acervo instalado. O hub o inclui como dependência com versão e hash
-fixados. A pasta sincronizada fornece dados, nunca código a executar/importar.
+O núcleo de validação pertence a `veterinary-clinic-data` e funciona sem Rails,
+DuckDB, app, rede ou acervo instalado. A expansão do pacote para produção tem
+contratos/gates próprios. A pasta sincronizada fornece dados, nunca código a executar.
 
 ## Topologia Alvo
 
@@ -33,9 +32,6 @@ veterinary-clinic-data/
   knowledge/                         objetos oficiais
   knowledge-test/                    objetos demonstrativos
   .work/                             wheels, ambientes temporários e evidências
-apps/hub-server/                     no monorepo da aplicação
-  pipeline/                          dependência instalada e produtor DuckDB
-  contracts/                         API, protocolo operacional e DDL público
 ```
 
 A fase 02 move os schemas de produção para o pacote e atualiza todos os caminhos
@@ -48,11 +44,11 @@ Setas significam depende de:
 ```mermaid
 flowchart TD
     AUTHOR[CLI de autoria e ferramentas locais] --> CORE[vet-knowledge]
-    WORKER[Worker Rails e invocador supervisionado] --> CORE
+    BUILD[Produtor Python nos dados] --> CORE
     CORE --> SCHEMA[Schemas e padrões incluídos no pacote]
     CORE --> SOURCE[Composição de dados somente leitura]
-    BUILD[Produtor DuckDB e SQLite] --> SOURCE
-    BUILD --> DDL[DDL público do hub]
+    BUILD --> SOURCE
+    BUILD --> DDL[Contrato de saída mantido nos dados]
     CHECK[Verificadores dos artefatos] --> DDL
 ```
 
@@ -102,7 +98,7 @@ Separar explicitamente:
 | `validationContractDigest` | Schemas/registro/padrões normativos incluídos no pacote |
 | Versão do protocolo | Formato da chamada e resposta do processo |
 | Versão de cada perfil | Schema de autoria aceito para a entidade |
-| Digest da revisão | Arquivos e conteúdo capturados pelo servidor |
+| Digest da revisão | Arquivos e conteúdo capturados pelo produtor |
 
 Uma correção das regras gera outra versão do pacote mesmo sem alteração de schema.
 Editar objetos, traduções, mídia ou conteúdo permitido no registro de seções não
@@ -115,7 +111,7 @@ do pacote têm finalidades distintas e não são comparados como se fossem iguai
 
 `knowledge-taxonomies/_standards/sections.json` continua dado da revisão capturada.
 Seu schema e mínimos obrigatórios pertencem ao pacote. Alteração válida do registro
-é lida e validada sem editar uma lista manual no servidor. Perfis sintéticos de
+é lida e validada sem editar uma lista manual no consumidor. Perfis sintéticos de
 testes não entram no registro de produção nem ficam selecionáveis pela CLI.
 
 ## Distribuição Local E Dependências
@@ -134,8 +130,8 @@ A preparação autorizada cria ambientes e instala artefatos. Os testes usam ess
 ambientes prontos e falham claramente se faltarem. O aceite usa instalação regular,
 sem editable, `PYTHONPATH`, symlink ou checkout como origem de importação. A entrega
 é preparada fora das três raízes autorais e pode ser consumida de uma pasta local.
-O hub fixa sua dependência e inclui seus bytes no build da imagem; não instala ao
-iniciar nem consulta uma branch móvel do repositório de dados.
+O ambiente produtor fixa sua dependência e inclui seus bytes na imagem; não
+instala ao iniciar nem consulta uma branch móvel para carregar código.
 
 ## Restrições E Gates Comuns
 
@@ -160,5 +156,5 @@ Concluir cada fase implementada com a
 na aplicação, registrando comandos, contagens, versões, commits e limitações.
 Dependências adicionais exigem o checkpoint da skill antes de instalar.
 
-Atualizar este [state](state.md) e o ponto de entrada do servidor quando o pacote
-for entregue. A criação deste plano é documental; não aprova suas implementações.
+O [state](state.md) registra o aceite do validador. A próxima evolução é
+[P01 do produtor](../knowledge-producer/01-producer-contract.md), com seus próprios gates.

@@ -17,8 +17,8 @@ Status: concluída. [Gates e evidências](validation-09g.md) aprovados.
   exige documento revisado no locale, descrição com fonte e dependências escolhidas.
 - Não há tipos exclusivos, aliases de APIs removidas, conversores, migrations,
   downloads no validador, corpus intermediário ou nova biblioteca.
-- O trabalho termina no contrato dos dados. Rails e DuckDB recebem o contrato
-  após a prova de escala/handoff da fase 10.
+- O trabalho termina no contrato dos dados. O produtor usa esse contrato
+  para gerar pacotes; o hub recebe seus resultados por uma fronteira própria.
 
 ## Sequência E Gates
 

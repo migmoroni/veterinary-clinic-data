@@ -139,31 +139,26 @@ Evidências locais ficam em `.work/evidence/phase10/` e `.work/scale/report.json
 Fontes e fixtures operacionais não se misturam. As fixtures grandes são removidas
 ao encerrar; os relatórios permanecem.
 
-## Responsabilidades Para Knowledge-server E App
+## Responsabilidades Do Produtor, Hub E App
 
-O [plano do servidor](../../veterinary-clinic/docs/plans/knowledge-server/README.md)
-define e testa as seguintes responsabilidades:
+O [plano do produtor](plans/knowledge-producer/README.md), neste repositório, define:
 
-1. Captura consistente das duas fontes, fingerprint dos contratos e execução
-   offline reproduzível do build, coordenada pelo Rails.
-2. Projeção para um único SQLite de consumo, tipos numéricos sem perda silenciosa,
-   constraints, índice por locale e referências globais/locais preservadas.
-3. Transporte de Markdown, mídia, licenças e atribuição, com checksums e limites.
-4. Seleção publicável, manifesto de versão, publicação atômica, cache e recuperação
-   de falhas de download/instalação.
-5. Identificação das unidades alteradas, retirada de conteúdo, seleção por idioma
-   e pacotes incrementais. Hashes não definem sozinhos a política de distribuição.
-6. Política do banco privado do cliente para referências a entidades retiradas ou
-   indisponíveis em um pacote. IDs estáveis precisam de uma política explícita de
-   disponibilidade e retenção; o app deve testar o histórico de uso de produtos.
-7. Materialização dos moldes de `clinical` com estrutura e IDs locais próprios.
-   Testar que editar, atualizar ou retirar o template mantém a organização das
-   instâncias e permite as alterações oferecidas pelo fluxo do app.
-8. Adaptação do consumidor do app ao catálogo obtido após a instalação. O build
-   do aplicativo permanece sem knowledge inicial embarcado.
+1. Captura consistente de taxonomias e um editorial, snapshot original e revisão verificável.
+2. Validação autoral/publicável pelo motor único, com seleção e idiomas explícitos.
+3. Projeção DuckDB → SQLite, números exatos, constraints, referências e digest por locale.
+4. Preparação de Markdown/mídias, licenças/atribuições, objetos por hash e pacote completo.
+5. Geração de deltas, provas A/B/C, escala e imagem independente Python/DuckDB.
 
-Esta entrega comprova a fonte e sua leitura. A geração do SQLite de produção,
-APIs, fila operacional, distribuição e consumo pelo app têm aceite no plano
-`knowledge-server` no repositório da aplicação. O servidor fixa a dependência
-[vet-knowledge](validator-package.md), sua identidade e o hash do wheel; o digest
-da revisão de conteúdo e o fingerprint desta prova não substituem essa identidade.
+O [plano do hub](../../veterinary-clinic/docs/plans/knowledge-server/README.md) define:
+
+1. Recebimento/verificação de pacotes prontos, registros operacionais e publicação atômica.
+2. Manifesto público assinado, compatibilidade, retenção e downloads com retomada.
+3. Instalação/consultas no app, sem catálogo inicial e sem geração interna.
+4. Atualizações que preservam IDs/fatos privados, incluindo referências retiradas.
+5. Materialização de clinical em estruturas próprias, independentes dos templates.
+6. Imagem Rails/Kamal e ensaio local do produtor e hub antes da VPS.
+
+A prova desta fonte comprova validade/leitura. Produção SQLite, recebimento e
+app têm aceites próprios; não são inferidos do handoff. O validador mantém sua
+[identidade de pacote](validator-package.md), distinta da revisão de conteúdo.
+A fronteira entre os projetos é o [contrato de artefatos](knowledge-artifact-contract.md).

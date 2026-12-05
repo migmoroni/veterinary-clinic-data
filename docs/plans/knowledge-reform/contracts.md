@@ -10,8 +10,8 @@ Contrato: [composição](../../source-composition.md).
 Documentação, contratos, exemplos e verificações também ficam
 neste workspace; não se copiam conteúdos reais ou mídias para o Git do app.
 
-A entrega é o formato de autoria e o acervo reformado. Rails continua sendo o
-responsável pelo pipeline de produção, a ser ajustado em tarefa posterior.
+A entrega é o formato de autoria e o acervo reformado. A produção completa
+pertence ao [plano do produtor](../knowledge-producer/README.md), neste repositório.
 O ensaio DuckDB deste plano é uma prova do contrato de leitura, sem jobs,
 publicação, geração de pacotes ou um segundo pipeline operacional.
 
@@ -118,7 +118,7 @@ schemas comuns ← schemas dos perfis
 schemas + regras dos perfis ← validação, testes e modelos de autoria
 contratos ← manifests e configurações editoriais
 manifests + Markdown + mídia ← leitor DuckDB de verificação
-contratos + fonte validada ← pipeline Rails futuro ← consumo pelo app
+contratos + fonte validada ← produtor Python ← artefatos recebidos pelo hub ← app
 ```
 
 A seta significa “é usado por”. Schemas não importam aplicação, Rails, SQL de

@@ -16,7 +16,7 @@ O hardware, volumes efetivos e os resultados acompanham a evidência.
 
 Arquivos são conferidos antes e depois da leitura. Alterações observadas,
 colisões e entradas inválidas falham. Isso é prova do contrato; a captura
-imutável de produção e sua atomicidade pertencem ao servidor.
+imutável de produção e sua atomicidade pertencem ao [produtor](../../knowledge-producer/README.md).
 
 Hashes semânticos de cada manifesto e hashes dos seus documentos e recursos
 permitem distinguir edição de objeto, tradução e mídia. Caminho físico e ordem

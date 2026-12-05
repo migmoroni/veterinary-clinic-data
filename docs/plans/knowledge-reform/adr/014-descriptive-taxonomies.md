@@ -36,4 +36,4 @@ próprios perfis e termos definidos nas respectivas tarefas.
 
 O consumidor futuro deve aceitar documentos em taxonomies, construir páginas por
 ID e consultar relações explícitas. Esta decisão não implementa a renderização
-do app nem o pipeline Rails. Contrato: [taxonomias descritivas](../../../descriptive-taxonomies.md).
+do app nem o produtor completo. Contrato: [taxonomias descritivas](../../../descriptive-taxonomies.md).

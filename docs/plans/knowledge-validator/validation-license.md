@@ -54,4 +54,6 @@ e `.work/evidence/knowledge-validator/license/`. No hub, o
 [lock](../../../../veterinary-clinic/apps/hub-server/pipeline/validator.lock.json)
 fixa os mesmos bytes/identidade e o [aceite 02](../../../../veterinary-clinic/docs/plans/knowledge-server/validation-02.md)
 verifica a invocação, os 13 perfis e o contrato SQLite proposto.
-A próxima implementação é a [fase 03 do servidor](../../../../veterinary-clinic/docs/plans/knowledge-server/03-duckdb-build.md).
+A próxima implementação é [P01 do produtor](../knowledge-producer/01-producer-contract.md).
+O [mapa da fase 02](../../../../veterinary-clinic/docs/plans/knowledge-server/phase-02-review.md)
+define o aproveitamento dessas provas, sem aprovar recebimento ou produção completos.

@@ -1,33 +1,31 @@
 # Veterinary Clinic Data
 
-`knowledge-taxonomies/` reúne as taxonomias compartilhadas. Os objetos oficiais
-ficam em `knowledge/`; os exemplos completos ficam em `knowledge-test/`.
-Cada operação combina as taxonomias com apenas um editorial, formando um catálogo
-único. Veja o [contrato de composição](docs/source-composition.md). JSON, Markdown e mídias locais são
-sincronizados com a nuvem. Seus arquivos permanecem fora do Git do aplicativo.
+`knowledge-taxonomies/` reúne classificações compartilhadas. `knowledge/` contém
+objetos oficiais; `knowledge-test/` contém exemplos completos. Cada operação
+combina taxonomias com um editorial, formando um catálogo único. JSON, Markdown
+e mídias seguem o [contrato de composição](docs/source-composition.md) e ficam
+fora do Git do aplicativo. Conteúdo pode ser sincronizado externamente pela nuvem.
 
-A validação local cobre contratos comuns, vocabulários, localidades, life,
-substâncias, condições, organizações, produtos, Markdown, idiomas, mídias e
-protocolos clínicos. A fonte e seu motor único estão entregues. API, CLI e autoria usam o wheel
-instalado, com [aceite completo](docs/plans/knowledge-validator/validation-03.md).
-O [aceite dos contratos do hub](../veterinary-clinic/docs/plans/knowledge-server/validation-02.md)
-fixa a dependência e verifica sua invocação. O próximo passo ativa captura/build
-na [fase 03 do servidor](../veterinary-clinic/docs/plans/knowledge-server/03-duckdb-build.md).
+Este repositório mantém dados, contratos e motor de validação. O
+[plano do produtor](docs/plans/knowledge-producer/README.md) acrescenta captura,
+DuckDB, SQLite por idioma, documentos/mídias, deltas e uma imagem Docker própria.
+O hub Rails recebe/publica os pacotes prontos e possui outra imagem. A construção
+completa e o recebimento ainda precisam dos aceites desses planos.
 
-- [Validador concluído e handoff](docs/plans/knowledge-validator/README.md).
-- [Estado e próxima ação](docs/plans/knowledge-validator/state.md).
-- [Contrato do pacote e do processo](docs/validator-package.md).
-- [Padrões e escolhas dos dados](docs/knowledge-standards.md).
+**Comece em [P01 — Contratos e propriedade do produtor](docs/plans/knowledge-producer/01-producer-contract.md).**
+A ordem é P01–P07 nos dados e depois H02–H07 no
+[plano do hub](../veterinary-clinic/docs/plans/knowledge-server/README.md).
+
+- [Estado do produtor e próxima ação](docs/plans/knowledge-producer/state.md).
+- [Contrato de entrega dos artefatos](docs/knowledge-artifact-contract.md).
+- [Contrato SQLite](docs/knowledge-sqlite-contract.md).
+- [Validador entregue](docs/plans/knowledge-validator/README.md) e [pacote instalado](docs/validator-package.md).
+- [Padrões e escolhas](docs/knowledge-standards.md).
 - [Reforma da fonte concluída](docs/plans/knowledge-reform/README.md).
 
-A entrega do pacote precede as fases 02/03 do
-[plano do servidor](../veterinary-clinic/docs/plans/knowledge-server/README.md).
-Rails controla DuckDB, geração de SQLite e distribuição; usa o mesmo motor de
-validação da autoria, incluído como dependência fixada em seu ambiente.
-
-Os acervos seguem o contrato da reforma; a prova de leitura e escala é a fase 10.
-O plano segue o
-[protocolo Meta-Harness](docs/meta-harness-simple.md).
+O app é buildado sem catálogo e obtém o pacote por idioma após instalar.
+Produtor local e ensaio das duas imagens precedem VPS/CI de executáveis.
+O planejamento segue o [Meta-Harness](docs/meta-harness-simple.md).
 
 Prepare o ambiente e consulte os comandos em [toolchain.md](docs/toolchain.md).
 Resultados: [fase 01](docs/plans/knowledge-reform/validation-01.md) e

@@ -1,32 +1,23 @@
-# ADR 003 — Fonte Direta E Fronteira Com O Servidor
+# ADR 003 — Fonte Direta E Fronteira Com Os Consumidores
 
-Status: adotado para o plano; implementação pendente.
-
-## Contexto
-
-A fonte inclui JSON, textos e mídia sincronizados fora do Git do aplicativo.
-A autoria precisa escalar e o pipeline de produção pertence ao servidor Rails.
-O app obtém pacotes posteriormente e mantém conhecimento disponível offline.
+Status: fonte entregue; produção e distribuição têm planos próprios.
 
 ## Decisão
 
-Reformar primeiro a fonte em `veterinary-clinic-data`, sem alterar nesta tarefa
-os planos do servidor. Preservar unidades editoriais e ler o JSON diretamente
-no DuckDB, com schemas explícitos. Não produzir um acervo intermediário para
-preparação, nem outro pipeline operacional no workspace de dados.
+Preservar unidades editoriais e ler JSON original no DuckDB com tipos explícitos.
+JSON, Markdown e mídias pertencem aos dados, fora do Git do app. Não produzir
+corpus intermediário para preparar a leitura. Ferramentas locais validam autoria
+e provam leitura/escala, com contratos, fixtures e evidências no handoff.
 
-Ferramentas locais validam a autoria e provam leitura/escala. O handoff entrega
-contratos, fixtures e evidências para posterior revisão de `knowledge-server`.
-Rails permanece responsável por captura, jobs, projeção SQLite, processamento
-editorial, pacotes e distribuição. O app continua planejado sem catálogo
-embarcado, obtendo o pacote compatível por idioma.
+O [produtor completo](../../knowledge-producer/README.md) mantém captura,
+validação, DuckDB, SQLite, editorial/mídia e pacotes no repositório dos dados.
+O hub recebe e distribui artefatos prontos. O app é buildado sem catálogo e
+obtém o conteúdo compatível depois de instalar, com uso offline.
 
 ## Consequências
 
-Não é necessário operar o servidor para editar ou validar um arquivo autoral.
-O ensaio de leitura não prova integração do app ou compatibilidade com o SQLite
-de produção; isso exige implementação posterior no repositório de código.
-IDs e limites de recurso já precisam ser definidos para permitir essa integração
-e suas atualizações incrementais.
+Autoria e geração funcionam sem Rails. O ensaio de leitura da reforma não
+aprova construção de pacotes, recebimento ou integração no app. Cada plano
+tem seus gates de integridade, compatibilidade, atualização e escala.
 
-Execução e provas: [fase 10](../10-scale-and-handoff.md).
+Provas da fonte: [fase 10](../10-scale-and-handoff.md).

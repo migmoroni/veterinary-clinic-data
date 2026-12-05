@@ -1,12 +1,14 @@
 # Pacote Do Validador De Knowledge
 
-O contrato do motor é `vet-knowledge`, importado como `vet_knowledge`. Seu código
-e seus schemas pertencem a este repositório. A autoria e o worker Rails executam
-essa implementação sobre `knowledge/` ou `knowledge-test/`, combinada com a irmã
-`knowledge-taxonomies/`. O servidor mantém captura, fila, DuckDB, SQLite e releases.
+O motor de validação é `vet-knowledge`, importado como `vet_knowledge`. Código
+e schemas pertencem a este repositório. A autoria executa essa implementação
+sobre um editorial combinado com `knowledge-taxonomies/`. Este documento
+descreve o validador 0.1.0 entregue. Sua expansão para captura/DuckDB/SQLite
+segue o [plano do produtor](plans/knowledge-producer/README.md); o hub recebe
+artefatos prontos, conforme o [contrato de entrega](knowledge-artifact-contract.md).
 
 O código instalável, a API e a CLI estão em `src/vet_knowledge/`. Os testes usam
-um wheel regular, sem importar o checkout. A entrega versionada para o hub tem
+um wheel regular, sem importar o checkout. A entrega versionada do pacote tem
 aceite separado na fase 03 do [plano](plans/knowledge-validator/README.md).
 
 ## Código E Recursos
@@ -151,7 +153,7 @@ Esses hashes são exemplos de formato, não identificam uma entrega existente.
 O protocolo confere a identidade completa antes de qualquer leitura da fonte.
 A raiz absoluta termina em `knowledge` ou `knowledge-test`; a composição inclui
 somente essa raiz e a irmã `knowledge-taxonomies`. A outra editorial não é lida.
-O operador/worker define a raiz confiável; a API HTTP do servidor não a recebe.
+O operador define a raiz confiável; a composição não fornece código ou paths de instalação.
 Raiz ausente, symlink ou referência inválida da composição produz fonte inválida.
 
 ## Resultado E Limites
@@ -192,7 +194,8 @@ por seu [schema](../src/vet_knowledge/contracts/validation/protocol.schema.json)
 | Supervisão da validação | 1.800 s, 1.536 MiB RSS, 5 s de graça para término |
 
 O timeout e o RSS são responsabilidade do supervisor, tanto no gate de escala
-quanto no worker Rails; não confundir com os 512 MiB de memória do DuckDB.
+quanto na execução do produtor; não confundir com os 512 MiB de memória do DuckDB.
+O produtor completo fecha seu próprio budget em P01/P05, medindo todos os processos.
 São coerentes com os budgets de [escala](../tests/scale/budget.json). O pacote
 aplica os limites de leitura, serialização e inventário; o supervisor também limita
 o transporte enquanto o processo roda e encerra seu grupo ao cancelar/estourar.
@@ -202,7 +205,7 @@ O pedido compacto com 100.000 IDs ASCII de 200 caracteres ocupa aproximadamente
 O leitor lê no máximo o limite + 1 byte antes de recusar excesso. A saída compacta
 usa `ensure_ascii=True`, `allow_nan=False`: os limites dos campos permitem até
 seis bytes por caractere escapado sem exceder os 64 MiB para 1.001 diagnósticos.
-Os limites do protocolo são próprios; não herdam os 16 KiB do produtor DuckDB.
+Os limites do protocolo de validação são próprios e explícitos.
 
 `file` é relativo ao pai das duas raízes, incluindo `knowledge/`,
 `knowledge-test/` ou `knowledge-taxonomies/`; `.` representa erro global ou do
@@ -249,7 +252,7 @@ destino. `_build.json` contém somente metadados de código/build, sem os dados.
 | `sourceCommit`, `sourceState` | Commit íntegro ou ensaio explicitamente modificado |
 | `wheel.sha256`, no descritor externo | Bytes do wheel distribuído |
 | `schemaVersion`, em cada entidade/perfil | Versão do schema de autoria |
-| Digest da revisão, no hub | Conteúdo capturado da composição |
+| Digest da revisão, no produtor | Conteúdo capturado da composição |
 
 O digest normativo inclui todos os `.json` sob `contracts/knowledge/` e
 `contracts/validation/`, incluindo registros e `standards.lock.json`. Os caminhos
@@ -356,8 +359,8 @@ O descritor fixa identidade, dependências, hashes, inventário e ambiente.
 O [aceite da entrega](plans/knowledge-validator/validation-03.md) registra os gates
 do motor; o [aceite da licença](plans/knowledge-validator/validation-license.md)
 registra os artefatos atuais, reprodução e instalações verificadas.
-A integração operacional tem seus próprios gates no servidor. O hub deve registrar explicitamente a identidade aprovada e o
-hash do artefato, verificar seus bytes e instalar durante o preparo da imagem.
+O produtor completo tem seus próprios gates. Sua imagem registra a identidade
+aprovada e o hash do artefato instalado, preparado antes da execução.
 A fonte sincronizada não fornece código para instalação ou execução.
 
 Com ferramentas já preparadas, os builds do snapshot explícito são offline:
@@ -403,6 +406,7 @@ O inventário completo dos módulos, consumidores e provas está em
 dos 579 testes de domínio e acrescenta provas do protocolo e do pacote instalado. Não manter
 reexports dos módulos removidos nem um segundo catálogo autoral fora do pacote.
 
-Operação no hub: [fase 03 do servidor](../../veterinary-clinic/docs/plans/knowledge-server/03-duckdb-build.md),
-após o [aceite dos contratos e da invocação](../../veterinary-clinic/docs/plans/knowledge-server/validation-02.md). O contrato do acervo está em
-[knowledge-source-contract.md](knowledge-source-contract.md).
+Próxima execução: [P01 do produtor](plans/knowledge-producer/01-producer-contract.md).
+O contrato do acervo está em [knowledge-source-contract.md](knowledge-source-contract.md).
+O [mapa da fase 02](../../veterinary-clinic/docs/plans/knowledge-server/phase-02-review.md)
+define o aproveitamento das provas e a retirada da dependência autoral no hub.

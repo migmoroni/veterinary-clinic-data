@@ -1,5 +1,8 @@
 # Fase 01 — Contrato Do Pacote E Do Processo
 
+Escopo concluído: pacote de validação. Sua ampliação para produção e a fronteira
+com o hub seguem o [plano do produtor](../knowledge-producer/README.md).
+
 Estado: concluída. Aceite: [validação 01](validation-01.md). Dependência: contrato vigente dos dados.
 Ler [índice](README.md), [contratos](contracts.md) e [state](state.md).
 
@@ -11,14 +14,14 @@ a extração e seu aceite estão na fase 02.
 ## 1. Especificação
 
 Delimitar o motor `vet-knowledge` / módulo `vet_knowledge`, reutilizando as regras
-existentes. Fechar sua chamada pela autoria e pelo hub antes de mover código.
+existentes. Fechar sua chamada pela autoria e pelos consumidores Python antes de mover código.
 O pacote não contém DuckDB nem controla captura, fila, SQLite público ou releases.
 
 ## 2. Contrato/Schema
 
 Inventariar módulos de `tools/`, imports, schemas, recursos e consumidores.
 Classificar cada responsabilidade como motor, ferramenta de desenvolvimento ou
-operação do hub. Incluir editor, exemplos, corpus, provas DuckDB, handoff e testes.
+operação do consumidor Python. Incluir editor, exemplos, corpus, provas DuckDB, handoff e testes.
 
 Especificar API tipada, CLI, requisição por stdin, resposta, identidade e descritor
 de entrega. Criar os schemas do protocolo em

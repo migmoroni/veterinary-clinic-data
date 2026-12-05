@@ -3,7 +3,7 @@
 Status: concluída. [Gates e evidências](validation-10.md) aprovados.
 
 Dependência: [09g](09g-conditions-mesh.md). Esta fase prova que o contrato de
-autoria é consumível; não implementa o pipeline Rails ou o banco SQLite de produção.
+autoria é consumível; não implementa o produtor completo ou o banco SQLite de produção.
 Cada ensaio lê diretamente `knowledge-taxonomies/` e um editorial escolhido:
 `knowledge/` ou `knowledge-test/`. A composição forma um único catálogo e o
 handoff define a entrada para um único SQLite. IDs duplicados falham, sem
@@ -17,10 +17,9 @@ sem uma exportação editorial intermediária. Exercitar autoria em pequena
 escala e processamento em escala separadamente. Um benchmark de mídia sozinho
 não comprova que o modelo funciona com centenas de megabytes de JSON.
 
-Definir o contrato de entrega que permitirá revisar `knowledge-server` em uma
-tarefa posterior. Deixar explícito o que o consumidor ainda deverá implementar:
-captura consistente das duas fontes, projeção SQLite, Markdown/mídia, publicação, atualização
-incremental e integração do app.
+Definir o contrato de entrada para o [produtor](../knowledge-producer/README.md):
+captura, projeção SQLite, documentos/mídia e deltas. Recebimento, publicação e
+integração do app têm aceite no plano do hub.
 
 ## Contrato/Schema
 
@@ -62,7 +61,7 @@ Ensaios obrigatórios:
 5. Mesmo dado com ordem de chaves diferente e pastas renomeadas preserva
    identidade. Mudança de hierarquia exige relação coerente, não reconstrução de ID.
 6. Acervo modificado durante a leitura é detectado e não produz uma evidência de
-   validação bem-sucedida. Captura consistente de produção fica com o Rails.
+   validação bem-sucedida. Captura consistente de produção pertence ao produtor Python.
 
 Auditar as entradas efetivamente abertas pelo ensaio: nenhum JSONL, CSV ou
 corpus JSON gerado pode alimentar a leitura em lugar dos arquivos autorais.
@@ -82,8 +81,8 @@ editado e referências necessárias, sem atualizar um inventário global manual.
 Produzir `docs/knowledge-source-contract.md` com versões/hashes dos schemas,
 perfis, IDs/escopos, matriz de referências, exemplos validados, locales,
 requisitos de mídia/proveniência, limites e evidências. O documento descreve
-o contrato de entrada e a lista de responsabilidades a revisar no servidor;
-não redesenha seu plano dentro do workspace de dados.
+o contrato de entrada e as responsabilidades de produtor, hub e app;
+não implementa essas capacidades durante a prova da fonte.
 
 Incluir nessa lista a política de referências do banco privado do cliente quando
 uma entidade de catálogo deixa de ser oferecida em um pacote. Estabilidade de ID

@@ -42,12 +42,11 @@ publicação por locale e os 14 checks gerais de validate-workspace em PASS.
 A [validação 10](validation-10.md) documenta o ensaio com 53.148 entidades,
 573 MiB de JSON e cenário separado de mais de 1 GiB de mídia.
 
-Próxima tarefa: [motor único de validação](../knowledge-validator/README.md),
-com contrato aprovado e próxima execução na fase 02, no repositório de dados. O plano do servidor exige essa
-entrega antes de suas fases 02/03. Rails captura as duas fontes e gera SQLite;
-o app obtém o catálogo por idioma após instalar. O contrato inclui retiradas,
-referências privadas e instâncias independentes dos templates clinical.
-Essa integração tem aceite próprio no plano do servidor.
+O [validador único](../knowledge-validator/README.md) está entregue. Próxima
+execução: [P01 do produtor](../knowledge-producer/01-producer-contract.md), que
+reúne captura, DuckDB, SQLite e pacotes neste repositório. O hub recebe/publica
+artefatos; o app os obtém por idioma após instalar. As provas de referências
+privadas e templates independentes pertencem ao plano do hub/app.
 
 Evidências locais: `.work/evidence/phase10/`. As fixtures grandes de escala são
 descartáveis e foram removidas. Lacunas factuais/editoriais do acervo oficial

@@ -17,8 +17,8 @@ As escolhas de padrões estão em [knowledge-standards.md](../../knowledge-stand
 ## Comece Aqui
 
 **Reforma concluída. [Validação final](validation-10.md).**
-Próximo trabalho: [motor único de validação](../knowledge-validator/README.md),
-pré-requisito da integração no servidor.
+O [validador único](../knowledge-validator/README.md) está entregue.
+Próxima execução: [P01 do produtor](../knowledge-producer/01-producer-contract.md).
 As fases 01–10 e revisões 09b–09g estão concluídas. O [state](state.md) registra
 a base compartilhada de taxonomias e os dois editoriais independentes.
 Os [gates de life](validation-life-entry.md) registram 579 testes dos dados e
@@ -51,7 +51,7 @@ indicado pelo usuário, mantida aqui para que o plano seja autocontido.
 | --- | --- | --- |
 | [01](01-common-contract.md) | Envelope, schemas comuns e validação local | — |
 | [02](02-vocabularies-and-places.md) | Vocabulários e localidades referenciáveis | 01 |
-| [03](03-life.md) | Definições Darwin Core e objetos de animais/raças | 02 |
+| [03](03-life.md) | Definições Darwin Core e objetos editoriais classificados | 02 |
 | [04](04-substances.md) | Princípios ativos e identidade de substâncias | 02 |
 | [05](05-conditions.md) | Monografias de condições veterinárias | 03, 04 |
 | [06](06-catalog.md) | Fabricantes, produtos, composição e apresentações | 03, 04, 05 |
@@ -78,7 +78,7 @@ identidades e informações, tem autoria documentada e passa pelos gates de
 integridade, idiomas, mídia, leitura direta e escala. A evidência e as limitações
 editoriais ficam registradas em [state.md](state.md).
 
-Só então começa outra tarefa: revisar os planos de `knowledge-server`.
-A adaptação de Rails, SQLite de produção, app, CI, implantação e distribuição
-não pertence a esta reforma. O usuário autoriza as correções de falhas do gate
+A construção SQLite e sua imagem pertencem ao [produtor](../knowledge-producer/README.md).
+Recebimento, publicação e app pertencem a `knowledge-server`. Esses aceites, CI
+e implantação não pertencem a esta reforma. O usuário autoriza as correções de falhas do gate
 geral durante este plano, conforme [state.md](state.md).

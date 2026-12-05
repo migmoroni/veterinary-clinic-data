@@ -88,10 +88,10 @@ reproduzível, hashes reais, proveniência, conformidade e escala integral.
 
 ## Fronteira Operacional
 
-Rails mantém autenticação, HTTP, raiz confiável, captura consistente, fila,
-supervisão de subprocessos, releases e publicação. O produtor DuckDB projeta
-a fonte original e verifica DDL, FKs, integridade, hashes e objetos gerados.
-O app valida o pacote recebido e consome o catálogo. Nenhum deles reconstrói
-as regras de autoria. JSONSchemer fica nos contratos operacionais Rails;
-renderização e proteção da saída têm seu próprio contrato de consumidor.
+O produtor nos dados reúne captura consistente, validação, DuckDB, SQLite e
+empacotamento. Reutiliza as regras autorais e verifica suas projeções/artefatos.
+Rails mantém autenticação, HTTP, recebimento, fila, releases e publicação. O
+app verifica o pacote e consome o catálogo. Hub/app não reimplementam autoria
+e usam contratos de saída com verificações nativas. A expansão do motor segue
+o [plano do produtor](plans/knowledge-producer/README.md).
 

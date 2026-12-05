@@ -10,7 +10,9 @@ A validação local cobre contratos comuns, vocabulários, localidades, life,
 substâncias, condições, organizações, produtos, Markdown, idiomas, mídias e
 protocolos clínicos. A fonte e seu motor único estão entregues. API, CLI e autoria usam o wheel
 instalado, com [aceite completo](docs/plans/knowledge-validator/validation-03.md).
-A próxima implementação integra essa dependência ao hub Rails.
+O [aceite dos contratos do hub](../veterinary-clinic/docs/plans/knowledge-server/validation-02.md)
+fixa a dependência e verifica sua invocação. O próximo passo ativa captura/build
+na [fase 03 do servidor](../veterinary-clinic/docs/plans/knowledge-server/03-duckdb-build.md).
 
 - [Validador concluído e handoff](docs/plans/knowledge-validator/README.md).
 - [Estado e próxima ação](docs/plans/knowledge-validator/state.md).

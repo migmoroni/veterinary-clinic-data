@@ -4,27 +4,30 @@ Atualizado em: 2026-12-04. **Plano concluído.**
 
 ## Próxima Ação
 
-Retomar a [fase 02 de knowledge-server](../../../../veterinary-clinic/docs/plans/knowledge-server/02-source-revisions.md)
-no repositório da aplicação: fixar o pacote entregue, sua invocação, revisão
-composta, seleção e DDL SQLite. A captura/build operacionais e a remoção das
-regras autorais Ruby têm aceite na fase 03 do servidor.
+Executar a [fase 03 de knowledge-server](../../../../veterinary-clinic/docs/plans/knowledge-server/03-duckdb-build.md)
+no repositório da aplicação: ativar captura/build compostos e remover as regras
+autorais Ruby substituídas. A dependência, sua invocação e os contratos de
+revisão/seleção/SQLite têm [aceite na fase 02](../../../../veterinary-clinic/docs/plans/knowledge-server/validation-02.md).
 
 ## Entrega Verificada
 
 - `vet-knowledge 0.1.0`, módulo `vet_knowledge`, protocolo 1 e 13 perfis na versão 1.
 - Código/schemas canônicos em `src/vet_knowledge/`; autoria e ferramentas usam
   o wheel instalado. `tools/` contém apenas ferramentas de desenvolvimento.
-- Código de runtime do commit `6b80a146f61ffc5a4f56e270f6c695703a5e955c`.
-- Wheel de 106.001 bytes, SHA-256
-  `13765e6cff8238899f2dd27525873fbfee6a36f906b2e035ccf4b7df164c6f2c`.
+- Código de runtime do commit `50d6d088ac6c1011408ad86845b8beaca90f1c64`.
+- Wheel de 106.548 bytes, SHA-256
+  `748b0a664a46703b5df1a510368f16185cc46841766bd34e14b010ebcd08201a`.
 - Entrega local `.work/package/delivery/`: wheel próprio, oito wheels de runtime,
   descritor, lock e corpus separado. Hashes e identidade completos na
-  [validação 03](validation-03.md).
+  [validação da licença](validation-license.md).
 - Instalações regulares `.venv/` e `.work/validator-acceptance/`, preparadas após
   autorização. O aceite confere os arquivos contra os nove wheels, fora do
-  checkout e sem rede. Nenhuma instalação adicional na fase 03.
+  checkout e sem rede. As duas instalações dos dados e a venv do hub receberam
+  o wheel atual após autorização explícita, usando somente artefatos locais.
 - Reprodução pelo commit com pip/Flit: dois builds iguais, sem alterar o checkout.
   Backend flit_core 4.2.0 e pip 26.3 em `.work/validator-build/`.
+- Licenças por diretório: MIT no código; CC BY-SA 4.0 em taxonomias/teste;
+  CC BY-NC-SA 4.0 em knowledge. Direitos de terceiros permanecem identificados.
 - Formato autoral, IDs, relações e arquivos dos três acervos preservados.
   DuckDB recebe os originais; não há corpus convertido como entrada.
 
@@ -51,7 +54,12 @@ entrega, 15 casos por três interfaces, publicação nos seis idiomas, handoff e
 escala. O cenário usa 53.148 entidades e 598.386.687 bytes de JSON; outro usa
 1.074.993.684 bytes de mídia. Budgets preservados, com pico de 544 MiB RSS.
 
-A skill validate-workspace passou nos 14 comandos: 211 Vitest, 40 Rust e
-112 Rails, com fonte/estado temporários e Solid Queue real. Os comandos não
-alteraram arquivos rastreados do app. Evidências detalhadas na validação de cada
+A skill validate-workspace passou nos 14 comandos: 211 Vitest, 43 Rust e
+143 Rails, com fonte/estado temporários e Solid Queue real. O
+[aceite do servidor 02](../../../../veterinary-clinic/docs/plans/knowledge-server/validation-02.md)
+registra a execução atual. Os comandos não alteraram arquivos rastreados do app. Evidências detalhadas na validação de cada
 fase e em `.work/evidence/knowledge-validator/`.
+
+O [aceite da licença](validation-license.md) verifica o wheel atual com dois
+builds iguais, 22 testes de pacote, 19 de distribuição e 15 casos por três
+interfaces.

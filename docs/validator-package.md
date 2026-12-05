@@ -350,10 +350,12 @@ Artefatos de código e conformidade têm limite de 64 MiB cada; esse limite não
 se aplica aos acervos lidos pelo motor.
 
 A entrega aprovada tem código do commit
-`6b80a146f61ffc5a4f56e270f6c695703a5e955c`, wheel de 106.001 bytes e SHA-256
-`13765e6cff8238899f2dd27525873fbfee6a36f906b2e035ccf4b7df164c6f2c`.
+`50d6d088ac6c1011408ad86845b8beaca90f1c64`, wheel de 106.548 bytes e SHA-256
+`748b0a664a46703b5df1a510368f16185cc46841766bd34e14b010ebcd08201a`.
 O descritor fixa identidade, dependências, hashes, inventário e ambiente.
-O [aceite final](plans/knowledge-validator/validation-03.md) registra todos os gates.
+O [aceite da entrega](plans/knowledge-validator/validation-03.md) registra os gates
+do motor; o [aceite da licença](plans/knowledge-validator/validation-license.md)
+registra os artefatos atuais, reprodução e instalações verificadas.
 A integração operacional tem seus próprios gates no servidor. O hub deve registrar explicitamente a identidade aprovada e o
 hash do artefato, verificar seus bytes e instalar durante o preparo da imagem.
 A fonte sincronizada não fornece código para instalação ou execução.
@@ -361,8 +363,8 @@ A fonte sincronizada não fornece código para instalação ou execução.
 Com ferramentas já preparadas, os builds do snapshot explícito são offline:
 
 ```bash
-mise run package:build -- --commit 6b80a146f61ffc5a4f56e270f6c695703a5e955c
-mise run package:reproduce -- --commit 6b80a146f61ffc5a4f56e270f6c695703a5e955c
+mise run package:build -- --commit 50d6d088ac6c1011408ad86845b8beaca90f1c64
+mise run package:reproduce -- --commit 50d6d088ac6c1011408ad86845b8beaca90f1c64
 mise run package:delivery
 mise run check:distribution
 ```
@@ -401,6 +403,6 @@ O inventário completo dos módulos, consumidores e provas está em
 dos 579 testes de domínio e acrescenta provas do protocolo e do pacote instalado. Não manter
 reexports dos módulos removidos nem um segundo catálogo autoral fora do pacote.
 
-Operação no hub: [fase 02 do servidor](../../veterinary-clinic/docs/plans/knowledge-server/02-source-revisions.md),
-após a entrega deste pacote. O contrato do acervo está em
+Operação no hub: [fase 03 do servidor](../../veterinary-clinic/docs/plans/knowledge-server/03-duckdb-build.md),
+após o [aceite dos contratos e da invocação](../../veterinary-clinic/docs/plans/knowledge-server/validation-02.md). O contrato do acervo está em
 [knowledge-source-contract.md](knowledge-source-contract.md).

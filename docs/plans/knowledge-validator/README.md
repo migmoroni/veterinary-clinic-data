@@ -15,10 +15,12 @@ Este plano segue o [Meta-Harness](../../meta-harness-simple.md).
 
 ## Comece Aqui
 
-**Plano concluído. Próxima execução: [fase 02 do servidor](../../../../veterinary-clinic/docs/plans/knowledge-server/02-source-revisions.md).**
+**Plano concluído. Próxima execução: [fase 03 do servidor](../../../../veterinary-clinic/docs/plans/knowledge-server/03-duckdb-build.md).**
 O [aceite da entrega](validation-03.md) registra wheel, proveniência, dependências,
 conformidade, escala e todos os gates. API, CLI e autoria usam `vet_knowledge`.
-O hub recebe essa dependência nas suas fases 02/03. O [state](state.md) identifica
+O [aceite da licença](validation-license.md) identifica o wheel atual.
+O hub já tem [dependência, invocação e contratos verificados](../../../../veterinary-clinic/docs/plans/knowledge-server/validation-02.md);
+a fase 03 ativa captura e build. O [state](state.md) identifica
 os artefatos e as responsabilidades que seguem no servidor.
 
 ## Sequência Única

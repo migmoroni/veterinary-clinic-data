@@ -1,13 +1,34 @@
-# Monorepo Licensing Structure
+# Repository Licensing Structure
 
-This repository utilizes a granular, directory-based licensing model:
+This repository uses directory-based licensing. The MIT License applies by
+default to the source code, schemas, scripts, configurations, documentation,
+and other repository files outside the three content directories listed below.
 
-* **Texts:** 
-* **Images:** 
+| Scope | License |
+| --- | --- |
+| Default: code and other files outside the content directories below | MIT |
+| All content in `knowledge-taxonomies/` and its subdirectories | [CC BY-SA 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) |
+| All content in `knowledge-test/` and its subdirectories | [CC BY-SA 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) |
+| All content in `knowledge/` and its subdirectories | [CC BY-NC-SA 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+
+The Creative Commons licenses apply to the project's original data, texts,
+Markdown, images, audio, video, other media, and database rights, where applicable,
+in their respective directories. The full license terms are available in the
+[CC BY-SA 4.0 legal code](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en)
+and the
+[CC BY-NC-SA 4.0 legal code](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en).
+
+Identified third-party materials retain their own licenses, copyright notices,
+and attribution requirements. This repository's licenses cover only rights the
+project's contributors are authorized to grant.
+
+Redistribution in generated SQLite databases or other packages must preserve the
+applicable licenses and attribution notices for the included materials. Packaging
+content together does not grant permission to relicense any component.
 
 ---
 
-## Root License: MIT License
+## Default License: MIT License
 
 Copyright (c) 2026 Miguel Eduardo Senna Moroni
 

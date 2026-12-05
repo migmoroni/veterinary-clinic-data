@@ -6,7 +6,7 @@ Ler [índice](README.md), [contratos](contracts.md) e [state](state.md).
 Entregas: [especificação](../../validator-package.md),
 [inventário](../../validator-inventory.md), schemas em `src/vet_knowledge/contracts/validation/`
 e 28 testes contratuais. Backend flit_core 4.2.0 preparado após autorização;
-a distribuição do motor permanece entrega da fase 02.
+a extração e seu aceite estão na fase 02.
 
 ## 1. Especificação
 

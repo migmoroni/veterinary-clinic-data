@@ -267,8 +267,10 @@ de `src/vet_knowledge/`, com caminhos relativos à raiz do projeto. Exclui
 entrada; o build empacota o snapshot dessas entradas, sem alterar o checkout.
 
 Entrega oficial exige `sourceState: clean`, commit completo e snapshot do código
-correspondente. Checkout com alterações produz `sourceState: modified` e
-`sourceCommit: null`; seu digest identifica o ensaio sem atribuí-lo a um commit.
+correspondente. O build do diretório de trabalho com alterações produz `sourceState: modified`
+e `sourceCommit: null`. Com `--commit SHA`, o build lê somente as entradas desse
+commit por Git archive e registra a proveniência limpa do snapshot empacotado.
+O diretório de trabalho permanece intacto.
 O SHA do wheel fica fora dele, evitando autorreferência. A conferência do arquivo
 distribuído pertence ao instalador; o digest interno não substitui esse controle.
 
@@ -336,6 +338,61 @@ Preparação ou instalação do pacote e de suas dependências são comandos sep
 e autorizados; os gates não instalam. Aceite usa wheel regular num ambiente limpo
 sem editable, `PYTHONPATH`, checkout importável ou rede. Uma dependência ausente
 bloqueia a prova correspondente, não a transforma em aprovação.
+
+## Entrega Local E Conformidade
+
+O [gate da fase 03](plans/knowledge-validator/03-release-and-handoff.md) usa
+`tools.distribution`. `package:delivery` prepara um diretório novo; `--destination`
+permite escolher seu caminho. Não instala pacotes. A entrega padrão é
+`.work/package/delivery/`, com `delivery.json`, `runtime.txt`, `wheels/` e
+`conformance.zip`. A pasta contém um wheel próprio e oito wheels de terceiros.
+Artefatos de código e conformidade têm limite de 64 MiB cada; esse limite não
+se aplica aos acervos lidos pelo motor.
+
+A entrega aprovada tem código do commit
+`6b80a146f61ffc5a4f56e270f6c695703a5e955c`, wheel de 106.001 bytes e SHA-256
+`13765e6cff8238899f2dd27525873fbfee6a36f906b2e035ccf4b7df164c6f2c`.
+O descritor fixa identidade, dependências, hashes, inventário e ambiente.
+O [aceite final](plans/knowledge-validator/validation-03.md) registra todos os gates.
+A integração operacional tem seus próprios gates no servidor. O hub deve registrar explicitamente a identidade aprovada e o
+hash do artefato, verificar seus bytes e instalar durante o preparo da imagem.
+A fonte sincronizada não fornece código para instalação ou execução.
+
+Com ferramentas já preparadas, os builds do snapshot explícito são offline:
+
+```bash
+mise run package:build -- --commit 6b80a146f61ffc5a4f56e270f6c695703a5e955c
+mise run package:reproduce -- --commit 6b80a146f61ffc5a4f56e270f6c695703a5e955c
+mise run package:delivery
+mise run check:distribution
+```
+
+Construir não instala o wheel: preparar explicitamente as instalações
+correspondentes antes dos gates. `package:reproduce` cria dois builds em
+`repro-a/` e `repro-b/`, verifica igualdade e registra a evidência; preserva o
+wheel canônico e o checkout. Alterar uma regra invalida o artefato preparado.
+O verificador compara o código ao commit indicado e os dois arquivos de wheel
+reais ao SHA da entrega, incluindo tags/metadata e dependências fixadas.
+
+Os wheels de terceiros vêm do lock revisado. Sua obtenção é um preparo explícito,
+após o checkpoint aplicável, usando `pip download --require-hashes --no-deps
+--only-binary=:all:`; o build e os gates usam os arquivos locais sem rede.
+Na instalação de uma entrega, a partir de sua pasta e com o Python de destino:
+
+```bash
+python -m pip --isolated install --no-index --find-links wheels --only-binary=:all: --require-hashes --no-deps -r runtime.txt
+```
+
+Os gates reutilizam `.work/validator-acceptance/`, já preparado com esses mesmos
+wheels. Conferem versões, origem regular e todos os arquivos de runtime contra
+os nove wheels; o RECORD reescrito pelo pip e o bytecode gerado não substituem
+os arquivos originais. A reutilização não requer instalação adicional.
+
+O [corpus separado](../tests/contracts/validator-conformance.schema.json) cobre
+13 perfis, seis locales e erros de JSON, versão, referência e código indevido na
+fonte. O runner copiado para fora do checkout compara reports completos, exit
+codes e identidade nas interfaces API, CLI por argumentos e CLI por stdin.
+O corpus não entra no wheel nem serve de entrada ao produtor DuckDB.
 
 ## Inventário De Extração
 

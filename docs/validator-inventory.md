@@ -2,7 +2,7 @@
 
 O runtime tem 22 módulos Python em `src/vet_knowledge/`, 58 recursos JSON
 (49 de knowledge e nove de protocolo), `py.typed` e metadados de build. São 47
-schemas autorais e oito schemas do protocolo. Os nove schemas sintéticos de
+schemas autorais e oito schemas do protocolo. Os dez schemas sintéticos de
 `tests/contracts/` só entram no gate explícito das fixtures; não entram no wheel.
 
 ## Responsabilidades
@@ -24,10 +24,12 @@ schemas autorais e oito schemas do protocolo. Os nove schemas sintéticos de
 
 O pacote importa apenas stdlib, jsonschema, referencing, markdown-it-py e seus
 próprios módulos. Não importa `tools/`, acervos, DuckDB ou código do servidor.
-As ferramentas locais são `tools/__init__`, `corpus`, `gates`, `handoff`,
+As ferramentas locais são `tools/__init__`, `corpus`, `distribution`, `gates`, `handoff`,
 `package_build`, `reading`, `reading_gate`, `reading_source`, `scale`,
 `schema_gate` e `testing`. Elas dependem da instalação regular do pacote;
 `package_build` usa só a stdlib e inicializa o build antes dessa instalação.
+`distribution` prepara e confere artefatos; o corpus separado exercita o pacote
+instalado em três interfaces. Nenhuma dessas ferramentas integra o wheel.
 
 ## Recursos E Consumidores
 

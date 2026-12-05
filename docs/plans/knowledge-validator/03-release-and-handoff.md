@@ -1,7 +1,7 @@
 # Fase 03 — Entrega Versionada Para O Hub
 
-Estado: em implementação. Dependência: [02](02-extract-validator.md) aprovada
-na [validação 02](validation-02.md).
+Estado: concluída. Aceite: [validação 03](validation-03.md). Dependência:
+[02](02-extract-validator.md) aprovada na [validação 02](validation-02.md).
 
 ## 1. Especificação
 
@@ -25,6 +25,20 @@ Fechar um comando reproduzível que construa o wheel em diretórios temporários
 distintos com o mesmo código, dependências e ambiente controlado. Se um artefato
 de entrega identifica um commit, os bytes precisam corresponder a esse código.
 Ensaios de checkout modificado são identificados e não recebem proveniência falsa.
+
+A tarefa `package:delivery` recebe os artefatos já preparados e escreve
+`.work/package/delivery/`: descritor `delivery.json`, `runtime.txt`, `wheels/`
+e `conformance.zip`. Não constrói banco, não instala e não acessa a rede.
+`check:distribution` confere os arquivos, a origem do código e as instalações
+preparadas. O ambiente de aceite dessa entrega é `.work/validator-acceptance/`.
+
+O corpus separado tem `cases.json` conforme
+[validator-conformance.schema.json](../../../tests/contracts/validator-conformance.schema.json),
+fontes sintéticas e `verify.py`. Cada caso fixa modo, seleção/idioma quando
+aplicável, exit code e report completo esperado. A prova usa API e CLI do pacote
+instalado, sem importar ferramentas ou regras do checkout. Casos válidos cobrem
+os 13 perfis e seis idiomas; casos negativos fixam JSON malformado, versão de
+perfil, referência ausente e código Python indevido na fonte. O descritor aprovado fornece a identidade esperada.
 
 ## 3. Teste
 

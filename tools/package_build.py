@@ -3,11 +3,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib.metadata
+import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import tomllib
 import zipfile
@@ -33,6 +36,36 @@ def source_files(root: Path) -> dict[str, bytes]:
     return result
 
 
+def committed_files(commit: str) -> dict[str, bytes]:
+    if re.fullmatch(r"[a-f0-9]{40}", commit) is None:
+        raise ValueError("Commit deve ser um SHA-1 completo")
+    content = subprocess.run(
+        ["git", "archive", commit, "--", *ROOT_INPUTS, PACKAGE.rstrip("/")],
+        cwd=ROOT,
+        capture_output=True,
+        check=True,
+    ).stdout
+    result: dict[str, bytes] = {}
+    with tarfile.open(fileobj=io.BytesIO(content)) as archive:
+        for item in archive.getmembers():
+            path = Path(item.name)
+            included = item.name in ROOT_INPUTS or (
+                item.name.startswith(PACKAGE)
+                and path.name != "_build.json"
+                and (path.suffix in (".py", ".json") or path.name == "py.typed")
+            )
+            if not included or item.isdir():
+                continue
+            if not item.isfile():
+                raise ValueError("Entrada do código deve ser arquivo regular")
+            stream = archive.extractfile(item)
+            assert stream is not None
+            result[item.name] = stream.read()
+    if not set(ROOT_INPUTS) <= result.keys() or PACKAGE + "__main__.py" not in result:
+        raise ValueError("Entradas do pacote ausentes no commit")
+    return result
+
+
 def fingerprint(prefix: bytes, values: dict[str, bytes]) -> str:
     value = hashlib.sha256(prefix)
     for name in sorted(values, key=lambda name: name.encode("utf-8")):
@@ -53,15 +86,26 @@ def package_version(values: dict[str, bytes]) -> str:
     return value
 
 
-def identity(values: dict[str, bytes]) -> dict[str, object]:
-    dirty = bool(
-        subprocess.run(
-            ["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=True
-        ).stdout
-    )
-    commit = subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True
-    ).stdout.strip()
+def identity(values: dict[str, bytes], commit: str | None = None) -> dict[str, object]:
+    if commit is None:
+        dirty = bool(
+            subprocess.run(
+                ["git", "status", "--porcelain"],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout
+        )
+        commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    else:
+        dirty = False
     contracts = {
         name.removeprefix(PACKAGE): data
         for name, data in values.items()
@@ -78,15 +122,15 @@ def identity(values: dict[str, bytes]) -> dict[str, object]:
     }
 
 
-def build(destination: Path) -> Path:
+def build(destination: Path, *, commit: str | None = None, record: bool = True) -> Path:
     if importlib.metadata.version("flit_core") != "4.2.0":
         raise ValueError("Preparar flit_core 4.2.0 no ambiente de build")
     if importlib.metadata.version("pip") != "26.3":
         raise ValueError("Build exige pip 26.3")
-    values = source_files(ROOT)
-    installed_identity = identity(values)
+    values = source_files(ROOT) if commit is None else committed_files(commit)
+    installed_identity = identity(values, commit)
     epoch = subprocess.run(
-        ["git", "show", "-s", "--format=%ct", "HEAD"],
+        ["git", "show", "-s", "--format=%ct", commit or "HEAD"],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -141,16 +185,63 @@ def build(destination: Path) -> Path:
         "bytes": target.stat().st_size,
         "sha256": digest,
     }
-    (OUTPUT / "build.json").write_text(
-        json.dumps(
-            {"identity": installed_identity, "sourceDateEpoch": int(epoch), "wheel": wheel},
-            indent=2,
+    if record:
+        (OUTPUT / "build.json").write_text(
+            json.dumps(
+                {"identity": installed_identity, "sourceDateEpoch": int(epoch), "wheel": wheel},
+                indent=2,
+            )
+            + "\n"
         )
-        + "\n"
-    )
-    (OUTPUT / "project.txt").write_text(str(target) + " --hash=sha256:" + digest + "\n")
+        (OUTPUT / "project.txt").write_text(str(target) + " --hash=sha256:" + digest + "\n")
     print(json.dumps({"identity": installed_identity, "wheel": wheel}, indent=2))
     return target
+
+
+def reproduce(commit: str) -> None:
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    (OUTPUT / "reproduction.json").unlink(missing_ok=True)
+    records: list[dict[str, object]] = []
+    hashes: list[str] = []
+    sizes: list[int] = []
+    for name in ("repro-a", "repro-b"):
+        path = build(OUTPUT / name, commit=commit, record=False)
+        with zipfile.ZipFile(path) as archive:
+            raw: object = json.loads(archive.read("vet_knowledge/_build.json"))
+        if not isinstance(raw, dict):
+            raise ValueError("Metadados internos ausentes")
+        epoch = int(
+            subprocess.run(
+                ["git", "show", "-s", "--format=%ct", commit],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout
+        )
+        hashes.append(hashlib.sha256(path.read_bytes()).hexdigest())
+        sizes.append(path.stat().st_size)
+        records.append(
+            {
+                "identity": raw["identity"],
+                "sourceDateEpoch": epoch,
+                "wheel": {
+                    "path": path.relative_to(ROOT).as_posix(),
+                    "bytes": path.stat().st_size,
+                    "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                },
+            }
+        )
+    if (
+        records[0]["identity"] != records[1]["identity"]
+        or len(set(hashes)) != 1
+        or len(set(sizes)) != 1
+    ):
+        raise ValueError("Builds não são reproduzíveis")
+    (OUTPUT / "reproduction.json").write_text(
+        json.dumps({"valid": True, "builds": records}, indent=2) + "\n"
+    )
+    print("PASS: dois builds do commit têm o mesmo SHA-256")
 
 
 def check() -> None:
@@ -196,15 +287,22 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Construir/conferir pacote sem instalar dependências"
     )
-    parser.add_argument("--check", action="store_true")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--check", action="store_true")
+    action.add_argument("--reproduce", action="store_true")
+    parser.add_argument("--commit")
     parser.add_argument("--destination", type=Path, default=OUTPUT / "dist")
     args = parser.parse_args()
+    if args.reproduce and args.commit is None or args.check and args.commit is not None:
+        parser.error("--reproduce exige --commit SHA; --check confere a instalação corrente")
     try:
         if args.check:
             check()
+        elif args.reproduce:
+            reproduce(args.commit)
         else:
             OUTPUT.mkdir(parents=True, exist_ok=True)
-            build(args.destination.absolute())
+            build(args.destination.absolute(), commit=args.commit)
     except (
         OSError,
         ValueError,

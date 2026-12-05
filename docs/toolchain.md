@@ -93,3 +93,9 @@ O [contrato de entrega](knowledge-source-contract.md) reúne as interfaces e lim
 Os gates dos acervos são `mise run check:corpus` (contratos e referências das duas
 raízes) e `mise run check:publication` (seleções de teste e prontidão por locale).
 A autoria cotidiana usa `knowledge:check` e não mantém inventário manual global.
+
+A entrega local e sua reprodução usam `mise run package:reproduce -- --commit SHA`,
+`mise run package:delivery` e `mise run check:distribution`. O diretório de entrega
+deve ser novo. O aceite reutiliza `.work/validator-acceptance/` e confere seus
+arquivos contra os wheels, sem instalar novamente. Consulte as etapas e artefatos
+em [validator-package.md](validator-package.md#entrega-local-e-conformidade).

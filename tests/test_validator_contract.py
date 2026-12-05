@@ -434,7 +434,7 @@ class ValidatorContractTests(unittest.TestCase):
     def test_new_schemas_resolve_only_local_registered_references(self) -> None:
         documents = [name for name in self.store.paths.values() if name.startswith(CONTRACTS)]
         self.assertEqual(len(documents), 8)
-        self.assertEqual(len(self.store.documents), 64)
+        self.assertEqual(len(self.store.documents), 65)
 
 
 if __name__ == "__main__":

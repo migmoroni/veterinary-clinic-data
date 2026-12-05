@@ -88,3 +88,19 @@ run = [
   ".venv/bin/python -m tools.package_build --check",
   ".venv/bin/python -m tools.testing --pattern test_validator_package.py",
 ]
+
+[tasks."package:delivery"]
+description = "Preparar a entrega offline em diretório novo, sem instalar"
+run = ".venv/bin/python -m tools.distribution prepare"
+
+[tasks."check:distribution"]
+description = "Conferir entrega e instalação preparadas, sem instalar"
+run = [
+  ".venv/bin/python -m tools.package_build --check",
+  ".venv/bin/python -m tools.distribution check",
+  ".venv/bin/python -m tools.testing --pattern test_validator_distribution.py",
+]
+
+[tasks."package:reproduce"]
+description = "Reproduzir offline dois wheels de um commit explícito"
+run = ".work/validator-build/bin/python -m tools.package_build --reproduce"

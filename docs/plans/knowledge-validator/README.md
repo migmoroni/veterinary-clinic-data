@@ -15,12 +15,11 @@ Este plano segue o [Meta-Harness](../../meta-harness-simple.md).
 
 ## Comece Aqui
 
-**Próxima fase: [03 — Entrega para o hub](03-release-and-handoff.md).**
-O [contrato do pacote](../../validator-package.md) e seu
-[inventário](../../validator-inventory.md) estão aprovados na [validação 01](validation-01.md).
-A [extração e autoria](validation-02.md) estão aprovadas: API, CLI, wheel regular
-e consumidores usam `vet_knowledge`. A entrega local e sua conformidade estão
-em implementação. O [state](state.md) registra o aceite.
+**Plano concluído. Próxima execução: [fase 02 do servidor](../../../../veterinary-clinic/docs/plans/knowledge-server/02-source-revisions.md).**
+O [aceite da entrega](validation-03.md) registra wheel, proveniência, dependências,
+conformidade, escala e todos os gates. API, CLI e autoria usam `vet_knowledge`.
+O hub recebe essa dependência nas suas fases 02/03. O [state](state.md) identifica
+os artefatos e as responsabilidades que seguem no servidor.
 
 ## Sequência Única
 
